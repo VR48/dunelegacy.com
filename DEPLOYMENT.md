@@ -145,10 +145,11 @@ Models are discovered from result receipts, including new model folders. The
 requested thinking effort is part of each row's identity, so low and high runs
 cannot fill each other's cells. Existing runs use the harness's low default.
 
-Bad format after the one permitted correction, or an empty model reply, is a
-reply failure. These have their own column and are not native battle losses,
-but cost the model a cell. Rate limits, budget stops, provider overload and
-harness defects remain interruptions and allow a later attempt to count.
+Each model turn allows exactly one correction for any reply failure, including
+an empty completion or an invalid decision, against the unchanged paused state.
+A second failure is a reply failure and costs the cell, not a native battle
+loss. Rate limits, budget stops, provider overload and harness defects remain
+interruptions and allow a later attempt to count.
 Attempt order uses controller start receipts, falling back to score-file
 timestamps when no start receipt exists. Later replays remain in the public
 `replays` array with the first resolved game ID, never in ranking statistics.

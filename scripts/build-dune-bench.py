@@ -651,7 +651,7 @@ def build(root, aws_root=None, *, standard_snapshot=None, existing_snapshot=None
                                 base='medium', starting_army=0, city=False, technology=9,
                                 credits=3000, fog=False, limit_minutes=30,
                                 game_seeds={'harkonnen': 42, 'atreides': 43}),
-                  ranking='Rank only after all 8 balanced Hard + Brutal cells are resolved. The first completed battle or model reply failure in a cell counts; later replays are provenance only. Bad format after one correction or an empty reply resolves the cell without a win. Infrastructure interruptions do not resolve it. Score is wins / 8 planned cells; ties use median winning game time.',
+                  ranking='Rank only after all 8 balanced Hard + Brutal cells are resolved. The first completed battle or model reply failure in a cell counts; later replays are provenance only. Each turn allows exactly one correction for an empty completion or a malformed/invalid decision, against the unchanged paused game state. A second failure resolves the cell without a win. Infrastructure interruptions do not resolve it. Score is wins / 8 planned cells; ties use median winning game time.',
                   models=rows, yardstick=summarise('quantbot', [game for game in values if game['model'] == 'quantbot']),
                   excluded=dict(interrupted=sum(n for (model, effort, reason), n in exclusions.items() if reason == 'interrupted'),
                                 unfinished=sum(n for (model, effort, reason), n in exclusions.items() if reason == 'unfinished'),
