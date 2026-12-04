@@ -94,12 +94,16 @@ def started_runs(root, aws_root=None):
                                         map=job['setup']['skirmish'], house=job['house'], seed=job['seed'],
                                         partner_difficulty=job['difficulty'], minutes=job['setup'].get('minutes'),
                                         enemy_difficulty=job['difficulty'], swap_starts=job['swap'])
+                    if 'time' in event:
+                        runs[folder]['_started_at'] = event['time']
                 continue
             command = event.get('command')
             if not command:
                 continue
             run = flags(command)
             if 'results' in run:
+                if 'time' in event:
+                    run['_started_at'] = event['time']
                 runs[Path(run['results']).resolve()] = run
     return runs
 
@@ -123,8 +127,9 @@ def exclusion(score, folder):
     failure = score.get('failure') or load(folder / 'failure.json') or load(folder / 'abort-summary.json')
     if failure:
         attempts = failure.get('attempts', [])
-        if failure.get('type') == 'DecisionFormatError' and len(attempts) == 2 and all(attempt.get('error') for attempt in attempts):
-            return 'format_failure'
+        if ((failure.get('type') == 'DecisionFormatError' and len(attempts) == 2 and all(attempt.get('error') for attempt in attempts))
+                or 'returned no completion text' in failure.get('message', '')):
+            return 'reply_failure'
         return 'interrupted'
     if not score:
         return 'unfinished'
@@ -133,6 +138,49 @@ def exclusion(score, folder):
     if score.get('execution_status') != 'completed' or not score.get('done') or score.get('outcome') not in OUTCOMES:
         return 'unfinished'
     return None
+
+
+def attempt_order(folder, score, run):
+    if '_started_at' in run:
+        return run['_started_at']
+    return (folder / 'score.json').stat().st_mtime if score else folder.stat().st_mtime
+
+
+def first_resolved_attempts(attempts, maps):
+    """Infrastructure does not resolve a cell; the first battle or reply failure does."""
+    selected, replays, resolved, seen, duplicates = [], [], {}, set(), 0
+    for folder, score, run in sorted(attempts, key=lambda entry: attempt_order(*entry)):
+        config = run.get('map')
+        if config not in maps:
+            continue
+        matchup = cell(run, score, config)
+        if matchup is None:
+            continue
+        game_id = score.get('game_id')
+        if game_id:
+            if game_id in seen:
+                duplicates += 1
+                continue
+            seen.add(game_id)
+        reason = exclusion(score, folder)
+        key = (*model_identity(run), config, *matchup)
+        if key in resolved:
+            replays.append((folder, score, run, matchup, reason, resolved[key]))
+            continue
+        selected.append((folder, score, run))
+        if reason in (None, 'reply_failure'):
+            resolved[key] = game_id
+    return selected, replays, duplicates
+
+
+def public_failure(folder, score, run, matchup, reason):
+    model, effort = model_identity(run)
+    difficulty, house, seed, swapped = matchup
+    return dict(model=model, effort=effort, game_id=score.get('game_id'), reason=reason,
+                difficulty=difficulty, house=house, seed=seed, swapped=swapped,
+                seconds=score.get('seconds'), attempt_order_time=attempt_order(folder, score, run),
+                attempt_order_source='controller_start' if '_started_at' in run else 'score_receipt',
+                score_sha256=sha256((folder / 'score.json').read_bytes()).hexdigest() if score else None)
 
 
 def public_game(folder, score, run, matchup, ledger):
@@ -153,6 +201,8 @@ def public_game(folder, score, run, matchup, ledger):
     difficulty, house, seed, swapped = matchup
     return dict(model=model, effort=effort, game_id=score['game_id'], difficulty=difficulty,
                 house=house, seed=seed, swapped=swapped, outcome=score['outcome'],
+                attempt_order_time=attempt_order(folder, score, run),
+                attempt_order_source='controller_start' if '_started_at' in run else 'score_receipt',
                 seconds=score['seconds'], calls=calls,
                 cost_usd=cost / 1_000_000_000 if cost is not None else None,
                 completed_date=datetime.fromtimestamp((folder / 'score.json').stat().st_mtime, MELBOURNE).date().isoformat(),
@@ -179,13 +229,19 @@ def summarise(model, games, failures=(), *, effort='low', planned_cells=8):
     def identity(game):
         return game.get('setup'), game['difficulty'], game['house'], game['seed'], game['swapped']
     completed_cells = {identity(game) for game in games}
-    format_cells = {identity(game) for game in failures if game['reason'] == 'format_failure'}
-    resolved = len(completed_cells | format_cells)
-    ladder_wins = sum(game['outcome'] == 'won' and identity(game) not in format_cells for game in games)
+    reply_cells = {identity(game) for game in failures if game['reason'] == 'reply_failure'}
+    resolved = len(completed_cells | reply_cells)
+    ladder_wins = len(wins)
+
+    def difficulty_record(difficulty):
+        selected = [game for game in games if game['difficulty'] == difficulty]
+        failed = [game for game in failures if game['difficulty'] == difficulty and game['reason'] == 'reply_failure']
+        return dict(**record(selected), reply_failures=len(failed),
+                    resolved_cells=len({identity(game) for game in selected + failed}),
+                    planned_cells=planned_cells // 2)
     return dict(model=model, effort='none' if model == 'quantbot' else effort,
                 name=name, billing=billing, **record(games),
-                hard=record([game for game in games if game['difficulty'] == 'hard']),
-                brutal=record([game for game in games if game['difficulty'] == 'brutal']),
+                hard=difficulty_record('hard'), brutal=difficulty_record('brutal'),
                 houses={house: record([game for game in games if game['house'] == house]) for house in ('harkonnen', 'atreides')},
                 starts={start: sum(game['swapped'] == (start == 'swapped') for game in games) for start in ('normal', 'swapped')},
                 win_rate=ladder_wins / planned_cells if resolved == planned_cells else None,
@@ -193,8 +249,8 @@ def summarise(model, games, failures=(), *, effort='low', planned_cells=8):
                 cost_usd=sample([game['cost_usd'] for game in games if game['cost_usd'] is not None]),
                 coverage=len(completed_cells),
                 planned_cells=planned_cells, resolved_cells=resolved, cells_remaining=planned_cells - resolved,
-                ladder_wins=ladder_wins, format_cells=len(format_cells),
-                format_failures=0, reliability_attempts=len(games))
+                ladder_wins=ladder_wins, reply_failure_cells=len(reply_cells),
+                reply_failures=len(reply_cells), reliability_attempts=len(games) + len(reply_cells))
 
 def rank_rows(rows):
     rows.sort(key=lambda row: (row['cells_remaining'] > 0, -(row['win_rate'] if row['win_rate'] is not None else -1),
@@ -273,11 +329,8 @@ def harder_starts(root, attempts, ledger):
         reason = exclusion(score, folder)
         if reason:
             if score.get('game_id'):
-                difficulty, house, seed, swapped = matchup
-                failures.append(dict(model=model, effort=effort, setup=setups[config],
-                                     game_id=score['game_id'], reason=reason, difficulty=difficulty,
-                                     house=house, seed=seed, swapped=swapped,
-                                     score_sha256=sha256((folder / 'score.json').read_bytes()).hexdigest()))
+                failures.append(dict(public_failure(folder, score, run, matchup, reason),
+                                     setup=setups[config]))
             continue
         if run.get('minutes') != 45:
             continue
@@ -307,7 +360,7 @@ def harder_starts(root, attempts, ledger):
 
     def row(model, effort, selected, failed):
         summary = summarise(model, selected, failed, effort=effort, planned_cells=planned)
-        summary['format_failures'] = sum(game['reason'] == 'format_failure' for game in failed)
+        summary['reply_failures'] = sum(game['reason'] == 'reply_failure' for game in failed)
         summary['cells'] = {}
         for setup in descriptors:
             subset = [game for game in selected if game['setup'] == setup['id']]
@@ -316,7 +369,7 @@ def harder_starts(root, attempts, ledger):
             summary['cells'][setup['id']] = {
                 **record(subset), 'resolved_cells': counts['resolved_cells'],
                 'cells_remaining': counts['cells_remaining'],
-                'format_failures': sum(game['reason'] == 'format_failure' for game in subfailures)}
+                'reply_failures': sum(game['reason'] == 'reply_failure' for game in subfailures)}
         return summary
 
     rows = []
@@ -349,8 +402,7 @@ def build(root, aws_root=None):
     for parent in (root, aws_root):
         if parent:
             candidates.update(path.parent.resolve() for path in parent.rglob('*') if path.name in receipts)
-    games, exclusions, duplicates, unscored, seen_attempts = {}, Counter(), 0, [], set()
-    identities, attempts = set(), []
+    attempts = []
     for folder in sorted(candidates):
         if (not (folder.is_relative_to(root) or aws_root and folder.is_relative_to(aws_root))
                 or not (folder.name.startswith(('ladder-', 'uncapped-')) or 'anti-rush' in folder.parts)):
@@ -361,6 +413,16 @@ def build(root, aws_root=None):
         run.update(flags(command if isinstance(command, list) else command.get('command', [])))
         run.update(score.get('run', {}))
         attempts.append((folder, score, run))
+    manifest = load(root / 'anti-rush/manifest.json')
+    maps = {MAP, *(setup['skirmish'] for setup in manifest)}
+    attempts, replay_attempts, duplicates = first_resolved_attempts(attempts, maps)
+    games, exclusions, unscored, identities, replays = {}, Counter(), [], set(), []
+    for folder, score, run, matchup, reason, original in replay_attempts:
+        replay = (public_game(folder, score, run, matchup, ledger) if reason is None
+                  else public_failure(folder, score, run, matchup, reason))
+        replay.update(map=run['map'], first_resolved_game_id=original)
+        replays.append(replay)
+    for folder, score, run in attempts:
         matchup = cell(run, score)
         if matchup is None:
             continue
@@ -371,25 +433,15 @@ def build(root, aws_root=None):
         if model != 'quantbot':
             identities.add((model, effort))
         identity = score.get('game_id')
-        if identity:
-            if identity in seen_attempts:
-                duplicates += 1
-                continue
-            seen_attempts.add(identity)
+        # Duplicate copies and later resolved-cell attempts were removed above.
         reason = exclusion(score, folder)
         if reason:
             exclusions[(model, effort, reason)] += 1
             if identity:
-                difficulty, house, seed, swapped = matchup
-                unscored.append(dict(model=model, effort=effort, game_id=identity, reason=reason,
-                                     difficulty=difficulty, house=house, seed=seed,
-                                     swapped=swapped, seconds=score['seconds'],
-                                     score_sha256=sha256((folder / 'score.json').read_bytes()).hexdigest()))
+                unscored.append(public_failure(folder, score, run, matchup, reason))
             continue
         game = public_game(folder, score, run, matchup, ledger)
         key = (model, effort, *matchup)
-        if key in games:
-            raise ValueError(f'Multiple completed games for the same ladder cell: {folder}')
         games[key] = game
     values = list(games.values())
     rows = [summarise(model, [game for game in values if (game['model'], game['effort']) == (model, effort)],
@@ -398,8 +450,8 @@ def build(root, aws_root=None):
     rank_rows(rows)
     for row in rows:
         row['excluded'] = {reason: exclusions[(row['model'], row['effort'], reason)] for reason in ('interrupted', 'unfinished')}
-        row['format_failures'] = exclusions[(row['model'], row['effort'], 'format_failure')]
-        row['reliability_attempts'] = row['games'] + row['format_failures'] + row['excluded']['interrupted']
+        row['reply_failures'] = exclusions[(row['model'], row['effort'], 'reply_failure')]
+        row['reliability_attempts'] = row['games'] + row['reply_failures'] + row['excluded']['interrupted']
     replications = []
     if aws_root:
         # These are repeat cells, not extra weight for one house in the ladder.
@@ -410,19 +462,19 @@ def build(root, aws_root=None):
             if matchup and not exclusion(score, folder):
                 replications.append(public_game(folder, score, run, matchup, ledger))
     dates = [game['completed_date'] for game in values]
-    result = dict(schema=4, generated_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),
+    result = dict(schema=5, generated_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),
                   provisional=True, game_version='1.0.881', date_start=min(dates) if dates else None,
                   date_end=max(dates) if dates else None, date_timezone='Australia/Melbourne',
                   settings=dict(map=MAP, map_seed=7301, width=64, height=64, symmetric=True,
                                 base='medium', starting_army=0, city=False, technology=9,
                                 credits=3000, fog=False, limit_minutes=30,
                                 game_seeds={'harkonnen': 42, 'atreides': 43}),
-                  ranking='Rank only after all 8 balanced Hard + Brutal cells have a completed game or format failure. Score is wins / 8 planned cells; format failures resolve a cell without a win, even after a retry. Ties use median winning game time.',
+                  ranking='Rank only after all 8 balanced Hard + Brutal cells are resolved. The first completed battle or model reply failure in a cell counts; later replays are provenance only. Bad format after one correction or an empty reply resolves the cell without a win. Infrastructure interruptions do not resolve it. Score is wins / 8 planned cells; ties use median winning game time.',
                   models=rows, yardstick=summarise('quantbot', [game for game in values if game['model'] == 'quantbot']),
                   excluded=dict(interrupted=sum(n for (model, effort, reason), n in exclusions.items() if reason == 'interrupted'),
                                 unfinished=sum(n for (model, effort, reason), n in exclusions.items() if reason == 'unfinished'),
-                                format_failures=sum(n for (model, effort, reason), n in exclusions.items() if reason == 'format_failure')),
-                  duplicate_copies=duplicates, games=values, unscored_attempts=unscored,
+                                reply_failures=sum(n for (model, effort, reason), n in exclusions.items() if reason == 'reply_failure')),
+                  duplicate_copies=duplicates, games=values, unscored_attempts=unscored, replays=replays,
                   replications=replications, harder_starts=harder_starts(root, attempts, ledger), example=example(root))
     # Never publish provider envelopes, prompts, commands, paths or failure text.
     text = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
@@ -444,7 +496,7 @@ def main():
     temporary.replace(args.output)
     data = json.loads(text)
     for row in data['models'] + [data['yardstick']]:
-        print(f"{row['name']}: {row['wins']}/{row['games']} wins; Hard {row['hard']['wins']}/{row['hard']['games']}; Brutal {row['brutal']['wins']}/{row['brutal']['games']}; format failures {row['format_failures']}")
+        print(f"{row['name']}: score {row['ladder_wins']}/{row['planned_cells']}; {row['games']} completed; Hard {row['hard']['wins']}/{row['hard']['resolved_cells']}; Brutal {row['brutal']['wins']}/{row['brutal']['resolved_cells']}; reply failures {row['reply_failures']}")
     print('Excluded:', data['excluded'])
     if data['harder_starts']:
         for row in data['harder_starts']['models'] + [data['harder_starts']['yardstick']]:

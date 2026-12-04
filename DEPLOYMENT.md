@@ -137,20 +137,25 @@ python3 -m http.server 8765 --directory website
 `minimax`, `ladder-balanced`, `uncapped` and the matched controls. Optional
 `AWS_RESULTS` supplies new primary attempts and separate repeat checks.
 The builder writes only the public snapshot. A model is ranked only when all
-eight balanced Hard/Brutal cells have a completed game or counted format failure.
-Its score is wins divided by eight planned cells. A format failure resolves its
-cell without a win, even if it is later rerun. Duplicate attempts cannot fill
-another cell. Models with missing cells appear separately as in progress.
+eight balanced Hard/Brutal cells have a completed battle or model reply failure.
+Its score is wins divided by eight planned cells. The first resolved attempt
+counts: a reply failure costs the cell and later replays cannot replace it.
+Models with missing cells appear separately as in progress.
 Models are discovered from result receipts, including new model folders. The
 requested thinking effort is part of each row's identity, so low and high runs
 cannot fill each other's cells. Existing runs use the harness's low default.
 
-Two invalid replies, including the one permitted correction, count as a model
-format failure. These retain their own column and are not native battle losses,
-but they cost the model a cell in the ranking. Rate limits, budget stops and
-provider/harness faults remain interruptions and do not resolve cells. Other
-maps, starting setups and lower difficulties are not pooled into this ladder.
-Subscription usage estimates are not published as pay-per-use charges.
+Bad format after the one permitted correction, or an empty model reply, is a
+reply failure. These have their own column and are not native battle losses,
+but cost the model a cell. Rate limits, budget stops, provider overload and
+harness defects remain interruptions and allow a later attempt to count.
+Attempt order uses controller start receipts, falling back to score-file
+timestamps when no start receipt exists. Later replays remain in the public
+`replays` array with the first resolved game ID, never in ranking statistics.
+Hard/Brutal records use wins divided by resolved cells; completed battle counts
+remain separate. This rule applies to both tables and every thinking level.
+Other maps, starting setups and lower difficulties are not pooled into the
+standard ladder. Subscription estimates are not pay-per-use charges.
 
 The harder-starts table uses the four setups in `anti-rush/manifest.json`, with
 eight balanced cells per setup and a 45-minute limit. It discovers model and

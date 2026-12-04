@@ -14,11 +14,15 @@ class BenchTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
+        self.started = 0
 
     def game(self, name, model='claude-sonnet-5-5', outcome='won', seconds=600,
              house=0, seed=42, difficulty='hard', swapped=False, effort='low', **extra):
         folder = self.root / name
         folder.mkdir(parents=True)
+        self.started += 1
+        with (self.root / 'events.jsonl').open('a') as events:
+            events.write(json.dumps(dict(time=self.started, command=['--results', str(folder)])) + '\n')
         run = dict(model=model, engine='claude', preset='builder', map=bench.MAP,
                    partner_difficulty=difficulty, enemy_difficulty=difficulty,
                    seed=seed, house=house, swap_starts=swapped, learning='off', effort=effort)
@@ -92,11 +96,14 @@ class BenchTests(unittest.TestCase):
         self.assertEqual(self.row(data, 'claude-sonnet-5-5')['billing'], 'subscription')
         self.assertEqual(self.row(data, 'claude-sonnet-5-5')['cost_usd']['n'], 0)
 
-    def test_different_games_in_one_planned_cell_fail_instead_of_overweighting_it(self):
-        self.game('claude-ladders/ladder-one')
-        self.game('claude-ladders/ladder-two')
-        with self.assertRaisesRegex(ValueError, 'Multiple completed games'):
-            self.snapshot()
+    def test_first_completed_result_cannot_be_replaced_by_a_winning_replay(self):
+        self.game('claude-ladders/ladder-z-first', outcome='lost')
+        self.game('claude-ladders/ladder-a-replay', seconds=1)
+        data = self.snapshot()
+        row = self.row(data, 'claude-sonnet-5-5')
+        self.assertEqual((row['games'], row['wins'], row['losses']), (1, 0, 1))
+        self.assertEqual(row['win_seconds']['n'], 0)
+        self.assertEqual(len(data['replays']), 1)
 
     def test_provider_identity_mismatch_is_not_silently_relabeled(self):
         folder, score = self.game('claude-ladders/ladder-one')
@@ -115,7 +122,7 @@ class BenchTests(unittest.TestCase):
         self.assertNotIn('not-for-export', text)
         self.assertEqual(self.row(json.loads(text), 'claude-sonnet-5-5')['games'], 1)
 
-    def test_two_invalid_replies_count_as_format_failure_not_a_loss(self):
+    def test_two_invalid_replies_count_as_reply_failure_not_a_battle_loss(self):
         self.game('claude-ladders/ladder-win')
         folder, _ = self.game('claude-ladders/ladder-format', difficulty='brutal',
                               execution_status='failed', outcome='ended', seconds=513.04)
@@ -126,14 +133,14 @@ class BenchTests(unittest.TestCase):
         data = self.snapshot()
         row = self.row(data, 'claude-sonnet-5-5')
         self.assertEqual((row['games'], row['wins'], row['losses']), (1, 1, 0))
-        self.assertEqual((row['format_failures'], row['reliability_attempts']), (1, 2))
+        self.assertEqual((row['reply_failures'], row['reliability_attempts']), (1, 2))
         self.assertIsNone(row['rank'])
         self.assertEqual(row['resolved_cells'], 2)
         self.assertEqual(row['calls']['n'], 1)
         self.assertEqual(data['excluded']['interrupted'], 0)
-        self.assertEqual(data['unscored_attempts'][0]['reason'], 'format_failure')
+        self.assertEqual(data['unscored_attempts'][0]['reason'], 'reply_failure')
 
-    def test_budget_stop_during_correction_is_not_a_model_format_failure(self):
+    def test_budget_stop_during_correction_is_not_a_model_reply_failure(self):
         folder, _ = self.game('minimax/ladder-budget', model='MiniMax-M3',
                               execution_status='failed', outcome='ended')
         failure = dict(type='BudgetStopped', attempts=[
@@ -141,10 +148,10 @@ class BenchTests(unittest.TestCase):
         (folder / 'failure.json').write_text(json.dumps(failure))
         data = self.snapshot()
         row = self.row(data, 'MiniMax-M3')
-        self.assertEqual((row['games'], row['losses'], row['format_failures']), (0, 0, 0))
+        self.assertEqual((row['games'], row['losses'], row['reply_failures']), (0, 0, 0))
         self.assertEqual(data['excluded']['interrupted'], 1)
 
-    def test_completed_retry_keeps_the_earlier_format_failure_visible(self):
+    def test_completed_retry_cannot_replace_a_reply_failure_or_its_statistics(self):
         folder, _ = self.game('minimax/ladder-format', model='MiniMax-M3',
                               execution_status='failed', outcome='ended')
         (folder / 'failure.json').write_text(json.dumps(dict(type='DecisionFormatError',
@@ -152,8 +159,10 @@ class BenchTests(unittest.TestCase):
         self.game('uncapped/mini/uncapped-MiniMax-M3-primary', model='MiniMax-M3')
         data = self.snapshot()
         row = self.row(data, 'MiniMax-M3')
-        self.assertEqual((row['games'], row['wins'], row['coverage']), (1, 1, 1))
-        self.assertEqual((row['format_failures'], row['reliability_attempts']), (1, 2))
+        self.assertEqual((row['games'], row['wins'], row['coverage']), (0, 0, 0))
+        self.assertEqual((row['reply_failures'], row['reliability_attempts']), (1, 1))
+        self.assertEqual((row['calls']['n'], row['win_seconds']['n'], row['cost_usd']['n']), (0, 0, 0))
+        self.assertEqual(len(data['replays']), 1)
         self.assertEqual((row['resolved_cells'], row['cells_remaining'], row['ladder_wins']), (1, 7, 0))
         self.assertIsNone(row['rank'])
 
@@ -224,7 +233,7 @@ class BenchTests(unittest.TestCase):
         self.assertIsNone(partial['rank'])
         self.assertEqual(partial['cells_remaining'], 7)
 
-    def test_format_failure_fills_a_cell_but_costs_one_of_eight(self):
+    def test_reply_failure_fills_a_cell_but_costs_one_of_eight(self):
         for difficulty in ('hard', 'brutal'):
             for house, seed in ((0, 42), (1, 43)):
                 for swapped in (False, True):
@@ -237,7 +246,7 @@ class BenchTests(unittest.TestCase):
                         (folder / 'failure.json').write_text(json.dumps(dict(type='DecisionFormatError',
                             attempts=[dict(error='wrong id'), dict(error='over-long plan')])))
         row = self.row(self.snapshot(), 'claude-sonnet-5-5')
-        self.assertEqual((row['rank'], row['games'], row['format_failures']), (1, 7, 1))
+        self.assertEqual((row['rank'], row['games'], row['reply_failures']), (1, 7, 1))
         self.assertEqual((row['resolved_cells'], row['cells_remaining'], row['ladder_wins']), (8, 0, 7))
         self.assertEqual(row['win_rate'], 7/8)
 
@@ -276,6 +285,45 @@ class BenchTests(unittest.TestCase):
         self.assertEqual(data['yardstick']['games'], 1)
         self.assertEqual(len(data['pairs']), 3)
         self.assertTrue(all(row['games'] == 1 and row['cells_remaining'] == 7 for row in data['models']))
+
+    def test_empty_reply_resolves_the_cell_and_discards_a_later_win(self):
+        folder, _ = self.game('minimax/ladder-z-empty', model='MiniMax-M3.1-Flash',
+                              execution_status='failed', outcome='ended')
+        (folder / 'failure.json').write_text(json.dumps(dict(
+            type='RuntimeError', message='MiniMax returned no completion text',
+            attempts=[dict(error='MiniMax returned no completion text')])))
+        self.game('minimax/ladder-a-winning-replay', model='MiniMax-M3.1-Flash')
+        row = self.row(self.snapshot(), 'MiniMax-M3.1-Flash')
+        self.assertEqual((row['games'], row['wins'], row['reply_failures'], row['resolved_cells']), (0, 0, 1, 1))
+        self.assertEqual((row['hard']['wins'], row['hard']['resolved_cells']), (0, 1))
+
+    def test_reply_failure_after_a_completed_win_cannot_replace_it(self):
+        self.game('claude-ladders/ladder-z-first')
+        folder, _ = self.game('claude-ladders/ladder-a-later-failure',
+                              execution_status='failed', outcome='ended')
+        (folder / 'failure.json').write_text(json.dumps(dict(type='DecisionFormatError',
+            attempts=[dict(error='wrong id'), dict(error='invalid plan')])))
+        data = self.snapshot()
+        row = self.row(data, 'claude-sonnet-5-5')
+        self.assertEqual((row['wins'], row['reply_failures'], row['resolved_cells']), (1, 0, 1))
+        self.assertEqual(len(data['replays']), 1)
+
+    def test_infrastructure_interruptions_allow_a_later_completed_attempt(self):
+        for index, (kind, message) in enumerate([
+                ('ValueError', 'standing plan permits at most ten next items per producer'),
+                ('RuntimeError', 'MiniMax HTTP 529: overloaded_error (0)'),
+                ('BudgetStopped', 'MiniMax shared USD limit exceeded')]):
+            model = f'test-model-{index}'
+            folder, _ = self.game(f'new-campaign/ladder-z-{index}', model=model,
+                                  execution_status='failed', outcome='ended', seconds=0)
+            (folder / 'failure.json').write_text(json.dumps(dict(type=kind, message=message, attempts=[])))
+            self.game(f'new-campaign/ladder-a-{index}', model=model)
+        data = self.snapshot()
+        self.assertEqual(len(data['replays']), 0)
+        for model in (f'test-model-{index}' for index in range(3)):
+            row = self.row(data, model)
+            self.assertEqual((row['games'], row['wins'], row['reply_failures']), (1, 1, 0))
+            self.assertEqual(row['excluded']['interrupted'], 1)
 
 
 if __name__ == '__main__':
