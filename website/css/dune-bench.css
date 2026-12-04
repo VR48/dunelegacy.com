@@ -1,7 +1,34 @@
 .bench-skip { position: absolute; left: 16px; top: -80px; z-index: 2000; padding: 12px 18px; background: var(--primary); color: var(--darker); }
 .bench-skip:focus { top: 12px; }
-.bench-page a:focus-visible, .bench-page summary:focus-visible { outline: 2px solid #9be5ff; outline-offset: 4px; }
-.bench-hero { padding: 52px 0 42px; }
+.bench-page a:focus-visible, .bench-page button:focus-visible, .bench-page summary:focus-visible, .bench-table-wrap:focus-visible { outline: 2px solid #9be5ff; outline-offset: 3px; }
+.bench-board { max-width: 1400px; padding-top: 24px; padding-bottom: 36px; }
+.bench-board h2 { color: var(--primary); font-size: 2rem; margin: 0 0 6px; }
+.bench-summary { margin: 0 0 18px; font-size: .95rem; }
+.bench-board a { color: var(--primary); text-underline-offset: 3px; }
+.bench-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bench-table-wrap { width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+.bench-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.bench-table[hidden], .bench-secondary[hidden] { display: none; }
+.bench-table caption { text-align: left; color: #c6c1b2; font-size: .82rem; padding-bottom: 10px; }
+.bench-table caption strong { color: var(--primary); font-size: 1rem; }
+.bench-table th, .bench-table td { padding: 10px 9px; text-align: right; border-bottom: 1px solid #48402b; vertical-align: top; white-space: nowrap; }
+.bench-table thead th { background: #242017; color: #d8c78f; font-size: .76rem; }
+.bench-table th:first-child, .bench-table tbody th { text-align: left; }
+.bench-table tbody th { font-weight: 600; }
+.bench-table small { display: block; color: #bbb6a9; font-size: .68rem; font-weight: 400; margin-top: 3px; }
+.bench-table button { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.bench-table th[aria-sort="ascending"] button::after { content: ' ↑'; }
+.bench-table th[aria-sort="descending"] button::after { content: ' ↓'; }
+.bench-leaderboard th:nth-child(2), .bench-leaderboard td:nth-child(5) { white-space: normal; min-width: 155px; }
+.bench-leaderboard td:nth-child(5) { min-width: 130px; max-width: 170px; font-size: .72rem; }
+.bench-leaderboard td:nth-child(3) small { white-space: normal; max-width: 100px; }
+#bench-yardstick { background: #25231d; }
+#bench-yardstick td, #bench-yardstick th { border-top: 2px solid #806b30; }
+.bench-meta, .bench-links { font-size: .76rem; color: #c6c1b2; margin: 10px 0; }
+.bench-links a { margin-right: 8px; }
+.bench-secondary { margin-top: 28px; scroll-margin-top: 160px; }
+.bench-secondary .bench-table th:first-child { min-width: 180px; white-space: normal; }
+.bench-hero { padding: 36px 0; }
 .hero .bench-eyebrow { font-size: .8rem; color: var(--primary); letter-spacing: .18em; margin-bottom: 12px; font-weight: 700; }
 .hero .bench-asof { font-size: .95rem; color: #f5d88c; margin-bottom: 24px; }
 .bench-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; }
@@ -10,27 +37,11 @@
 .bench-warning { border: 1px solid #806b30; border-left: 4px solid var(--primary); border-radius: 4px; background: #242017; padding: 22px 26px; }
 .section .bench-warning h2 { font-size: 1.3rem; text-align: left; margin-bottom: 8px; }
 .section .bench-warning p { max-width: none; text-align: left; font-size: 1rem; margin: 0 0 8px; }
-.section .bench-warning p:last-child { margin-bottom: 0; }
 .bench-rankings { padding-top: 36px; }
 .bench-rankings, .bench-copy { scroll-margin-top: 180px; }
 .section .bench-status { color: #f5d88c; font-size: .95rem; margin-bottom: 20px; }
-.bench-table-wrap { width: 100%; overflow-x: auto; }
-.bench-table { width: 100%; border-collapse: collapse; font-size: .93rem; font-variant-numeric: tabular-nums; }
-.bench-table[hidden] { display: none; }
-.bench-table caption { text-align: left; font-size: .85rem; color: #c6c1b2; padding-bottom: 16px; }
-.bench-table th, .bench-table td { padding: 18px 10px; text-align: right; border-bottom: 1px solid #48402b; vertical-align: top; }
-.bench-table thead th { font-size: .8rem; font-weight: 600; color: #d8c78f; background: #242017; white-space: nowrap; }
-.bench-table th:first-child { text-align: left; min-width: 210px; }
-.bench-table td { white-space: nowrap; }
-.bench-table tbody th { font-weight: 600; }
-.bench-rank { display: inline-block; min-width: 22px; margin-right: 7px; color: var(--primary); }
-.bench-table small { display: block; font-size: .76rem; color: #c6c1b2; font-weight: 400; margin-top: 4px; white-space: normal; }
-.bench-run-meta { display: block; margin-top: 8px; }
-.bench-run-meta small { display: block; font-size: .76rem; line-height: 1.5; font-weight: 400; color: #c6c1b2; }
-#bench-yardstick, #bench-harder-yardstick { background: #25231d; border-top: 2px solid #806b30; }
 .section p.bench-fine { font-size: .85rem; text-align: left; max-width: none; color: #c6c1b2; margin: 18px 0; }
 .bench-exclusions { margin: 24px 0; padding: 16px 20px; border: 1px solid #48402b; border-radius: 4px; }
-.section .bench-exclusions p { font-size: .93rem; text-align: left; max-width: none; margin: 0; }
 .bench-details { border-top: 1px solid #48402b; border-bottom: 1px solid #48402b; padding: 18px 0; }
 .bench-details summary { color: var(--primary); cursor: pointer; font-weight: 600; }
 .section .bench-details p { text-align: left; max-width: none; margin: 16px 0; font-size: .95rem; }
@@ -48,31 +59,19 @@
 .bench-example-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .bench-example-grid > div { min-width: 0; }
 .bench-example pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; color: #dedbd2; }
-.section .bench-example p.bench-fine { margin-top: 20px; margin-bottom: 0; }
 .section p.bench-observation-label { font-size: .85rem; color: #f5d88c; font-weight: 600; }
 .section p.bench-source { border-top: 1px solid #48402b; padding-top: 20px; margin-top: 28px; font-size: .9rem; }
-.bench-harder-table thead th { white-space: normal; }
-.bench-in-progress { margin: 24px 0; padding: 20px; border: 1px solid #806b30; border-radius: 4px; background: #242017; }
-.bench-in-progress h3 { color: var(--primary); margin-bottom: 12px; }
-.bench-in-progress ul { padding-left: 22px; }
-.bench-in-progress li { margin: 10px 0; }
 @media (max-width: 780px) {
     .bench-page header { position: relative; }
     .bench-page header nav { font-size: .88rem; gap: 8px 16px; }
-    .bench-hero { padding: 36px 0; }
-    .bench-rankings, .bench-copy { scroll-margin-top: 20px; }
-    .bench-warning { padding: 18px; }
-    .bench-table-wrap { overflow: visible; }
-    .bench-table, .bench-table tbody { display: block; }
-    .bench-table caption { display: block; padding-bottom: 10px; }
-    .bench-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .bench-table tr { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #48402b; border-radius: 5px; padding: 12px; margin-bottom: 16px; gap: 0 16px; }
-    .bench-table tbody th { grid-column: 1 / -1; border-bottom: 1px solid #48402b; padding: 4px 0 12px; font-size: 1rem; }
-    .bench-table td { display: block; text-align: left; padding: 12px 0 8px; border: 0; white-space: normal; }
-    .bench-table td::before { content: attr(data-label); display: block; font-size: .75rem; color: #d8c78f; margin-bottom: 4px; }
-    #bench-yardstick, #bench-harder-yardstick { border: 0; border-radius: 5px; }
+    .bench-board { padding-top: 18px; }
+    .bench-table { font-size: .78rem; }
+    .bench-leaderboard th:nth-child(2) { position: sticky; left: 0; z-index: 1; background: #191919; }
+    .bench-leaderboard thead th:nth-child(2) { background: #242017; z-index: 2; }
+    #bench-yardstick th { background: #25231d; }
+    .bench-rankings, .bench-copy, .bench-secondary { scroll-margin-top: 20px; }
+    .bench-warning, .bench-example { padding: 18px; }
     .bench-example-grid { grid-template-columns: 1fr; }
-    .bench-example { padding: 18px; }
     .bench-jump { gap: 10px 18px; font-size: .9rem; }
 }
 @media print {

@@ -29,11 +29,11 @@
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
     <link rel="stylesheet" href="css/style.css?v=20260914-monthly-downloads">
     <link rel="stylesheet" href="css/play-guide-menu.css">
-    <link rel="stylesheet" href="css/dune-bench.css?v=20261205-run-metadata">
+    <link rel="stylesheet" href="css/dune-bench.css?v=20261205-tables">
     <script src="js/play-guide-menu.js" defer></script>
-    <script src="js/dune-bench.js?v=20261205-run-metadata" defer></script>
+    <script src="js/dune-bench.js?v=20261205-tables" defer></script>
 </head>
-<body class="bench-page">
+<body class="bench-page bench-board-page">
     <a class="bench-skip" href="#main-content">Skip to results</a>
     <header>
         <div class="container">
@@ -68,143 +68,37 @@
             </nav>
         </div>
     </header>
-    <main id="main-content">
-        <section class="hero dunecity-hero bench-hero">
-            <div class="hero-overlay"></div>
-            <div class="container hero-content">
-                <p class="bench-eyebrow">AI BUILD-ORDER TRIALS</p>
-                <h2>Dune Bench</h2>
-                <p>Give a model a DuneCity base. Let it choose what to build. See whether that beats the game's own builder.</p>
-                <p class="bench-asof" id="bench-asof">Results as of 4 December 2026. More games running.</p>
-                <div class="bench-jump"><a href="#rankings">Rankings</a><a href="#harder-starts">Harder starts</a><a href="#other-maps">Other maps</a><a href="#how-it-works">How it works</a><a href="#limits">Limits</a><a href="data/dune-bench.json">Download the data</a></div>
+    <main id="main-content" class="container bench-board">
+        <h2>Dune Bench</h2>
+        <p class="bench-summary">Models choose the builds; the game's AI does the fighting.</p>
+        <div class="bench-table-wrap" tabindex="0" role="region" aria-label="Leaderboard, scroll for more columns">
+            <table class="bench-table bench-leaderboard" id="bench-table" hidden>
+                <caption class="bench-sr">Historical core Hard and Brutal leaderboard</caption>
+                <thead><tr><th scope="col" aria-sort="ascending"><button type="button" data-sort="rank">Rank</button></th><th scope="col"><button type="button" data-sort="model">Model</button></th><th scope="col"><button type="button" data-sort="score">Score</button></th><th scope="col"><button type="button" data-sort="effort">Thinking</button></th><th scope="col"><button type="button" data-sort="harness">Harness</button></th><th scope="col"><button type="button" data-sort="hard">Hard</button></th><th scope="col"><button type="button" data-sort="brutal">Brutal</button></th><th scope="col"><button type="button" data-sort="time">Median win</button></th><th scope="col"><button type="button" data-sort="calls">Calls/game</button></th><th scope="col"><button type="button" data-sort="cost">Cost/game</button></th></tr></thead>
+                <tbody id="bench-models"></tbody><tbody id="bench-yardstick"></tbody>
+            </table>
+        </div>
+        <p class="bench-meta" id="bench-status" role="status">Loading results.</p>
+        <p class="bench-links"><a href="dune-bench-method.html">Method and caveats</a> · <a href="data/dune-bench.json">Data</a></p>
+        <noscript><p><a href="data/dune-bench.json">Read the scores as JSON</a>.</p></noscript>
+        <section class="bench-secondary" id="harder-starts" hidden>
+            <div class="bench-table-wrap" tabindex="0" role="region" aria-label="Harder starts">
+                <table class="bench-table"><caption><strong>Harder starts</strong> · model wins / matched QuantBot, same completed games. <a href="dune-bench-method.html#harder-starts">Method</a></caption><thead><tr id="bench-harder-head"></tr></thead><tbody id="bench-harder-models"></tbody></table>
             </div>
         </section>
-        <section class="section bench-intro" aria-labelledby="scope-heading">
-            <div class="container">
-                <div class="bench-warning">
-                    <h2 id="scope-heading">Build orders, not full play</h2>
-                    <p><strong>The model only chooses buildings, placement, unit production and research.</strong> QuantBot commands the army, defence and harvesters on both sides, at the same difficulty. Fog of war is off. The game waits while the model thinks.</p>
-                    <p>These are small samples, not settled rankings. This tests build-order strategy, not battlefield command or speed of thought.</p>
-                </div>
+        <section class="bench-secondary" id="other-maps" hidden>
+            <div class="bench-table-wrap" tabindex="0" role="region" aria-label="Other maps">
+                <table class="bench-table"><caption><strong>Other maps</strong> · wins/resolved cells; QuantBot on the same completed battles. Unranked. <a href="dune-bench-method.html#other-maps">Map caveats</a></caption><thead><tr><th scope="col">Map</th><th scope="col">Model</th><th scope="col">Wins/resolved</th><th scope="col">QuantBot</th><th scope="col">Reply failures</th><th scope="col">Remaining</th></tr></thead><tbody id="bench-maps-body"></tbody></table>
             </div>
         </section>
-        <section class="section bench-rankings" id="rankings" aria-labelledby="rankings-heading">
-            <div class="container">
-                <h2 id="rankings-heading">Core: historical Hard + Brutal rankings</h2>
-                <p>A model is ranked only after all eight balanced Hard and Brutal matchups are resolved by a completed battle or a model reply failure. Its score is wins divided by eight planned cells, not just the games it finished.</p>
-                <p class="bench-fine">Tie-break: equal scores are ordered by median winning game time, shortest first.</p>
-                <p>The historical core setup no longer separates the strongest models: four have won all eight matchups.</p>
-                <p class="bench-fine">These games were run before the suite's public release. They map to its eight core cells. The harness was <a href="#harness-agent-seat-reference-5311">agent-seat-reference, revision 5311</a>. Thinking levels stay in separate rows.</p>
-                <p class="bench-fine" id="bench-thinking">Thinking levels are shown in the row names. Different levels are not pooled.</p>
-                <p class="bench-fine" id="bench-standard-asof"></p>
-                <p class="bench-status" id="bench-status" role="status">Loading the checked-in results.</p>
-                <noscript><p>JavaScript displays the table. <a href="data/dune-bench.json">Read the complete results as JSON</a>.</p></noscript>
-                <div class="bench-table-wrap">
-                    <table class="bench-table" id="bench-table" hidden>
-                        <caption>Eight balanced cells per ranked model. The first resolved attempt counts. Hard and Brutal show wins / resolved cells, including reply failures. All times are game time.</caption>
-                        <thead><tr><th scope="col">Model</th><th scope="col">Played</th><th scope="col">Score</th><th scope="col">Hard</th><th scope="col">Brutal</th><th scope="col">Reply failures</th><th scope="col">Median win</th><th scope="col">Calls / game</th><th scope="col">USD / game</th></tr></thead>
-                        <tbody id="bench-models"></tbody>
-                        <tbody id="bench-yardstick"></tbody>
-                    </table>
-                </div>
-                <section id="bench-in-progress" class="bench-in-progress" hidden>
-                    <h3>In progress, not ranked yet</h3>
-                    <ul id="bench-in-progress-list"></ul>
-                </section>
-                <p class="bench-fine">Hard and Brutal show wins / resolved cells: four of each in a finished ladder. Reply failures count as resolved without a win. A draw or a completed time limit is not a win. Played games, median win time, calls and costs use only counted completed battles, never later replays. Calls include format-correction attempts. Pay-per-use costs use recorded usage and rates, not subscription fees or computer costs.</p>
-                <p class="bench-fine"><strong>The first resolved attempt of a cell counts.</strong> Bad format after the one permitted correction, or an empty model reply, costs that cell. A later replay does not count. A retry can count only after an infrastructure cutoff: a rate limit, budget stop, provider overload or a harness defect that was later fixed. Those interruptions do not resolve a cell. This rule applies to every model and both starting-setup tables.</p>
-                <div id="bench-exclusions" class="bench-exclusions"></div>
-                <details class="bench-details">
-                    <summary>House balance and missing matchups</summary>
-                    <p>The planned ladder has eight cells per model: Hard and Brutal, Harkonnen with game seed 42 and Atreides with game seed 43, each with normal and reversed starting positions. Reversing positions does not change the house.</p>
-                    <p>QuantBot plays Atreides better than Harkonnen in these matchups. Equal house and starting-position counts keep a finished ladder from leaning on that advantage. An unfinished ladder is not balanced: its house counts are shown below.</p>
-                    <ul id="bench-coverage"></ul>
-                    <p>Repeated checks, short harness checks, Easy and Medium games, learning runs and different starting setups are not pooled into these rankings. That keeps one repeated or easier matchup from carrying extra weight.</p>
-                </details>
-                <div id="bench-replications" class="bench-replications" hidden></div>
+        <section class="bench-secondary" id="thinking-effort" hidden>
+            <div class="bench-table-wrap" tabindex="0" role="region" aria-label="Thinking effort">
+                <table class="bench-table"><caption><strong>Thinking effort</strong> · core score, calls/game and cost/game. <a href="dune-bench-method.html#scoring">Method</a></caption><thead><tr><th scope="col">Model</th><th scope="col">Low</th><th scope="col">High</th></tr></thead><tbody id="bench-thinking-body"></tbody></table>
             </div>
         </section>
-        <section class="section bench-rankings" id="harder-starts" aria-labelledby="harder-heading">
-            <div class="container">
-                <h2 id="harder-heading">Harder starts</h2>
-                <p>The early rush that wins the standard setup does not carry over to these starts.</p>
-                <p class="bench-status" id="bench-harder-status" role="status">Loading the checked-in results.</p>
-                <div class="bench-table-wrap">
-                    <table class="bench-table bench-harder-table" id="bench-harder-table" hidden>
-                        <caption>Wins / completed games on Hard + Brutal. Same map and rules, with starting armies or a fortified base. All samples are small.</caption>
-                        <thead><tr id="bench-harder-head"></tr></thead>
-                        <tbody id="bench-harder-models"></tbody>
-                        <tbody id="bench-harder-yardstick"></tbody>
-                    </table>
-                </div>
-                <p class="bench-fine">Each start has eight planned matchups: Hard and Brutal, two houses, normal and reversed positions. The same first-resolved-attempt rule applies: reply failures cost a cell and later replays do not replace it.</p>
-                <p class="bench-fine"><strong>M4 uses cadence-v2, a revised decision schedule. Sonnet uses the older harness.</strong> These rows are not strictly like for like, so they are not ranked against each other. Earlier M4 games are not pooled into its new set. QuantBot covers the same completed matchups; each model's cells and total show its exact matched controls.</p>
-            </div>
-        </section>
-        <section class="section bench-rankings" id="other-maps" aria-labelledby="maps-heading">
-            <div class="container">
-                <h2 id="maps-heading">Other maps</h2>
-                <p>Unranked map trials. These are separate results, not extra weight in the standard ranking. A sweep is complete when no cells remain.</p>
-                <p class="bench-status" id="bench-maps-status" role="status">Loading the checked-in results.</p>
-                <div class="bench-table-wrap">
-                    <table class="bench-table bench-harder-table" id="bench-maps-table" hidden>
-                        <caption>Hard + Brutal, wins / resolved cells. Reply failures cost a cell. QuantBot is shown only for the same resolved matchups, where controls exist.</caption>
-                        <thead><tr><th scope="col">Map</th><th scope="col">Model</th><th scope="col">Wins / resolved</th><th scope="col">Matched QuantBot</th><th scope="col">Cells remaining</th></tr></thead>
-                        <tbody id="bench-maps-body"></tbody>
-                    </table>
-                </div>
-                <p class="bench-fine">Generated maps include a second symmetric 64 x 64 map, a 128 x 128 map and an asymmetric 64 x 64 map. Authored maps use their own starting layouts, units and credits. Most have eight planned cells. Maps with fixed house slots have four. Limits vary from 30 to 60 game minutes and are shown per map.</p>
-                <p class="bench-fine"><strong>Invalid setup withdrawn:</strong> 3P - 128x128 - Habbanya Narrows put the model against two allied enemy QuantBots. Its model and control games are invalid setups, not losses, and are excluded from all totals. The valid sweep has 72 cells per model.</p>
-                <p class="bench-fine">Generated maps start with a ready-made base. Hand-made maps start with a bare Construction Yard.</p>
-                <p class="bench-fine">On Hard and Brutal, the commander will not launch a main attack until its side has a Repair Yard. The model is told this only by the short status code <code>repair_prerequisite</code>.</p>
-                <p class="bench-fine">Some hand-made maps are one-sided by starting position whoever chooses the builds. Canyon's QuantBot controls won 0/8 from the tested side. On Duality, the west start won 4/4 and the east lost 4/4. On Face Off, south-start QuantBot never built a Refinery. Those results say little about the model.</p>
-            </div>
-        </section>
-        <section class="section alt bench-copy" id="how-it-works">
-            <div class="container">
-                <h2>How it works</h2>
-                <p>The game runs headless, without a window, and pauses every 30 to 60 game seconds. An idle factory or another useful event can bring the next decision forward.</p>
-                <p>The model gets a short text report: the economy, what its last orders did, kills and losses and time left. It also gets the legal building and production options. It replies with a build plan. The agent-seat harness turns that plan into ordinary game orders.</p>
-                <div class="bench-example" id="bench-example" hidden>
-                    <h3>A real turn, trimmed</h3>
-                    <p id="bench-example-label"></p>
-                    <div class="bench-example-grid">
-                        <div><h4>Report received</h4><pre id="bench-report"></pre></div>
-                        <div><h4>Model's reply</h4><pre id="bench-reply"></pre></div>
-                    </div>
-                    <p class="bench-fine" id="bench-example-note"></p>
-                </div>
-            </div>
-        </section>
-        <section class="section bench-copy" id="harness-agent-seat-reference-5311">
-            <div class="container">
-                <h2>Harness: agent-seat-reference 5311</h2>
-                <p>This is the harness used for the historical core scores above. It sent a short report and legal build options to the model. The model replied with a build plan. The game checked the plan and turned it into ordinary orders.</p>
-                <p>The model chose buildings, placement, unit production and research. QuantBot kept army and harvester control. We ran these games before the public suite's release. They are not submissions or independent re-runs of someone else's harness.</p>
-                <p>A result belongs to a harness version, model and thinking level together. A changed prompt, tool set or memory policy can change the result even when the model stays the same.</p>
-            </div>
-        </section>
-        <section class="section bench-copy" id="limits">
-            <div class="container">
-                <h2>What this does not test</h2>
-                <p>The model does not scout, aim, move troops or drive harvesters. QuantBot does that on both sides at the same named difficulty. With fog off, both sides have information they would not have in a normal fogged match.</p>
-                <p>The two game AIs are not a perfect mirror. The model's side shares its house with an idle human seat, which changes some of the AI's behaviour on that side.</p>
-                <p>For example, on maps that start with only a construction yard, the opposing Hard or Brutal AI can raid harvesters with Carryalls. The model's side cannot. Model and yardstick games use the same arrangement, so comparing the model with the game's own builder stays like for like.</p>
-                <p>Thinking takes no game time. A model can spend seconds or minutes answering while the opponent also waits. These results say nothing about reactions under real-time pressure.</p>
-                <p id="bench-settings">DuneCity 1.0.881. Vanilla rules, one generated symmetric 64 × 64 map, map seed 7301. Both sides start with a medium base, working factories and refineries, no army, 3,000 credits and technology level 9. City rules are off. Each game has a 30-minute limit.</p>
-                <p>The standard ranking still uses one geography. There are few games per matchup and model replies vary between runs. House choice, the starting base and the prompt can all change the result. Other-map trials are exploratory, not a settled cross-map ranking. These results do not establish strength in campaigns, city building or human play.</p>
-                <p id="bench-date-range" class="bench-fine"></p>
-            </div>
-        </section>
-        <section class="section alt bench-copy" id="observations">
-            <div class="container">
-                <h2>What we learned</h2>
-                <p class="bench-observation-label">Observation, not a general rule</p>
-                <p>In eight completed Claude Sonnet 5.5 games at low effort, the model fielded an army early and bought no upgrades or Carryalls.</p>
-                <p>On Hard, its first main attacks left roughly three to four minutes into the game. Matched QuantBot controls waited longer.</p>
-                <p>The useful difference was turning money into fighting units sooner, not commanding them better. Both used QuantBot to fight.</p>
-                <p>Changing the unit mix alone did not reproduce those early wins. These observations do not isolate one cause.</p>
-                <p class="bench-source"><a href="data/dune-bench.json">Download the results</a> or <a href="https://github.com/VR48/dunelegacy.com/blob/main/scripts/build-dune-bench.py">read the data builder</a>. Try the game on the <a href="dune-city.html">DuneCity page</a>.</p>
+        <section class="bench-secondary" id="in-progress" hidden>
+            <div class="bench-table-wrap" tabindex="0" role="region" aria-label="In progress">
+                <table class="bench-table"><caption><strong>In progress, not ranked</strong> · wins/all planned cells. <a href="dune-bench-method.html#scoring">Scoring</a></caption><thead><tr><th scope="col">Model</th><th scope="col">Thinking</th><th scope="col">Harness</th><th scope="col">Wins/planned</th><th scope="col">Resolved</th><th scope="col">Reply failures</th><th scope="col">Remaining</th></tr></thead><tbody id="bench-progress-body"></tbody></table>
             </div>
         </section>
     </main>
