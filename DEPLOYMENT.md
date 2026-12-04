@@ -123,6 +123,9 @@ The rankings at `/dune-bench.html` read one checked-in snapshot:
 `website/data/dune-bench.json`. Build it from the experiment's read-only result
 folders. No provider login, model call or game run is needed.
 
+To refresh version and reference labels without changing scores or rereading results:
+`python3 scripts/build-dune-bench.py --refresh-metadata`.
+
 ```sh
 python3 scripts/build-dune-bench.py \
   --results "$SKIRMISH_RESULTS" --aws-results "$AWS_RESULTS"

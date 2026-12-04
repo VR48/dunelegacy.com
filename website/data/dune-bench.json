@@ -2,7 +2,7 @@
   "schema": 6,
   "generated_at": "2026-12-04T14:52:14+00:00",
   "provisional": true,
-  "game_version": "1.0.881",
+  "game_version": "1.0.881dev",
   "date_start": "2026-12-04",
   "date_end": "2026-12-05",
   "date_timezone": "Australia/Melbourne",
@@ -107,7 +107,7 @@
         "version": "1.0.0"
       },
       "tier": "core",
-      "game_version": "1.0.881",
+      "game_version": "1.0.881dev",
       "harness": {
         "name": "agent-seat-reference",
         "version": "5311",
@@ -199,7 +199,7 @@
         "version": "1.0.0"
       },
       "tier": "core",
-      "game_version": "1.0.881",
+      "game_version": "1.0.881dev",
       "harness": {
         "name": "agent-seat-reference",
         "version": "5311",
@@ -291,7 +291,7 @@
         "version": "1.0.0"
       },
       "tier": "core",
-      "game_version": "1.0.881",
+      "game_version": "1.0.881dev",
       "harness": {
         "name": "agent-seat-reference",
         "version": "5311",
@@ -383,7 +383,7 @@
         "version": "1.0.0"
       },
       "tier": "core",
-      "game_version": "1.0.881",
+      "game_version": "1.0.881dev",
       "harness": {
         "name": "agent-seat-reference",
         "version": "5311",
@@ -475,7 +475,7 @@
         "version": "1.0.0"
       },
       "tier": "core",
-      "game_version": "1.0.881",
+      "game_version": "1.0.881dev",
       "harness": {
         "name": "agent-seat-reference",
         "version": "5311",
@@ -567,7 +567,7 @@
         "version": "1.0.0"
       },
       "tier": "core",
-      "game_version": "1.0.881",
+      "game_version": "1.0.881dev",
       "harness": {
         "name": "agent-seat-reference",
         "version": "5311",
@@ -659,7 +659,7 @@
         "version": "1.0.0"
       },
       "tier": "core",
-      "game_version": "1.0.881",
+      "game_version": "1.0.881dev",
       "harness": {
         "name": "agent-seat-reference",
         "version": "5311",
@@ -751,7 +751,7 @@
         "version": "1.0.0"
       },
       "tier": "core",
-      "game_version": "1.0.881",
+      "game_version": "1.0.881dev",
       "harness": {
         "name": "agent-seat-reference",
         "version": "5311",
@@ -843,7 +843,7 @@
         "version": "1.0.0"
       },
       "tier": "core",
-      "game_version": "1.0.881",
+      "game_version": "1.0.881dev",
       "harness": {
         "name": "agent-seat-reference",
         "version": "5311",
@@ -935,7 +935,7 @@
         "version": "1.0.0"
       },
       "tier": "core",
-      "game_version": "1.0.881",
+      "game_version": "1.0.881dev",
       "harness": {
         "name": "agent-seat-reference",
         "version": "5311",
@@ -1027,7 +1027,7 @@
         "version": "1.0.0"
       },
       "tier": "core",
-      "game_version": "1.0.881",
+      "game_version": "1.0.881dev",
       "harness": {
         "name": "agent-seat-reference",
         "version": "5311",
@@ -1119,7 +1119,7 @@
         "version": "1.0.0"
       },
       "tier": "core",
-      "game_version": "1.0.881",
+      "game_version": "1.0.881dev",
       "harness": {
         "name": "agent-seat-reference",
         "version": "5311",
@@ -1211,7 +1211,7 @@
         "version": "1.0.0"
       },
       "tier": "core",
-      "game_version": "1.0.881",
+      "game_version": "1.0.881dev",
       "harness": {
         "name": "agent-seat-reference",
         "version": "5311",
@@ -1226,7 +1226,7 @@
   "yardstick": {
     "model": "quantbot",
     "effort": "none",
-    "name": "QuantBot",
+    "name": "QuantBot (historical reference)",
     "billing": "built_in",
     "games": 8,
     "wins": 5,
@@ -1299,7 +1299,7 @@
       "version": "1.0.0"
     },
     "tier": "core",
-    "game_version": "1.0.881",
+    "game_version": "1.0.881dev",
     "harness": {
       "name": "agent-seat-reference",
       "version": "5311",
