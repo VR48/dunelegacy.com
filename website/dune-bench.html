@@ -29,9 +29,9 @@
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
     <link rel="stylesheet" href="css/style.css?v=20260914-monthly-downloads">
     <link rel="stylesheet" href="css/play-guide-menu.css">
-    <link rel="stylesheet" href="css/dune-bench.css?v=20261204-balanced-ranking">
+    <link rel="stylesheet" href="css/dune-bench.css?v=20261204-harder-starts">
     <script src="js/play-guide-menu.js" defer></script>
-    <script src="js/dune-bench.js?v=20261204-balanced-ranking" defer></script>
+    <script src="js/dune-bench.js?v=20261204-harder-starts" defer></script>
 </head>
 <body class="bench-page">
     <a class="bench-skip" href="#main-content">Skip to results</a>
@@ -76,7 +76,7 @@
                 <h2>Dune Bench</h2>
                 <p>Give a model a DuneCity base. Let it choose what to build. See whether that beats the game's own builder.</p>
                 <p class="bench-asof" id="bench-asof">Results as of 4 December 2026. More games running.</p>
-                <div class="bench-jump"><a href="#rankings">Rankings</a><a href="#how-it-works">How it works</a><a href="#limits">Limits</a><a href="data/dune-bench.json">Download the data</a></div>
+                <div class="bench-jump"><a href="#rankings">Rankings</a><a href="#harder-starts">Harder starts</a><a href="#how-it-works">How it works</a><a href="#limits">Limits</a><a href="data/dune-bench.json">Download the data</a></div>
             </div>
         </section>
         <section class="section bench-intro" aria-labelledby="scope-heading">
@@ -92,6 +92,7 @@
             <div class="container">
                 <h2 id="rankings-heading">Hard + Brutal rankings</h2>
                 <p>A model is ranked only after all eight balanced Hard and Brutal matchups have a completed game or a counted format failure. Its score is wins divided by eight planned cells, not just the games it finished. Ties go to the shorter median win time.</p>
+                <p class="bench-fine" id="bench-thinking">Thinking levels are shown in the row names. Different levels are not pooled.</p>
                 <p class="bench-status" id="bench-status" role="status">Loading the checked-in results.</p>
                 <noscript><p>JavaScript displays the table. <a href="data/dune-bench.json">Read the complete results as JSON</a>.</p></noscript>
                 <div class="bench-table-wrap">
@@ -117,6 +118,23 @@
                     <p>Repeated checks, short harness checks, Easy and Medium games, learning runs and different starting setups are not pooled into these rankings. That keeps one repeated or easier matchup from carrying extra weight.</p>
                 </details>
                 <div id="bench-replications" class="bench-replications" hidden></div>
+            </div>
+        </section>
+        <section class="section bench-rankings" id="harder-starts" aria-labelledby="harder-heading">
+            <div class="container">
+                <h2 id="harder-heading">Harder starts</h2>
+                <p>The early rush that wins the standard setup does not carry over to these starts.</p>
+                <p class="bench-status" id="bench-harder-status" role="status">Loading the checked-in results.</p>
+                <div class="bench-table-wrap">
+                    <table class="bench-table bench-harder-table" id="bench-harder-table" hidden>
+                        <caption>Wins / completed games on Hard + Brutal. Same map and rules, with starting armies or a fortified base. All samples are small.</caption>
+                        <thead><tr id="bench-harder-head"></tr></thead>
+                        <tbody id="bench-harder-models"></tbody>
+                        <tbody id="bench-harder-yardstick"></tbody>
+                    </table>
+                </div>
+                <p class="bench-fine">Each start has eight planned matchups: Hard and Brutal, two houses, normal and reversed positions. Incomplete sets are in progress, not ranked. Only a full set across all four starts can be ranked, using wins / 32 planned cells and median win time for ties. Format failures resolve a cell without a win, as in the standard ladder.</p>
+                <p class="bench-fine">QuantBot covers the union of completed model matchups, each control counted once. Each model's total also shows QuantBot's record in that model's exact matchups. Partial rows can cover different houses and starts, so they are not settled comparisons.</p>
             </div>
         </section>
         <section class="section alt bench-copy" id="how-it-works">
@@ -151,15 +169,10 @@
             <div class="container">
                 <h2>What we learned</h2>
                 <p class="bench-observation-label">Observation, not a general rule</p>
-                <p>In eight completed Claude Sonnet 5.5 games, the model fielded an army early and bought no upgrades or Carryalls.</p>
+                <p>In eight completed Claude Sonnet 5.5 games at low effort, the model fielded an army early and bought no upgrades or Carryalls.</p>
                 <p>On Hard, its first main attacks left roughly three to four minutes into the game. Matched QuantBot controls waited longer.</p>
                 <p>The useful difference was turning money into fighting units sooner, not commanding them better. Both used QuantBot to fight.</p>
                 <p>Changing the unit mix alone did not reproduce those early wins. These observations do not isolate one cause.</p>
-                <div id="bench-beyond" class="bench-beyond" hidden>
-                    <h3>Beyond the standard setup</h3>
-                    <p class="bench-observation-label">Early, small-sample observation. Not a separate ranking.</p>
-                    <p id="bench-beyond-text"></p>
-                </div>
                 <p class="bench-source"><a href="data/dune-bench.json">Download the results</a> or <a href="https://github.com/VR48/dunelegacy.com/blob/main/scripts/build-dune-bench.py">read the data builder</a>. Try the game on the <a href="dune-city.html">DuneCity page</a>.</p>
             </div>
         </section>

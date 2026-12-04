@@ -25,7 +25,7 @@
 .bench-table tbody th { font-weight: 600; }
 .bench-rank { display: inline-block; min-width: 22px; margin-right: 7px; color: var(--primary); }
 .bench-table small { display: block; font-size: .76rem; color: #c6c1b2; font-weight: 400; margin-top: 4px; white-space: normal; }
-#bench-yardstick { background: #25231d; border-top: 2px solid #806b30; }
+#bench-yardstick, #bench-harder-yardstick { background: #25231d; border-top: 2px solid #806b30; }
 .section p.bench-fine { font-size: .85rem; text-align: left; max-width: none; color: #c6c1b2; margin: 18px 0; }
 .bench-exclusions { margin: 24px 0; padding: 16px 20px; border: 1px solid #48402b; border-radius: 4px; }
 .section .bench-exclusions p { font-size: .93rem; text-align: left; max-width: none; margin: 0; }
@@ -49,8 +49,7 @@
 .section .bench-example p.bench-fine { margin-top: 20px; margin-bottom: 0; }
 .section p.bench-observation-label { font-size: .85rem; color: #f5d88c; font-weight: 600; }
 .section p.bench-source { border-top: 1px solid #48402b; padding-top: 20px; margin-top: 28px; font-size: .9rem; }
-.bench-beyond { border-top: 1px solid #48402b; padding-top: 24px; margin-top: 28px; }
-.bench-beyond h3 { color: var(--primary); margin-bottom: 12px; }
+.bench-harder-table thead th { white-space: normal; }
 .bench-in-progress { margin: 24px 0; padding: 20px; border: 1px solid #806b30; border-radius: 4px; background: #242017; }
 .bench-in-progress h3 { color: var(--primary); margin-bottom: 12px; }
 .bench-in-progress ul { padding-left: 22px; }
@@ -69,7 +68,7 @@
     .bench-table tbody th { grid-column: 1 / -1; border-bottom: 1px solid #48402b; padding: 4px 0 12px; font-size: 1rem; }
     .bench-table td { display: block; text-align: left; padding: 12px 0 8px; border: 0; white-space: normal; }
     .bench-table td::before { content: attr(data-label); display: block; font-size: .75rem; color: #d8c78f; margin-bottom: 4px; }
-    #bench-yardstick { border: 0; border-radius: 5px; }
+    #bench-yardstick, #bench-harder-yardstick { border: 0; border-radius: 5px; }
     .bench-example-grid { grid-template-columns: 1fr; }
     .bench-example { padding: 18px; }
     .bench-jump { gap: 10px 18px; font-size: .9rem; }

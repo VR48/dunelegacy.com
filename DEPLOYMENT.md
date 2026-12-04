@@ -141,6 +141,9 @@ eight balanced Hard/Brutal cells have a completed game or counted format failure
 Its score is wins divided by eight planned cells. A format failure resolves its
 cell without a win, even if it is later rerun. Duplicate attempts cannot fill
 another cell. Models with missing cells appear separately as in progress.
+Models are discovered from result receipts, including new model folders. The
+requested thinking effort is part of each row's identity, so low and high runs
+cannot fill each other's cells. Existing runs use the harness's low default.
 
 Two invalid replies, including the one permitted correction, count as a model
 format failure. These retain their own column and are not native battle losses,
@@ -149,10 +152,14 @@ provider/harness faults remain interruptions and do not resolve cells. Other
 maps, starting setups and lower difficulties are not pooled into this ladder.
 Subscription usage estimates are not published as pay-per-use charges.
 
-The text-only beyond-standard observation uses completed Sonnet games paired
-with controls with matching map, house, seed, start, difficulty and runtime
-settings. If those score files cannot be reconciled, the builder omits the note
-and prints a warning rather than publishing unmatched counts.
+The harder-starts table uses the four setups in `anti-rush/manifest.json`, with
+eight balanced cells per setup and a 45-minute limit. It discovers model and
+effort variants from `expanded-ladders`, new campaigns and uncapped local/AWS
+results. Every completed model game must match a control's map, house, seed,
+start, difficulty, rules and time limit; missing or conflicting controls stop
+the build. Platform build hashes may differ. The yardstick counts the union of
+matched cells once, and each model retains its own matched-control total.
+Incomplete sets remain unranked until all 32 cells are resolved.
 
 Check `/dune-bench.html` at desktop and phone widths. Commit the refreshed JSON
 and open a PR against `main`. Merging it triggers **Deploy to Droplet**, which
