@@ -55,10 +55,12 @@
         heading.scope = 'row';
         heading.textContent = `${model.rank ? `${model.rank}. ` : ''}${model.name}`;
         small(heading, yardstick ? 'Yardstick: matched model cells' : model.cells_remaining ? `In progress: ${model.cells_remaining} cells remaining` : 'Balanced set complete');
+        if (!yardstick) small(heading, model.harness_revision === 'cadence-v2' ? 'Cadence-v2 harness' : 'Older harness');
         row.append(heading);
         for (const setup of setups) {
             const result = model.cells[setup.id];
             cell(row, setup.label, record(result), `n = ${result.games} games; ${result.resolved_cells}/8 cells resolved${result.reply_failures ? `; ${result.reply_failures} reply failures` : ''}`);
+            if (!yardstick && result.matched_yardstick) small(row.lastElementChild, `QuantBot: ${record(result.matched_yardstick)}, n = ${result.matched_yardstick.games}`);
         }
         cell(row, 'Total', record(model), `n = ${model.games} games; ${model.resolved_cells}/${model.planned_cells} cells resolved${model.reply_failures ? `; ${model.reply_failures} reply failures` : ''}`);
         if (!yardstick) small(row.lastElementChild, `Matched QuantBot: ${record(model.matched_yardstick)}, n = ${model.matched_yardstick.games}`);
@@ -89,11 +91,13 @@
             const completed = data.models.reduce((sum, model) => sum + model.games, 0);
             const latest = new Date(data.generated_at).toLocaleString('en-GB', {timeZone: 'Australia/Melbourne', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false});
             document.getElementById('bench-asof').textContent = `Results as of ${latest} AEDT. More games running.`;
+            const standardDate = new Date(data.standard_generated_at || data.generated_at).toLocaleString('en-GB', {timeZone: 'Australia/Melbourne', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false});
+            document.getElementById('bench-standard-asof').textContent = `Standard ladder snapshot: ${standardDate} AEDT. Other sections may have newer results.`;
             status.textContent = `${ranked.length} models have all 8 balanced cells resolved. ${completed} counted completed model games, plus ${data.yardstick.games} QuantBot yardstick games. Results are provisional.`;
             const excluded = document.createElement('p');
             const interrupted = data.excluded.interrupted;
             const unfinished = data.excluded.unfinished;
-            excluded.textContent = `${data.excluded.reply_failures} model reply failures cost their first-resolved matchup cell. ${interrupted} interrupted attempts (rate limits, budget, provider overload or harness faults) and ${unfinished} unfinished attempts do not resolve a cell. ${data.replays.length} later replays across both setups are kept in the data as provenance only, not counted again. Short checks and games outside these sets are not included.`;
+            excluded.textContent = `${data.excluded.reply_failures} model reply failures cost their first-resolved matchup cell. ${interrupted} interrupted attempts (rate limits, budget, provider overload or harness faults) and ${unfinished} unfinished attempts do not resolve a cell. ${data.replays.length} later standard-ladder replays are kept in the data as provenance only, not counted again. Short checks and games outside these sets are not included.`;
             document.getElementById('bench-exclusions').append(excluded);
             const coverage = document.getElementById('bench-coverage');
             for (const model of [...data.models, data.yardstick]) {
@@ -118,8 +122,30 @@
                 const body = document.getElementById('bench-harder-models');
                 for (const model of harder.models) body.append(harderRow(model, harder.setups));
                 document.getElementById('bench-harder-yardstick').append(harderRow(harder.yardstick, harder.setups, true));
-                document.getElementById('bench-harder-status').textContent = `${harder.models.filter(model => model.cells_remaining).length} model rows are still in progress. Each model has ${harder.planned_cells} planned cells across these ${harder.setups.length} starts, with a ${harder.limit_minutes}-minute game limit.`;
+                document.getElementById('bench-harder-status').textContent = `${harder.models.filter(model => model.cells_remaining).length} incomplete model sets. Each has ${harder.planned_cells} planned cells across these ${harder.setups.length} starts, with a ${harder.limit_minutes}-minute game limit. Different harness revisions are not ranked against each other.`;
                 document.getElementById('bench-harder-table').hidden = false;
+            }
+            if (data.other_maps) {
+                const sweep = data.other_maps;
+                const body = document.getElementById('bench-maps-body');
+                for (const map of sweep.maps) {
+                    for (const model of sweep.models) {
+                        const result = model.cells[map.id];
+                        const row = document.createElement('tr');
+                        const heading = document.createElement('th');
+                        heading.scope = 'row';
+                        heading.textContent = map.label;
+                        small(heading, `${map.minutes}-minute limit; ${map.planned_cells} planned cells`);
+                        row.append(heading);
+                        cell(row, 'Model', model.name, model.harness_revision === 'cadence-v2' ? 'Cadence-v2 harness' : 'Older harness');
+                        cell(row, 'Wins / resolved', resolvedRecord(result), `n = ${result.resolved_cells} resolved: ${result.games} battles, ${result.reply_failures} reply failures`);
+                        cell(row, 'Matched QuantBot', result.matched_yardstick.games ? record(result.matched_yardstick) : 'Not available', `n = ${result.matched_yardstick.games} matched controls`);
+                        cell(row, 'Cells remaining', String(result.cells_remaining), 'Unranked');
+                        body.append(row);
+                    }
+                }
+                document.getElementById('bench-maps-status').textContent = sweep.models.map(model => `${model.name}, ${model.harness_revision}: ${model.wins}/${model.resolved_cells} wins / resolved cells, ${model.losses} battle losses, ${model.reply_failures} reply failures and ${model.cells_remaining}/${model.planned_cells} cells remaining.`).join(' ');
+                document.getElementById('bench-maps-table').hidden = false;
             }
             if (data.replications.length) {
                 const section = document.getElementById('bench-replications');
