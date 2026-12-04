@@ -25,6 +25,8 @@
 .bench-table tbody th { font-weight: 600; }
 .bench-rank { display: inline-block; min-width: 22px; margin-right: 7px; color: var(--primary); }
 .bench-table small { display: block; font-size: .76rem; color: #c6c1b2; font-weight: 400; margin-top: 4px; white-space: normal; }
+.bench-run-meta { display: block; margin-top: 8px; }
+.bench-run-meta small { display: block; font-size: .76rem; line-height: 1.5; font-weight: 400; color: #c6c1b2; }
 #bench-yardstick, #bench-harder-yardstick { background: #25231d; border-top: 2px solid #806b30; }
 .section p.bench-fine { font-size: .85rem; text-align: left; max-width: none; color: #c6c1b2; margin: 18px 0; }
 .bench-exclusions { margin: 24px 0; padding: 16px 20px; border: 1px solid #48402b; border-radius: 4px; }

@@ -29,9 +29,9 @@
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
     <link rel="stylesheet" href="css/style.css?v=20260914-monthly-downloads">
     <link rel="stylesheet" href="css/play-guide-menu.css">
-    <link rel="stylesheet" href="css/dune-bench.css?v=20261204-harder-starts">
+    <link rel="stylesheet" href="css/dune-bench.css?v=20261205-run-metadata">
     <script src="js/play-guide-menu.js" defer></script>
-    <script src="js/dune-bench.js?v=20261204-expanded-ladder" defer></script>
+    <script src="js/dune-bench.js?v=20261205-run-metadata" defer></script>
 </head>
 <body class="bench-page">
     <a class="bench-skip" href="#main-content">Skip to results</a>
@@ -90,11 +90,11 @@
         </section>
         <section class="section bench-rankings" id="rankings" aria-labelledby="rankings-heading">
             <div class="container">
-                <h2 id="rankings-heading">Hard + Brutal rankings</h2>
+                <h2 id="rankings-heading">Core: historical Hard + Brutal rankings</h2>
                 <p>A model is ranked only after all eight balanced Hard and Brutal matchups are resolved by a completed battle or a model reply failure. Its score is wins divided by eight planned cells, not just the games it finished.</p>
                 <p class="bench-fine">Tie-break: equal scores are ordered by median winning game time, shortest first.</p>
-                <p>The standard setup no longer separates the strongest models: four have won all eight matchups.</p>
-                <p class="bench-fine">The added ladders use the older harness (5311), not cadence-v2. Thinking levels stay in separate rows.</p>
+                <p>The historical core setup no longer separates the strongest models: four have won all eight matchups.</p>
+                <p class="bench-fine">These games were run before the suite's public release. They map to its eight core cells. The harness was <a href="#harness-agent-seat-reference-5311">agent-seat-reference, revision 5311</a>. Thinking levels stay in separate rows.</p>
                 <p class="bench-fine" id="bench-thinking">Thinking levels are shown in the row names. Different levels are not pooled.</p>
                 <p class="bench-fine" id="bench-standard-asof"></p>
                 <p class="bench-status" id="bench-status" role="status">Loading the checked-in results.</p>
@@ -174,6 +174,14 @@
                     </div>
                     <p class="bench-fine" id="bench-example-note"></p>
                 </div>
+            </div>
+        </section>
+        <section class="section bench-copy" id="harness-agent-seat-reference-5311">
+            <div class="container">
+                <h2>Harness: agent-seat-reference 5311</h2>
+                <p>This is the harness used for the historical core scores above. It sent a short report and legal build options to the model. The model replied with a build plan. The game checked the plan and turned it into ordinary orders.</p>
+                <p>The model chose buildings, placement, unit production and research. QuantBot kept army and harvester control. We ran these games before the public suite's release. They are not submissions or independent re-runs of someone else's harness.</p>
+                <p>A result belongs to a harness version, model and thinking level together. A changed prompt, tool set or memory policy can change the result even when the model stays the same.</p>
             </div>
         </section>
         <section class="section bench-copy" id="limits">
