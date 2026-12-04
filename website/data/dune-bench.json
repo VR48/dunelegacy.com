@@ -1,6 +1,6 @@
 {
-  "schema": 1,
-  "generated_at": "2026-12-04T06:33:25+00:00",
+  "schema": 2,
+  "generated_at": "2026-12-04T09:34:16+00:00",
   "provisional": true,
   "game_version": "1.0.881",
   "date_start": "2026-12-04",
@@ -84,10 +84,78 @@
       },
       "coverage": 8,
       "planned_cells": 8,
+      "format_failures": 0,
+      "reliability_attempts": 8,
       "rank": 1,
       "excluded": {
         "interrupted": 0,
         "unfinished": 0
+      }
+    },
+    {
+      "model": "MiniMax-M3",
+      "name": "MiniMax M3",
+      "billing": "pay_per_use",
+      "games": 2,
+      "wins": 2,
+      "losses": 0,
+      "draws": 0,
+      "time_limits": 0,
+      "hard": {
+        "games": 2,
+        "wins": 2,
+        "losses": 0,
+        "draws": 0,
+        "time_limits": 0
+      },
+      "brutal": {
+        "games": 0,
+        "wins": 0,
+        "losses": 0,
+        "draws": 0,
+        "time_limits": 0
+      },
+      "houses": {
+        "harkonnen": {
+          "games": 1,
+          "wins": 1,
+          "losses": 0,
+          "draws": 0,
+          "time_limits": 0
+        },
+        "atreides": {
+          "games": 1,
+          "wins": 1,
+          "losses": 0,
+          "draws": 0,
+          "time_limits": 0
+        }
+      },
+      "starts": {
+        "normal": 0,
+        "swapped": 2
+      },
+      "win_rate": 1.0,
+      "win_seconds": {
+        "median": 504.20000000000005,
+        "n": 2
+      },
+      "calls": {
+        "median": 28.0,
+        "n": 2
+      },
+      "cost_usd": {
+        "median": 0.49617747,
+        "n": 2
+      },
+      "coverage": 2,
+      "planned_cells": 8,
+      "format_failures": 1,
+      "reliability_attempts": 11,
+      "rank": 2,
+      "excluded": {
+        "interrupted": 8,
+        "unfinished": 2
       }
     },
     {
@@ -148,7 +216,9 @@
       },
       "coverage": 8,
       "planned_cells": 8,
-      "rank": 2,
+      "format_failures": 0,
+      "reliability_attempts": 8,
+      "rank": 3,
       "excluded": {
         "interrupted": 0,
         "unfinished": 0
@@ -212,7 +282,9 @@
       },
       "coverage": 8,
       "planned_cells": 8,
-      "rank": 3,
+      "format_failures": 0,
+      "reliability_attempts": 9,
+      "rank": 4,
       "excluded": {
         "interrupted": 1,
         "unfinished": 0
@@ -222,14 +294,14 @@
       "model": "MiniMax-M3.1-Flash",
       "name": "MiniMax M3.1-Flash",
       "billing": "pay_per_use",
-      "games": 5,
-      "wins": 3,
+      "games": 6,
+      "wins": 4,
       "losses": 2,
       "draws": 0,
       "time_limits": 0,
       "hard": {
-        "games": 3,
-        "wins": 1,
+        "games": 4,
+        "wins": 2,
         "losses": 2,
         "draws": 0,
         "time_limits": 0
@@ -250,8 +322,8 @@
           "time_limits": 0
         },
         "atreides": {
-          "games": 2,
-          "wins": 2,
+          "games": 3,
+          "wins": 3,
           "losses": 0,
           "draws": 0,
           "time_limits": 0
@@ -259,154 +331,94 @@
       },
       "starts": {
         "normal": 2,
-        "swapped": 3
+        "swapped": 4
       },
-      "win_rate": 0.6,
+      "win_rate": 0.6666666666666666,
       "win_seconds": {
-        "median": 694.992,
-        "n": 3
+        "median": 692.7280000000001,
+        "n": 4
       },
       "calls": {
-        "median": 126,
-        "n": 5
+        "median": 93.5,
+        "n": 6
       },
       "cost_usd": {
-        "median": 0.22788876,
-        "n": 5
+        "median": 0.1688632275,
+        "n": 6
       },
-      "coverage": 5,
+      "coverage": 6,
       "planned_cells": 8,
-      "rank": 4,
+      "format_failures": 1,
+      "reliability_attempts": 9,
+      "rank": 5,
       "excluded": {
-        "interrupted": 3,
-        "unfinished": 0
+        "interrupted": 2,
+        "unfinished": 2
       }
     },
     {
       "model": "claude-haiku-5-5",
       "name": "Claude Haiku 5.5",
       "billing": "subscription",
-      "games": 3,
-      "wins": 1,
-      "losses": 2,
+      "games": 8,
+      "wins": 5,
+      "losses": 3,
       "draws": 0,
       "time_limits": 0,
       "hard": {
-        "games": 2,
-        "wins": 1,
+        "games": 4,
+        "wins": 3,
         "losses": 1,
         "draws": 0,
         "time_limits": 0
       },
       "brutal": {
-        "games": 1,
-        "wins": 0,
-        "losses": 1,
+        "games": 4,
+        "wins": 2,
+        "losses": 2,
         "draws": 0,
         "time_limits": 0
       },
       "houses": {
         "harkonnen": {
-          "games": 2,
-          "wins": 0,
+          "games": 4,
+          "wins": 2,
           "losses": 2,
           "draws": 0,
           "time_limits": 0
         },
         "atreides": {
-          "games": 1,
-          "wins": 1,
-          "losses": 0,
+          "games": 4,
+          "wins": 3,
+          "losses": 1,
           "draws": 0,
           "time_limits": 0
         }
       },
       "starts": {
-        "normal": 3,
-        "swapped": 0
+        "normal": 4,
+        "swapped": 4
       },
-      "win_rate": 0.3333333333333333,
+      "win_rate": 0.625,
       "win_seconds": {
-        "median": 1280.576,
-        "n": 1
+        "median": 791.152,
+        "n": 5
       },
       "calls": {
-        "median": 200,
-        "n": 3
+        "median": 107.0,
+        "n": 8
       },
       "cost_usd": {
         "median": null,
         "n": 0
       },
-      "coverage": 3,
+      "coverage": 8,
       "planned_cells": 8,
-      "rank": 5,
+      "format_failures": 0,
+      "reliability_attempts": 9,
+      "rank": 6,
       "excluded": {
         "interrupted": 1,
-        "unfinished": 1
-      }
-    },
-    {
-      "model": "MiniMax-M3",
-      "name": "MiniMax M3",
-      "billing": "pay_per_use",
-      "games": 0,
-      "wins": 0,
-      "losses": 0,
-      "draws": 0,
-      "time_limits": 0,
-      "hard": {
-        "games": 0,
-        "wins": 0,
-        "losses": 0,
-        "draws": 0,
-        "time_limits": 0
-      },
-      "brutal": {
-        "games": 0,
-        "wins": 0,
-        "losses": 0,
-        "draws": 0,
-        "time_limits": 0
-      },
-      "houses": {
-        "harkonnen": {
-          "games": 0,
-          "wins": 0,
-          "losses": 0,
-          "draws": 0,
-          "time_limits": 0
-        },
-        "atreides": {
-          "games": 0,
-          "wins": 0,
-          "losses": 0,
-          "draws": 0,
-          "time_limits": 0
-        }
-      },
-      "starts": {
-        "normal": 0,
-        "swapped": 0
-      },
-      "win_rate": null,
-      "win_seconds": {
-        "median": null,
-        "n": 0
-      },
-      "calls": {
-        "median": null,
-        "n": 0
-      },
-      "cost_usd": {
-        "median": null,
-        "n": 0
-      },
-      "coverage": 0,
-      "planned_cells": 8,
-      "rank": null,
-      "excluded": {
-        "interrupted": 8,
         "unfinished": 0
       }
     }
@@ -468,11 +480,14 @@
       "n": 0
     },
     "coverage": 8,
-    "planned_cells": 8
+    "planned_cells": 8,
+    "format_failures": 0,
+    "reliability_attempts": 8
   },
   "excluded": {
-    "interrupted": 13,
-    "unfinished": 1
+    "interrupted": 12,
+    "unfinished": 4,
+    "format_failures": 2
   },
   "duplicate_copies": 0,
   "games": [
@@ -716,6 +731,48 @@
     },
     {
       "model": "claude-haiku-5-5",
+      "game_id": "8e8d23fb717a44cbbaf73bdc83d36c37",
+      "difficulty": "brutal",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 756.096,
+      "calls": 58,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "e2de0bf90401b8eea6269009544609b98f2a76ad39e21a28e23e6c02e3e4dbd4"
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "game_id": "9deea0822cd84e84a38a1cb881e6020c",
+      "difficulty": "brutal",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": false,
+      "outcome": "lost",
+      "seconds": 1292.032,
+      "calls": 311,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "682d8d65c081226a4a1b1c48c3f49514e6dab25cefc0d3138e768ce816048a03"
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "game_id": "ac7d6e2074cb4eb981a8d0fdbcbc5583",
+      "difficulty": "brutal",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 791.152,
+      "calls": 67,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "fea5db1f7219af6c53c171daf47ccf0e4b1c151da7a581ee0cec2f4c6637780c"
+    },
+    {
+      "model": "claude-haiku-5-5",
       "game_id": "033f6e2d171c4068b62f60295b3163ff",
       "difficulty": "hard",
       "house": "harkonnen",
@@ -730,6 +787,20 @@
     },
     {
       "model": "claude-haiku-5-5",
+      "game_id": "13b3af43232d4597956ae261f8d1c5ba",
+      "difficulty": "hard",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 655.584,
+      "calls": 42,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "f93858df12a55f5f852c1ab450cdc5d300415757110df9a0fee6ae50c80b390b"
+    },
+    {
+      "model": "claude-haiku-5-5",
       "game_id": "529bdfb401ef4ee59c9db38dc81d7a2f",
       "difficulty": "hard",
       "house": "atreides",
@@ -741,6 +812,20 @@
       "cost_usd": null,
       "completed_date": "2026-12-04",
       "score_sha256": "d51dccf65e32f4914b8a5f652c72c02a18ad627b94215b419c175239a4ed1b4c"
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "game_id": "ccfe91f56ff64db49da26ca4fcc772fa",
+      "difficulty": "hard",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 874.992,
+      "calls": 93,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "2f1e52441a2a012dd19f04bb3376836e790c3b460740cb194eae7c7041daa317"
     },
     {
       "model": "openai-codex/gpt-6.1-sol",
@@ -1035,6 +1120,204 @@
       "cost_usd": 0.1730359,
       "completed_date": "2026-12-04",
       "score_sha256": "02eadc299c6e99cbd0cfd80be3b53d303ab8618ef1a2f414fb02307c55615ffa"
+    },
+    {
+      "model": "MiniMax-M3",
+      "game_id": "9bb838026c71432dba3998d4eb5a887a",
+      "difficulty": "hard",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 439.184,
+      "calls": 24,
+      "cost_usd": 0.4404945,
+      "completed_date": "2026-12-04",
+      "score_sha256": "879d8ee93a6314e6c798699a3bc65a6258471c322bf0ca3f30fc512ddae157c0"
+    },
+    {
+      "model": "MiniMax-M3",
+      "game_id": "03fc79852c044efebcb77316fd95f7b9",
+      "difficulty": "hard",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 569.216,
+      "calls": 32,
+      "cost_usd": 0.55186044,
+      "completed_date": "2026-12-04",
+      "score_sha256": "1def9d354c6f0a017683e453793bf5b8cf63ad9c99eb99f2d56c68377bf0e8c0"
+    },
+    {
+      "model": "MiniMax-M3.1-Flash",
+      "game_id": "425e17ce151249dda70451941307cd2a",
+      "difficulty": "hard",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 513.344,
+      "calls": 30,
+      "cost_usd": 0.04717338,
+      "completed_date": "2026-12-04",
+      "score_sha256": "9e32fe665e79ea3838801319e8af92cb607a8fd7a1b90de987ac2b0b75fa3e43"
+    }
+  ],
+  "unscored_attempts": [
+    {
+      "model": "MiniMax-M3",
+      "game_id": "40cdf397ceb241459848b47898741602",
+      "reason": "format_failure",
+      "difficulty": "hard",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": false,
+      "seconds": 513.04,
+      "score_sha256": "a187d75c734c8cd290e1e5fc59cae52a5a3c46cbed70acc4cbbf1754806245fd"
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "game_id": "d91585e52a8948c19ae54221ca3b4a63",
+      "reason": "interrupted",
+      "difficulty": "hard",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": false,
+      "seconds": 0,
+      "score_sha256": "5045e77165b5e7ecda42157ad45b94a006f554aa6cb62afff76f604fc22bff7a"
+    },
+    {
+      "model": "openai-codex/gpt-6.1-sol",
+      "game_id": "bbe41b0e3d28425991b9b0bc9f2d052d",
+      "reason": "interrupted",
+      "difficulty": "hard",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": false,
+      "seconds": 376.768,
+      "score_sha256": "7dadcc4937f899afb05eccefda536f864c9e2579789c484287dd74a0ea9e2654"
+    },
+    {
+      "model": "MiniMax-M3",
+      "game_id": "6b7fbbf52f7a457db14dd80d53c986eb",
+      "reason": "interrupted",
+      "difficulty": "brutal",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": false,
+      "seconds": 379.6,
+      "score_sha256": "f8dd7a6dce37299b5b55b1bf22657b677ab1636a6f05a5c12c57db6eed2f7f78"
+    },
+    {
+      "model": "MiniMax-M3",
+      "game_id": "6b23fa7499e345c7979af8ce7fb24c48",
+      "reason": "interrupted",
+      "difficulty": "brutal",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": true,
+      "seconds": 604.512,
+      "score_sha256": "dc3e5851707d6ecc79959dda70908e4c3c7e32619055a9dcc2df5d84c0ea0727"
+    },
+    {
+      "model": "MiniMax-M3",
+      "game_id": "d7119c6f508e48a48337ec09cb79e369",
+      "reason": "interrupted",
+      "difficulty": "brutal",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": false,
+      "seconds": 497.936,
+      "score_sha256": "87997b9a2bed25b693300b3a2ad8cd4d5c14a9c07906ad0c0fc2fe3a955cb6d8"
+    },
+    {
+      "model": "MiniMax-M3",
+      "game_id": "c0771c20aa3f44d98518e6f4bb7c3ce2",
+      "reason": "interrupted",
+      "difficulty": "brutal",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": true,
+      "seconds": 361.872,
+      "score_sha256": "69463f8fa9a75f7c4c633f8fe2712d5b45e4a44dec45f57693fdddc92ce2323a"
+    },
+    {
+      "model": "MiniMax-M3",
+      "game_id": "7893c4825df644af8e4914861152196d",
+      "reason": "interrupted",
+      "difficulty": "hard",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": false,
+      "seconds": 451.024,
+      "score_sha256": "729d235e86a63e9ab18a47644820afb7526b45e0b8db8b38754542e35d6fef91"
+    },
+    {
+      "model": "MiniMax-M3",
+      "game_id": "888fdb3af64a4e2a97f702e32ebf7bb3",
+      "reason": "interrupted",
+      "difficulty": "hard",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": true,
+      "seconds": 542.416,
+      "score_sha256": "fed0b7383676e033b79af515c670798b5eed30712ca4187c59777a9769870f67"
+    },
+    {
+      "model": "MiniMax-M3",
+      "game_id": "277a751f064947ab8ddc2e42b381bd9a",
+      "reason": "interrupted",
+      "difficulty": "hard",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": false,
+      "seconds": 458.128,
+      "score_sha256": "750de9c1fb4654061ffbf36490f26bf9e0fa226366428131e41d1d6819da196e"
+    },
+    {
+      "model": "MiniMax-M3",
+      "game_id": "0488033783ca417f846dbd3a802669f7",
+      "reason": "interrupted",
+      "difficulty": "hard",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": true,
+      "seconds": 286.816,
+      "score_sha256": "098ead8d23c4b92109159374986ba72682594fc336934b8c65176c790f2e8391"
+    },
+    {
+      "model": "MiniMax-M3.1-Flash",
+      "game_id": "9b4bc3dad1284189bb3085790a1e78c1",
+      "reason": "format_failure",
+      "difficulty": "brutal",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": false,
+      "seconds": 747.808,
+      "score_sha256": "cf889cdd06d9e955a9fc2591b9f465a5a24119f16d32fccce7f514c24c84f291"
+    },
+    {
+      "model": "MiniMax-M3.1-Flash",
+      "game_id": "8ac72a2e0efc4f3183b201f587792c5c",
+      "reason": "interrupted",
+      "difficulty": "brutal",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": false,
+      "seconds": 675.728,
+      "score_sha256": "9eb76ddc03e12212361460577a4a94fa9f4d05bde2225c84772c1030e7546711"
+    },
+    {
+      "model": "MiniMax-M3.1-Flash",
+      "game_id": "b8f172c198874a8085cdf67a3cd2dd43",
+      "reason": "interrupted",
+      "difficulty": "hard",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": true,
+      "seconds": 622.768,
+      "score_sha256": "66b3fe3ae9e73425c5ad0898708aa8c3e679e5f8e810fb2b493d6ffcc3034762"
     }
   ],
   "replications": [
@@ -1067,6 +1350,457 @@
       "score_sha256": "51f3648c84526ffa7c2ba2366483ad2060743fc2af348e58fa8d4a9de36acd44"
     }
   ],
+  "beyond_standard": {
+    "model": "Claude Sonnet 5.5",
+    "model_record": {
+      "games": 25,
+      "wins": 12,
+      "losses": 13,
+      "draws": 0,
+      "time_limits": 0
+    },
+    "yardstick_record": {
+      "games": 25,
+      "wins": 12,
+      "losses": 13,
+      "draws": 0,
+      "time_limits": 0
+    },
+    "limit_minutes": 45,
+    "setups": [
+      "fortress-army0",
+      "fortress-army10000",
+      "medium-army10000",
+      "medium-army5000"
+    ],
+    "pairs": [
+      {
+        "setup": "fortress-army0",
+        "difficulty": "brutal",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": false,
+        "model": {
+          "game_id": "eeac3c6da5c343139b1e813f6f8466fb",
+          "outcome": "lost",
+          "score_sha256": "721bf19e144aef946a385b3c3ffdeff8b7f634341c8ebd3f2171ea776480ec71"
+        },
+        "yardstick": {
+          "game_id": "2181fc59f76b4e60b58b9d726cf0e074",
+          "outcome": "won",
+          "score_sha256": "8c55455cf8557189f5372093beddd73f1b5226b66a669f44fc50d6e108b8e94e"
+        }
+      },
+      {
+        "setup": "fortress-army0",
+        "difficulty": "brutal",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": false,
+        "model": {
+          "game_id": "34e1adff14574d7ba1b65c2a0cf973af",
+          "outcome": "lost",
+          "score_sha256": "fbdf7f087488569fe8aa54ab65c75f8c5d7624d7b1d56851e3d263c9537003b2"
+        },
+        "yardstick": {
+          "game_id": "ecba07985c72407aa3683cbe460bae55",
+          "outcome": "lost",
+          "score_sha256": "3d56030b92e0c9ae405e34e617c6c59dd8823724d38bffa401166e5c5f4eaa10"
+        }
+      },
+      {
+        "setup": "fortress-army0",
+        "difficulty": "hard",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": false,
+        "model": {
+          "game_id": "7cda7f2fcbf84913b3a61c4212f9f13c",
+          "outcome": "lost",
+          "score_sha256": "6d0a14b5817779ede5b37806363db6e7c9c726443076956eeb080a0300672a85"
+        },
+        "yardstick": {
+          "game_id": "d187e5c2f39e475f9eaa7543fdb5fca7",
+          "outcome": "lost",
+          "score_sha256": "557fcf94e7827088828728d69fa9ff8ef978157d338b45e5494d3153cecbf9db"
+        }
+      },
+      {
+        "setup": "fortress-army0",
+        "difficulty": "hard",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": true,
+        "model": {
+          "game_id": "ce0d3a5f774d4ef0bba24fbce7b18cb4",
+          "outcome": "won",
+          "score_sha256": "f97974c4256f6e81ef0016ae2b405ea9eecfc550a6e19f8679b7fc44dff8f0aa"
+        },
+        "yardstick": {
+          "game_id": "daf64850b337464490d80ea82fd19186",
+          "outcome": "won",
+          "score_sha256": "c8cade32e595bcf35e10fe049d6f3c0dcf0427cc05df1d71e181518c999dd316"
+        }
+      },
+      {
+        "setup": "fortress-army0",
+        "difficulty": "hard",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": false,
+        "model": {
+          "game_id": "1a4f933938954d3b973e3439b5a45a3b",
+          "outcome": "won",
+          "score_sha256": "c411a4ad549949971aac653e283308a5efac4f5d54ff6ea602232c0c7b739ad9"
+        },
+        "yardstick": {
+          "game_id": "00ccd668b9cb4253b7202a0cb0a49da1",
+          "outcome": "lost",
+          "score_sha256": "64c27a4fce958b1a9f26fb157f26013aa85afad7e62e18adc27227899afe5a99"
+        }
+      },
+      {
+        "setup": "fortress-army0",
+        "difficulty": "hard",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": true,
+        "model": {
+          "game_id": "b18ba2c7ce724657b8c50cc0c7f2e5a7",
+          "outcome": "lost",
+          "score_sha256": "6920818a9d7fc7effce31a87da73dcf035d87aa989e45134932faa461ec7a3d9"
+        },
+        "yardstick": {
+          "game_id": "1e82a75d66454becb7202e06be6be97d",
+          "outcome": "won",
+          "score_sha256": "965d559999b2d620a12317f293a029ed657fac75a74b01fef72e26789515506b"
+        }
+      },
+      {
+        "setup": "fortress-army10000",
+        "difficulty": "brutal",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": false,
+        "model": {
+          "game_id": "8ae4780ab92a4a93ae6393b335150c69",
+          "outcome": "won",
+          "score_sha256": "15325436222553d20f012d17b7ebaeb094fee33739aef4387d13a752dc82cbab"
+        },
+        "yardstick": {
+          "game_id": "16b1f46ba2994a40a37e5d4bd3ef08dd",
+          "outcome": "won",
+          "score_sha256": "0e04e349804774919f809af0c3b255339f7eb637cfbb84b817b07ea54cde67ba"
+        }
+      },
+      {
+        "setup": "fortress-army10000",
+        "difficulty": "brutal",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": false,
+        "model": {
+          "game_id": "a10b80901a3043308f5c90382174356c",
+          "outcome": "lost",
+          "score_sha256": "e6c27cdd8dc0dadce6ba6d1a3e8fc2da6b55d343bb85e4d29128f8f43fcbe931"
+        },
+        "yardstick": {
+          "game_id": "ff8093df4b86401095f0c90b96a7c402",
+          "outcome": "lost",
+          "score_sha256": "b72836699007313272b9d6cdc1231395865bc05aca2f6297c673a8c98c8b2d54"
+        }
+      },
+      {
+        "setup": "fortress-army10000",
+        "difficulty": "hard",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": false,
+        "model": {
+          "game_id": "49e12d97d8d340648478280805ff725c",
+          "outcome": "won",
+          "score_sha256": "16a8212df11d5da7012f3f9178e5393cb5db402264484fe24fa7eb709c56346c"
+        },
+        "yardstick": {
+          "game_id": "0bf48408a2d647ff8a6017a6f67a6d56",
+          "outcome": "won",
+          "score_sha256": "304b077350a68e295481cf7222761933283c0c008abd3205721dea597f9472f3"
+        }
+      },
+      {
+        "setup": "fortress-army10000",
+        "difficulty": "hard",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": true,
+        "model": {
+          "game_id": "018e8131ccfa4527bb24d268d389bf69",
+          "outcome": "lost",
+          "score_sha256": "2202d9d6aee4799d818d27dc9b11bf3fbaebfd05cb8f63e555f11f35fd8015cf"
+        },
+        "yardstick": {
+          "game_id": "2b63df45ffb64e169557350b941c89c4",
+          "outcome": "lost",
+          "score_sha256": "7d264807551222fc2c71c1c927cf2c290eb4c714265d4958c29afed881034095"
+        }
+      },
+      {
+        "setup": "fortress-army10000",
+        "difficulty": "hard",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": false,
+        "model": {
+          "game_id": "89c3448f5e2f4c7f93d42d18b32bbb07",
+          "outcome": "lost",
+          "score_sha256": "5f11674b158333873c0f758f68d08ed8cfae98952fbee60c6ce524ea891bac14"
+        },
+        "yardstick": {
+          "game_id": "9dddfce1cbc94f22ae78c05bf9b700c8",
+          "outcome": "lost",
+          "score_sha256": "fd28a560c323a9ad01f3c2db75477eb4254a3d723dde144afdd92fe2c3fb5a28"
+        }
+      },
+      {
+        "setup": "fortress-army10000",
+        "difficulty": "hard",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": true,
+        "model": {
+          "game_id": "33f41d1e04b64bad901cd56af9d3b314",
+          "outcome": "lost",
+          "score_sha256": "0728bdb1658f67cc3a5d22f334beeb453099537dbc95c3c89877218c184719e2"
+        },
+        "yardstick": {
+          "game_id": "c7b12a6d900e4601936533e7fd183979",
+          "outcome": "lost",
+          "score_sha256": "35dcbe2c673b59b7815947db716d380a0c55b72d456bd6a75c1c9eb442bfe50f"
+        }
+      },
+      {
+        "setup": "medium-army10000",
+        "difficulty": "brutal",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": false,
+        "model": {
+          "game_id": "d6ccc26f83c44a3b8b4376f280fc53cf",
+          "outcome": "won",
+          "score_sha256": "5f9c163794b73223bfa51fbd0516e8f67844b84aa335c8ce6282bd60e312ad71"
+        },
+        "yardstick": {
+          "game_id": "5a64c617e7e04d6abdbeb21907bfae63",
+          "outcome": "won",
+          "score_sha256": "965f0203deacf738fe7af88c08ec424e29351dafa139bf270d47f53d7b6f40b1"
+        }
+      },
+      {
+        "setup": "medium-army10000",
+        "difficulty": "brutal",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": false,
+        "model": {
+          "game_id": "5a940469bf994bbf9ffb847018a5938a",
+          "outcome": "won",
+          "score_sha256": "186c49478def4d86c7b16c4f8f1d0993cd5453ba34387c846e0b64f16d66a6a2"
+        },
+        "yardstick": {
+          "game_id": "0dbec7569708493db566fb1313d86842",
+          "outcome": "lost",
+          "score_sha256": "a434e5eaecaf775de09e6273a77b216d0c64526cc0b52bf89e8a6b568488e62d"
+        }
+      },
+      {
+        "setup": "medium-army10000",
+        "difficulty": "hard",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": false,
+        "model": {
+          "game_id": "f59dcf2e2f56460abadcf919e3a51624",
+          "outcome": "won",
+          "score_sha256": "9ff39e27ea241c3d226881d3ebe030b2ab9c2793685e7a88ca4f2f1ef952b95a"
+        },
+        "yardstick": {
+          "game_id": "84b1640ab12240858449f55f0327ac7f",
+          "outcome": "won",
+          "score_sha256": "ce0d65b2594bb51920741e8ba59dc383a8a802cfa2f53d95130983a7a436a6b5"
+        }
+      },
+      {
+        "setup": "medium-army10000",
+        "difficulty": "hard",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": true,
+        "model": {
+          "game_id": "a343130f0368449384aa2a2245f35199",
+          "outcome": "lost",
+          "score_sha256": "e93a746c50327834f20cc6364f08021d5c0a25f7cda91d67f9e2e951050380e5"
+        },
+        "yardstick": {
+          "game_id": "9337e8edfc504e038abb8d44ef09a4d2",
+          "outcome": "won",
+          "score_sha256": "84ebcf30704ae4575edac8f8234253579d01595d35f02b78b4c58651e54a5495"
+        }
+      },
+      {
+        "setup": "medium-army10000",
+        "difficulty": "hard",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": false,
+        "model": {
+          "game_id": "5f8f08169bac4be6bdc4765b41310dbc",
+          "outcome": "won",
+          "score_sha256": "f6dfa7872ac6e71d1ef6ec162869027f37acace569cc5962c53e0dbbd8e7a36d"
+        },
+        "yardstick": {
+          "game_id": "4708e23e69244969aecc02dfd20385ff",
+          "outcome": "lost",
+          "score_sha256": "b807580d89601c3456b039b782e5fa16ce44c2fa19ab849e1f8e4a8ca8dc6029"
+        }
+      },
+      {
+        "setup": "medium-army10000",
+        "difficulty": "hard",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": true,
+        "model": {
+          "game_id": "4138a83aaebd4048aa5c779997d8c0fe",
+          "outcome": "lost",
+          "score_sha256": "607b09e2d95bacf93d2857e705a36320d0c2488a25da272fc67c88eb88855ff8"
+        },
+        "yardstick": {
+          "game_id": "98d39516b29b4814a575058361c63a9e",
+          "outcome": "lost",
+          "score_sha256": "c11fdc9aab2da7d44ed6ff8ab676f1752da11c490cf0f757d5197394cf4dc9ce"
+        }
+      },
+      {
+        "setup": "medium-army5000",
+        "difficulty": "brutal",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": false,
+        "model": {
+          "game_id": "6888270a9f404e6c8338f4fd6d451188",
+          "outcome": "lost",
+          "score_sha256": "3680affc04b21ff7bad33091065f55891250d4587e23815fd4a5d5485fda5ccf"
+        },
+        "yardstick": {
+          "game_id": "68f8d41ca23747f194502e0764cdadca",
+          "outcome": "won",
+          "score_sha256": "9930891771dcf02f3430992b1124888db59bbb855d179071bf955b9c2f66bacc"
+        }
+      },
+      {
+        "setup": "medium-army5000",
+        "difficulty": "brutal",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": true,
+        "model": {
+          "game_id": "368d7c9cdcb344bd8e7495a5341e69f8",
+          "outcome": "won",
+          "score_sha256": "10a555f1409933efb4ec434faad576cc95fa661691aeef5f43450317923d9e35"
+        },
+        "yardstick": {
+          "game_id": "5ba853c12646495e932c02c89fab584b",
+          "outcome": "won",
+          "score_sha256": "e665a66f2e64ef6f7b8588978f28b69c8d7be7c02a0b4b1d3575f9a9b7e11b9e"
+        }
+      },
+      {
+        "setup": "medium-army5000",
+        "difficulty": "brutal",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": false,
+        "model": {
+          "game_id": "451d705232bb4322a70bc72ef6e94abc",
+          "outcome": "won",
+          "score_sha256": "392c1532c2b93a676a31fb17a5c66b2718987e3c0576c8f84872116f0836eefa"
+        },
+        "yardstick": {
+          "game_id": "ce68eb335067489991795acb1e1d791d",
+          "outcome": "lost",
+          "score_sha256": "fb7026d66159485bbc4324080957a79a7598b0629547d63803b79ff4e70afffd"
+        }
+      },
+      {
+        "setup": "medium-army5000",
+        "difficulty": "hard",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": false,
+        "model": {
+          "game_id": "17981a31319645e89d41f8fffdc71ab9",
+          "outcome": "won",
+          "score_sha256": "d596c304af16bbdf95611cd975058104d8256f045b482b9a963ac284e4a67bca"
+        },
+        "yardstick": {
+          "game_id": "d3b7c8d5e34743dbb7777d21d6a3b2e6",
+          "outcome": "won",
+          "score_sha256": "32a711e9a3e75de4ee3ada0cfb22bcc4d3b44df95f35d56cf9f8a55fd3e54be6"
+        }
+      },
+      {
+        "setup": "medium-army5000",
+        "difficulty": "hard",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": true,
+        "model": {
+          "game_id": "09e837e7a1b946159219f75b1a44aef8",
+          "outcome": "lost",
+          "score_sha256": "26e4d7bd5620a35c3b30a578d2816d5106ed448cffa53f14ef6ec5e7858437da"
+        },
+        "yardstick": {
+          "game_id": "d2d038ae28da45679de3f56a5a097d42",
+          "outcome": "won",
+          "score_sha256": "67a388b676ff59049cc9c6187b912e3952c82b64e86f0690174419ebfee252f8"
+        }
+      },
+      {
+        "setup": "medium-army5000",
+        "difficulty": "hard",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": false,
+        "model": {
+          "game_id": "29b5188fc4ac495c805ac2ad4adb40c9",
+          "outcome": "won",
+          "score_sha256": "36ca13ca57cd555e0f6cf97463d7913588cd93fa24302b9c928f4a572bbe68c1"
+        },
+        "yardstick": {
+          "game_id": "796962fa5819408980195f006f3a5bb6",
+          "outcome": "lost",
+          "score_sha256": "39fafb08c422465f7ee61cbe215d7c822819d7952c3a7b75ef18f7344c8a087b"
+        }
+      },
+      {
+        "setup": "medium-army5000",
+        "difficulty": "hard",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": true,
+        "model": {
+          "game_id": "bafc6677435543daa4abeef2b9ab14b0",
+          "outcome": "lost",
+          "score_sha256": "282e41d7b829c672d3e0437f326de01cf7f74ba4b64e70ce0a852c26ed04da8b"
+        },
+        "yardstick": {
+          "game_id": "9c3541102f3e4d16b73bf977a42687d8",
+          "outcome": "lost",
+          "score_sha256": "85a046bfadbb18a1a79980cf59df1004e21ba344d081575e3843438cbad16a8c"
+        }
+      }
+    ]
+  },
   "example": {
     "model": "Claude Sonnet 5.5",
     "difficulty": "Hard",

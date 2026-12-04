@@ -29,9 +29,9 @@
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
     <link rel="stylesheet" href="css/style.css?v=20260914-monthly-downloads">
     <link rel="stylesheet" href="css/play-guide-menu.css">
-    <link rel="stylesheet" href="css/dune-bench.css?v=20261204-dune-bench">
+    <link rel="stylesheet" href="css/dune-bench.css?v=20261204-reliability">
     <script src="js/play-guide-menu.js" defer></script>
-    <script src="js/dune-bench.js?v=20261204-dune-bench" defer></script>
+    <script src="js/dune-bench.js?v=20261204-reliability" defer></script>
 </head>
 <body class="bench-page">
     <a class="bench-skip" href="#main-content">Skip to results</a>
@@ -96,13 +96,14 @@
                 <noscript><p>JavaScript displays the table. <a href="data/dune-bench.json">Read the complete results as JSON</a>.</p></noscript>
                 <div class="bench-table-wrap">
                     <table class="bench-table" id="bench-table" hidden>
-                        <caption>One game per planned matchup. All times are game time. Each median shows its sample size.</caption>
-                        <thead><tr><th scope="col">Model</th><th scope="col">Played</th><th scope="col">Wins</th><th scope="col">Hard</th><th scope="col">Brutal</th><th scope="col">Median win</th><th scope="col">Calls / game</th><th scope="col">USD / game</th></tr></thead>
+                        <caption>One completed game per planned matchup. Format failures count ended game attempts. All times are game time. Each median shows its sample size.</caption>
+                        <thead><tr><th scope="col">Model</th><th scope="col">Played</th><th scope="col">Wins</th><th scope="col">Hard</th><th scope="col">Brutal</th><th scope="col">Format failures</th><th scope="col">Median win</th><th scope="col">Calls / game</th><th scope="col">USD / game</th></tr></thead>
                         <tbody id="bench-models"></tbody>
                         <tbody id="bench-yardstick"></tbody>
                     </table>
                 </div>
-                <p class="bench-fine">Hard and Brutal show wins / completed games. A draw or a completed time limit is not a win. Calls include format-correction attempts. Costs are median pay-per-use model charges from recorded usage and rates, not subscription fees or computer costs.</p>
+                <p class="bench-fine">Hard and Brutal show wins / completed games. A draw or a completed time limit is not a win. Calls and pay-per-use costs are medians across completed games. Calls include format-correction attempts. Costs use recorded usage and rates, not subscription fees or computer costs.</p>
+                <p class="bench-fine"><strong>Format failures are the model's own failures, not infrastructure interruptions.</strong> On one turn, both the first reply and its one correction were invalid. We count one such failure per ended game attempt, not as a win or loss, and leave it out of the win-rate denominator. Earlier failed attempts stay visible when a game is rerun.</p>
                 <div id="bench-exclusions" class="bench-exclusions"></div>
                 <details class="bench-details">
                     <summary>House balance and missing matchups</summary>
@@ -133,7 +134,9 @@
         <section class="section bench-copy" id="limits">
             <div class="container">
                 <h2>What this does not test</h2>
-                <p>The model does not scout, aim, move troops or drive harvesters. The same game AI does that on both sides. With fog off, both sides have information they would not have in a normal fogged match.</p>
+                <p>The model does not scout, aim, move troops or drive harvesters. QuantBot does that on both sides at the same named difficulty. With fog off, both sides have information they would not have in a normal fogged match.</p>
+                <p>The two game AIs are not a perfect mirror. The model's side shares its house with an idle human seat, which changes some of the AI's behaviour on that side.</p>
+                <p>For example, on maps that start with only a construction yard, the opposing Hard or Brutal AI can raid harvesters with Carryalls. The model's side cannot. Model and yardstick games use the same arrangement, so comparing the model with the game's own builder stays like for like.</p>
                 <p>Thinking takes no game time. A model can spend seconds or minutes answering while the opponent also waits. These results say nothing about reactions under real-time pressure.</p>
                 <p id="bench-settings">DuneCity 1.0.881. Vanilla rules, one generated symmetric 64 × 64 map, map seed 7301. Both sides start with a medium base, working factories and refineries, no army, 3,000 credits and technology level 9. City rules are off. Each game has a 30-minute limit.</p>
                 <p>So far the ranked games use one geography. There are few games per matchup and model replies vary between runs. House choice, the starting base and the prompt can all change the result. This is not evidence of strength across campaigns, city building, other maps or human play.</p>
@@ -148,6 +151,11 @@
                 <p>On Hard, its first main attacks left roughly three to four minutes into the game. Matched QuantBot controls waited longer.</p>
                 <p>The useful difference was turning money into fighting units sooner, not commanding them better. Both used QuantBot to fight.</p>
                 <p>Changing the unit mix alone did not reproduce those early wins. These observations do not isolate one cause.</p>
+                <div id="bench-beyond" class="bench-beyond" hidden>
+                    <h3>Beyond the standard setup</h3>
+                    <p class="bench-observation-label">Early, small-sample observation. Not a separate ranking.</p>
+                    <p id="bench-beyond-text"></p>
+                </div>
                 <p class="bench-source"><a href="data/dune-bench.json">Download the results</a> or <a href="https://github.com/VR48/dunelegacy.com/blob/main/scripts/build-dune-bench.py">read the data builder</a>. Try the game on the <a href="dune-city.html">DuneCity page</a>.</p>
             </div>
         </section>

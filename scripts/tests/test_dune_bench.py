@@ -107,6 +107,94 @@ class BenchTests(unittest.TestCase):
         self.assertNotIn('not-for-export', text)
         self.assertEqual(json.loads(text)['models'][0]['games'], 1)
 
+    def test_two_invalid_replies_count_as_format_failure_not_a_loss(self):
+        self.game('claude-ladders/ladder-win')
+        folder, _ = self.game('claude-ladders/ladder-format', difficulty='brutal',
+                              execution_status='failed', outcome='ended', seconds=513.04)
+        failure = dict(type='DecisionFormatError', attempts=[
+            dict(error='game_id or turn_id does not match this paused state'),
+            dict(error='standing plan permits at most ten next items per producer')])
+        (folder / 'failure.json').write_text(json.dumps(failure))
+        data = self.snapshot()
+        row = self.row(data, 'claude-sonnet-5-5')
+        self.assertEqual((row['games'], row['wins'], row['losses']), (1, 1, 0))
+        self.assertEqual((row['format_failures'], row['reliability_attempts']), (1, 2))
+        self.assertEqual(row['win_rate'], 1)
+        self.assertEqual(row['calls']['n'], 1)
+        self.assertEqual(data['excluded']['interrupted'], 0)
+        self.assertEqual(data['unscored_attempts'][0]['reason'], 'format_failure')
+
+    def test_budget_stop_during_correction_is_not_a_model_format_failure(self):
+        folder, _ = self.game('minimax/ladder-budget', model='MiniMax-M3',
+                              execution_status='failed', outcome='ended')
+        failure = dict(type='BudgetStopped', attempts=[
+            dict(error='wrong game_id'), dict(error='MiniMax shared USD limit exceeded')])
+        (folder / 'failure.json').write_text(json.dumps(failure))
+        data = self.snapshot()
+        row = self.row(data, 'MiniMax-M3')
+        self.assertEqual((row['games'], row['losses'], row['format_failures']), (0, 0, 0))
+        self.assertEqual(data['excluded']['interrupted'], 1)
+
+    def test_completed_retry_keeps_the_earlier_format_failure_visible(self):
+        folder, _ = self.game('minimax/ladder-format', model='MiniMax-M3',
+                              execution_status='failed', outcome='ended')
+        (folder / 'failure.json').write_text(json.dumps(dict(type='DecisionFormatError',
+            attempts=[dict(error='wrong turn_id'), dict(error='over-long plan')])))
+        self.game('uncapped/mini/uncapped-MiniMax-M3-primary', model='MiniMax-M3')
+        data = self.snapshot()
+        row = self.row(data, 'MiniMax-M3')
+        self.assertEqual((row['games'], row['wins'], row['coverage']), (1, 1, 1))
+        self.assertEqual((row['format_failures'], row['reliability_attempts']), (1, 2))
+
+    def test_new_aws_primary_game_fills_the_ladder_not_the_repeat_checks(self):
+        self.game('aws/uncapped-MiniMax-M3-primary', model='MiniMax-M3')
+        data = json.loads(bench.build(self.root, self.root / 'aws'))
+        self.assertEqual(self.row(data, 'MiniMax-M3')['games'], 1)
+        self.assertEqual(data['replications'], [])
+
+    def anti_rush_pair(self):
+        skirmish = bench.MAP.replace('base=medium', 'base=fortress')
+        path = self.root / 'anti-rush/manifest.json'
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps([dict(id='fortress-army0', skirmish=skirmish)]))
+        for name, preset, outcome in [
+                ('expanded-ladders/claude-sonnet-5-5/anti-rush/fortress-hard42', 'builder', 'lost'),
+                ('anti-rush/controls/fortress-hard42', 'none', 'won')]:
+            folder, score = self.game(name, outcome=outcome)
+            score['run'].update(map=skirmish, minutes=45, preset=preset, mod='vanilla',
+                                fog=False, build_sha='same-native-build')
+            (folder / 'score.json').write_text(json.dumps(score))
+        return skirmish
+
+    def test_beyond_standard_counts_the_same_matched_games_in_both_arms(self):
+        self.anti_rush_pair()
+        summary = self.snapshot()['beyond_standard']
+        self.assertEqual((summary['model_record']['wins'], summary['model_record']['games']), (0, 1))
+        self.assertEqual((summary['yardstick_record']['wins'], summary['yardstick_record']['games']), (1, 1))
+
+    def test_missing_control_omits_the_note_instead_of_using_unmatched_counts(self):
+        skirmish = self.anti_rush_pair()
+        folder, score = self.game('expanded-ladders/claude-sonnet-5-5/anti-rush/fortress-hard43',
+                                  house=1, seed=43)
+        score['run'].update(map=skirmish, minutes=45, mod='vanilla', fog=False,
+                            build_sha='same-native-build')
+        (folder / 'score.json').write_text(json.dumps(score))
+        with self.assertWarnsRegex(UserWarning, 'missing matched control'):
+            self.assertIsNone(self.snapshot()['beyond_standard'])
+
+    def test_active_uncapped_game_is_unfinished_before_its_command_receipt_exists(self):
+        folder = self.root / 'uncapped/mini/uncapped-MiniMax-M3-primary7301-brutal-42-harkonnen-swapped'
+        folder.mkdir(parents=True)
+        event = dict(kind='UNCAPPED_STARTED', host='mini', job=dict(
+            model='MiniMax-M3', family='ladder', setup=dict(id='primary7301', skirmish=bench.MAP),
+            difficulty='brutal', seed=42, house='harkonnen', swap=True))
+        (self.root / 'uncapped/events.jsonl').write_text(json.dumps(event) + '\n')
+        data = self.snapshot()
+        row = self.row(data, 'MiniMax-M3')
+        self.assertEqual((row['games'], row['reliability_attempts']), (0, 0))
+        self.assertEqual(row['excluded']['unfinished'], 1)
+        self.assertEqual(data['excluded']['unfinished'], 1)
+
 
 if __name__ == '__main__':
     unittest.main()
