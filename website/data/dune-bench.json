@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T06:16:53+00:00",
+  "generated_at": "2026-12-04T06:33:25+00:00",
   "provisional": true,
   "game_version": "1.0.881",
   "date_start": "2026-12-04",
@@ -158,8 +158,8 @@
       "model": "openai-codex/gpt-6.1-sol",
       "name": "GPT-6.1 Sol",
       "billing": "subscription",
-      "games": 7,
-      "wins": 6,
+      "games": 8,
+      "wins": 7,
       "losses": 1,
       "draws": 0,
       "time_limits": 0,
@@ -171,8 +171,8 @@
         "time_limits": 0
       },
       "brutal": {
-        "games": 3,
-        "wins": 3,
+        "games": 4,
+        "wins": 4,
         "losses": 0,
         "draws": 0,
         "time_limits": 0
@@ -186,8 +186,8 @@
           "time_limits": 0
         },
         "atreides": {
-          "games": 3,
-          "wins": 3,
+          "games": 4,
+          "wins": 4,
           "losses": 0,
           "draws": 0,
           "time_limits": 0
@@ -195,22 +195,22 @@
       },
       "starts": {
         "normal": 4,
-        "swapped": 3
+        "swapped": 4
       },
-      "win_rate": 0.8571428571428571,
+      "win_rate": 0.875,
       "win_seconds": {
-        "median": 550.192,
-        "n": 6
+        "median": 488.896,
+        "n": 7
       },
       "calls": {
-        "median": 50,
-        "n": 7
+        "median": 43.0,
+        "n": 8
       },
       "cost_usd": {
         "median": null,
         "n": 0
       },
-      "coverage": 7,
+      "coverage": 8,
       "planned_cells": 8,
       "rank": 3,
       "excluded": {
@@ -472,7 +472,7 @@
   },
   "excluded": {
     "interrupted": 13,
-    "unfinished": 2
+    "unfinished": 1
   },
   "duplicate_copies": 0,
   "games": [
@@ -783,6 +783,20 @@
       "cost_usd": null,
       "completed_date": "2026-12-04",
       "score_sha256": "342a42f2e7bf8e5a46a6ee61acb03879c237c1415eea5f17566517ba92ff8add"
+    },
+    {
+      "model": "openai-codex/gpt-6.1-sol",
+      "game_id": "44ed11720d9646d59fbcef71806b9886",
+      "difficulty": "brutal",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 418.432,
+      "calls": 32,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "34e807d62e4cdb393300fa479fb3fbfd3aa88ce8ab35ef3e802292031ab9bb75"
     },
     {
       "model": "openai-codex/gpt-6.1-sol",
