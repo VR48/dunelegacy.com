@@ -20,6 +20,7 @@
         row.append(node);
     };
     const record = (value) => `${value.wins}/${value.games}`;
+    const resolvedRecord = (value) => `${value.wins}/${value.resolved_cells}`;
 
     function modelRow(model, yardstick = false) {
         const row = document.createElement('tr');
@@ -33,9 +34,9 @@
         row.append(heading);
         cell(row, 'Played', String(model.games), `n = ${model.games} games`);
         cell(row, 'Score', `${number(model.win_rate * 100)}%`, `${model.ladder_wins}/8 planned cells`);
-        cell(row, 'Hard wins', record(model.hard), `n = ${model.hard.games} games`);
-        cell(row, 'Brutal wins', record(model.brutal), `n = ${model.brutal.games} games`);
-        cell(row, 'Format failures', String(model.format_failures), `n = ${model.reliability_attempts} ended game attempts`);
+        cell(row, 'Hard wins', resolvedRecord(model.hard), `n = ${model.hard.resolved_cells} resolved cells: ${model.hard.games} battles, ${model.hard.reply_failures} reply failures`);
+        cell(row, 'Brutal wins', resolvedRecord(model.brutal), `n = ${model.brutal.resolved_cells} resolved cells: ${model.brutal.games} battles, ${model.brutal.reply_failures} reply failures`);
+        cell(row, 'Reply failures', String(model.reply_failures), `n = ${model.reliability_attempts} counted ended attempts`);
         cell(row, 'Median win', model.win_seconds.n ? time(model.win_seconds.median) : 'No wins', `n = ${model.win_seconds.n} wins`);
         cell(row, 'Calls / game', model.calls.n ? number(model.calls.median) : 'Not available', `n = ${model.calls.n} games`);
         if (model.billing === 'subscription') {
@@ -57,9 +58,9 @@
         row.append(heading);
         for (const setup of setups) {
             const result = model.cells[setup.id];
-            cell(row, setup.label, record(result), `n = ${result.games} games; ${result.resolved_cells}/8 cells resolved${result.format_failures ? `; ${result.format_failures} format failures` : ''}`);
+            cell(row, setup.label, record(result), `n = ${result.games} games; ${result.resolved_cells}/8 cells resolved${result.reply_failures ? `; ${result.reply_failures} reply failures` : ''}`);
         }
-        cell(row, 'Total', record(model), `n = ${model.games} games; ${model.resolved_cells}/${model.planned_cells} cells resolved${model.format_failures ? `; ${model.format_failures} format failures` : ''}`);
+        cell(row, 'Total', record(model), `n = ${model.games} games; ${model.resolved_cells}/${model.planned_cells} cells resolved${model.reply_failures ? `; ${model.reply_failures} reply failures` : ''}`);
         if (!yardstick) small(row.lastElementChild, `Matched QuantBot: ${record(model.matched_yardstick)}, n = ${model.matched_yardstick.games}`);
         return row;
     }
@@ -78,7 +79,7 @@
                 const list = document.getElementById('bench-in-progress-list');
                 for (const model of pending) {
                     const item = document.createElement('li');
-                    item.textContent = `${model.name}: ${model.wins}/${model.games} completed games won. Hard ${record(model.hard)}, Brutal ${record(model.brutal)}. Format failures: ${model.format_failures}. Cells resolved: ${model.resolved_cells}/8; cells remaining: ${model.cells_remaining}.`;
+                    item.textContent = `${model.name}: ${model.wins}/${model.games} counted completed games won. Hard ${resolvedRecord(model.hard)}, Brutal ${resolvedRecord(model.brutal)} wins / resolved cells. Reply failures: ${model.reply_failures}. Cells resolved: ${model.resolved_cells}/8; cells remaining: ${model.cells_remaining}.`;
                     list.append(item);
                 }
                 document.getElementById('bench-in-progress').hidden = false;
@@ -88,16 +89,16 @@
             const completed = data.models.reduce((sum, model) => sum + model.games, 0);
             const latest = new Date(data.generated_at).toLocaleString('en-GB', {timeZone: 'Australia/Melbourne', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false});
             document.getElementById('bench-asof').textContent = `Results as of ${latest} AEDT. More games running.`;
-            status.textContent = `${ranked.length} models have all 8 balanced cells resolved. ${completed} completed model games, plus ${data.yardstick.games} QuantBot yardstick games. Results are provisional.`;
+            status.textContent = `${ranked.length} models have all 8 balanced cells resolved. ${completed} counted completed model games, plus ${data.yardstick.games} QuantBot yardstick games. Results are provisional.`;
             const excluded = document.createElement('p');
             const interrupted = data.excluded.interrupted;
             const unfinished = data.excluded.unfinished;
-            excluded.textContent = `${data.excluded.format_failures} model format failures are recorded separately and cost their matchup cell. ${interrupted} interrupted attempts (rate limits, budget, provider or harness faults) and ${unfinished} unfinished attempts do not resolve a cell. A format failure's penalty remains after a retry. Short checks and games outside this ladder are not included in these counts.`;
+            excluded.textContent = `${data.excluded.reply_failures} model reply failures cost their first-resolved matchup cell. ${interrupted} interrupted attempts (rate limits, budget, provider overload or harness faults) and ${unfinished} unfinished attempts do not resolve a cell. ${data.replays.length} later replays across both setups are kept in the data as provenance only, not counted again. Short checks and games outside these sets are not included.`;
             document.getElementById('bench-exclusions').append(excluded);
             const coverage = document.getElementById('bench-coverage');
             for (const model of [...data.models, data.yardstick]) {
                 const item = document.createElement('li');
-                item.textContent = `${model.name}: Harkonnen ${record(model.houses.harkonnen)}, Atreides ${record(model.houses.atreides)} wins. Starts: ${model.starts.normal} normal, ${model.starts.swapped} reversed. ${model.resolved_cells}/8 cells resolved; ${model.cells_remaining} remaining. Format failures: ${model.format_failures}.${model.excluded ? ` Interrupted: ${model.excluded.interrupted}; unfinished: ${model.excluded.unfinished}.` : ''}`;
+                item.textContent = `${model.name}: counted completed games, Harkonnen ${record(model.houses.harkonnen)}, Atreides ${record(model.houses.atreides)} wins. Starts: ${model.starts.normal} normal, ${model.starts.swapped} reversed. ${model.resolved_cells}/8 cells resolved; ${model.cells_remaining} remaining. Reply failures: ${model.reply_failures}.${model.excluded ? ` Interrupted: ${model.excluded.interrupted}; unfinished: ${model.excluded.unfinished}.` : ''}`;
                 coverage.append(item);
             }
             document.getElementById('bench-date-range').textContent = `Ranked games completed ${date(data.date_start)}${data.date_start === data.date_end ? '' : ` to ${date(data.date_end)}`} (AEDT). All figures come from the downloadable snapshot.`;
