@@ -117,6 +117,45 @@ using the same published archive bytes with corrected website code. Do not edit
 the old request or replace its manifest/assets.
 
 
+## Refresh Dune Bench
+
+The rankings at `/dune-bench.html` read one checked-in snapshot:
+`website/data/dune-bench.json`. Build it from the experiment's read-only result
+folders. No provider login, model call or game run is needed.
+
+```sh
+python3 scripts/build-dune-bench.py \
+  --results "$SKIRMISH_RESULTS" --aws-results "$AWS_RESULTS"
+python3 -m unittest discover -s scripts/tests -p 'test_dune_bench.py'
+node --check website/js/dune-bench.js
+python3 deploy/check-web-security.py
+python3 deploy/test-web-sync.py
+python3 -m http.server 8765 --directory website
+```
+
+`SKIRMISH_RESULTS` is the ladder result root containing `claude-ladders`,
+`minimax`, `ladder-balanced` and the matched controls. `AWS_RESULTS` is optional
+and contains separate repeat checks. The builder writes only the public snapshot.
+It keeps the eight planned Hard/Brutal, house-balanced, reversed-start matchups
+separate from repeats, short checks, other maps and different starting setups.
+Interrupted and unfinished attempts are stated, never scored as losses.
+Subscription usage estimates are not published as pay-per-use charges.
+
+Check `/dune-bench.html` at desktop and phone widths. Commit the refreshed JSON
+and open a PR against `main`. Merging it triggers **Deploy to Droplet**, which
+publishes through the restricted deployment account. Do not copy a checkout into
+the live web root. For an authorised exact-SHA recovery:
+
+```sh
+gh workflow run deploy-metaserver-droplet.yml --repo VR48/dunelegacy.com \
+  --ref main -f source_sha="$FULL_WEBSITE_SHA" -f channel=site
+```
+
+After deployment, check the live page and its data download. To undo, revert the
+website change in a new PR and merge that revert. The same CI deployment
+publishes the undo. There is no instant release-pointer rollback. Persistent
+metaserver data and game binaries are not changed by Dune Bench.
+
 ## Prerequisites
 
 ```bash

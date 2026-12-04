@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YZX2NQVEPK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-YZX2NQVEPK');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Which AI models build a winning DuneCity army? Small, house-balanced build-order trials against Hard and Brutal QuantBot, with results, costs and clear limits.">
+    <meta name="author" content="DuneCity">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://dunelegacy.com/dune-bench.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dunelegacy.com/dune-bench.html">
+    <meta property="og:title" content="Dune Bench | AI build-order rankings">
+    <meta property="og:description" content="AI models choose the builds. The game's own AI commands the army. See the results, costs and limits.">
+    <meta property="og:image" content="https://dunelegacy.com/img/dunecity/dunecity-01.png">
+    <meta property="og:site_name" content="Dune Legacy">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dune Bench | AI build-order rankings">
+    <meta name="twitter:description" content="Small build-order trials against Hard and Brutal QuantBot. Not a full-play benchmark.">
+    <meta name="twitter:image" content="https://dunelegacy.com/img/dunecity/dunecity-01.png">
+    <title>Dune Bench | AI build-order rankings | DuneCity</title>
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+    <link rel="stylesheet" href="css/style.css?v=20260914-monthly-downloads">
+    <link rel="stylesheet" href="css/play-guide-menu.css">
+    <link rel="stylesheet" href="css/dune-bench.css?v=20261204-dune-bench">
+    <script src="js/play-guide-menu.js" defer></script>
+    <script src="js/dune-bench.js?v=20261204-dune-bench" defer></script>
+</head>
+<body class="bench-page">
+    <a class="bench-skip" href="#main-content">Skip to results</a>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="/"><img src="img/logo.png" alt="Dune Legacy" class="logo-img"></a>
+                <div class="logo-text">
+                    <h1><a href="/">Dune <span>Legacy</span></a></h1>
+                    <p class="tagline">An open-source remake of Dune II</p>
+                </div>
+            </div>
+            <nav aria-label="Main navigation">
+                <a href="play/">Play Online</a>
+                <details class="play-guide-menu">
+                    <summary>Play guide <span aria-hidden="true">▾</span></summary>
+                    <ul class="play-guide-links" aria-label="Play guides">
+                        <li><a href="how-to-play.html">Dune basics</a></li>
+                        <li><a href="dune-city-guide.html">Dune City</a></li>
+                        <li><a href="coop.html#ai-support">AI support</a></li>
+                        <li><a href="coop.html">Multiplayer co-op</a></li>
+                        <li><a href="modding.html">Modding guide</a></li>
+                    </ul>
+                </details>
+                <a href="/#download">Download</a>
+                <a href="dune-city.html">DuneCity</a>
+                <a href="dune-bench.html" aria-current="page">Dune Bench</a>
+                <a href="changelog.html">What's new</a>
+                <a href="usage.html">Usage stats</a>
+                <a href="pipeline.html">How it's built</a>
+                <a href="support.html" class="nav-support">Support</a>
+                <a href="https://discord.com/invite/6sAcZr6y3B" target="_blank" rel="noopener">Discord</a>
+                <a href="https://github.com/dunecity-project/dunecity" target="_blank" rel="noopener">GitHub</a>
+            </nav>
+        </div>
+    </header>
+    <main id="main-content">
+        <section class="hero dunecity-hero bench-hero">
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <p class="bench-eyebrow">AI BUILD-ORDER TRIALS</p>
+                <h2>Dune Bench</h2>
+                <p>Give a model a DuneCity base. Let it choose what to build. See whether that beats the game's own builder.</p>
+                <p class="bench-asof" id="bench-asof">Results as of 4 December 2026. More games running.</p>
+                <div class="bench-jump"><a href="#rankings">Rankings</a><a href="#how-it-works">How it works</a><a href="#limits">Limits</a><a href="data/dune-bench.json">Download the data</a></div>
+            </div>
+        </section>
+        <section class="section bench-intro" aria-labelledby="scope-heading">
+            <div class="container">
+                <div class="bench-warning">
+                    <h2 id="scope-heading">Build orders, not full play</h2>
+                    <p><strong>The model only chooses buildings, placement, unit production and research.</strong> QuantBot commands the army, defence and harvesters on both sides, at the same difficulty. Fog of war is off. The game waits while the model thinks.</p>
+                    <p>These are small samples, not settled rankings. This tests build-order strategy, not battlefield command or speed of thought.</p>
+                </div>
+            </div>
+        </section>
+        <section class="section bench-rankings" id="rankings" aria-labelledby="rankings-heading">
+            <div class="container">
+                <h2 id="rankings-heading">Hard + Brutal rankings</h2>
+                <p>Ranked by wins divided by completed games on Hard and Brutal together. Ties go to the shorter median win time.</p>
+                <p class="bench-status" id="bench-status" role="status">Loading the checked-in results.</p>
+                <noscript><p>JavaScript displays the table. <a href="data/dune-bench.json">Read the complete results as JSON</a>.</p></noscript>
+                <div class="bench-table-wrap">
+                    <table class="bench-table" id="bench-table" hidden>
+                        <caption>One game per planned matchup. All times are game time. Each median shows its sample size.</caption>
+                        <thead><tr><th scope="col">Model</th><th scope="col">Played</th><th scope="col">Wins</th><th scope="col">Hard</th><th scope="col">Brutal</th><th scope="col">Median win</th><th scope="col">Calls / game</th><th scope="col">USD / game</th></tr></thead>
+                        <tbody id="bench-models"></tbody>
+                        <tbody id="bench-yardstick"></tbody>
+                    </table>
+                </div>
+                <p class="bench-fine">Hard and Brutal show wins / completed games. A draw or a completed time limit is not a win. Calls include format-correction attempts. Costs are median pay-per-use model charges from recorded usage and rates, not subscription fees or computer costs.</p>
+                <div id="bench-exclusions" class="bench-exclusions"></div>
+                <details class="bench-details">
+                    <summary>House balance and missing matchups</summary>
+                    <p>The planned ladder has eight cells per model: Hard and Brutal, Harkonnen with game seed 42 and Atreides with game seed 43, each with normal and reversed starting positions. Reversing positions does not change the house.</p>
+                    <p>QuantBot plays Atreides better than Harkonnen in these matchups. Equal house and starting-position counts keep a finished ladder from leaning on that advantage. An unfinished ladder is not balanced: its house counts are shown below.</p>
+                    <ul id="bench-coverage"></ul>
+                    <p>Repeated checks, short harness checks, Easy and Medium games, learning runs and different starting setups are not pooled into these rankings. That keeps one repeated or easier matchup from carrying extra weight.</p>
+                </details>
+                <div id="bench-replications" class="bench-replications" hidden></div>
+            </div>
+        </section>
+        <section class="section alt bench-copy" id="how-it-works">
+            <div class="container">
+                <h2>How it works</h2>
+                <p>The game runs headless, without a window, and pauses every 30 to 60 game seconds. An idle factory or another useful event can bring the next decision forward.</p>
+                <p>The model gets a short text report: the economy, what its last orders did, kills and losses and time left. It also gets the legal building and production options. It replies with a build plan. The agent-seat harness turns that plan into ordinary game orders.</p>
+                <div class="bench-example" id="bench-example" hidden>
+                    <h3>A real turn, trimmed</h3>
+                    <p id="bench-example-label"></p>
+                    <div class="bench-example-grid">
+                        <div><h4>Report received</h4><pre id="bench-report"></pre></div>
+                        <div><h4>Model's reply</h4><pre id="bench-reply"></pre></div>
+                    </div>
+                    <p class="bench-fine" id="bench-example-note"></p>
+                </div>
+            </div>
+        </section>
+        <section class="section bench-copy" id="limits">
+            <div class="container">
+                <h2>What this does not test</h2>
+                <p>The model does not scout, aim, move troops or drive harvesters. The same game AI does that on both sides. With fog off, both sides have information they would not have in a normal fogged match.</p>
+                <p>Thinking takes no game time. A model can spend seconds or minutes answering while the opponent also waits. These results say nothing about reactions under real-time pressure.</p>
+                <p id="bench-settings">DuneCity 1.0.881. Vanilla rules, one generated symmetric 64 × 64 map, map seed 7301. Both sides start with a medium base, working factories and refineries, no army, 3,000 credits and technology level 9. City rules are off. Each game has a 30-minute limit.</p>
+                <p>So far the ranked games use one geography. There are few games per matchup and model replies vary between runs. House choice, the starting base and the prompt can all change the result. This is not evidence of strength across campaigns, city building, other maps or human play.</p>
+                <p id="bench-date-range" class="bench-fine"></p>
+            </div>
+        </section>
+        <section class="section alt bench-copy" id="observations">
+            <div class="container">
+                <h2>What we learned</h2>
+                <p class="bench-observation-label">Observation, not a general rule</p>
+                <p>In eight completed Claude Sonnet 5.5 games, the model fielded an army early and bought no upgrades or Carryalls.</p>
+                <p>On Hard, its first main attacks left roughly three to four minutes into the game. Matched QuantBot controls waited longer.</p>
+                <p>The useful difference was turning money into fighting units sooner, not commanding them better. Both used QuantBot to fight.</p>
+                <p>Changing the unit mix alone did not reproduce those early wins. These observations do not isolate one cause.</p>
+                <p class="bench-source"><a href="data/dune-bench.json">Download the results</a> or <a href="https://github.com/VR48/dunelegacy.com/blob/main/scripts/build-dune-bench.py">read the data builder</a>. Try the game on the <a href="dune-city.html">DuneCity page</a>.</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Dune Legacy Team | Licensed under GPL-2.0+</p>
+            <p>DuneCity development: <a href="https://github.com/VR48">VR48</a> and contributors. Dune II &copy; 1992 Westwood Studios.</p>
+            <p>Unofficial fan project, not affiliated with or endorsed by Electronic Arts, Westwood Studios, the Herbert estate or any Dune licensee.</p>
+            <p><a href="/">Home</a> | <a href="dune-city.html">DuneCity</a> | <a href="changelog.html">What's new</a> | <a href="privacy.html">Privacy</a></p>
+        </div>
+    </footer>
+</body>
+</html>

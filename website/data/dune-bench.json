@@ -1,0 +1,1065 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-04T06:16:53+00:00",
+  "provisional": true,
+  "game_version": "1.0.881",
+  "date_start": "2026-12-04",
+  "date_end": "2026-12-04",
+  "date_timezone": "Australia/Melbourne",
+  "settings": {
+    "map": "size=64,base=medium,army=0,city=0,seed=7301,tech=9,credits=3000,symmetric=1",
+    "map_seed": 7301,
+    "width": 64,
+    "height": 64,
+    "symmetric": true,
+    "base": "medium",
+    "starting_army": 0,
+    "city": false,
+    "technology": 9,
+    "credits": 3000,
+    "fog": false,
+    "limit_minutes": 30,
+    "game_seeds": {
+      "harkonnen": 42,
+      "atreides": 43
+    }
+  },
+  "ranking": "Completed Hard + Brutal win rate, then median winning game time. One game per predeclared matchup cell.",
+  "models": [
+    {
+      "model": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "billing": "subscription",
+      "games": 8,
+      "wins": 8,
+      "losses": 0,
+      "draws": 0,
+      "time_limits": 0,
+      "hard": {
+        "games": 4,
+        "wins": 4,
+        "losses": 0,
+        "draws": 0,
+        "time_limits": 0
+      },
+      "brutal": {
+        "games": 4,
+        "wins": 4,
+        "losses": 0,
+        "draws": 0,
+        "time_limits": 0
+      },
+      "houses": {
+        "harkonnen": {
+          "games": 4,
+          "wins": 4,
+          "losses": 0,
+          "draws": 0,
+          "time_limits": 0
+        },
+        "atreides": {
+          "games": 4,
+          "wins": 4,
+          "losses": 0,
+          "draws": 0,
+          "time_limits": 0
+        }
+      },
+      "starts": {
+        "normal": 4,
+        "swapped": 4
+      },
+      "win_rate": 1.0,
+      "win_seconds": {
+        "median": 467.53599999999994,
+        "n": 8
+      },
+      "calls": {
+        "median": 19.0,
+        "n": 8
+      },
+      "cost_usd": {
+        "median": null,
+        "n": 0
+      },
+      "coverage": 8,
+      "planned_cells": 8,
+      "rank": 1,
+      "excluded": {
+        "interrupted": 0,
+        "unfinished": 0
+      }
+    },
+    {
+      "model": "MiniMax-M4",
+      "name": "MiniMax M4",
+      "billing": "pay_per_use",
+      "games": 8,
+      "wins": 8,
+      "losses": 0,
+      "draws": 0,
+      "time_limits": 0,
+      "hard": {
+        "games": 4,
+        "wins": 4,
+        "losses": 0,
+        "draws": 0,
+        "time_limits": 0
+      },
+      "brutal": {
+        "games": 4,
+        "wins": 4,
+        "losses": 0,
+        "draws": 0,
+        "time_limits": 0
+      },
+      "houses": {
+        "harkonnen": {
+          "games": 4,
+          "wins": 4,
+          "losses": 0,
+          "draws": 0,
+          "time_limits": 0
+        },
+        "atreides": {
+          "games": 4,
+          "wins": 4,
+          "losses": 0,
+          "draws": 0,
+          "time_limits": 0
+        }
+      },
+      "starts": {
+        "normal": 4,
+        "swapped": 4
+      },
+      "win_rate": 1.0,
+      "win_seconds": {
+        "median": 585.192,
+        "n": 8
+      },
+      "calls": {
+        "median": 33.5,
+        "n": 8
+      },
+      "cost_usd": {
+        "median": 0.2483303,
+        "n": 8
+      },
+      "coverage": 8,
+      "planned_cells": 8,
+      "rank": 2,
+      "excluded": {
+        "interrupted": 0,
+        "unfinished": 0
+      }
+    },
+    {
+      "model": "openai-codex/gpt-6.1-sol",
+      "name": "GPT-6.1 Sol",
+      "billing": "subscription",
+      "games": 7,
+      "wins": 6,
+      "losses": 1,
+      "draws": 0,
+      "time_limits": 0,
+      "hard": {
+        "games": 4,
+        "wins": 3,
+        "losses": 1,
+        "draws": 0,
+        "time_limits": 0
+      },
+      "brutal": {
+        "games": 3,
+        "wins": 3,
+        "losses": 0,
+        "draws": 0,
+        "time_limits": 0
+      },
+      "houses": {
+        "harkonnen": {
+          "games": 4,
+          "wins": 3,
+          "losses": 1,
+          "draws": 0,
+          "time_limits": 0
+        },
+        "atreides": {
+          "games": 3,
+          "wins": 3,
+          "losses": 0,
+          "draws": 0,
+          "time_limits": 0
+        }
+      },
+      "starts": {
+        "normal": 4,
+        "swapped": 3
+      },
+      "win_rate": 0.8571428571428571,
+      "win_seconds": {
+        "median": 550.192,
+        "n": 6
+      },
+      "calls": {
+        "median": 50,
+        "n": 7
+      },
+      "cost_usd": {
+        "median": null,
+        "n": 0
+      },
+      "coverage": 7,
+      "planned_cells": 8,
+      "rank": 3,
+      "excluded": {
+        "interrupted": 1,
+        "unfinished": 0
+      }
+    },
+    {
+      "model": "MiniMax-M3.1-Flash",
+      "name": "MiniMax M3.1-Flash",
+      "billing": "pay_per_use",
+      "games": 5,
+      "wins": 3,
+      "losses": 2,
+      "draws": 0,
+      "time_limits": 0,
+      "hard": {
+        "games": 3,
+        "wins": 1,
+        "losses": 2,
+        "draws": 0,
+        "time_limits": 0
+      },
+      "brutal": {
+        "games": 2,
+        "wins": 2,
+        "losses": 0,
+        "draws": 0,
+        "time_limits": 0
+      },
+      "houses": {
+        "harkonnen": {
+          "games": 3,
+          "wins": 1,
+          "losses": 2,
+          "draws": 0,
+          "time_limits": 0
+        },
+        "atreides": {
+          "games": 2,
+          "wins": 2,
+          "losses": 0,
+          "draws": 0,
+          "time_limits": 0
+        }
+      },
+      "starts": {
+        "normal": 2,
+        "swapped": 3
+      },
+      "win_rate": 0.6,
+      "win_seconds": {
+        "median": 694.992,
+        "n": 3
+      },
+      "calls": {
+        "median": 126,
+        "n": 5
+      },
+      "cost_usd": {
+        "median": 0.22788876,
+        "n": 5
+      },
+      "coverage": 5,
+      "planned_cells": 8,
+      "rank": 4,
+      "excluded": {
+        "interrupted": 3,
+        "unfinished": 0
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "billing": "subscription",
+      "games": 3,
+      "wins": 1,
+      "losses": 2,
+      "draws": 0,
+      "time_limits": 0,
+      "hard": {
+        "games": 2,
+        "wins": 1,
+        "losses": 1,
+        "draws": 0,
+        "time_limits": 0
+      },
+      "brutal": {
+        "games": 1,
+        "wins": 0,
+        "losses": 1,
+        "draws": 0,
+        "time_limits": 0
+      },
+      "houses": {
+        "harkonnen": {
+          "games": 2,
+          "wins": 0,
+          "losses": 2,
+          "draws": 0,
+          "time_limits": 0
+        },
+        "atreides": {
+          "games": 1,
+          "wins": 1,
+          "losses": 0,
+          "draws": 0,
+          "time_limits": 0
+        }
+      },
+      "starts": {
+        "normal": 3,
+        "swapped": 0
+      },
+      "win_rate": 0.3333333333333333,
+      "win_seconds": {
+        "median": 1280.576,
+        "n": 1
+      },
+      "calls": {
+        "median": 200,
+        "n": 3
+      },
+      "cost_usd": {
+        "median": null,
+        "n": 0
+      },
+      "coverage": 3,
+      "planned_cells": 8,
+      "rank": 5,
+      "excluded": {
+        "interrupted": 1,
+        "unfinished": 1
+      }
+    },
+    {
+      "model": "MiniMax-M3",
+      "name": "MiniMax M3",
+      "billing": "pay_per_use",
+      "games": 0,
+      "wins": 0,
+      "losses": 0,
+      "draws": 0,
+      "time_limits": 0,
+      "hard": {
+        "games": 0,
+        "wins": 0,
+        "losses": 0,
+        "draws": 0,
+        "time_limits": 0
+      },
+      "brutal": {
+        "games": 0,
+        "wins": 0,
+        "losses": 0,
+        "draws": 0,
+        "time_limits": 0
+      },
+      "houses": {
+        "harkonnen": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "time_limits": 0
+        },
+        "atreides": {
+          "games": 0,
+          "wins": 0,
+          "losses": 0,
+          "draws": 0,
+          "time_limits": 0
+        }
+      },
+      "starts": {
+        "normal": 0,
+        "swapped": 0
+      },
+      "win_rate": null,
+      "win_seconds": {
+        "median": null,
+        "n": 0
+      },
+      "calls": {
+        "median": null,
+        "n": 0
+      },
+      "cost_usd": {
+        "median": null,
+        "n": 0
+      },
+      "coverage": 0,
+      "planned_cells": 8,
+      "rank": null,
+      "excluded": {
+        "interrupted": 8,
+        "unfinished": 0
+      }
+    }
+  ],
+  "yardstick": {
+    "model": "quantbot",
+    "name": "QuantBot",
+    "billing": "built_in",
+    "games": 8,
+    "wins": 5,
+    "losses": 3,
+    "draws": 0,
+    "time_limits": 0,
+    "hard": {
+      "games": 4,
+      "wins": 2,
+      "losses": 2,
+      "draws": 0,
+      "time_limits": 0
+    },
+    "brutal": {
+      "games": 4,
+      "wins": 3,
+      "losses": 1,
+      "draws": 0,
+      "time_limits": 0
+    },
+    "houses": {
+      "harkonnen": {
+        "games": 4,
+        "wins": 1,
+        "losses": 3,
+        "draws": 0,
+        "time_limits": 0
+      },
+      "atreides": {
+        "games": 4,
+        "wins": 4,
+        "losses": 0,
+        "draws": 0,
+        "time_limits": 0
+      }
+    },
+    "starts": {
+      "normal": 4,
+      "swapped": 4
+    },
+    "win_rate": 0.625,
+    "win_seconds": {
+      "median": 728.768,
+      "n": 5
+    },
+    "calls": {
+      "median": 0.0,
+      "n": 8
+    },
+    "cost_usd": {
+      "median": null,
+      "n": 0
+    },
+    "coverage": 8,
+    "planned_cells": 8
+  },
+  "excluded": {
+    "interrupted": 13,
+    "unfinished": 2
+  },
+  "duplicate_copies": 0,
+  "games": [
+    {
+      "model": "claude-sonnet-5-5",
+      "game_id": "fa3dc42f346344e1a4678ca5455fdf5b",
+      "difficulty": "brutal",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": false,
+      "outcome": "won",
+      "seconds": 797.488,
+      "calls": 45,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "f6bcec6ab5963609e9a7dd6dc651376770c6b4c0b57de1857748ad607aa4ee9e"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "game_id": "77d82a96f3d14246acf8fb2197e731e9",
+      "difficulty": "brutal",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 368.112,
+      "calls": 11,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "7faf504a9f87d63750d4c229b836ccddfaa2e5a2b80e04c69dbf8aafe2151e6e"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "game_id": "952aaf97935c41d3acdeac3c1f7b4e52",
+      "difficulty": "brutal",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": false,
+      "outcome": "won",
+      "seconds": 525.104,
+      "calls": 22,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "ab61348fe065dc825a4bbc026ed86ae789a32f4d9a3cfb35fa90043cbae0be17"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "game_id": "4289956464b24e5f8c98f62f6ff202b8",
+      "difficulty": "brutal",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 474.768,
+      "calls": 27,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "e0ca2e783823acc64b1472097ba1b164c017f8c81f0708e557035c86c6bb153c"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "game_id": "91fe158bfdf84b6880076e2d1d8b8546",
+      "difficulty": "hard",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": false,
+      "outcome": "won",
+      "seconds": 447.504,
+      "calls": 15,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "e7d4c2c4b5c832c010b9de3c366700e2da60f1bc878c33f5c3c46a0d01794345"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "game_id": "fb9f6f2c307c48338ad487aed20bf32c",
+      "difficulty": "hard",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 564.512,
+      "calls": 22,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "7e00fcd0e589a52bef05d208e345dd755153e3940bef4d8116f8255160a82287"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "game_id": "d7ed43e409fb4b95841796179bcdab79",
+      "difficulty": "hard",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": false,
+      "outcome": "won",
+      "seconds": 460.304,
+      "calls": 16,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "958ba40ef99ebc986dec88da7a5373a43d80283e30d893c48bfcd24903ff54b1"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "game_id": "6fac9a2619e5460ea2d039abfd948e03",
+      "difficulty": "hard",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 412.48,
+      "calls": 14,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "983d5f3fb2a4238a3d46e51fa82d0ccb2410c2188d9be0839399639839c2111e"
+    },
+    {
+      "model": "quantbot",
+      "game_id": "b8c0b05cb1a34a2ebaced9f57a5ac526",
+      "difficulty": "brutal",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": false,
+      "outcome": "lost",
+      "seconds": 796.032,
+      "calls": 0,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "dd9913f1cbfc32e7b16e6599738bcbac6956a3ca5ff2c6725e6e22da4bfb8b66"
+    },
+    {
+      "model": "quantbot",
+      "game_id": "8f75a50b71ce4edd817a3685a4198e1c",
+      "difficulty": "brutal",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 757.92,
+      "calls": 0,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "b5508228164dc1b7eefd05f9fe40048e9c699fea2cf7a6d3df7fe69a3cddd25f"
+    },
+    {
+      "model": "quantbot",
+      "game_id": "d900cf10bbc04cc3ba27ba296cdc7c84",
+      "difficulty": "hard",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": false,
+      "outcome": "lost",
+      "seconds": 720.816,
+      "calls": 0,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "eee1ab0c081520bff81408f7a7a830e276369f59e94d38d0c6229519c5a9bcb2"
+    },
+    {
+      "model": "quantbot",
+      "game_id": "e3d95d7fd7db4ab3bbb29a11e00be4fe",
+      "difficulty": "hard",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": true,
+      "outcome": "lost",
+      "seconds": 773.424,
+      "calls": 0,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "b9bb3a87d36f2d94b3dc98452728903dc10c7a7c98335a45c0b4155e8d35f47f"
+    },
+    {
+      "model": "quantbot",
+      "game_id": "d640aae1779f497d81a19691a7604fb7",
+      "difficulty": "brutal",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": false,
+      "outcome": "won",
+      "seconds": 1365.328,
+      "calls": 0,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "bfd0d9e39d88951b2c0c205347b9999363f65189dc27fc51c60e7dd43ebce50a"
+    },
+    {
+      "model": "quantbot",
+      "game_id": "9da3dffaa8be41b7a5511e5e03af8c08",
+      "difficulty": "brutal",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 728.768,
+      "calls": 0,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "a48416c5e54ec739870c4ce5739510278ce8e10bc735a35c866df6e5a6ab739a"
+    },
+    {
+      "model": "quantbot",
+      "game_id": "cde2f8ce19d749f599fa4fe8eaffef45",
+      "difficulty": "hard",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": false,
+      "outcome": "won",
+      "seconds": 684,
+      "calls": 0,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "b82e8b479d351b00e0dce62bbad602fb5c00ffda7fd01ca1acdc80c3c722a1a3"
+    },
+    {
+      "model": "quantbot",
+      "game_id": "e4e3c83fc44f4499ac8fc198baf75279",
+      "difficulty": "hard",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 700.944,
+      "calls": 0,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "e066aebccd806d9c88151ec5978ef0863ff95f49dcd003ccda39fe9f14f706c4"
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "game_id": "f8e6001c737b41dab054f1bdacf98609",
+      "difficulty": "brutal",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": false,
+      "outcome": "lost",
+      "seconds": 1002.24,
+      "calls": 211,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "0bf454e1d05ba0baf62cd36fe953d8970b87d159360e3d5d6507a0367309f005"
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "game_id": "033f6e2d171c4068b62f60295b3163ff",
+      "difficulty": "hard",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": false,
+      "outcome": "lost",
+      "seconds": 881.968,
+      "calls": 200,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "ecb4d5c97398313770bc16dea9908a6efc345e94c251a6a86663df3354a83f9d"
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "game_id": "529bdfb401ef4ee59c9db38dc81d7a2f",
+      "difficulty": "hard",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": false,
+      "outcome": "won",
+      "seconds": 1280.576,
+      "calls": 121,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "d51dccf65e32f4914b8a5f652c72c02a18ad627b94215b419c175239a4ed1b4c"
+    },
+    {
+      "model": "openai-codex/gpt-6.1-sol",
+      "game_id": "ba8c5e1a79204a928cf573127fa6a274",
+      "difficulty": "brutal",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": false,
+      "outcome": "won",
+      "seconds": 933.008,
+      "calls": 100,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "d199929737ffda90e8ffcfe3700277c73741261942ce56bc750a9d682e0c52c7"
+    },
+    {
+      "model": "openai-codex/gpt-6.1-sol",
+      "game_id": "cb6a4223d995429abd2669f4c1e28146",
+      "difficulty": "brutal",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 488.896,
+      "calls": 33,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "1dc458f6b2ee4926040e948179f7a170a18303fbe659a4917b2e14c9b07134fd"
+    },
+    {
+      "model": "openai-codex/gpt-6.1-sol",
+      "game_id": "0d5d0b0b637a4477974484d0db898966",
+      "difficulty": "brutal",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": false,
+      "outcome": "won",
+      "seconds": 1453.856,
+      "calls": 159,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "342a42f2e7bf8e5a46a6ee61acb03879c237c1415eea5f17566517ba92ff8add"
+    },
+    {
+      "model": "openai-codex/gpt-6.1-sol",
+      "game_id": "67ef2e30543840369b26e7d99528020b",
+      "difficulty": "hard",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": false,
+      "outcome": "lost",
+      "seconds": 1090.768,
+      "calls": 212,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "135865b1b7458753e91758b83bb9bf12a00f0d4f54de6b7a609d1b08f5617d4f"
+    },
+    {
+      "model": "openai-codex/gpt-6.1-sol",
+      "game_id": "84cd3b0b75cc48acb7a9d263e9659d7a",
+      "difficulty": "hard",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 440.192,
+      "calls": 29,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "874cd3d0436eaadb54ec1f7bd5518afd1d5bd44912e8cc8e1d4a36e46c996054"
+    },
+    {
+      "model": "openai-codex/gpt-6.1-sol",
+      "game_id": "d9882eee1d884444989f9ea8488e94b9",
+      "difficulty": "hard",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": false,
+      "outcome": "won",
+      "seconds": 611.488,
+      "calls": 50,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "eb92332661915149457bb92b43617943ce5520c4ce1654e2928f580b7a6cde0a"
+    },
+    {
+      "model": "openai-codex/gpt-6.1-sol",
+      "game_id": "659a1d7650aa4f3a90cecb95096e04d6",
+      "difficulty": "hard",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 452.624,
+      "calls": 36,
+      "cost_usd": null,
+      "completed_date": "2026-12-04",
+      "score_sha256": "d8808f37604e4d8e4588caf586a66d3ff7a97d61f213e5ad54bb39b0aa035593"
+    },
+    {
+      "model": "MiniMax-M3.1-Flash",
+      "game_id": "9fc768befe874670a1969445c12c0e93",
+      "difficulty": "brutal",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 1137.664,
+      "calls": 126,
+      "cost_usd": 0.22788876,
+      "completed_date": "2026-12-04",
+      "score_sha256": "0439a883620bc3fad248aa1930874918060233ff32553ba13e59bc9bedfe08c4"
+    },
+    {
+      "model": "MiniMax-M3.1-Flash",
+      "game_id": "2ad01d8e69894af7867b819352a33d1d",
+      "difficulty": "brutal",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 690.464,
+      "calls": 61,
+      "cost_usd": 0.109837695,
+      "completed_date": "2026-12-04",
+      "score_sha256": "2fc0c589ca9bcaf340c8d37105c035984e57c5216cf44ccc9a5c5776ad2d4fc7"
+    },
+    {
+      "model": "MiniMax-M3.1-Flash",
+      "game_id": "586558a4e4aa41fcaf90906a3989bd79",
+      "difficulty": "hard",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": false,
+      "outcome": "lost",
+      "seconds": 865.376,
+      "calls": 164,
+      "cost_usd": 0.2337132,
+      "completed_date": "2026-12-04",
+      "score_sha256": "c6460209feaee391a40755e9bb6dd3286d87d1e7ed3118f14baeebb4d842e8a1"
+    },
+    {
+      "model": "MiniMax-M3.1-Flash",
+      "game_id": "4b16bf8297814f49865292c962d58394",
+      "difficulty": "hard",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": true,
+      "outcome": "lost",
+      "seconds": 988.72,
+      "calls": 333,
+      "cost_usd": 0.52784079,
+      "completed_date": "2026-12-04",
+      "score_sha256": "62733f3cc98e1520af9154a6d9bce5cc246468cee6119e58d4305848503ab215"
+    },
+    {
+      "model": "MiniMax-M3.1-Flash",
+      "game_id": "ff2f78ec25464e41aed81bdf641003e1",
+      "difficulty": "hard",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": false,
+      "outcome": "won",
+      "seconds": 694.992,
+      "calls": 41,
+      "cost_usd": 0.063095955,
+      "completed_date": "2026-12-04",
+      "score_sha256": "affca099e8372a38f3197a111683753ee5ec1771d053e23d9fd2b1806fa57df0"
+    },
+    {
+      "model": "MiniMax-M4",
+      "game_id": "f81cebda902a489ebe0cb034980c27c3",
+      "difficulty": "brutal",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": false,
+      "outcome": "won",
+      "seconds": 630.208,
+      "calls": 38,
+      "cost_usd": 0.2937035,
+      "completed_date": "2026-12-04",
+      "score_sha256": "9680614ff93ebfc3b1639f4f424105fda582b45b1b1cd46318372d3ea5a658ab"
+    },
+    {
+      "model": "MiniMax-M4",
+      "game_id": "dfb73dc9710f47cc9d8fc8ab0030c368",
+      "difficulty": "brutal",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 512.416,
+      "calls": 18,
+      "cost_usd": 0.1456754,
+      "completed_date": "2026-12-04",
+      "score_sha256": "6e87f3076076127bd12b02cd57d849ab2520befd93fddda20338b8f5a504819c"
+    },
+    {
+      "model": "MiniMax-M4",
+      "game_id": "c4b033dca0314da69de807de12d6ae3c",
+      "difficulty": "brutal",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": false,
+      "outcome": "won",
+      "seconds": 769.2,
+      "calls": 48,
+      "cost_usd": 0.3260291,
+      "completed_date": "2026-12-04",
+      "score_sha256": "ce3df2841c4a1fa635c2dc7f76da57f73e3cbd0134fc2b68c2eaead7a6b218a1"
+    },
+    {
+      "model": "MiniMax-M4",
+      "game_id": "9ce08f0ce90c476ea913d50912bc7e8e",
+      "difficulty": "brutal",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 593.952,
+      "calls": 41,
+      "cost_usd": 0.3124305,
+      "completed_date": "2026-12-04",
+      "score_sha256": "aa5aa4fc2315296d9db42074a1ad20181eccb739a39d91ff6c40154a2f008062"
+    },
+    {
+      "model": "MiniMax-M4",
+      "game_id": "cc6ebe69bff64a54b018d65c6685033d",
+      "difficulty": "hard",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": false,
+      "outcome": "won",
+      "seconds": 1019.392,
+      "calls": 60,
+      "cost_usd": 0.4702756,
+      "completed_date": "2026-12-04",
+      "score_sha256": "5e20b28fc8b1cae9bb1eb8626f68d159603005be3450b03528520e309ca384a1"
+    },
+    {
+      "model": "MiniMax-M4",
+      "game_id": "3d4bc7ea2a41489e9be82a870bf5fa60",
+      "difficulty": "hard",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 450.848,
+      "calls": 18,
+      "cost_usd": 0.1230194,
+      "completed_date": "2026-12-04",
+      "score_sha256": "66e580a86bf2a58ef7c4d489933d451cc2be94497dcaed5545f039066bba68d6"
+    },
+    {
+      "model": "MiniMax-M4",
+      "game_id": "41c4fbc0bdd94b5eb93a29555caeb4f2",
+      "difficulty": "hard",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": false,
+      "outcome": "won",
+      "seconds": 576.432,
+      "calls": 29,
+      "cost_usd": 0.2029571,
+      "completed_date": "2026-12-04",
+      "score_sha256": "c8f7b1ee221e13aa95196d72d9160100b4718cce6aed7fd62bfce50ba6a6075f"
+    },
+    {
+      "model": "MiniMax-M4",
+      "game_id": "6268c2af69cf4c6caeb60b555578dbaa",
+      "difficulty": "hard",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": true,
+      "outcome": "won",
+      "seconds": 424.608,
+      "calls": 21,
+      "cost_usd": 0.1730359,
+      "completed_date": "2026-12-04",
+      "score_sha256": "02eadc299c6e99cbd0cfd80be3b53d303ab8618ef1a2f414fb02307c55615ffa"
+    }
+  ],
+  "replications": [
+    {
+      "model": "MiniMax-M4",
+      "game_id": "d47a31dd5ebd4338a285b7e8423c74c7",
+      "difficulty": "hard",
+      "house": "atreides",
+      "seed": 43,
+      "swapped": false,
+      "outcome": "won",
+      "seconds": 438.352,
+      "calls": 19,
+      "cost_usd": 0.145377,
+      "completed_date": "2026-12-04",
+      "score_sha256": "d702d302c971d886b6409edd9fd5a9ae46992882e9bd4312165ce08484c3b212"
+    },
+    {
+      "model": "MiniMax-M4",
+      "game_id": "d332f5360ca246df8e0a1f07f6476994",
+      "difficulty": "hard",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": false,
+      "outcome": "won",
+      "seconds": 909.456,
+      "calls": 49,
+      "cost_usd": 0.38407,
+      "completed_date": "2026-12-04",
+      "score_sha256": "51f3648c84526ffa7c2ba2366483ad2060743fc2af348e58fa8d4a9de36acd44"
+    }
+  ],
+  "example": {
+    "model": "Claude Sonnet 5.5",
+    "difficulty": "Hard",
+    "seconds": 163.12,
+    "time_left_seconds": 1636.88,
+    "report": "Economy: income 1013 (1371/min; previous 0, 350, 465; game 525/min; total 1427). Spent economy/military/buildings 47/840/0 (total 1242/2342/700); credits 142.\nOrders: #2 queue Harvester: completed; #5 queue Quad: completed x2; #2 queue Tank: completed; #2 queue Tank: in progress 46%, ETA 8s (if continuously funded)\nQuad kills 0 (total 0), building kills 0 (total 0), damage 42 HP/84 credits (total 42 HP/84 credits)\nValue killed/lost 0/0 (total 0/0); exchange n/a (no losses) (total n/a (no losses)).",
+    "reply": "{\"orders\": [{\"op\": \"queue\", \"builder\": 5, \"item\": 36}, {\"op\": \"queue\", \"builder\": 2, \"item\": 41}], \"notes\": \"Income 525/min with 6 harvesters, 3 refineries. Next: 7th/8th harvester and 4th refinery when credits allow (trigger: bank >400). Then keep tanks and quads flowing. Goals: harvesters 8, income 700/min.\"}",
+    "omitted": "Report lines and reply identifiers, standing plans and goals omitted. Item 36 is a Quad; item 41 is a Tank. Builder 5 is the Light Factory; builder 2 is the Heavy Factory."
+  }
+}
