@@ -377,6 +377,52 @@ class BenchTests(unittest.TestCase):
         self.assertNotIn('/private/native', text)
         self.assertIsNone(result['rank'])
 
+    def test_add_new_standard_rows_keeps_existing_evidence_and_recomputes_ranks(self):
+        for difficulty in ('hard', 'brutal'):
+            for house, seed in ((0, 42), (1, 43)):
+                for swapped in (False, True):
+                    self.game(f'claude-ladders/ladder-old-{difficulty}-{house}-{swapped}',
+                              difficulty=difficulty, house=house, seed=seed, swapped=swapped, seconds=900)
+        original = self.snapshot()
+        for difficulty in ('hard', 'brutal'):
+            for house, seed in ((0, 42), (1, 43)):
+                for swapped in (False, True):
+                    self.game(f'new-campaign/ladder-new-{difficulty}-{house}-{swapped}',
+                              model='claude-opus-5-5', difficulty=difficulty, house=house,
+                              seed=seed, swapped=swapped, seconds=300)
+        updated = json.loads(bench.build(self.root, existing_snapshot=original))
+        old = self.row(updated, 'claude-sonnet-5-5')
+        self.assertEqual(old['rank'], 2)
+        self.assertEqual({key: value for key, value in old.items() if key != 'rank'},
+                         {key: value for key, value in original['models'][0].items() if key != 'rank'})
+        self.assertEqual(updated['games'][:8], original['games'])
+        self.assertEqual(self.row(updated, 'claude-opus-5-5')['rank'], 1)
+
+    def test_withdrawn_setup_is_invalid_provenance_not_a_loss_or_denominator(self):
+        setups = [dict(id='valid', skirmish=bench.MAP.replace('7301', '7302'), minutes=30),
+                  dict(id='invalid-three-sided', skirmish=bench.MAP.replace('7301', '7303'), minutes=30, named=True)]
+        directory = self.root / 'map-sweep'
+        directory.mkdir()
+        (directory / 'manifest.json').write_text(json.dumps(setups))
+        (self.root / 'withdrawn-setups.json').write_text(json.dumps(
+            dict(setup_ids=['invalid-three-sided'], reason='Two allied opponents')))
+        attempts = []
+        for index, setup in enumerate(setups):
+            for preset in ('builder', 'none'):
+                folder, score = self.game(f'map-sweep/controls/{index}' if preset == 'none' else f'cases/{index}',
+                                          outcome='won' if index == 0 else 'lost')
+                score['run'].update(map=setup['skirmish'], preset=preset, minutes=30, mod='vanilla', fog=False)
+                (folder / 'score.json').write_text(json.dumps(score))
+                if preset == 'builder':
+                    attempts.append((folder, score, score['run']))
+        result = bench.other_maps(self.root, attempts, {})
+        row = result['models'][0]
+        self.assertEqual((row['wins'], row['losses'], row['resolved_cells'], row['planned_cells']), (1, 0, 1, 8))
+        invalid = result['invalid_setups'][0]
+        self.assertEqual({game['status'] for game in invalid['games']}, {'INVALID_SETUP'})
+        self.assertEqual({game['model'] for game in invalid['games']}, {'claude-sonnet-5-5', 'quantbot'})
+        self.assertNotIn('invalid-three-sided', row['cells'])
+
 
 if __name__ == '__main__':
     unittest.main()
