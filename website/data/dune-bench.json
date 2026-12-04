@@ -1,6 +1,6 @@
 {
-  "schema": 2,
-  "generated_at": "2026-12-04T09:34:16+00:00",
+  "schema": 3,
+  "generated_at": "2026-12-04T09:48:38+00:00",
   "provisional": true,
   "game_version": "1.0.881",
   "date_start": "2026-12-04",
@@ -24,7 +24,7 @@
       "atreides": 43
     }
   },
-  "ranking": "Completed Hard + Brutal win rate, then median winning game time. One game per predeclared matchup cell.",
+  "ranking": "Rank only after all 8 balanced Hard + Brutal cells have a completed game or format failure. Score is wins / 8 planned cells; format failures resolve a cell without a win, even after a retry. Ties use median winning game time.",
   "models": [
     {
       "model": "claude-sonnet-5-5",
@@ -84,78 +84,16 @@
       },
       "coverage": 8,
       "planned_cells": 8,
+      "resolved_cells": 8,
+      "cells_remaining": 0,
+      "ladder_wins": 8,
+      "format_cells": 0,
       "format_failures": 0,
       "reliability_attempts": 8,
       "rank": 1,
       "excluded": {
         "interrupted": 0,
         "unfinished": 0
-      }
-    },
-    {
-      "model": "MiniMax-M3",
-      "name": "MiniMax M3",
-      "billing": "pay_per_use",
-      "games": 2,
-      "wins": 2,
-      "losses": 0,
-      "draws": 0,
-      "time_limits": 0,
-      "hard": {
-        "games": 2,
-        "wins": 2,
-        "losses": 0,
-        "draws": 0,
-        "time_limits": 0
-      },
-      "brutal": {
-        "games": 0,
-        "wins": 0,
-        "losses": 0,
-        "draws": 0,
-        "time_limits": 0
-      },
-      "houses": {
-        "harkonnen": {
-          "games": 1,
-          "wins": 1,
-          "losses": 0,
-          "draws": 0,
-          "time_limits": 0
-        },
-        "atreides": {
-          "games": 1,
-          "wins": 1,
-          "losses": 0,
-          "draws": 0,
-          "time_limits": 0
-        }
-      },
-      "starts": {
-        "normal": 0,
-        "swapped": 2
-      },
-      "win_rate": 1.0,
-      "win_seconds": {
-        "median": 504.20000000000005,
-        "n": 2
-      },
-      "calls": {
-        "median": 28.0,
-        "n": 2
-      },
-      "cost_usd": {
-        "median": 0.49617747,
-        "n": 2
-      },
-      "coverage": 2,
-      "planned_cells": 8,
-      "format_failures": 1,
-      "reliability_attempts": 11,
-      "rank": 2,
-      "excluded": {
-        "interrupted": 8,
-        "unfinished": 2
       }
     },
     {
@@ -216,9 +154,13 @@
       },
       "coverage": 8,
       "planned_cells": 8,
+      "resolved_cells": 8,
+      "cells_remaining": 0,
+      "ladder_wins": 8,
+      "format_cells": 0,
       "format_failures": 0,
       "reliability_attempts": 8,
-      "rank": 3,
+      "rank": 2,
       "excluded": {
         "interrupted": 0,
         "unfinished": 0
@@ -282,78 +224,16 @@
       },
       "coverage": 8,
       "planned_cells": 8,
+      "resolved_cells": 8,
+      "cells_remaining": 0,
+      "ladder_wins": 7,
+      "format_cells": 0,
       "format_failures": 0,
       "reliability_attempts": 9,
-      "rank": 4,
+      "rank": 3,
       "excluded": {
         "interrupted": 1,
         "unfinished": 0
-      }
-    },
-    {
-      "model": "MiniMax-M3.1-Flash",
-      "name": "MiniMax M3.1-Flash",
-      "billing": "pay_per_use",
-      "games": 6,
-      "wins": 4,
-      "losses": 2,
-      "draws": 0,
-      "time_limits": 0,
-      "hard": {
-        "games": 4,
-        "wins": 2,
-        "losses": 2,
-        "draws": 0,
-        "time_limits": 0
-      },
-      "brutal": {
-        "games": 2,
-        "wins": 2,
-        "losses": 0,
-        "draws": 0,
-        "time_limits": 0
-      },
-      "houses": {
-        "harkonnen": {
-          "games": 3,
-          "wins": 1,
-          "losses": 2,
-          "draws": 0,
-          "time_limits": 0
-        },
-        "atreides": {
-          "games": 3,
-          "wins": 3,
-          "losses": 0,
-          "draws": 0,
-          "time_limits": 0
-        }
-      },
-      "starts": {
-        "normal": 2,
-        "swapped": 4
-      },
-      "win_rate": 0.6666666666666666,
-      "win_seconds": {
-        "median": 692.7280000000001,
-        "n": 4
-      },
-      "calls": {
-        "median": 93.5,
-        "n": 6
-      },
-      "cost_usd": {
-        "median": 0.1688632275,
-        "n": 6
-      },
-      "coverage": 6,
-      "planned_cells": 8,
-      "format_failures": 1,
-      "reliability_attempts": 9,
-      "rank": 5,
-      "excluded": {
-        "interrupted": 2,
-        "unfinished": 2
       }
     },
     {
@@ -414,12 +294,156 @@
       },
       "coverage": 8,
       "planned_cells": 8,
+      "resolved_cells": 8,
+      "cells_remaining": 0,
+      "ladder_wins": 5,
+      "format_cells": 0,
       "format_failures": 0,
       "reliability_attempts": 9,
-      "rank": 6,
+      "rank": 4,
       "excluded": {
         "interrupted": 1,
         "unfinished": 0
+      }
+    },
+    {
+      "model": "MiniMax-M3",
+      "name": "MiniMax M3",
+      "billing": "pay_per_use",
+      "games": 2,
+      "wins": 2,
+      "losses": 0,
+      "draws": 0,
+      "time_limits": 0,
+      "hard": {
+        "games": 2,
+        "wins": 2,
+        "losses": 0,
+        "draws": 0,
+        "time_limits": 0
+      },
+      "brutal": {
+        "games": 0,
+        "wins": 0,
+        "losses": 0,
+        "draws": 0,
+        "time_limits": 0
+      },
+      "houses": {
+        "harkonnen": {
+          "games": 1,
+          "wins": 1,
+          "losses": 0,
+          "draws": 0,
+          "time_limits": 0
+        },
+        "atreides": {
+          "games": 1,
+          "wins": 1,
+          "losses": 0,
+          "draws": 0,
+          "time_limits": 0
+        }
+      },
+      "starts": {
+        "normal": 0,
+        "swapped": 2
+      },
+      "win_rate": null,
+      "win_seconds": {
+        "median": 504.20000000000005,
+        "n": 2
+      },
+      "calls": {
+        "median": 28.0,
+        "n": 2
+      },
+      "cost_usd": {
+        "median": 0.49617747,
+        "n": 2
+      },
+      "coverage": 2,
+      "planned_cells": 8,
+      "resolved_cells": 3,
+      "cells_remaining": 5,
+      "ladder_wins": 2,
+      "format_cells": 1,
+      "format_failures": 1,
+      "reliability_attempts": 11,
+      "rank": null,
+      "excluded": {
+        "interrupted": 8,
+        "unfinished": 2
+      }
+    },
+    {
+      "model": "MiniMax-M3.1-Flash",
+      "name": "MiniMax M3.1-Flash",
+      "billing": "pay_per_use",
+      "games": 7,
+      "wins": 4,
+      "losses": 3,
+      "draws": 0,
+      "time_limits": 0,
+      "hard": {
+        "games": 4,
+        "wins": 2,
+        "losses": 2,
+        "draws": 0,
+        "time_limits": 0
+      },
+      "brutal": {
+        "games": 3,
+        "wins": 2,
+        "losses": 1,
+        "draws": 0,
+        "time_limits": 0
+      },
+      "houses": {
+        "harkonnen": {
+          "games": 4,
+          "wins": 1,
+          "losses": 3,
+          "draws": 0,
+          "time_limits": 0
+        },
+        "atreides": {
+          "games": 3,
+          "wins": 3,
+          "losses": 0,
+          "draws": 0,
+          "time_limits": 0
+        }
+      },
+      "starts": {
+        "normal": 3,
+        "swapped": 4
+      },
+      "win_rate": null,
+      "win_seconds": {
+        "median": 692.7280000000001,
+        "n": 4
+      },
+      "calls": {
+        "median": 126,
+        "n": 7
+      },
+      "cost_usd": {
+        "median": 0.22788876,
+        "n": 7
+      },
+      "coverage": 7,
+      "planned_cells": 8,
+      "resolved_cells": 7,
+      "cells_remaining": 1,
+      "ladder_wins": 4,
+      "format_cells": 1,
+      "format_failures": 1,
+      "reliability_attempts": 10,
+      "rank": null,
+      "excluded": {
+        "interrupted": 2,
+        "unfinished": 1
       }
     }
   ],
@@ -481,12 +505,16 @@
     },
     "coverage": 8,
     "planned_cells": 8,
+    "resolved_cells": 8,
+    "cells_remaining": 0,
+    "ladder_wins": 5,
+    "format_cells": 0,
     "format_failures": 0,
     "reliability_attempts": 8
   },
   "excluded": {
     "interrupted": 12,
-    "unfinished": 4,
+    "unfinished": 3,
     "format_failures": 2
   },
   "duplicate_copies": 0,
@@ -1148,6 +1176,20 @@
       "cost_usd": 0.55186044,
       "completed_date": "2026-12-04",
       "score_sha256": "1def9d354c6f0a017683e453793bf5b8cf63ad9c99eb99f2d56c68377bf0e8c0"
+    },
+    {
+      "model": "MiniMax-M3.1-Flash",
+      "game_id": "bf1983fd57f24d8c9a80c18e030d4ed2",
+      "difficulty": "brutal",
+      "house": "harkonnen",
+      "seed": 42,
+      "swapped": false,
+      "outcome": "lost",
+      "seconds": 950.592,
+      "calls": 232,
+      "cost_usd": 0.347126115,
+      "completed_date": "2026-12-04",
+      "score_sha256": "f4928d80779ba1ec9fd3adab05c6b48d7ba36e3af836faec48d8b0b54f8ea331"
     },
     {
       "model": "MiniMax-M3.1-Flash",

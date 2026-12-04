@@ -150,19 +150,27 @@ def sample(values):
     return dict(median=median(values) if values else None, n=len(values))
 
 
-def summarise(model, games):
+def summarise(model, games, failures=()):
     name, billing = MODELS[model]
     wins = [game['seconds'] for game in games if game['outcome'] == 'won']
+    def identity(game):
+        return game['difficulty'], game['house'], game['seed'], game['swapped']
+    completed_cells = {identity(game) for game in games}
+    format_cells = {identity(game) for game in failures if game['reason'] == 'format_failure'}
+    resolved = len(completed_cells | format_cells)
+    ladder_wins = sum(game['outcome'] == 'won' and identity(game) not in format_cells for game in games)
     return dict(model=model, name=name, billing=billing, **record(games),
                 hard=record([game for game in games if game['difficulty'] == 'hard']),
                 brutal=record([game for game in games if game['difficulty'] == 'brutal']),
                 houses={house: record([game for game in games if game['house'] == house]) for house in ('harkonnen', 'atreides')},
                 starts={start: sum(game['swapped'] == (start == 'swapped') for game in games) for start in ('normal', 'swapped')},
-                win_rate=sum(game['outcome'] == 'won' for game in games) / len(games) if games else None,
+                win_rate=ladder_wins / 8 if resolved == 8 else None,
                 win_seconds=sample(wins), calls=sample([game['calls'] for game in games if game['calls'] is not None]),
                 cost_usd=sample([game['cost_usd'] for game in games if game['cost_usd'] is not None]),
                 coverage=len({(game['difficulty'], game['house'], game['seed'], game['swapped']) for game in games}),
-                planned_cells=8, format_failures=0, reliability_attempts=len(games))
+                planned_cells=8, resolved_cells=resolved, cells_remaining=8 - resolved,
+                ladder_wins=ladder_wins, format_cells=len(format_cells),
+                format_failures=0, reliability_attempts=len(games))
 
 
 def example(root):
@@ -303,14 +311,16 @@ def build(root, aws_root=None):
             raise ValueError(f'Multiple completed games for the same ladder cell: {folder}')
         games[key] = game
     values = list(games.values())
-    rows = [summarise(model, [game for game in values if game['model'] == model]) for model in MODELS if model != 'quantbot']
-    rows.sort(key=lambda row: (-(row['win_rate'] if row['win_rate'] is not None else -1),
+    rows = [summarise(model, [game for game in values if game['model'] == model],
+                      [game for game in unscored if game['model'] == model])
+            for model in MODELS if model != 'quantbot']
+    rows.sort(key=lambda row: (row['cells_remaining'] > 0, -(row['win_rate'] if row['win_rate'] is not None else -1),
                                row['win_seconds']['median'] if row['win_seconds']['median'] is not None else float('inf'), row['name']))
     rank = 0
     previous = None
     for index, row in enumerate(rows, 1):
         ordering = row['win_rate'], row['win_seconds']['median']
-        if row['games']:
+        if row['cells_remaining'] == 0:
             if ordering != previous:
                 rank = index
             row['rank'] = rank
@@ -330,14 +340,14 @@ def build(root, aws_root=None):
             if matchup and not exclusion(score, folder):
                 replications.append(public_game(folder, score, run, matchup, ledger))
     dates = [game['completed_date'] for game in values]
-    result = dict(schema=2, generated_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),
+    result = dict(schema=3, generated_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),
                   provisional=True, game_version='1.0.881', date_start=min(dates) if dates else None,
                   date_end=max(dates) if dates else None, date_timezone='Australia/Melbourne',
                   settings=dict(map=MAP, map_seed=7301, width=64, height=64, symmetric=True,
                                 base='medium', starting_army=0, city=False, technology=9,
                                 credits=3000, fog=False, limit_minutes=30,
                                 game_seeds={'harkonnen': 42, 'atreides': 43}),
-                  ranking='Completed Hard + Brutal win rate, then median winning game time. One game per predeclared matchup cell.',
+                  ranking='Rank only after all 8 balanced Hard + Brutal cells have a completed game or format failure. Score is wins / 8 planned cells; format failures resolve a cell without a win, even after a retry. Ties use median winning game time.',
                   models=rows, yardstick=summarise('quantbot', [game for game in values if game['model'] == 'quantbot']),
                   excluded=dict(interrupted=sum(n for (model, reason), n in exclusions.items() if reason == 'interrupted'),
                                 unfinished=sum(n for (model, reason), n in exclusions.items() if reason == 'unfinished'),

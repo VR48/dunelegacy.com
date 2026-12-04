@@ -29,10 +29,10 @@
         rank.className = 'bench-rank';
         rank.textContent = model.rank ? `${model.rank}.` : '';
         heading.append(rank, document.createTextNode(model.name));
-        small(heading, yardstick ? 'Yardstick: chooses its own builds' : model.games ? `${model.coverage}/8 matchup cells completed` : 'Not ranked: no completed games');
+        small(heading, yardstick ? 'Yardstick: chooses its own builds' : `${model.resolved_cells}/8 balanced cells resolved`);
         row.append(heading);
         cell(row, 'Played', String(model.games), `n = ${model.games} games`);
-        cell(row, 'Wins', model.games ? `${number(model.win_rate * 100)}%` : 'No result', `${model.wins}/${model.games} wins`);
+        cell(row, 'Score', `${number(model.win_rate * 100)}%`, `${model.ladder_wins}/8 planned cells`);
         cell(row, 'Hard wins', record(model.hard), `n = ${model.hard.games} games`);
         cell(row, 'Brutal wins', record(model.brutal), `n = ${model.brutal.games} games`);
         cell(row, 'Format failures', String(model.format_failures), `n = ${model.reliability_attempts} ended game attempts`);
@@ -55,22 +55,33 @@
             if (!response.ok) throw new Error('Results unavailable');
             const data = await response.json();
             const models = document.getElementById('bench-models');
-            for (const model of data.models) models.append(modelRow(model));
+            const ranked = data.models.filter(model => model.rank !== null);
+            const pending = data.models.filter(model => model.rank === null);
+            for (const model of ranked) models.append(modelRow(model));
+            if (pending.length) {
+                const list = document.getElementById('bench-in-progress-list');
+                for (const model of pending) {
+                    const item = document.createElement('li');
+                    item.textContent = `${model.name}: ${model.wins}/${model.games} completed games won. Hard ${record(model.hard)}, Brutal ${record(model.brutal)}. Format failures: ${model.format_failures}. Cells resolved: ${model.resolved_cells}/8; cells remaining: ${model.cells_remaining}.`;
+                    list.append(item);
+                }
+                document.getElementById('bench-in-progress').hidden = false;
+            }
             document.getElementById('bench-yardstick').append(modelRow(data.yardstick, true));
             document.getElementById('bench-table').hidden = false;
             const completed = data.models.reduce((sum, model) => sum + model.games, 0);
             const latest = new Date(data.generated_at).toLocaleString('en-GB', {timeZone: 'Australia/Melbourne', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false});
             document.getElementById('bench-asof').textContent = `Results as of ${latest} AEDT. More games running.`;
-            status.textContent = `${completed} completed model games, plus ${data.yardstick.games} QuantBot yardstick games. Small samples. Results are provisional.`;
+            status.textContent = `${ranked.length} models have all 8 balanced cells resolved. ${completed} completed model games, plus ${data.yardstick.games} QuantBot yardstick games. Results are provisional.`;
             const excluded = document.createElement('p');
             const interrupted = data.excluded.interrupted;
             const unfinished = data.excluded.unfinished;
-            excluded.textContent = `Not scored as wins or losses: ${data.excluded.format_failures} model format failures, ${interrupted} interrupted attempts (rate limits, budget, provider or harness faults) and ${unfinished} unfinished attempts. Format failures stay visible even if a fresh run later completes that matchup. Short checks and games outside this ladder are not included in these counts.`;
+            excluded.textContent = `${data.excluded.format_failures} model format failures are recorded separately and cost their matchup cell. ${interrupted} interrupted attempts (rate limits, budget, provider or harness faults) and ${unfinished} unfinished attempts do not resolve a cell. A format failure's penalty remains after a retry. Short checks and games outside this ladder are not included in these counts.`;
             document.getElementById('bench-exclusions').append(excluded);
             const coverage = document.getElementById('bench-coverage');
             for (const model of [...data.models, data.yardstick]) {
                 const item = document.createElement('li');
-                item.textContent = `${model.name}: Harkonnen ${record(model.houses.harkonnen)}, Atreides ${record(model.houses.atreides)} wins. Starts: ${model.starts.normal} normal, ${model.starts.swapped} reversed. ${model.coverage}/8 cells completed. Format failures: ${model.format_failures}.${model.excluded ? ` Interrupted: ${model.excluded.interrupted}; unfinished: ${model.excluded.unfinished}.` : ''}`;
+                item.textContent = `${model.name}: Harkonnen ${record(model.houses.harkonnen)}, Atreides ${record(model.houses.atreides)} wins. Starts: ${model.starts.normal} normal, ${model.starts.swapped} reversed. ${model.resolved_cells}/8 cells resolved; ${model.cells_remaining} remaining. Format failures: ${model.format_failures}.${model.excluded ? ` Interrupted: ${model.excluded.interrupted}; unfinished: ${model.excluded.unfinished}.` : ''}`;
                 coverage.append(item);
             }
             document.getElementById('bench-date-range').textContent = `Ranked games completed ${date(data.date_start)}${data.date_start === data.date_end ? '' : ` to ${date(data.date_end)}`} (AEDT). All figures come from the downloadable snapshot.`;

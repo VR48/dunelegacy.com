@@ -51,6 +51,10 @@
 .section p.bench-source { border-top: 1px solid #48402b; padding-top: 20px; margin-top: 28px; font-size: .9rem; }
 .bench-beyond { border-top: 1px solid #48402b; padding-top: 24px; margin-top: 28px; }
 .bench-beyond h3 { color: var(--primary); margin-bottom: 12px; }
+.bench-in-progress { margin: 24px 0; padding: 20px; border: 1px solid #806b30; border-radius: 4px; background: #242017; }
+.bench-in-progress h3 { color: var(--primary); margin-bottom: 12px; }
+.bench-in-progress ul { padding-left: 22px; }
+.bench-in-progress li { margin: 10px 0; }
 @media (max-width: 780px) {
     .bench-page header { position: relative; }
     .bench-page header nav { font-size: .88rem; gap: 8px 16px; }
