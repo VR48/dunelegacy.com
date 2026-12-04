@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 import re
 from statistics import median
+import warnings
 from zoneinfo import ZoneInfo
 
 SITE = Path(__file__).resolve().parents[1]
@@ -28,7 +29,7 @@ MODELS = {
     'quantbot': ('QuantBot', 'built_in'),
 }
 GROUPS = ('ladder', 'ladder-remainder', 'ladder-balanced', 'claude-ladders',
-          'minimax', 'haiku-format-fixed', 'controls', 'controls-balanced-extra')
+          'minimax', 'haiku-format-fixed', 'controls', 'controls-balanced-extra', 'uncapped')
 OUTCOMES = ('won', 'lost', 'draw', 'time_limit')
 MELBOURNE = ZoneInfo('Australia/Melbourne')
 
@@ -51,6 +52,7 @@ def flags(command):
 def started_runs(root):
     """Command receipts also identify unfinished games which have no score yet."""
     runs = {}
+    uncapped = {folder.name: folder.resolve() for folder in (root / 'uncapped/mini').glob('uncapped-*') if folder.is_dir()}
     paths = [root / 'ladder-serial-events.jsonl']
     paths.extend(root / group / 'events.jsonl' for group in GROUPS)
     for path in paths:
@@ -61,6 +63,18 @@ def started_runs(root):
                 event = json.loads(line)
             except json.JSONDecodeError:
                 # A writer may not have finished its last event line yet.
+                continue
+            if event.get('kind') == 'UNCAPPED_STARTED' and event['job']['family'] == 'ladder':
+                job = event['job']
+                name = f"uncapped-{job['model']}-{job['setup']['id']}-{job['difficulty']}-{job['seed']}-{job['house']}"
+                if job['swap']:
+                    name += '-swapped'
+                folder = uncapped.get(name)
+                if folder:
+                    runs[folder] = dict(model=job['model'], map=job['setup']['skirmish'],
+                                        house=job['house'], seed=job['seed'],
+                                        partner_difficulty=job['difficulty'],
+                                        enemy_difficulty=job['difficulty'], swap_starts=job['swap'])
                 continue
             command = event.get('command')
             if not command:
@@ -87,9 +101,15 @@ def cell(run, score):
 
 
 def exclusion(score, folder):
+    failure = score.get('failure') or load(folder / 'failure.json') or load(folder / 'abort-summary.json')
+    if failure:
+        attempts = failure.get('attempts', [])
+        if failure.get('type') == 'DecisionFormatError' and len(attempts) == 2 and all(attempt.get('error') for attempt in attempts):
+            return 'format_failure'
+        return 'interrupted'
     if not score:
         return 'unfinished'
-    if score.get('execution_status') == 'failed' or (folder / 'failure.json').exists() or (folder / 'abort-summary.json').exists():
+    if score.get('execution_status') == 'failed':
         return 'interrupted'
     if score.get('execution_status') != 'completed' or not score.get('done') or score.get('outcome') not in OUTCOMES:
         return 'unfinished'
@@ -142,7 +162,7 @@ def summarise(model, games):
                 win_seconds=sample(wins), calls=sample([game['calls'] for game in games if game['calls'] is not None]),
                 cost_usd=sample([game['cost_usd'] for game in games if game['cost_usd'] is not None]),
                 coverage=len({(game['difficulty'], game['house'], game['seed'], game['swapped']) for game in games}),
-                planned_cells=8)
+                planned_cells=8, format_failures=0, reliability_attempts=len(games))
 
 
 def example(root):
@@ -168,22 +188,89 @@ def example(root):
     return None
 
 
+def beyond_standard(root):
+    """Count only completed Sonnet games with an exact matched native control."""
+    manifest = load(root / 'anti-rush/manifest.json')
+    if not manifest:
+        return None
+    setups = {setup['skirmish']: setup['id'] for setup in manifest}
+
+    def key(score):
+        run = score['run']
+        return (run['map'], run['partner_difficulty'], score['house'],
+                run['seed'], run.get('swap_starts', False))
+
+    controls = {}
+    for path in sorted((root / 'anti-rush/controls').glob('*/score.json')):
+        score = load(path)
+        if not exclusion(score, path.parent):
+            identity = key(score)
+            if identity in controls:
+                warnings.warn('Beyond-standard note omitted: duplicate control matchup')
+                return None
+            controls[identity] = (path, score)
+    model_games, control_games, pairs = [], [], []
+    for path in sorted((root / 'expanded-ladders/claude-sonnet-5-5/anti-rush').glob('*/score.json')):
+        score = load(path)
+        run = score.get('run', {})
+        if run.get('model') != 'claude-sonnet-5-5' or run.get('map') not in setups or exclusion(score, path.parent):
+            continue
+        matched = controls.get(key(score))
+        if matched is None:
+            warnings.warn('Beyond-standard note omitted: missing matched control')
+            return None
+        control_path, control = matched
+        control_run = control['run']
+        fields = ('map', 'mod', 'fog', 'minutes', 'build_sha', 'partner_difficulty',
+                  'enemy_difficulty', 'learning')
+        if (any(run.get(field) != control_run.get(field) for field in fields)
+                or run.get('minutes') != 45 or run.get('learning') != 'off'
+                or run.get('partner_difficulty') not in ('hard', 'brutal')
+                or run.get('partner_difficulty') != run.get('enemy_difficulty')
+                or run.get('preset') != 'builder' or control_run.get('preset') != 'none'):
+            warnings.warn('Beyond-standard note omitted: mismatched game settings')
+            return None
+        model_games.append(score)
+        control_games.append(control)
+        pairs.append(dict(setup=setups[run['map']], difficulty=run['partner_difficulty'],
+                          house='harkonnen' if score['house'] == 0 else 'atreides',
+                          seed=run['seed'], swapped=run.get('swap_starts', False),
+                          model=dict(game_id=score['game_id'], outcome=score['outcome'],
+                                     score_sha256=sha256(path.read_bytes()).hexdigest()),
+                          yardstick=dict(game_id=control['game_id'], outcome=control['outcome'],
+                                         score_sha256=sha256(control_path.read_bytes()).hexdigest())))
+    if not pairs:
+        return None
+    return dict(model='Claude Sonnet 5.5', model_record=record(model_games),
+                yardstick_record=record(control_games), limit_minutes=45,
+                setups=sorted({pair['setup'] for pair in pairs}), pairs=pairs)
+
+
 def build(root, aws_root=None):
     root = Path(root).resolve()
     if not root.is_dir():
         raise ValueError(f'Results folder does not exist: {root}')
     ledger = load(root / 'minimax/spend.json')
+    if aws_root:
+        aws_root = Path(aws_root).resolve()
+        if not aws_root.is_dir():
+            raise ValueError(f'AWS results folder does not exist: {aws_root}')
     commands = started_runs(root)
     candidates = set(commands)
     for group in GROUPS:
-        for name in ('score.json', 'model-turns.jsonl', 'failure.json'):
+        for name in ('score.json', 'model-turns.jsonl', 'failure.json', 'command.json'):
             candidates.update(path.parent.resolve() for path in (root / group).rglob(name))
-    games, exclusions, duplicates = {}, Counter(), 0
+    if aws_root:
+        candidates.update(folder for folder in aws_root.glob('uncapped-*') if folder.is_dir())
+    games, exclusions, duplicates, unscored, seen_attempts = {}, Counter(), 0, [], set()
     for folder in sorted(candidates):
-        if not folder.is_relative_to(root) or not folder.name.startswith('ladder-'):
+        if (not (folder.is_relative_to(root) or aws_root and folder.is_relative_to(aws_root))
+                or not folder.name.startswith(('ladder-', 'uncapped-'))):
             continue
         score = load(folder / 'score.json')
         run = dict(commands.get(folder, {}))
+        command = load(folder / 'command.json') or load(folder / 'aws-command.json')
+        run.update(flags(command if isinstance(command, list) else command.get('command', [])))
         run.update(score.get('run', {}))
         matchup = cell(run, score)
         if matchup is None:
@@ -194,17 +281,26 @@ def build(root, aws_root=None):
             continue
         if model not in MODELS:
             raise ValueError(f'Unrecognised model in {folder}')
+        identity = score.get('game_id')
+        if identity:
+            if identity in seen_attempts:
+                duplicates += 1
+                continue
+            seen_attempts.add(identity)
         reason = exclusion(score, folder)
         if reason:
             exclusions[(model, reason)] += 1
+            if identity:
+                difficulty, house, seed, swapped = matchup
+                unscored.append(dict(model=model, game_id=identity, reason=reason,
+                                     difficulty=difficulty, house=house, seed=seed,
+                                     swapped=swapped, seconds=score['seconds'],
+                                     score_sha256=sha256((folder / 'score.json').read_bytes()).hexdigest()))
             continue
         game = public_game(folder, score, run, matchup, ledger)
         key = (model, *matchup)
         if key in games:
-            if games[key]['game_id'] != game['game_id']:
-                raise ValueError(f'Multiple completed games for the same ladder cell: {folder}')
-            duplicates += 1
-            continue
+            raise ValueError(f'Multiple completed games for the same ladder cell: {folder}')
         games[key] = game
     values = list(games.values())
     rows = [summarise(model, [game for game in values if game['model'] == model]) for model in MODELS if model != 'quantbot']
@@ -222,11 +318,10 @@ def build(root, aws_root=None):
         else:
             row['rank'] = None
         row['excluded'] = {reason: exclusions[(row['model'], reason)] for reason in ('interrupted', 'unfinished')}
+        row['format_failures'] = exclusions[(row['model'], 'format_failure')]
+        row['reliability_attempts'] = row['games'] + row['format_failures'] + row['excluded']['interrupted']
     replications = []
     if aws_root:
-        aws_root = Path(aws_root).resolve()
-        if not aws_root.is_dir():
-            raise ValueError(f'AWS results folder does not exist: {aws_root}')
         # These are repeat cells, not extra weight for one house in the ladder.
         for folder in sorted(aws_root.glob('m4-*')):
             score = load(folder / 'score.json')
@@ -235,7 +330,7 @@ def build(root, aws_root=None):
             if matchup and not exclusion(score, folder):
                 replications.append(public_game(folder, score, run, matchup, ledger))
     dates = [game['completed_date'] for game in values]
-    result = dict(schema=1, generated_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),
+    result = dict(schema=2, generated_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),
                   provisional=True, game_version='1.0.881', date_start=min(dates) if dates else None,
                   date_end=max(dates) if dates else None, date_timezone='Australia/Melbourne',
                   settings=dict(map=MAP, map_seed=7301, width=64, height=64, symmetric=True,
@@ -245,9 +340,10 @@ def build(root, aws_root=None):
                   ranking='Completed Hard + Brutal win rate, then median winning game time. One game per predeclared matchup cell.',
                   models=rows, yardstick=summarise('quantbot', [game for game in values if game['model'] == 'quantbot']),
                   excluded=dict(interrupted=sum(n for (model, reason), n in exclusions.items() if reason == 'interrupted'),
-                                unfinished=sum(n for (model, reason), n in exclusions.items() if reason == 'unfinished')),
-                  duplicate_copies=duplicates, games=values, replications=replications,
-                  example=example(root))
+                                unfinished=sum(n for (model, reason), n in exclusions.items() if reason == 'unfinished'),
+                                format_failures=sum(n for (model, reason), n in exclusions.items() if reason == 'format_failure')),
+                  duplicate_copies=duplicates, games=values, unscored_attempts=unscored,
+                  replications=replications, beyond_standard=beyond_standard(root), example=example(root))
     # Never publish provider envelopes, prompts, commands, paths or failure text.
     text = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
     if re.search(r'/Users/|/home/|/private/|sk-[A-Za-z0-9]|session_id|api_key', text):
@@ -258,7 +354,7 @@ def build(root, aws_root=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--results', type=Path, required=True, help='Skirmish result root (read only)')
-    parser.add_argument('--aws-results', type=Path, help='Optional independent repeat-game root (read only)')
+    parser.add_argument('--aws-results', type=Path, help='Optional AWS primary attempts and independent repeat checks (read only)')
     parser.add_argument('--output', type=Path, default=SITE / 'website/data/dune-bench.json')
     args = parser.parse_args()
     text = build(args.results, args.aws_results)
@@ -268,8 +364,11 @@ def main():
     temporary.replace(args.output)
     data = json.loads(text)
     for row in data['models'] + [data['yardstick']]:
-        print(f"{row['name']}: {row['wins']}/{row['games']} wins; Hard {row['hard']['wins']}/{row['hard']['games']}; Brutal {row['brutal']['wins']}/{row['brutal']['games']}")
+        print(f"{row['name']}: {row['wins']}/{row['games']} wins; Hard {row['hard']['wins']}/{row['hard']['games']}; Brutal {row['brutal']['wins']}/{row['brutal']['games']}; format failures {row['format_failures']}")
     print('Excluded:', data['excluded'])
+    if data['beyond_standard']:
+        summary = data['beyond_standard']
+        print('Beyond standard:', summary['model_record'], 'matched yardstick:', summary['yardstick_record'])
     return 0
 
 

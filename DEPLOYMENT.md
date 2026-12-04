@@ -134,12 +134,23 @@ python3 -m http.server 8765 --directory website
 ```
 
 `SKIRMISH_RESULTS` is the ladder result root containing `claude-ladders`,
-`minimax`, `ladder-balanced` and the matched controls. `AWS_RESULTS` is optional
-and contains separate repeat checks. The builder writes only the public snapshot.
-It keeps the eight planned Hard/Brutal, house-balanced, reversed-start matchups
-separate from repeats, short checks, other maps and different starting setups.
-Interrupted and unfinished attempts are stated, never scored as losses.
-Subscription usage estimates are not published as pay-per-use charges.
+`minimax`, `ladder-balanced`, `uncapped` and the matched controls. Optional
+`AWS_RESULTS` supplies new primary attempts and separate repeat checks.
+The builder writes only the public snapshot. It keeps the eight planned
+Hard/Brutal, house-balanced, reversed-start matchups separate from repeats,
+short checks, other maps and different starting setups. A completed retry can
+fill a missing cell; earlier failures remain visible.
+
+Two invalid replies, including the one permitted correction, count as a model
+format failure. These have their own column and do not enter wins, losses or
+the win-rate denominator. Rate limits, budget stops and provider/harness faults
+remain interruptions. Unfinished games are not scored. Subscription usage
+estimates are not published as pay-per-use charges.
+
+The text-only beyond-standard observation uses completed Sonnet games paired
+with controls with matching map, house, seed, start, difficulty and runtime
+settings. If those score files cannot be reconciled, the builder omits the note
+and prints a warning rather than publishing unmatched counts.
 
 Check `/dune-bench.html` at desktop and phone widths. Commit the refreshed JSON
 and open a PR against `main`. Merging it triggers **Deploy to Droplet**, which

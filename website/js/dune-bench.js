@@ -35,6 +35,7 @@
         cell(row, 'Wins', model.games ? `${number(model.win_rate * 100)}%` : 'No result', `${model.wins}/${model.games} wins`);
         cell(row, 'Hard wins', record(model.hard), `n = ${model.hard.games} games`);
         cell(row, 'Brutal wins', record(model.brutal), `n = ${model.brutal.games} games`);
+        cell(row, 'Format failures', String(model.format_failures), `n = ${model.reliability_attempts} ended game attempts`);
         cell(row, 'Median win', model.win_seconds.n ? time(model.win_seconds.median) : 'No wins', `n = ${model.win_seconds.n} wins`);
         cell(row, 'Calls / game', model.calls.n ? number(model.calls.median) : 'Not available', `n = ${model.calls.n} games`);
         if (model.billing === 'subscription') {
@@ -64,15 +65,22 @@
             const excluded = document.createElement('p');
             const interrupted = data.excluded.interrupted;
             const unfinished = data.excluded.unfinished;
-            excluded.textContent = `Excluded from scoring: ${interrupted} interrupted attempts (rate limits, provider or harness faults). A further ${unfinished} unfinished attempts do not count. Short checks and games outside this ladder are not counted as exclusions. No interrupted game is a strategic defeat.`;
+            excluded.textContent = `Not scored as wins or losses: ${data.excluded.format_failures} model format failures, ${interrupted} interrupted attempts (rate limits, budget, provider or harness faults) and ${unfinished} unfinished attempts. Format failures stay visible even if a fresh run later completes that matchup. Short checks and games outside this ladder are not included in these counts.`;
             document.getElementById('bench-exclusions').append(excluded);
             const coverage = document.getElementById('bench-coverage');
             for (const model of [...data.models, data.yardstick]) {
                 const item = document.createElement('li');
-                item.textContent = `${model.name}: Harkonnen ${record(model.houses.harkonnen)}, Atreides ${record(model.houses.atreides)} wins. Starts: ${model.starts.normal} normal, ${model.starts.swapped} reversed. ${model.coverage}/8 cells completed.${model.excluded ? ` Excluded: ${model.excluded.interrupted} interrupted, ${model.excluded.unfinished} unfinished.` : ''}`;
+                item.textContent = `${model.name}: Harkonnen ${record(model.houses.harkonnen)}, Atreides ${record(model.houses.atreides)} wins. Starts: ${model.starts.normal} normal, ${model.starts.swapped} reversed. ${model.coverage}/8 cells completed. Format failures: ${model.format_failures}.${model.excluded ? ` Interrupted: ${model.excluded.interrupted}; unfinished: ${model.excluded.unfinished}.` : ''}`;
                 coverage.append(item);
             }
             document.getElementById('bench-date-range').textContent = `Ranked games completed ${date(data.date_start)}${data.date_start === data.date_end ? '' : ` to ${date(data.date_end)}`} (AEDT). All figures come from the downloadable snapshot.`;
+            if (data.beyond_standard) {
+                const summary = data.beyond_standard;
+                const model = summary.model_record;
+                const yardstick = summary.yardstick_record;
+                document.getElementById('bench-beyond-text').textContent = `With starting armies or fortified bases, ${summary.model} won ${model.wins}/${model.games} games. QuantBot choosing its own builds won ${yardstick.wins}/${yardstick.games} in the same matched games. These used ${summary.setups.length} starting setups and a ${summary.limit_minutes}-minute limit. This suggests the early-rush advantage largely disappears in these starts.`;
+                document.getElementById('bench-beyond').hidden = false;
+            }
             if (data.replications.length) {
                 const section = document.getElementById('bench-replications');
                 const heading = document.createElement('h3');
