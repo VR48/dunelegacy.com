@@ -1,6 +1,6 @@
 {
   "schema": 6,
-  "generated_at": "2026-12-04T12:38:43+00:00",
+  "generated_at": "2026-12-04T13:09:12+00:00",
   "provisional": true,
   "game_version": "1.0.881",
   "date_start": "2026-12-04",
@@ -101,7 +101,21 @@
       "excluded": {
         "interrupted": 0,
         "unfinished": 0
-      }
+      },
+      "suite": {
+        "id": "dune-bench",
+        "version": "1.0.0"
+      },
+      "tier": "core",
+      "game_version": "1.0.881",
+      "harness": {
+        "name": "agent-seat-reference",
+        "version": "5311",
+        "url": "#harness-agent-seat-reference-5311"
+      },
+      "run_before_release": true,
+      "self_reported": false,
+      "verification": "run_by_us"
     },
     {
       "model": "openai-codex/gpt-6-astra",
@@ -178,7 +192,21 @@
       "excluded": {
         "interrupted": 0,
         "unfinished": 0
-      }
+      },
+      "suite": {
+        "id": "dune-bench",
+        "version": "1.0.0"
+      },
+      "tier": "core",
+      "game_version": "1.0.881",
+      "harness": {
+        "name": "agent-seat-reference",
+        "version": "5311",
+        "url": "#harness-agent-seat-reference-5311"
+      },
+      "run_before_release": true,
+      "self_reported": false,
+      "verification": "run_by_us"
     },
     {
       "model": "MiniMax-M4",
@@ -255,7 +283,21 @@
       "excluded": {
         "interrupted": 0,
         "unfinished": 0
-      }
+      },
+      "suite": {
+        "id": "dune-bench",
+        "version": "1.0.0"
+      },
+      "tier": "core",
+      "game_version": "1.0.881",
+      "harness": {
+        "name": "agent-seat-reference",
+        "version": "5311",
+        "url": "#harness-agent-seat-reference-5311"
+      },
+      "run_before_release": true,
+      "self_reported": false,
+      "verification": "run_by_us"
     },
     {
       "model": "claude-opus-5-5",
@@ -332,7 +374,21 @@
       "excluded": {
         "interrupted": 0,
         "unfinished": 0
-      }
+      },
+      "suite": {
+        "id": "dune-bench",
+        "version": "1.0.0"
+      },
+      "tier": "core",
+      "game_version": "1.0.881",
+      "harness": {
+        "name": "agent-seat-reference",
+        "version": "5311",
+        "url": "#harness-agent-seat-reference-5311"
+      },
+      "run_before_release": true,
+      "self_reported": false,
+      "verification": "run_by_us"
     },
     {
       "model": "openai-codex/gpt-6.1-sol",
@@ -409,7 +465,21 @@
       "excluded": {
         "interrupted": 1,
         "unfinished": 0
-      }
+      },
+      "suite": {
+        "id": "dune-bench",
+        "version": "1.0.0"
+      },
+      "tier": "core",
+      "game_version": "1.0.881",
+      "harness": {
+        "name": "agent-seat-reference",
+        "version": "5311",
+        "url": "#harness-agent-seat-reference-5311"
+      },
+      "run_before_release": true,
+      "self_reported": false,
+      "verification": "run_by_us"
     },
     {
       "model": "openai-codex/gpt-6.1-terra",
@@ -486,7 +556,21 @@
       "excluded": {
         "interrupted": 0,
         "unfinished": 0
-      }
+      },
+      "suite": {
+        "id": "dune-bench",
+        "version": "1.0.0"
+      },
+      "tier": "core",
+      "game_version": "1.0.881",
+      "harness": {
+        "name": "agent-seat-reference",
+        "version": "5311",
+        "url": "#harness-agent-seat-reference-5311"
+      },
+      "run_before_release": true,
+      "self_reported": false,
+      "verification": "run_by_us"
     },
     {
       "model": "openai-codex/gpt-6-luna",
@@ -563,7 +647,21 @@
       "excluded": {
         "interrupted": 0,
         "unfinished": 0
-      }
+      },
+      "suite": {
+        "id": "dune-bench",
+        "version": "1.0.0"
+      },
+      "tier": "core",
+      "game_version": "1.0.881",
+      "harness": {
+        "name": "agent-seat-reference",
+        "version": "5311",
+        "url": "#harness-agent-seat-reference-5311"
+      },
+      "run_before_release": true,
+      "self_reported": false,
+      "verification": "run_by_us"
     },
     {
       "model": "MiniMax-M4",
@@ -640,7 +738,21 @@
       "excluded": {
         "interrupted": 0,
         "unfinished": 0
-      }
+      },
+      "suite": {
+        "id": "dune-bench",
+        "version": "1.0.0"
+      },
+      "tier": "core",
+      "game_version": "1.0.881",
+      "harness": {
+        "name": "agent-seat-reference",
+        "version": "5311",
+        "url": "#harness-agent-seat-reference-5311"
+      },
+      "run_before_release": true,
+      "self_reported": false,
+      "verification": "run_by_us"
     },
     {
       "model": "claude-fable-5-2",
@@ -717,7 +829,21 @@
       "excluded": {
         "interrupted": 0,
         "unfinished": 0
-      }
+      },
+      "suite": {
+        "id": "dune-bench",
+        "version": "1.0.0"
+      },
+      "tier": "core",
+      "game_version": "1.0.881",
+      "harness": {
+        "name": "agent-seat-reference",
+        "version": "5311",
+        "url": "#harness-agent-seat-reference-5311"
+      },
+      "run_before_release": true,
+      "self_reported": false,
+      "verification": "run_by_us"
     },
     {
       "model": "claude-haiku-5-5",
@@ -794,7 +920,21 @@
       "excluded": {
         "interrupted": 1,
         "unfinished": 0
-      }
+      },
+      "suite": {
+        "id": "dune-bench",
+        "version": "1.0.0"
+      },
+      "tier": "core",
+      "game_version": "1.0.881",
+      "harness": {
+        "name": "agent-seat-reference",
+        "version": "5311",
+        "url": "#harness-agent-seat-reference-5311"
+      },
+      "run_before_release": true,
+      "self_reported": false,
+      "verification": "run_by_us"
     },
     {
       "model": "MiniMax-M3.1-Flash",
@@ -871,7 +1011,21 @@
       "excluded": {
         "interrupted": 0,
         "unfinished": 0
-      }
+      },
+      "suite": {
+        "id": "dune-bench",
+        "version": "1.0.0"
+      },
+      "tier": "core",
+      "game_version": "1.0.881",
+      "harness": {
+        "name": "agent-seat-reference",
+        "version": "5311",
+        "url": "#harness-agent-seat-reference-5311"
+      },
+      "run_before_release": true,
+      "self_reported": false,
+      "verification": "run_by_us"
     },
     {
       "model": "MiniMax-M3",
@@ -948,7 +1102,21 @@
       "excluded": {
         "interrupted": 8,
         "unfinished": 1
-      }
+      },
+      "suite": {
+        "id": "dune-bench",
+        "version": "1.0.0"
+      },
+      "tier": "core",
+      "game_version": "1.0.881",
+      "harness": {
+        "name": "agent-seat-reference",
+        "version": "5311",
+        "url": "#harness-agent-seat-reference-5311"
+      },
+      "run_before_release": true,
+      "self_reported": false,
+      "verification": "run_by_us"
     }
   ],
   "yardstick": {
@@ -1021,7 +1189,21 @@
     "ladder_wins": 5,
     "reply_failure_cells": 0,
     "reply_failures": 0,
-    "reliability_attempts": 8
+    "reliability_attempts": 8,
+    "suite": {
+      "id": "dune-bench",
+      "version": "1.0.0"
+    },
+    "tier": "core",
+    "game_version": "1.0.881",
+    "harness": {
+      "name": "agent-seat-reference",
+      "version": "5311",
+      "url": "#harness-agent-seat-reference-5311"
+    },
+    "run_before_release": true,
+    "self_reported": false,
+    "verification": "run_by_us"
   },
   "excluded": {
     "interrupted": 10,
@@ -3146,6 +3328,157 @@
         "rank": null
       },
       {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "name": "GPT-6.1 Sol (low)",
+        "billing": "subscription",
+        "games": 32,
+        "wins": 18,
+        "losses": 14,
+        "draws": 0,
+        "time_limits": 0,
+        "hard": {
+          "games": 16,
+          "wins": 8,
+          "losses": 8,
+          "draws": 0,
+          "time_limits": 0,
+          "reply_failures": 0,
+          "resolved_cells": 16,
+          "planned_cells": 16
+        },
+        "brutal": {
+          "games": 16,
+          "wins": 10,
+          "losses": 6,
+          "draws": 0,
+          "time_limits": 0,
+          "reply_failures": 0,
+          "resolved_cells": 16,
+          "planned_cells": 16
+        },
+        "houses": {
+          "harkonnen": {
+            "games": 16,
+            "wins": 13,
+            "losses": 3,
+            "draws": 0,
+            "time_limits": 0
+          },
+          "atreides": {
+            "games": 16,
+            "wins": 5,
+            "losses": 11,
+            "draws": 0,
+            "time_limits": 0
+          }
+        },
+        "starts": {
+          "normal": 16,
+          "swapped": 16
+        },
+        "win_rate": 0.5625,
+        "win_seconds": {
+          "median": 895.864,
+          "n": 18
+        },
+        "calls": {
+          "median": 19.0,
+          "n": 32
+        },
+        "cost_usd": {
+          "median": null,
+          "n": 0
+        },
+        "coverage": 32,
+        "planned_cells": 32,
+        "resolved_cells": 32,
+        "cells_remaining": 0,
+        "ladder_wins": 18,
+        "reply_failure_cells": 0,
+        "reply_failures": 0,
+        "reliability_attempts": 32,
+        "cells": {
+          "medium-army5000": {
+            "games": 8,
+            "wins": 5,
+            "losses": 3,
+            "draws": 0,
+            "time_limits": 0,
+            "resolved_cells": 8,
+            "cells_remaining": 0,
+            "reply_failures": 0,
+            "matched_yardstick": {
+              "games": 8,
+              "wins": 5,
+              "losses": 3,
+              "draws": 0,
+              "time_limits": 0
+            }
+          },
+          "medium-army10000": {
+            "games": 8,
+            "wins": 3,
+            "losses": 5,
+            "draws": 0,
+            "time_limits": 0,
+            "resolved_cells": 8,
+            "cells_remaining": 0,
+            "reply_failures": 0,
+            "matched_yardstick": {
+              "games": 8,
+              "wins": 4,
+              "losses": 4,
+              "draws": 0,
+              "time_limits": 0
+            }
+          },
+          "fortress-army0": {
+            "games": 8,
+            "wins": 5,
+            "losses": 3,
+            "draws": 0,
+            "time_limits": 0,
+            "resolved_cells": 8,
+            "cells_remaining": 0,
+            "reply_failures": 0,
+            "matched_yardstick": {
+              "games": 8,
+              "wins": 4,
+              "losses": 4,
+              "draws": 0,
+              "time_limits": 0
+            }
+          },
+          "fortress-army10000": {
+            "games": 8,
+            "wins": 5,
+            "losses": 3,
+            "draws": 0,
+            "time_limits": 0,
+            "resolved_cells": 8,
+            "cells_remaining": 0,
+            "reply_failures": 0,
+            "matched_yardstick": {
+              "games": 8,
+              "wins": 3,
+              "losses": 5,
+              "draws": 0,
+              "time_limits": 0
+            }
+          }
+        },
+        "harness_revision": "cadence-v2",
+        "matched_yardstick": {
+          "games": 32,
+          "wins": 16,
+          "losses": 16,
+          "draws": 0,
+          "time_limits": 0
+        },
+        "rank": null
+      },
+      {
         "model": "MiniMax-M4",
         "effort": "low",
         "name": "MiniMax M4 (low)",
@@ -5085,6 +5418,582 @@
         "completed_date": "2026-12-04",
         "score_sha256": "f9d1fecf62fa06edcee454e4e3decfe8546ca02b0b6433902235440d7570a47d",
         "setup": "fortress-army0"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "8875215be57d49ebaa960ca50b39a2f2",
+        "difficulty": "hard",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": false,
+        "outcome": "won",
+        "attempt_order_time": 1796387011.8472857,
+        "attempt_order_source": "score_receipt",
+        "seconds": 451.088,
+        "calls": 8,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "f25725ef36ad37d810b94ccabb9414d3df563331ce574c19c195dcc2c15f8910",
+        "setup": "medium-army5000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "d42c539a1c0b4fafa24aa08266c93462",
+        "difficulty": "hard",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": true,
+        "outcome": "won",
+        "attempt_order_time": 1796387044.4148545,
+        "attempt_order_source": "score_receipt",
+        "seconds": 358.656,
+        "calls": 6,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "13c47a8121f80a760432a551d36cd8d78e2eefe76fe4455ff02b1e1540d76c34",
+        "setup": "medium-army5000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "53b1c89f848440969aeb4a30fa47ff3c",
+        "difficulty": "hard",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": false,
+        "outcome": "won",
+        "attempt_order_time": 1796387048.0119615,
+        "attempt_order_source": "score_receipt",
+        "seconds": 360.4,
+        "calls": 6,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "6f74a6507ebd27fa492470b4b23d8c4ac40120482a41320fd7695f5be8a0765b",
+        "setup": "medium-army5000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "19242b1884924ff4af570db82cecd608",
+        "difficulty": "brutal",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": false,
+        "outcome": "won",
+        "attempt_order_time": 1796387144.9144962,
+        "attempt_order_source": "score_receipt",
+        "seconds": 581.2,
+        "calls": 10,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "195716444749d0dbc24c6540e23c6de7e828d9f66b800fedfdeed272adb351a6",
+        "setup": "medium-army5000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "2b338dc7a0dc4a458e610f13945b7aac",
+        "difficulty": "brutal",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": false,
+        "outcome": "lost",
+        "attempt_order_time": 1796387146.4985087,
+        "attempt_order_source": "score_receipt",
+        "seconds": 543.088,
+        "calls": 21,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "34ba98b95227ee3afde5e175c269fbc5bc6b99a203ccefedc7462221838fc477",
+        "setup": "medium-army5000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "359703e336164bca9d5749c55fce69c3",
+        "difficulty": "brutal",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": true,
+        "outcome": "won",
+        "attempt_order_time": 1796387175.6604996,
+        "attempt_order_source": "score_receipt",
+        "seconds": 886.24,
+        "calls": 15,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "cd44f2f26e30e194b154f2e62ccce3c233659801babe6597df6663e6d6656a8a",
+        "setup": "medium-army5000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "2b3bd6d3ff474c56acf2fad979dd788b",
+        "difficulty": "hard",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": false,
+        "outcome": "won",
+        "attempt_order_time": 1796387215.209323,
+        "attempt_order_source": "score_receipt",
+        "seconds": 496.832,
+        "calls": 9,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "1461df14401be3933e653cd3adfc9ed967428b6890b000ad2ee8af77dc112974",
+        "setup": "medium-army10000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "807366c781d441cf8aad3b7a17b04b89",
+        "difficulty": "hard",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": true,
+        "outcome": "lost",
+        "attempt_order_time": 1796387244.5671446,
+        "attempt_order_source": "score_receipt",
+        "seconds": 870.128,
+        "calls": 36,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "62e02bd6578dc63ea221db785c9b40be99adb295429beb679732e2e2951d916e",
+        "setup": "medium-army5000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "1ada9330242f43f4ae0ef861f6115ca8",
+        "difficulty": "hard",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": true,
+        "outcome": "lost",
+        "attempt_order_time": 1796387277.0349457,
+        "attempt_order_source": "score_receipt",
+        "seconds": 340.4,
+        "calls": 14,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "827862ab460ba866deafce20a755f53d9ba88cc953b8e9f807132991733548fd",
+        "setup": "medium-army10000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "c3ca5303a67b4cd6b893880d33ad4217",
+        "difficulty": "brutal",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": false,
+        "outcome": "won",
+        "attempt_order_time": 1796387327.5806527,
+        "attempt_order_source": "score_receipt",
+        "seconds": 292.832,
+        "calls": 5,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "5b645ee397c8a4a165f0322f2aabc0bb18eff46be307f37477ee4bc998af8bd6",
+        "setup": "medium-army10000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "74e9f30a40c944bfb8a20e9a9027268c",
+        "difficulty": "hard",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": false,
+        "outcome": "lost",
+        "attempt_order_time": 1796387331.4865553,
+        "attempt_order_source": "score_receipt",
+        "seconds": 396.032,
+        "calls": 18,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "982a533c8e46d5172ed74365ba5ec1957c330e004cbd41fd20335288772333a5",
+        "setup": "medium-army10000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "36a5d994fdbd4cc3bb2f64dd0f3f9a78",
+        "difficulty": "brutal",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": true,
+        "outcome": "lost",
+        "attempt_order_time": 1796387343.8584592,
+        "attempt_order_source": "score_receipt",
+        "seconds": 599.808,
+        "calls": 26,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "e9360fc9e5419409b8861201eabcac3c18eb1fc72da1ab80ba835a65989db41e",
+        "setup": "medium-army5000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "ee16c9ab577b4a0983dba9833d40d392",
+        "difficulty": "hard",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": true,
+        "outcome": "lost",
+        "attempt_order_time": 1796387348.15487,
+        "attempt_order_source": "score_receipt",
+        "seconds": 240.976,
+        "calls": 13,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "444d60174d0c667ece651b9f26dd02b3e8159c1dc4975f77b8ec4a0e359132dc",
+        "setup": "medium-army10000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "ea953ad4340642efb86eeedd2a257596",
+        "difficulty": "brutal",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": true,
+        "outcome": "won",
+        "attempt_order_time": 1796387433.639198,
+        "attempt_order_source": "score_receipt",
+        "seconds": 637.968,
+        "calls": 11,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "40860c6c275279f01fbd9ab979b78e74e3af4758cb1669c7b39a4e91b665048e",
+        "setup": "medium-army10000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "b61039bfd48b4983a138fe0453acc55f",
+        "difficulty": "brutal",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": true,
+        "outcome": "lost",
+        "attempt_order_time": 1796387440.937812,
+        "attempt_order_source": "score_receipt",
+        "seconds": 289.632,
+        "calls": 13,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "7ed6b0951444c9a0812f86496b8dcd61251ca5d17048d3220b989a6769afcb5e",
+        "setup": "medium-army10000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "c5284e723deb471d9967e4d6991b2c40",
+        "difficulty": "brutal",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": false,
+        "outcome": "lost",
+        "attempt_order_time": 1796387470.166568,
+        "attempt_order_source": "score_receipt",
+        "seconds": 544.656,
+        "calls": 19,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "68ea3e47c84f2fe25f74042c709896c419c7b9c05d98febe6f6f9f7e5d5e08a8",
+        "setup": "medium-army10000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "cd085b93535447fdb0ad9cedf3f9fd33",
+        "difficulty": "hard",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": false,
+        "outcome": "won",
+        "attempt_order_time": 1796387485.42789,
+        "attempt_order_source": "score_receipt",
+        "seconds": 905.488,
+        "calls": 16,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "7d528c32a4751089d57f496cd4f9403c8aa071a6d70ba696342ec5fa58496f72",
+        "setup": "fortress-army0"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "23b90cc65e7f486283ba164631d4d325",
+        "difficulty": "hard",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": true,
+        "outcome": "won",
+        "attempt_order_time": 1796387625.9630375,
+        "attempt_order_source": "score_receipt",
+        "seconds": 1242.816,
+        "calls": 23,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "c0b5cc4e89f5c905b2d20711548d141ea9c2c7a0fa208f22b740ed6eec7dbebd",
+        "setup": "fortress-army0"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "c44b6876c280412c9d0b741a218b169b",
+        "difficulty": "hard",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": true,
+        "outcome": "lost",
+        "attempt_order_time": 1796387659.370258,
+        "attempt_order_source": "score_receipt",
+        "seconds": 795.696,
+        "calls": 32,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "328c0776e50e0ee4a820165443288f2dd4b138dd767e1f1a57243623484359bb",
+        "setup": "fortress-army0"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "b9ac5432d2b64e248f5a9acff4044d3d",
+        "difficulty": "brutal",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": false,
+        "outcome": "won",
+        "attempt_order_time": 1796387671.8968515,
+        "attempt_order_source": "score_receipt",
+        "seconds": 1180.4,
+        "calls": 21,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "2dbb92fc230acbcb60195c8f6e3fb25d606b2729fc2a556c93710d639cf5e6e9",
+        "setup": "fortress-army0"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "256da8a63a1d4eb9b538fc271c8c2e97",
+        "difficulty": "hard",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": false,
+        "outcome": "lost",
+        "attempt_order_time": 1796387692.9645214,
+        "attempt_order_source": "score_receipt",
+        "seconds": 968.192,
+        "calls": 39,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "e01c083388daecb3058bef96191080edd9d95ae77466ea3035cb7e9a4908ddb4",
+        "setup": "fortress-army0"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "61100d7b90cc46f4ba15e71aa10df74f",
+        "difficulty": "brutal",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": true,
+        "outcome": "won",
+        "attempt_order_time": 1796387801.5788841,
+        "attempt_order_source": "score_receipt",
+        "seconds": 1088.064,
+        "calls": 19,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "86da9b3336ce561ccb01bd195aa5f6dd53ccc09dd041f4401651ed493b6632d5",
+        "setup": "fortress-army0"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "5ebafd6444604effa803d2357b77a7b3",
+        "difficulty": "brutal",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": false,
+        "outcome": "won",
+        "attempt_order_time": 1796387855.5196016,
+        "attempt_order_source": "score_receipt",
+        "seconds": 1011.696,
+        "calls": 18,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "94c4e2beb50a501b5272d16b9d817b9919ca13573b6f69119d80ffc2c8e13cbb",
+        "setup": "fortress-army0"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "637fd81f23db4d3f971d69498eb9f6e2",
+        "difficulty": "hard",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": false,
+        "outcome": "won",
+        "attempt_order_time": 1796387872.4137871,
+        "attempt_order_source": "score_receipt",
+        "seconds": 1354.32,
+        "calls": 24,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "b60023393ad6c069a25c35b15fae5aa826ae586ededdcec293abf0986423ef40",
+        "setup": "fortress-army10000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "683cf76dff294f3da579c606fc883af1",
+        "difficulty": "brutal",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": true,
+        "outcome": "lost",
+        "attempt_order_time": 1796387882.8827133,
+        "attempt_order_source": "score_receipt",
+        "seconds": 919.936,
+        "calls": 33,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "cc9adfbe4ab80e847b0196626115cec15a2b28c308e920067a3ccf6451565861",
+        "setup": "fortress-army0"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "41215c2e247e46089438fe60ca4050e0",
+        "difficulty": "brutal",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": false,
+        "outcome": "won",
+        "attempt_order_time": 1796387988.1081939,
+        "attempt_order_source": "score_receipt",
+        "seconds": 665.184,
+        "calls": 12,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "6100dfb714a488d5460689113beb759896f3174f154aba4fa9aff23813bee00e",
+        "setup": "fortress-army10000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "5c122ecf17d947ea8ca46523b1358968",
+        "difficulty": "hard",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": true,
+        "outcome": "lost",
+        "attempt_order_time": 1796388036.00882,
+        "attempt_order_source": "score_receipt",
+        "seconds": 813.376,
+        "calls": 30,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "9efe26fa613e76c7dfad73ade6642dfd0e8abca1b349d89ddf38ebc013e5fa21",
+        "setup": "fortress-army10000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "90cbf7ce65014b0bb0c354d59e4740e8",
+        "difficulty": "hard",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": false,
+        "outcome": "lost",
+        "attempt_order_time": 1796388041.4433062,
+        "attempt_order_source": "score_receipt",
+        "seconds": 735.92,
+        "calls": 27,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "c8183e89373a7246bdb1ce6a27d271a7d2075ecdcb669ec1c82d6c8c8e8b4e9a",
+        "setup": "fortress-army10000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "e9e4351bec5d4b28a177b026f1068ef1",
+        "difficulty": "hard",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": true,
+        "outcome": "won",
+        "attempt_order_time": 1796388055.6050682,
+        "attempt_order_source": "score_receipt",
+        "seconds": 1196.688,
+        "calls": 23,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "7bfb676f99039237f6704c1936bdef7f22a605cc687da59d0e6b70231ece0c86",
+        "setup": "fortress-army10000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "f57de64878b04728af61be4a80813cb0",
+        "difficulty": "brutal",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": true,
+        "outcome": "won",
+        "attempt_order_time": 1796388235.7699833,
+        "attempt_order_source": "score_receipt",
+        "seconds": 1155.536,
+        "calls": 20,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "139a4d705fea02a788e3d098e2008c43743e0fd92a45b4da0c02309134fc252b",
+        "setup": "fortress-army10000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "87e7f3f386ea41289f7df11a41a1f778",
+        "difficulty": "brutal",
+        "house": "harkonnen",
+        "seed": 42,
+        "swapped": true,
+        "outcome": "won",
+        "attempt_order_time": 1796388250.7436945,
+        "attempt_order_source": "score_receipt",
+        "seconds": 1520.672,
+        "calls": 28,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "29e0cff454fab8f6585356caaeeb2981f668cac3071b93620df3bd0adf00e04e",
+        "setup": "fortress-army10000"
+      },
+      {
+        "model": "openai-codex/gpt-6.1-sol",
+        "effort": "low",
+        "game_id": "38be2674dec3480e832e46e7dc32ec05",
+        "difficulty": "brutal",
+        "house": "atreides",
+        "seed": 43,
+        "swapped": false,
+        "outcome": "lost",
+        "attempt_order_time": 1796388280.0545332,
+        "attempt_order_source": "score_receipt",
+        "seconds": 1003.776,
+        "calls": 31,
+        "cost_usd": null,
+        "completed_date": "2026-12-04",
+        "score_sha256": "9c2e84f60ba3a79f82e3395e9cffa2d6144e0359c0077a5210cb6b671ff74055",
+        "setup": "fortress-army10000"
       }
     ],
     "unscored_attempts": [
@@ -5363,6 +6272,134 @@
       {
         "model_game_id": "42a470b2c4b84dfb91f2c62bdba3663b",
         "yardstick_game_id": "00ccd668b9cb4253b7202a0cb0a49da1"
+      },
+      {
+        "model_game_id": "8875215be57d49ebaa960ca50b39a2f2",
+        "yardstick_game_id": "d3b7c8d5e34743dbb7777d21d6a3b2e6"
+      },
+      {
+        "model_game_id": "d42c539a1c0b4fafa24aa08266c93462",
+        "yardstick_game_id": "d2d038ae28da45679de3f56a5a097d42"
+      },
+      {
+        "model_game_id": "53b1c89f848440969aeb4a30fa47ff3c",
+        "yardstick_game_id": "796962fa5819408980195f006f3a5bb6"
+      },
+      {
+        "model_game_id": "19242b1884924ff4af570db82cecd608",
+        "yardstick_game_id": "ce68eb335067489991795acb1e1d791d"
+      },
+      {
+        "model_game_id": "2b338dc7a0dc4a458e610f13945b7aac",
+        "yardstick_game_id": "68f8d41ca23747f194502e0764cdadca"
+      },
+      {
+        "model_game_id": "359703e336164bca9d5749c55fce69c3",
+        "yardstick_game_id": "5ba853c12646495e932c02c89fab584b"
+      },
+      {
+        "model_game_id": "2b3bd6d3ff474c56acf2fad979dd788b",
+        "yardstick_game_id": "84b1640ab12240858449f55f0327ac7f"
+      },
+      {
+        "model_game_id": "807366c781d441cf8aad3b7a17b04b89",
+        "yardstick_game_id": "9c3541102f3e4d16b73bf977a42687d8"
+      },
+      {
+        "model_game_id": "1ada9330242f43f4ae0ef861f6115ca8",
+        "yardstick_game_id": "9337e8edfc504e038abb8d44ef09a4d2"
+      },
+      {
+        "model_game_id": "c3ca5303a67b4cd6b893880d33ad4217",
+        "yardstick_game_id": "5a64c617e7e04d6abdbeb21907bfae63"
+      },
+      {
+        "model_game_id": "74e9f30a40c944bfb8a20e9a9027268c",
+        "yardstick_game_id": "4708e23e69244969aecc02dfd20385ff"
+      },
+      {
+        "model_game_id": "36a5d994fdbd4cc3bb2f64dd0f3f9a78",
+        "yardstick_game_id": "9354c45f3e904bb1820eb51e9585e2bd"
+      },
+      {
+        "model_game_id": "ee16c9ab577b4a0983dba9833d40d392",
+        "yardstick_game_id": "98d39516b29b4814a575058361c63a9e"
+      },
+      {
+        "model_game_id": "ea953ad4340642efb86eeedd2a257596",
+        "yardstick_game_id": "7f2acf5e2ca44c78a3c008c28c67a9e7"
+      },
+      {
+        "model_game_id": "b61039bfd48b4983a138fe0453acc55f",
+        "yardstick_game_id": "e3cb3a23051e40d5b30d07054af624e7"
+      },
+      {
+        "model_game_id": "c5284e723deb471d9967e4d6991b2c40",
+        "yardstick_game_id": "0dbec7569708493db566fb1313d86842"
+      },
+      {
+        "model_game_id": "cd085b93535447fdb0ad9cedf3f9fd33",
+        "yardstick_game_id": "d187e5c2f39e475f9eaa7543fdb5fca7"
+      },
+      {
+        "model_game_id": "23b90cc65e7f486283ba164631d4d325",
+        "yardstick_game_id": "daf64850b337464490d80ea82fd19186"
+      },
+      {
+        "model_game_id": "c44b6876c280412c9d0b741a218b169b",
+        "yardstick_game_id": "1e82a75d66454becb7202e06be6be97d"
+      },
+      {
+        "model_game_id": "b9ac5432d2b64e248f5a9acff4044d3d",
+        "yardstick_game_id": "2181fc59f76b4e60b58b9d726cf0e074"
+      },
+      {
+        "model_game_id": "256da8a63a1d4eb9b538fc271c8c2e97",
+        "yardstick_game_id": "00ccd668b9cb4253b7202a0cb0a49da1"
+      },
+      {
+        "model_game_id": "61100d7b90cc46f4ba15e71aa10df74f",
+        "yardstick_game_id": "d60e5df65c3c49a68e12b3ba41bb6cb3"
+      },
+      {
+        "model_game_id": "5ebafd6444604effa803d2357b77a7b3",
+        "yardstick_game_id": "ecba07985c72407aa3683cbe460bae55"
+      },
+      {
+        "model_game_id": "637fd81f23db4d3f971d69498eb9f6e2",
+        "yardstick_game_id": "0bf48408a2d647ff8a6017a6f67a6d56"
+      },
+      {
+        "model_game_id": "683cf76dff294f3da579c606fc883af1",
+        "yardstick_game_id": "2884fb4f61c14adf8cf83891aa48a461"
+      },
+      {
+        "model_game_id": "41215c2e247e46089438fe60ca4050e0",
+        "yardstick_game_id": "16b1f46ba2994a40a37e5d4bd3ef08dd"
+      },
+      {
+        "model_game_id": "5c122ecf17d947ea8ca46523b1358968",
+        "yardstick_game_id": "2b63df45ffb64e169557350b941c89c4"
+      },
+      {
+        "model_game_id": "90cbf7ce65014b0bb0c354d59e4740e8",
+        "yardstick_game_id": "9dddfce1cbc94f22ae78c05bf9b700c8"
+      },
+      {
+        "model_game_id": "e9e4351bec5d4b28a177b026f1068ef1",
+        "yardstick_game_id": "c7b12a6d900e4601936533e7fd183979"
+      },
+      {
+        "model_game_id": "f57de64878b04728af61be4a80813cb0",
+        "yardstick_game_id": "e715101a84d04089ba3dc09cc06fbb8b"
+      },
+      {
+        "model_game_id": "87e7f3f386ea41289f7df11a41a1f778",
+        "yardstick_game_id": "99bae282b0da4ffa86fc3582e173f50b"
+      },
+      {
+        "model_game_id": "38be2674dec3480e832e46e7dc32ec05",
+        "yardstick_game_id": "ff8093df4b86401095f0c90b96a7c402"
       }
     ]
   },

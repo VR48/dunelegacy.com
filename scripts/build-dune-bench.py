@@ -523,7 +523,34 @@ def other_maps(root, attempts, ledger):
                 unscored_attempts=failures, pairs=pairs, invalid_setups=list(invalid.values()))
 
 
-def build(root, aws_root=None, *, standard_snapshot=None, existing_snapshot=None):
+def refresh_harder_models(previous, current, models):
+    selected = [row for row in current['models'] if row['model'] in models]
+    if set(models) != {row['model'] for row in selected}:
+        raise ValueError('Requested harder-start model has no eligible results')
+    old_ids = {game['game_id'] for game in previous['games'] if game['model'] in models}
+    new_ids = {game['game_id'] for game in current['games'] if game['model'] in models}
+    games = {game['game_id']: game for game in previous['games'] if game['model'] not in models}
+    games.update({game['game_id']: game for game in current['games']
+                  if game['model'] in models or game['model'] == 'quantbot'})
+    rows = [row for row in previous['models'] if row['model'] not in models] + selected
+    return dict(previous, models=sorted(rows, key=lambda row: row['name']),
+                games=list(games.values()), yardstick=current['yardstick'],
+                unscored_attempts=[game for game in previous['unscored_attempts'] if game['model'] not in models]
+                + [game for game in current['unscored_attempts'] if game['model'] in models],
+                pairs=[pair for pair in previous['pairs'] if pair['model_game_id'] not in old_ids]
+                + [pair for pair in current['pairs'] if pair['model_game_id'] in new_ids])
+
+
+def label_reference_runs(data):
+    for row in [*data['models'], data['yardstick']]:
+        row.update(suite=dict(id='dune-bench', version='1.0.0'), tier='core',
+                   game_version=data['game_version'],
+                   harness=dict(name='agent-seat-reference', version='5311',
+                                url='#harness-agent-seat-reference-5311'),
+                   run_before_release=True, self_reported=False, verification='run_by_us')
+
+
+def build(root, aws_root=None, *, standard_snapshot=None, existing_snapshot=None, harder_models=()):
     root = Path(root).resolve()
     if not root.is_dir():
         raise ValueError(f'Results folder does not exist: {root}')
@@ -653,6 +680,12 @@ def build(root, aws_root=None, *, standard_snapshot=None, existing_snapshot=None
                               for reason in result['excluded']}
         dates = [game['completed_date'] for game in result['games']]
         result['date_start'], result['date_end'] = min(dates), max(dates)
+    if harder_models:
+        previous = standard_snapshot or existing_snapshot
+        current = harder_starts(root, [*attempts, *extra], ledger)
+        result['harder_starts'] = refresh_harder_models(previous['harder_starts'], current, harder_models)
+        result['other_maps'] = previous['other_maps']
+    label_reference_runs(result)
     # Never publish provider envelopes, prompts, commands, paths or failure text.
     text = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
     if re.search(r'/Users/|/home/|/private/|sk-[A-Za-z0-9]|session_id|api_key', text):
@@ -668,10 +701,14 @@ def main():
     preservation = parser.add_mutually_exclusive_group()
     preservation.add_argument('--preserve-standard', action='store_true', help='Keep the entire existing standard snapshot unchanged')
     preservation.add_argument('--preserve-existing', action='store_true', help='Add new standard rows without changing existing rows or evidence')
+    parser.add_argument('--harder-model', action='append', default=[], help='Refresh only this harder-start model while preserving the other snapshots')
     args = parser.parse_args()
+    if args.harder_model and not (args.preserve_standard or args.preserve_existing):
+        parser.error('--harder-model requires --preserve-standard or --preserve-existing')
     text = build(args.results, args.aws_results,
                  standard_snapshot=load(args.output) if args.preserve_standard else None,
-                 existing_snapshot=load(args.output) if args.preserve_existing else None)
+                 existing_snapshot=load(args.output) if args.preserve_existing else None,
+                 harder_models=args.harder_model)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temporary = args.output.with_suffix('.json.tmp')
     temporary.write_text(text)

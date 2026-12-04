@@ -423,6 +423,24 @@ class BenchTests(unittest.TestCase):
         self.assertEqual({game['model'] for game in invalid['games']}, {'claude-sonnet-5-5', 'quantbot'})
         self.assertNotIn('invalid-three-sided', row['cells'])
 
+    def test_targeted_harder_refresh_keeps_the_other_harness_cohort(self):
+        config = self.anti_rush_pair()
+        previous = self.snapshot()['harder_starts']
+        for model, name in [('claude-sonnet-5-5', 'new-sonnet'),
+                            ('openai-codex/gpt-6.1-sol', 'new-sol')]:
+            folder, score = self.game(f'expanded-ladders/anti-rush/{name}', model=model)
+            score['run'].update(map=config, minutes=45, mod='vanilla', fog=False,
+                                harness_revision='cadence-v2')
+            (folder / 'score.json').write_text(json.dumps(score))
+        current = self.snapshot()['harder_starts']
+        merged = bench.refresh_harder_models(previous, current, ['openai-codex/gpt-6.1-sol'])
+        old_sonnet = previous['models'][0]
+        sonnet = next(row for row in merged['models'] if row['model'] == 'claude-sonnet-5-5')
+        self.assertEqual(sonnet, old_sonnet)
+        sol = next(row for row in merged['models'] if row['model'] == 'openai-codex/gpt-6.1-sol')
+        self.assertEqual((sol['wins'], sol['games'], sol['harness_revision']), (1, 1, 'cadence-v2'))
+        self.assertFalse(any(game['game_id'].endswith('new-sonnet') for game in merged['games']))
+
 
 if __name__ == '__main__':
     unittest.main()

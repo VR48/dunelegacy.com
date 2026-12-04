@@ -22,6 +22,20 @@
     const record = (value) => `${value.wins}/${value.games}`;
     const resolvedRecord = (value) => `${value.wins}/${value.resolved_cells}`;
 
+    function runLabels(parent, model) {
+        const metadata = document.createElement('span');
+        metadata.className = 'bench-run-meta';
+        small(metadata, `Suite ${model.suite.version} / ${model.tier} cells; game ${model.game_version}`);
+        const harness = document.createElement('small');
+        const link = document.createElement('a');
+        link.href = model.harness.url;
+        link.textContent = `${model.harness.name} ${model.harness.version}`;
+        harness.append('Harness: ', link);
+        metadata.append(harness);
+        small(metadata, 'Run by us; before the suite’s public release');
+        parent.append(metadata);
+    }
+
     function modelRow(model, yardstick = false) {
         const row = document.createElement('tr');
         const heading = document.createElement('th');
@@ -31,6 +45,7 @@
         rank.textContent = model.rank ? `${model.rank}.` : '';
         heading.append(rank, document.createTextNode(model.name));
         small(heading, yardstick ? 'Yardstick: chooses its own builds' : `${model.resolved_cells}/8 balanced cells resolved`);
+        runLabels(heading, model);
         row.append(heading);
         cell(row, 'Played', String(model.games), `n = ${model.games} games`);
         cell(row, 'Score', `${number(model.win_rate * 100)}%`, `${model.ladder_wins}/8 planned cells`);
@@ -82,6 +97,7 @@
                 for (const model of pending) {
                     const item = document.createElement('li');
                     item.textContent = `${model.name}: ${model.wins}/${model.games} counted completed games won. Hard ${resolvedRecord(model.hard)}, Brutal ${resolvedRecord(model.brutal)} wins / resolved cells. Reply failures: ${model.reply_failures}. Cells resolved: ${model.resolved_cells}/8; cells remaining: ${model.cells_remaining}.`;
+                    runLabels(item, model);
                     list.append(item);
                 }
                 document.getElementById('bench-in-progress').hidden = false;
@@ -92,7 +108,7 @@
             const latest = new Date(data.generated_at).toLocaleString('en-GB', {timeZone: 'Australia/Melbourne', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false});
             document.getElementById('bench-asof').textContent = `Results as of ${latest} AEDT. More games running.`;
             const standardDate = new Date(data.standard_generated_at || data.generated_at).toLocaleString('en-GB', {timeZone: 'Australia/Melbourne', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false});
-            document.getElementById('bench-standard-asof').textContent = `Standard ladder snapshot: ${standardDate} AEDT. Other sections may have newer results.`;
+            document.getElementById('bench-standard-asof').textContent = `Historical core snapshot: ${standardDate} AEDT. Other sections may have newer results.`;
             status.textContent = `${ranked.length} models have all 8 balanced cells resolved. ${completed} counted completed model games, plus ${data.yardstick.games} QuantBot yardstick games. Results are provisional.`;
             const excluded = document.createElement('p');
             const interrupted = data.excluded.interrupted;

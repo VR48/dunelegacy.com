@@ -162,6 +162,10 @@ leaving the existing standard rankings and their evidence unchanged. The
 snapshot records a separate standard-ladder timestamp.
 Use `--preserve-existing` to add new standard model/effort rows while retaining
 every existing row's evidence and statistics, plus the harder-start snapshot.
+Use `--preserve-standard --harder-model MODEL_ID` to refresh one harder-start
+model without changing the other models' chosen harness cohorts or other maps.
+It can be repeated for more than one model. Historical core rows are labelled
+with suite/tier, game version, harness revision and first-party provenance.
 Rank positions are recomputed across the combined standard rows. Other maps
 are refreshed. Accidental duplicates listed in
 `throughput-v2/ranking-eligibility.json` remain non-ranked provenance.
