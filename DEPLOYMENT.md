@@ -160,6 +160,11 @@ standard ladder. Subscription estimates are not pay-per-use charges.
 Use `--preserve-standard` to update only the harder starts and other maps,
 leaving the existing standard rankings and their evidence unchanged. The
 snapshot records a separate standard-ladder timestamp.
+Use `--preserve-existing` to add new standard model/effort rows while retaining
+every existing row's evidence and statistics, plus the harder-start snapshot.
+Rank positions are recomputed across the combined standard rows. Other maps
+are refreshed. Accidental duplicates listed in
+`throughput-v2/ranking-eligibility.json` remain non-ranked provenance.
 
 The harder-starts table uses four setups from `anti-rush/manifest.json`, with
 eight balanced cells per setup and a 45-minute limit. Revision receipts under
@@ -174,6 +179,9 @@ The other-maps table uses `map-sweep/manifest.json` and its native controls.
 Each model and harness revision stays separate. Records are wins/resolved cells,
 with reply failures included and infrastructure cutoffs pending. Fixed-house
 maps have four planned cells; the other maps have eight. All rows are unranked.
+`withdrawn-setups.json` is authoritative for invalid setups. Withdrawn model
+and control records remain under `invalid_setups`, marked `INVALID_SETUP`,
+outside wins, losses, resolved counts and planned denominators.
 
 Check `/dune-bench.html` at desktop and phone widths. Commit the refreshed JSON
 and open a PR against `main`. Merging it triggers **Deploy to Droplet**, which

@@ -410,10 +410,11 @@ def extended_attempts(root, aws_root):
     if aws_root:
         parents.append(aws_root)
     attempts = []
+    blocked = load(root / 'throughput-v2/ranking-eligibility.json').get('exclude_from_ranking', [])
     for parent in parents:
         for receipt in sorted(parent.glob('*/harness-revision.json')):
             metadata = load(receipt)
-            if metadata.get('revision') != 'cadence-v2':
+            if metadata.get('revision') not in ('cadence-v2', 'old5311') or 'case' not in metadata:
                 continue
             folder = receipt.parent
             case = metadata['case']
@@ -423,9 +424,11 @@ def extended_attempts(root, aws_root):
                        house=case['house'], seed=case['seed'], swap_starts=case['swap'],
                        partner_difficulty=case['difficulty'], enemy_difficulty=case['difficulty'],
                        minutes=setup['minutes'], preset='builder', mod='vanilla', fog=False,
-                       learning='off', harness_revision='cadence-v2')
+                       learning='off', harness_revision=metadata['revision'])
             score = load(folder / 'score.json')
             run.update(score.get('run', {}))
+            run['_ranking_eligible'] = not any(
+                all(case.get(key) == value for key, value in excluded.items()) for excluded in blocked)
             attempts.append((folder, score, run))
     return attempts
 
@@ -434,7 +437,19 @@ def other_maps(root, attempts, ledger):
     manifest = load(root / 'map-sweep/manifest.json')
     if not manifest:
         return None
-    configurations = {(setup.get('skirmish') or Path(setup['custom_map']).name): setup for setup in manifest}
+    withdrawal = load(root / 'withdrawn-setups.json')
+    withdrawn_ids = set(withdrawal.get('setup_ids', []))
+    all_configurations = {(setup.get('skirmish') or Path(setup['custom_map']).name): setup for setup in manifest}
+    invalid = {config: dict(id=setup['id'], status='INVALID_SETUP', reason=withdrawal['reason'], games=[])
+               for config, setup in all_configurations.items() if setup['id'] in withdrawn_ids}
+    configurations = {config: setup for config, setup in all_configurations.items() if setup['id'] not in withdrawn_ids}
+    for folder, score, run in attempts:
+        config = run.get('map')
+        if config in invalid and score.get('game_id'):
+            matchup = cell(run, score, config, balanced=False)
+            game = public_failure(folder, score, run, matchup, 'invalid_setup')
+            game['status'] = 'INVALID_SETUP'
+            invalid[config]['games'].append(game)
     selected, _, _ = first_resolved_attempts(attempts, configurations, balanced=False)
     controls = {}
     for path in sorted((root / 'map-sweep/controls').glob('*/score.json')):
@@ -442,6 +457,10 @@ def other_maps(root, attempts, ledger):
         run = score.get('run', {})
         config = run.get('map')
         matchup = cell(run, score, config, balanced=False)
+        if config in invalid and score.get('game_id'):
+            game = public_failure(path.parent, score, run, matchup, 'invalid_setup')
+            game['status'] = 'INVALID_SETUP'
+            invalid[config]['games'].append(game)
         if config in configurations and matchup and not exclusion(score, path.parent):
             controls[(config, *matchup)] = (path.parent, score, run)
     identities = sorted({(*model_identity(run), run.get('harness_revision') or 'legacy')
@@ -501,10 +520,10 @@ def other_maps(root, attempts, ledger):
                          cells_remaining=sum(value['cells_remaining'] for value in cells.values()),
                          reply_failures=sum(value['reply_failures'] for value in cells.values())))
     return dict(maps=descriptors, models=rows, games=[*games, *baseline_games.values()],
-                unscored_attempts=failures, pairs=pairs)
+                unscored_attempts=failures, pairs=pairs, invalid_setups=list(invalid.values()))
 
 
-def build(root, aws_root=None, *, standard_snapshot=None):
+def build(root, aws_root=None, *, standard_snapshot=None, existing_snapshot=None):
     root = Path(root).resolve()
     if not root.is_dir():
         raise ValueError(f'Results folder does not exist: {root}')
@@ -513,6 +532,9 @@ def build(root, aws_root=None, *, standard_snapshot=None):
         aws_root = Path(aws_root).resolve()
         if not aws_root.is_dir():
             raise ValueError(f'AWS results folder does not exist: {aws_root}')
+        ledger = dict(games={**load(aws_root / 'spend-latest.json').get('games', {}),
+                             **ledger.get('games', {})})
+    existing_ids = {(row['model'], row['effort']) for row in existing_snapshot['models']} if existing_snapshot else set()
     commands = started_runs(root, aws_root)
     candidates = set(commands)
     receipts = {'score.json', 'model-turns.jsonl', 'failure.json', 'command.json'}
@@ -533,16 +555,28 @@ def build(root, aws_root=None, *, standard_snapshot=None):
     manifest = load(root / 'anti-rush/manifest.json')
     maps = {MAP, *(setup['skirmish'] for setup in manifest)}
     extended = extended_attempts(root, aws_root)
+    nonranking = []
+    for folder, score, run in extended:
+        if not run['_ranking_eligible'] and score.get('game_id'):
+            matchup = cell(run, score)
+            game = public_game(folder, score, run, matchup, ledger)
+            game['ranking_status'] = 'excluded_replica'
+            nonranking.append(game)
+    attempts.extend((folder, score, run) for folder, score, run in extended
+                    if run['_ranking_eligible'] and run.get('map') == MAP)
     extra, _, _ = first_resolved_attempts(extended, maps - {MAP})
     attempts, replay_attempts, duplicates = first_resolved_attempts(attempts, maps)
     games, exclusions, unscored, identities, replays = {}, Counter(), [], set(), []
     for folder, score, run, matchup, reason, original in replay_attempts:
+        if existing_snapshot and (model_identity(run) in existing_ids or model_identity(run)[0] == 'quantbot'):
+            continue
         replay = (public_game(folder, score, run, matchup, ledger) if reason is None
                   else public_failure(folder, score, run, matchup, reason))
         replay.update(map=run['map'], first_resolved_game_id=original)
         replays.append(replay)
     for folder, score, run in attempts:
-        if standard_snapshot is not None and run.get('map') == MAP:
+        if (standard_snapshot is not None or existing_snapshot and
+                (model_identity(run) in existing_ids or model_identity(run)[0] == 'quantbot')) and run.get('map') == MAP:
             continue
         matchup = cell(run, score)
         if matchup is None:
@@ -596,8 +630,11 @@ def build(root, aws_root=None, *, standard_snapshot=None):
                                 unfinished=sum(n for (model, effort, reason), n in exclusions.items() if reason == 'unfinished'),
                                 reply_failures=sum(n for (model, effort, reason), n in exclusions.items() if reason == 'reply_failure')),
                   duplicate_copies=duplicates, games=values, unscored_attempts=unscored, replays=replays,
-                  replications=replications, harder_starts=harder_starts(root, [*attempts, *extra], ledger),
-                  other_maps=other_maps(root, extended, ledger), example=example(root))
+                  replications=replications,
+                  harder_starts=(existing_snapshot['harder_starts'] if existing_snapshot is not None
+                                 else harder_starts(root, [*attempts, *extra], ledger)),
+                  other_maps=other_maps(root, extended, ledger), example=example(root),
+                  nonranking_attempts=nonranking)
     result['standard_generated_at'] = result['generated_at']
     if standard_snapshot is not None:
         for key in ('models', 'yardstick', 'date_start', 'date_end', 'date_timezone', 'settings',
@@ -605,6 +642,17 @@ def build(root, aws_root=None, *, standard_snapshot=None):
                     'duplicate_copies', 'example'):
             result[key] = standard_snapshot[key]
         result['standard_generated_at'] = standard_snapshot.get('standard_generated_at', standard_snapshot['generated_at'])
+    if existing_snapshot is not None:
+        result['models'] = [*[dict(row) for row in existing_snapshot['models']], *result['models']]
+        rank_rows(result['models'])
+        for key in ('games', 'unscored_attempts', 'replays'):
+            result[key] = [*existing_snapshot[key], *result[key]]
+        for key in ('yardstick', 'replications', 'example'):
+            result[key] = existing_snapshot[key]
+        result['excluded'] = {reason: existing_snapshot['excluded'][reason] + result['excluded'][reason]
+                              for reason in result['excluded']}
+        dates = [game['completed_date'] for game in result['games']]
+        result['date_start'], result['date_end'] = min(dates), max(dates)
     # Never publish provider envelopes, prompts, commands, paths or failure text.
     text = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
     if re.search(r'/Users/|/home/|/private/|sk-[A-Za-z0-9]|session_id|api_key', text):
@@ -617,10 +665,13 @@ def main():
     parser.add_argument('--results', type=Path, required=True, help='Skirmish result root (read only)')
     parser.add_argument('--aws-results', type=Path, help='Optional AWS primary attempts and independent repeat checks (read only)')
     parser.add_argument('--output', type=Path, default=SITE / 'website/data/dune-bench.json')
-    parser.add_argument('--preserve-standard', action='store_true', help='Keep the existing standard ladder snapshot unchanged')
+    preservation = parser.add_mutually_exclusive_group()
+    preservation.add_argument('--preserve-standard', action='store_true', help='Keep the entire existing standard snapshot unchanged')
+    preservation.add_argument('--preserve-existing', action='store_true', help='Add new standard rows without changing existing rows or evidence')
     args = parser.parse_args()
     text = build(args.results, args.aws_results,
-                 standard_snapshot=load(args.output) if args.preserve_standard else None)
+                 standard_snapshot=load(args.output) if args.preserve_standard else None,
+                 existing_snapshot=load(args.output) if args.preserve_existing else None)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temporary = args.output.with_suffix('.json.tmp')
     temporary.write_text(text)
