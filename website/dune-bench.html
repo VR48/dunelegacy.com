@@ -29,9 +29,9 @@
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
     <link rel="stylesheet" href="css/style.css?v=20260914-monthly-downloads">
     <link rel="stylesheet" href="css/play-guide-menu.css">
-    <link rel="stylesheet" href="css/dune-bench.css?v=20261204-reliability">
+    <link rel="stylesheet" href="css/dune-bench.css?v=20261204-balanced-ranking">
     <script src="js/play-guide-menu.js" defer></script>
-    <script src="js/dune-bench.js?v=20261204-reliability" defer></script>
+    <script src="js/dune-bench.js?v=20261204-balanced-ranking" defer></script>
 </head>
 <body class="bench-page">
     <a class="bench-skip" href="#main-content">Skip to results</a>
@@ -91,19 +91,23 @@
         <section class="section bench-rankings" id="rankings" aria-labelledby="rankings-heading">
             <div class="container">
                 <h2 id="rankings-heading">Hard + Brutal rankings</h2>
-                <p>Ranked by wins divided by completed games on Hard and Brutal together. Ties go to the shorter median win time.</p>
+                <p>A model is ranked only after all eight balanced Hard and Brutal matchups have a completed game or a counted format failure. Its score is wins divided by eight planned cells, not just the games it finished. Ties go to the shorter median win time.</p>
                 <p class="bench-status" id="bench-status" role="status">Loading the checked-in results.</p>
                 <noscript><p>JavaScript displays the table. <a href="data/dune-bench.json">Read the complete results as JSON</a>.</p></noscript>
                 <div class="bench-table-wrap">
                     <table class="bench-table" id="bench-table" hidden>
-                        <caption>One completed game per planned matchup. Format failures count ended game attempts. All times are game time. Each median shows its sample size.</caption>
-                        <thead><tr><th scope="col">Model</th><th scope="col">Played</th><th scope="col">Wins</th><th scope="col">Hard</th><th scope="col">Brutal</th><th scope="col">Format failures</th><th scope="col">Median win</th><th scope="col">Calls / game</th><th scope="col">USD / game</th></tr></thead>
+                        <caption>Eight balanced cells per ranked model. A format failure costs its cell. Hard and Brutal show wins / completed games. All times are game time.</caption>
+                        <thead><tr><th scope="col">Model</th><th scope="col">Played</th><th scope="col">Score</th><th scope="col">Hard</th><th scope="col">Brutal</th><th scope="col">Format failures</th><th scope="col">Median win</th><th scope="col">Calls / game</th><th scope="col">USD / game</th></tr></thead>
                         <tbody id="bench-models"></tbody>
                         <tbody id="bench-yardstick"></tbody>
                     </table>
                 </div>
+                <section id="bench-in-progress" class="bench-in-progress" hidden>
+                    <h3>In progress, not ranked yet</h3>
+                    <ul id="bench-in-progress-list"></ul>
+                </section>
                 <p class="bench-fine">Hard and Brutal show wins / completed games. A draw or a completed time limit is not a win. Calls and pay-per-use costs are medians across completed games. Calls include format-correction attempts. Costs use recorded usage and rates, not subscription fees or computer costs.</p>
-                <p class="bench-fine"><strong>Format failures are the model's own failures, not infrastructure interruptions.</strong> On one turn, both the first reply and its one correction were invalid. We count one such failure per ended game attempt, not as a win or loss, and leave it out of the win-rate denominator. Earlier failed attempts stay visible when a game is rerun.</p>
+                <p class="bench-fine"><strong>Format failures cost the model a cell.</strong> On one turn, both the first reply and its one correction were invalid. That cell is resolved with no win and stays in the fixed denominator of eight, even if rerun. Rate limits, budget stops and other infrastructure interruptions do not resolve a cell. Models with any cells remaining are shown separately, not ranked.</p>
                 <div id="bench-exclusions" class="bench-exclusions"></div>
                 <details class="bench-details">
                     <summary>House balance and missing matchups</summary>

@@ -136,16 +136,18 @@ python3 -m http.server 8765 --directory website
 `SKIRMISH_RESULTS` is the ladder result root containing `claude-ladders`,
 `minimax`, `ladder-balanced`, `uncapped` and the matched controls. Optional
 `AWS_RESULTS` supplies new primary attempts and separate repeat checks.
-The builder writes only the public snapshot. It keeps the eight planned
-Hard/Brutal, house-balanced, reversed-start matchups separate from repeats,
-short checks, other maps and different starting setups. A completed retry can
-fill a missing cell; earlier failures remain visible.
+The builder writes only the public snapshot. A model is ranked only when all
+eight balanced Hard/Brutal cells have a completed game or counted format failure.
+Its score is wins divided by eight planned cells. A format failure resolves its
+cell without a win, even if it is later rerun. Duplicate attempts cannot fill
+another cell. Models with missing cells appear separately as in progress.
 
 Two invalid replies, including the one permitted correction, count as a model
-format failure. These have their own column and do not enter wins, losses or
-the win-rate denominator. Rate limits, budget stops and provider/harness faults
-remain interruptions. Unfinished games are not scored. Subscription usage
-estimates are not published as pay-per-use charges.
+format failure. These retain their own column and are not native battle losses,
+but they cost the model a cell in the ranking. Rate limits, budget stops and
+provider/harness faults remain interruptions and do not resolve cells. Other
+maps, starting setups and lower difficulties are not pooled into this ladder.
+Subscription usage estimates are not published as pay-per-use charges.
 
 The text-only beyond-standard observation uses completed Sonnet games paired
 with controls with matching map, house, seed, start, difficulty and runtime

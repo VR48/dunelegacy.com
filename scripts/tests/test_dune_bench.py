@@ -47,15 +47,21 @@ class BenchTests(unittest.TestCase):
         self.assertEqual(data['excluded']['interrupted'], 1)
 
     def test_win_rate_then_median_winning_time_not_loss_duration(self):
-        self.game('claude-ladders/ladder-sonnet-hard', seconds=500)
-        self.game('claude-ladders/ladder-sonnet-brutal', outcome='lost', seconds=5, difficulty='brutal')
-        self.game('ladder-balanced/ladder-sol-hard', model='openai-codex/gpt-6.1-sol', seconds=400)
-        self.game('ladder-balanced/ladder-sol-brutal', model='openai-codex/gpt-6.1-sol', outcome='time_limit', difficulty='brutal')
+        for model, group, seconds in [('claude-sonnet-5-5', 'claude-ladders', 500),
+                                      ('openai-codex/gpt-6.1-sol', 'ladder-balanced', 400)]:
+            for difficulty in ('hard', 'brutal'):
+                for house, seed in ((0, 42), (1, 43)):
+                    for swapped in (False, True):
+                        final = difficulty == 'brutal' and house == 1 and swapped
+                        outcome = ('time_limit' if model.startswith('openai') else 'lost') if final else 'won'
+                        self.game(f'{group}/ladder-{model.split("/")[-1]}-{difficulty}-{house}-{swapped}',
+                                  model=model, seconds=5 if final else seconds, outcome=outcome,
+                                  difficulty=difficulty, house=house, seed=seed, swapped=swapped)
         data = self.snapshot()
         self.assertEqual(data['models'][0]['name'], 'GPT-6.1 Sol')
         sonnet = self.row(data, 'claude-sonnet-5-5')
-        self.assertEqual(sonnet['win_seconds'], dict(median=500, n=1))
-        self.assertEqual(sonnet['win_rate'], .5)
+        self.assertEqual(sonnet['win_seconds'], dict(median=500, n=7))
+        self.assertEqual(sonnet['win_rate'], 7/8)
         self.assertEqual(data['models'][0]['brutal']['time_limits'], 1)
 
     def test_house_mismatch_smoke_and_other_settings_do_not_inflate_ladder(self):
@@ -105,7 +111,7 @@ class BenchTests(unittest.TestCase):
         text = bench.build(self.root)
         self.assertNotIn('/Users/', text)
         self.assertNotIn('not-for-export', text)
-        self.assertEqual(json.loads(text)['models'][0]['games'], 1)
+        self.assertEqual(self.row(json.loads(text), 'claude-sonnet-5-5')['games'], 1)
 
     def test_two_invalid_replies_count_as_format_failure_not_a_loss(self):
         self.game('claude-ladders/ladder-win')
@@ -119,7 +125,8 @@ class BenchTests(unittest.TestCase):
         row = self.row(data, 'claude-sonnet-5-5')
         self.assertEqual((row['games'], row['wins'], row['losses']), (1, 1, 0))
         self.assertEqual((row['format_failures'], row['reliability_attempts']), (1, 2))
-        self.assertEqual(row['win_rate'], 1)
+        self.assertIsNone(row['rank'])
+        self.assertEqual(row['resolved_cells'], 2)
         self.assertEqual(row['calls']['n'], 1)
         self.assertEqual(data['excluded']['interrupted'], 0)
         self.assertEqual(data['unscored_attempts'][0]['reason'], 'format_failure')
@@ -145,6 +152,8 @@ class BenchTests(unittest.TestCase):
         row = self.row(data, 'MiniMax-M3')
         self.assertEqual((row['games'], row['wins'], row['coverage']), (1, 1, 1))
         self.assertEqual((row['format_failures'], row['reliability_attempts']), (1, 2))
+        self.assertEqual((row['resolved_cells'], row['cells_remaining'], row['ladder_wins']), (1, 7, 0))
+        self.assertIsNone(row['rank'])
 
     def test_new_aws_primary_game_fills_the_ladder_not_the_repeat_checks(self):
         self.game('aws/uncapped-MiniMax-M3-primary', model='MiniMax-M3')
@@ -194,6 +203,37 @@ class BenchTests(unittest.TestCase):
         self.assertEqual((row['games'], row['reliability_attempts']), (0, 0))
         self.assertEqual(row['excluded']['unfinished'], 1)
         self.assertEqual(data['excluded']['unfinished'], 1)
+
+    def test_partial_perfect_record_cannot_rank_above_a_complete_ladder(self):
+        for difficulty in ('hard', 'brutal'):
+            for house, seed in ((0, 42), (1, 43)):
+                for swapped in (False, True):
+                    self.game(f'claude-ladders/ladder-full-{difficulty}-{house}-{swapped}',
+                              difficulty=difficulty, house=house, seed=seed, swapped=swapped)
+        self.game('minimax/ladder-partial', model='MiniMax-M3', seconds=1)
+        data = self.snapshot()
+        self.assertEqual(data['models'][0]['name'], 'Claude Sonnet 5.5')
+        self.assertEqual(data['models'][0]['rank'], 1)
+        partial = self.row(data, 'MiniMax-M3')
+        self.assertIsNone(partial['rank'])
+        self.assertEqual(partial['cells_remaining'], 7)
+
+    def test_format_failure_fills_a_cell_but_costs_one_of_eight(self):
+        for difficulty in ('hard', 'brutal'):
+            for house, seed in ((0, 42), (1, 43)):
+                for swapped in (False, True):
+                    failed = difficulty == 'brutal' and house == 1 and swapped
+                    folder, _ = self.game(f'claude-ladders/ladder-{difficulty}-{house}-{swapped}',
+                        difficulty=difficulty, house=house, seed=seed, swapped=swapped,
+                        outcome='ended' if failed else 'won',
+                        execution_status='failed' if failed else 'completed')
+                    if failed:
+                        (folder / 'failure.json').write_text(json.dumps(dict(type='DecisionFormatError',
+                            attempts=[dict(error='wrong id'), dict(error='over-long plan')])))
+        row = self.row(self.snapshot(), 'claude-sonnet-5-5')
+        self.assertEqual((row['rank'], row['games'], row['format_failures']), (1, 7, 1))
+        self.assertEqual((row['resolved_cells'], row['cells_remaining'], row['ladder_wins']), (8, 0, 7))
+        self.assertEqual(row['win_rate'], 7/8)
 
 
 if __name__ == '__main__':
