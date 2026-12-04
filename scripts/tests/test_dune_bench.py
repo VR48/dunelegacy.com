@@ -441,6 +441,56 @@ class BenchTests(unittest.TestCase):
         self.assertEqual((sol['wins'], sol['games'], sol['harness_revision']), (1, 1, 'cadence-v2'))
         self.assertFalse(any(game['game_id'].endswith('new-sonnet') for game in merged['games']))
 
+    def test_targeted_core_refresh_resolves_failures_without_changing_other_rows(self):
+        held = []
+        target = []
+        for difficulty in ('hard', 'brutal'):
+            for house, seed in ((0, 42), (1, 43)):
+                for swapped in (False, True):
+                    suffix = f'{difficulty}-{house}-{swapped}'
+                    held.append(self.game(f'claude-ladders/ladder-held-{suffix}', seconds=900,
+                                          difficulty=difficulty, house=house, seed=seed, swapped=swapped))
+                    first = not target
+                    target.append(self.game(f'minimax/ladder-target-{suffix}', model='MiniMax-M3',
+                                            difficulty=difficulty, house=house, seed=seed, swapped=swapped,
+                                            done=first, execution_status='completed' if first else 'running',
+                                            outcome='won' if first else 'ended'))
+        original = self.snapshot()
+        for folder, score in held:
+            score['seconds'] = 100
+            (folder / 'score.json').write_text(json.dumps(score))
+        for index, (folder, score) in enumerate(target[1:], 1):
+            won = index == 1
+            score.update(done=won, execution_status='completed' if won else 'failed',
+                         outcome='won' if won else 'ended')
+            (folder / 'score.json').write_text(json.dumps(score))
+            if not won:
+                (folder / 'failure.json').write_text(json.dumps(dict(
+                    type='DecisionFormatError', attempts=[dict(error='bad'), dict(error='still bad')])))
+        updated = json.loads(bench.build(self.root, existing_snapshot=original,
+                                        refresh_rows=[('MiniMax-M3', 'low')]))
+        row = self.row(updated, 'MiniMax-M3')
+        self.assertEqual((row['rank'], row['wins'], row['games'], row['reply_failures'],
+                          row['resolved_cells'], row['cells_remaining']), (2, 2, 2, 6, 8, 0))
+        self.assertEqual(updated['excluded']['unfinished'], 0)
+        self.assertEqual(updated['excluded']['reply_failures'], 6)
+        self.assertEqual(self.row(updated, 'claude-sonnet-5-5'), self.row(original, 'claude-sonnet-5-5'))
+        self.assertEqual(len([game for game in updated['games'] if game['model'] == 'MiniMax-M3']), 2)
+
+    def test_analyst_brief_treatment_cannot_fill_a_ranked_ladder(self):
+        for difficulty in ('hard', 'brutal'):
+            for house, seed in ((0, 42), (1, 43)):
+                for swapped in (False, True):
+                    folder, _ = self.game(f'throughput-v2/mini/study-{difficulty}-{house}-{swapped}',
+                                          difficulty=difficulty, house=house, seed=seed, swapped=swapped,
+                                          effort='high')
+                    case = dict(model='claude-sonnet-5-5', effort='high', family='analyst-brief',
+                                setup=dict(id='primary7301', skirmish=bench.MAP, minutes=30),
+                                difficulty=difficulty, house=house, seed=seed, swap=swapped)
+                    (folder / 'harness-revision.json').write_text(json.dumps(
+                        dict(revision='old5311', case=case)))
+        self.assertEqual(self.snapshot()['models'], [])
+
 
 if __name__ == '__main__':
     unittest.main()

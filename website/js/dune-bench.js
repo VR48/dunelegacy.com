@@ -118,6 +118,16 @@
                         byId('bench-maps-body').append(row);
                     }
                 }
+                for (const model of data.other_maps.models) {
+                    const row = document.createElement('tr');
+                    add(row, 'All valid maps', `${model.planned_cells} planned cells`, true);
+                    add(row, modelName(model), `${model.effort}; ${model.harness_revision}`);
+                    add(row, `${model.wins}/${model.resolved_cells}`, `${model.games} completed games`);
+                    add(row, record(model.matched_yardstick), `n = ${model.matched_yardstick.games}`);
+                    add(row, String(model.reply_failures));
+                    add(row, String(model.cells_remaining));
+                    byId('bench-maps-body').append(row);
+                }
                 byId('other-maps').hidden = false;
             }
             const variants = new Map();
