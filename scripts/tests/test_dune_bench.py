@@ -16,12 +16,12 @@ class BenchTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
 
     def game(self, name, model='claude-sonnet-5-5', outcome='won', seconds=600,
-             house=0, seed=42, difficulty='hard', swapped=False, **extra):
+             house=0, seed=42, difficulty='hard', swapped=False, effort='low', **extra):
         folder = self.root / name
         folder.mkdir(parents=True)
         run = dict(model=model, engine='claude', preset='builder', map=bench.MAP,
                    partner_difficulty=difficulty, enemy_difficulty=difficulty,
-                   seed=seed, house=house, swap_starts=swapped, learning='off')
+                   seed=seed, house=house, swap_starts=swapped, learning='off', effort=effort)
         score = dict(game_id=name, run=run, house=house, done=True,
                      execution_status='completed', outcome=outcome, seconds=seconds,
                      scorecard=dict(agent_calls=12))
@@ -32,8 +32,8 @@ class BenchTests(unittest.TestCase):
     def snapshot(self):
         return json.loads(bench.build(self.root))
 
-    def row(self, data, model):
-        return next(row for row in data['models'] if row['model'] == model)
+    def row(self, data, model, effort='low'):
+        return next(row for row in data['models'] if (row['model'], row['effort']) == (model, effort))
 
     def test_interrupted_game_never_becomes_a_loss_or_a_call_sample(self):
         self.game('claude-ladders/ladder-hard-42', outcome='won')
@@ -58,7 +58,7 @@ class BenchTests(unittest.TestCase):
                                   model=model, seconds=5 if final else seconds, outcome=outcome,
                                   difficulty=difficulty, house=house, seed=seed, swapped=swapped)
         data = self.snapshot()
-        self.assertEqual(data['models'][0]['name'], 'GPT-6.1 Sol')
+        self.assertEqual(data['models'][0]['name'], 'GPT-6.1 Sol (low)')
         sonnet = self.row(data, 'claude-sonnet-5-5')
         self.assertEqual(sonnet['win_seconds'], dict(median=500, n=7))
         self.assertEqual(sonnet['win_rate'], 7/8)
@@ -74,11 +74,13 @@ class BenchTests(unittest.TestCase):
         other['run']['preset'] = 'none'
         (self.root / 'controls/ladder-hard-43/score.json').write_text(json.dumps(other))
         self.game('claude-ladders/smoke-hard-42')
-        self.game('expanded-ladders/ladder-hard-42')
+        folder, score = self.game('expanded-ladders/ladder-hard-42')
+        score['run']['map'] = 'another-map'
+        (folder / 'score.json').write_text(json.dumps(score))
         data = self.snapshot()
         self.assertEqual(data['yardstick']['games'], 1)
         self.assertEqual(data['yardstick']['calls'], dict(median=0, n=1))
-        self.assertEqual(self.row(data, 'claude-sonnet-5-5')['games'], 0)
+        self.assertFalse(any(row['model'] == 'claude-sonnet-5-5' for row in data['models']))
 
     def test_api_charges_are_joined_by_game_not_subscription_list_prices(self):
         folder, score = self.game('minimax/ladder-hard-42', model='MiniMax-M4')
@@ -175,21 +177,25 @@ class BenchTests(unittest.TestCase):
             (folder / 'score.json').write_text(json.dumps(score))
         return skirmish
 
-    def test_beyond_standard_counts_the_same_matched_games_in_both_arms(self):
+    def test_harder_starts_counts_the_same_matched_games_in_both_arms(self):
         self.anti_rush_pair()
-        summary = self.snapshot()['beyond_standard']
-        self.assertEqual((summary['model_record']['wins'], summary['model_record']['games']), (0, 1))
-        self.assertEqual((summary['yardstick_record']['wins'], summary['yardstick_record']['games']), (1, 1))
+        summary = self.snapshot()['harder_starts']
+        model = summary['models'][0]
+        self.assertEqual((model['wins'], model['games']), (0, 1))
+        self.assertEqual((summary['yardstick']['wins'], summary['yardstick']['games']), (1, 1))
+        self.assertEqual(model['matched_yardstick']['wins'], 1)
+        self.assertIsNone(model['rank'])
+        self.assertEqual(model['cells']['fortress-army0']['cells_remaining'], 7)
 
-    def test_missing_control_omits_the_note_instead_of_using_unmatched_counts(self):
+    def test_missing_control_rejects_unmatched_counts(self):
         skirmish = self.anti_rush_pair()
         folder, score = self.game('expanded-ladders/claude-sonnet-5-5/anti-rush/fortress-hard43',
                                   house=1, seed=43)
         score['run'].update(map=skirmish, minutes=45, mod='vanilla', fog=False,
                             build_sha='same-native-build')
         (folder / 'score.json').write_text(json.dumps(score))
-        with self.assertWarnsRegex(UserWarning, 'missing matched control'):
-            self.assertIsNone(self.snapshot()['beyond_standard'])
+        with self.assertRaisesRegex(ValueError, 'missing matched control'):
+            self.snapshot()
 
     def test_active_uncapped_game_is_unfinished_before_its_command_receipt_exists(self):
         folder = self.root / 'uncapped/mini/uncapped-MiniMax-M3-primary7301-brutal-42-harkonnen-swapped'
@@ -212,7 +218,7 @@ class BenchTests(unittest.TestCase):
                               difficulty=difficulty, house=house, seed=seed, swapped=swapped)
         self.game('minimax/ladder-partial', model='MiniMax-M3', seconds=1)
         data = self.snapshot()
-        self.assertEqual(data['models'][0]['name'], 'Claude Sonnet 5.5')
+        self.assertEqual(data['models'][0]['name'], 'Claude Sonnet 5.5 (low)')
         self.assertEqual(data['models'][0]['rank'], 1)
         partial = self.row(data, 'MiniMax-M3')
         self.assertIsNone(partial['rank'])
@@ -234,6 +240,42 @@ class BenchTests(unittest.TestCase):
         self.assertEqual((row['rank'], row['games'], row['format_failures']), (1, 7, 1))
         self.assertEqual((row['resolved_cells'], row['cells_remaining'], row['ladder_wins']), (8, 0, 7))
         self.assertEqual(row['win_rate'], 7/8)
+
+    def test_new_models_are_discovered_without_a_registry(self):
+        models = [
+            ('claude-opus-5-5', 'Claude Opus 5.5 (low)'),
+            ('claude-fable-5-2', 'Claude Fable 5.2 (low)'),
+            ('openai-codex/gpt-6.1-terra', 'GPT-6.1 Terra (low)'),
+            ('openai-codex/gpt-6-astra', 'GPT-6 Astra (low)'),
+            ('openai-codex/gpt-6-luna', 'GPT-6 Luna (low)'),
+        ]
+        for index, (model, _) in enumerate(models):
+            self.game(f'new-campaign/ladder-{index}', model=model)
+        data = self.snapshot()
+        self.assertEqual({row['name'] for row in data['models']}, {name for _, name in models})
+
+    def test_effort_variants_never_share_completed_cells(self):
+        self.game('claude-ladders/ladder-low', effort='low', outcome='won')
+        self.game('claude-ladders/ladder-high', effort='high', outcome='lost')
+        data = self.snapshot()
+        self.assertEqual((self.row(data, 'claude-sonnet-5-5', 'low')['wins'],
+                          self.row(data, 'claude-sonnet-5-5', 'high')['wins']), (1, 0))
+        self.assertTrue(all(row['cells_remaining'] == 7 and row['rank'] is None for row in data['models']))
+
+    def test_harder_starts_discovers_models_and_effort_without_duplicating_controls(self):
+        skirmish = self.anti_rush_pair()
+        for effort in ('low', 'high'):
+            folder, score = self.game(f'new-campaign/anti-rush/fortress-{effort}',
+                                      model='MiniMax-M4', effort=effort)
+            score['run'].update(map=skirmish, minutes=45, mod='vanilla',
+                                fog=False, build_sha='another-platform-build')
+            (folder / 'score.json').write_text(json.dumps(score))
+        data = self.snapshot()['harder_starts']
+        self.assertEqual({row['name'] for row in data['models']},
+                         {'Claude Sonnet 5.5 (low)', 'MiniMax M4 (low)', 'MiniMax M4 (high)'})
+        self.assertEqual(data['yardstick']['games'], 1)
+        self.assertEqual(len(data['pairs']), 3)
+        self.assertTrue(all(row['games'] == 1 and row['cells_remaining'] == 7 for row in data['models']))
 
 
 if __name__ == '__main__':

@@ -48,6 +48,22 @@
         return row;
     }
 
+    function harderRow(model, setups, yardstick = false) {
+        const row = document.createElement('tr');
+        const heading = document.createElement('th');
+        heading.scope = 'row';
+        heading.textContent = `${model.rank ? `${model.rank}. ` : ''}${model.name}`;
+        small(heading, yardstick ? 'Yardstick: matched model cells' : model.cells_remaining ? `In progress: ${model.cells_remaining} cells remaining` : 'Balanced set complete');
+        row.append(heading);
+        for (const setup of setups) {
+            const result = model.cells[setup.id];
+            cell(row, setup.label, record(result), `n = ${result.games} games; ${result.resolved_cells}/8 cells resolved${result.format_failures ? `; ${result.format_failures} format failures` : ''}`);
+        }
+        cell(row, 'Total', record(model), `n = ${model.games} games; ${model.resolved_cells}/${model.planned_cells} cells resolved${model.format_failures ? `; ${model.format_failures} format failures` : ''}`);
+        if (!yardstick) small(row.lastElementChild, `Matched QuantBot: ${record(model.matched_yardstick)}, n = ${model.matched_yardstick.games}`);
+        return row;
+    }
+
     async function render() {
         const status = document.getElementById('bench-status');
         try {
@@ -85,12 +101,24 @@
                 coverage.append(item);
             }
             document.getElementById('bench-date-range').textContent = `Ranked games completed ${date(data.date_start)}${data.date_start === data.date_end ? '' : ` to ${date(data.date_end)}`} (AEDT). All figures come from the downloadable snapshot.`;
-            if (data.beyond_standard) {
-                const summary = data.beyond_standard;
-                const model = summary.model_record;
-                const yardstick = summary.yardstick_record;
-                document.getElementById('bench-beyond-text').textContent = `With starting armies or fortified bases, ${summary.model} won ${model.wins}/${model.games} games. QuantBot choosing its own builds won ${yardstick.wins}/${yardstick.games} in the same matched games. These used ${summary.setups.length} starting setups and a ${summary.limit_minutes}-minute limit. This suggests the early-rush advantage largely disappears in these starts.`;
-                document.getElementById('bench-beyond').hidden = false;
+            const harder = data.harder_starts;
+            const allRanked = [...ranked, ...(harder ? harder.models.filter(model => model.rank !== null) : [])];
+            document.getElementById('bench-thinking').textContent = allRanked.length && allRanked.every(model => model.effort === 'low')
+                ? 'All currently ranked rows used the same low thinking setting. Thinking levels are shown in the row names; higher-effort runs stay separate.'
+                : 'Thinking levels are shown in the row names. Different levels stay in separate rows, not pooled.';
+            if (harder) {
+                const heading = document.getElementById('bench-harder-head');
+                for (const label of ['Model', ...harder.setups.map(setup => setup.label), 'Total']) {
+                    const column = document.createElement('th');
+                    column.scope = 'col';
+                    column.textContent = label;
+                    heading.append(column);
+                }
+                const body = document.getElementById('bench-harder-models');
+                for (const model of harder.models) body.append(harderRow(model, harder.setups));
+                document.getElementById('bench-harder-yardstick').append(harderRow(harder.yardstick, harder.setups, true));
+                document.getElementById('bench-harder-status').textContent = `${harder.models.filter(model => model.cells_remaining).length} model rows are still in progress. Each model has ${harder.planned_cells} planned cells across these ${harder.setups.length} starts, with a ${harder.limit_minutes}-minute game limit.`;
+                document.getElementById('bench-harder-table').hidden = false;
             }
             if (data.replications.length) {
                 const section = document.getElementById('bench-replications');
@@ -101,7 +129,7 @@
                 section.append(heading, intro);
                 for (const game of data.replications) {
                     const paragraph = document.createElement('p');
-                    const name = data.models.find((model) => model.model === game.model).name;
+                    const name = data.models.find((model) => model.model === game.model && model.effort === game.effort).name;
                     paragraph.textContent = `${name}, ${game.difficulty === 'hard' ? 'Hard' : 'Brutal'}, ${game.house === 'atreides' ? 'Atreides' : 'Harkonnen'}: ${game.outcome === 'won' ? 'win' : game.outcome} at ${time(game.seconds)}; ${game.calls === null ? 'calls not recorded' : `${game.calls} calls`}${game.cost_usd === null ? '' : `; $${game.cost_usd.toFixed(3)}`}. n = 1 game.`;
                     section.append(paragraph);
                 }
