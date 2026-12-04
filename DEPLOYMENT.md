@@ -157,14 +157,23 @@ remain separate. This rule applies to both tables and every thinking level.
 Other maps, starting setups and lower difficulties are not pooled into the
 standard ladder. Subscription estimates are not pay-per-use charges.
 
-The harder-starts table uses the four setups in `anti-rush/manifest.json`, with
-eight balanced cells per setup and a 45-minute limit. It discovers model and
-effort variants from `expanded-ladders`, new campaigns and uncapped local/AWS
-results. Every completed model game must match a control's map, house, seed,
-start, difficulty, rules and time limit; missing or conflicting controls stop
-the build. Platform build hashes may differ. The yardstick counts the union of
-matched cells once, and each model retains its own matched-control total.
-Incomplete sets remain unranked until all 32 cells are resolved.
+Use `--preserve-standard` to update only the harder starts and other maps,
+leaving the existing standard rankings and their evidence unchanged. The
+snapshot records a separate standard-ladder timestamp.
+
+The harder-starts table uses four setups from `anti-rush/manifest.json`, with
+eight balanced cells per setup and a 45-minute limit. Revision receipts under
+`throughput-v2/mini` and the AWS root identify cadence-v2 attempts. Those replace,
+not mix with, older attempts for the same model and effort. Sonnet's older
+harness is labelled separately; different harness revisions are not ranked.
+Every completed model game must match a control's map, house, seed, start,
+difficulty, rules and time limit. Missing or conflicting controls stop the build.
+Platform build hashes may differ.
+
+The other-maps table uses `map-sweep/manifest.json` and its native controls.
+Each model and harness revision stays separate. Records are wins/resolved cells,
+with reply failures included and infrastructure cutoffs pending. Fixed-house
+maps have four planned cells; the other maps have eight. All rows are unranked.
 
 Check `/dune-bench.html` at desktop and phone widths. Commit the refreshed JSON
 and open a PR against `main`. Merging it triggers **Deploy to Droplet**, which

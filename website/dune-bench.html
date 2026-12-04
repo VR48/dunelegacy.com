@@ -31,7 +31,7 @@
     <link rel="stylesheet" href="css/play-guide-menu.css">
     <link rel="stylesheet" href="css/dune-bench.css?v=20261204-harder-starts">
     <script src="js/play-guide-menu.js" defer></script>
-    <script src="js/dune-bench.js?v=20261204-first-resolved" defer></script>
+    <script src="js/dune-bench.js?v=20261204-cadence-v2-maps" defer></script>
 </head>
 <body class="bench-page">
     <a class="bench-skip" href="#main-content">Skip to results</a>
@@ -76,7 +76,7 @@
                 <h2>Dune Bench</h2>
                 <p>Give a model a DuneCity base. Let it choose what to build. See whether that beats the game's own builder.</p>
                 <p class="bench-asof" id="bench-asof">Results as of 4 December 2026. More games running.</p>
-                <div class="bench-jump"><a href="#rankings">Rankings</a><a href="#harder-starts">Harder starts</a><a href="#how-it-works">How it works</a><a href="#limits">Limits</a><a href="data/dune-bench.json">Download the data</a></div>
+                <div class="bench-jump"><a href="#rankings">Rankings</a><a href="#harder-starts">Harder starts</a><a href="#other-maps">Other maps</a><a href="#how-it-works">How it works</a><a href="#limits">Limits</a><a href="data/dune-bench.json">Download the data</a></div>
             </div>
         </section>
         <section class="section bench-intro" aria-labelledby="scope-heading">
@@ -93,6 +93,7 @@
                 <h2 id="rankings-heading">Hard + Brutal rankings</h2>
                 <p>A model is ranked only after all eight balanced Hard and Brutal matchups are resolved by a completed battle or a model reply failure. Its score is wins divided by eight planned cells, not just the games it finished. Ties go to the shorter median win time.</p>
                 <p class="bench-fine" id="bench-thinking">Thinking levels are shown in the row names. Different levels are not pooled.</p>
+                <p class="bench-fine" id="bench-standard-asof"></p>
                 <p class="bench-status" id="bench-status" role="status">Loading the checked-in results.</p>
                 <noscript><p>JavaScript displays the table. <a href="data/dune-bench.json">Read the complete results as JSON</a>.</p></noscript>
                 <div class="bench-table-wrap">
@@ -133,8 +134,23 @@
                         <tbody id="bench-harder-yardstick"></tbody>
                     </table>
                 </div>
-                <p class="bench-fine">Each start has eight planned matchups: Hard and Brutal, two houses, normal and reversed positions. Incomplete sets are in progress, not ranked. Only a full set across all four starts can be ranked, using wins / 32 planned cells and median win time for ties. The same first-resolved-attempt rule applies: reply failures cost a cell and later replays do not replace it.</p>
-                <p class="bench-fine">QuantBot covers the union of completed model matchups, each control counted once. Each model's total also shows QuantBot's record in that model's exact matchups. Partial rows can cover different houses and starts, so they are not settled comparisons.</p>
+                <p class="bench-fine">Each start has eight planned matchups: Hard and Brutal, two houses, normal and reversed positions. The same first-resolved-attempt rule applies: reply failures cost a cell and later replays do not replace it.</p>
+                <p class="bench-fine"><strong>M4 uses cadence-v2, a revised decision schedule. Sonnet uses the older harness.</strong> These rows are not strictly like for like, so they are not ranked against each other. Earlier M4 games are not pooled into its new set. QuantBot covers the same completed matchups; each model's cells and total show its exact matched controls.</p>
+            </div>
+        </section>
+        <section class="section bench-rankings" id="other-maps" aria-labelledby="maps-heading">
+            <div class="container">
+                <h2 id="maps-heading">Other maps</h2>
+                <p>In progress, not ranked. These are separate map trials, not extra weight in the standard ranking.</p>
+                <p class="bench-status" id="bench-maps-status" role="status">Loading the checked-in results.</p>
+                <div class="bench-table-wrap">
+                    <table class="bench-table bench-harder-table" id="bench-maps-table" hidden>
+                        <caption>Hard + Brutal, wins / resolved cells. Reply failures cost a cell. QuantBot is shown only for the same resolved matchups, where controls exist.</caption>
+                        <thead><tr><th scope="col">Map</th><th scope="col">Model</th><th scope="col">Wins / resolved</th><th scope="col">Matched QuantBot</th><th scope="col">Cells remaining</th></tr></thead>
+                        <tbody id="bench-maps-body"></tbody>
+                    </table>
+                </div>
+                <p class="bench-fine">Generated maps include a second symmetric 64 x 64 map, a 128 x 128 map and an asymmetric 64 x 64 map. Authored maps use their own starting layouts, units and credits. Most have eight planned cells. Maps with fixed house slots have four. Limits vary from 30 to 60 game minutes and are shown per map.</p>
             </div>
         </section>
         <section class="section alt bench-copy" id="how-it-works">
@@ -161,7 +177,7 @@
                 <p>For example, on maps that start with only a construction yard, the opposing Hard or Brutal AI can raid harvesters with Carryalls. The model's side cannot. Model and yardstick games use the same arrangement, so comparing the model with the game's own builder stays like for like.</p>
                 <p>Thinking takes no game time. A model can spend seconds or minutes answering while the opponent also waits. These results say nothing about reactions under real-time pressure.</p>
                 <p id="bench-settings">DuneCity 1.0.881. Vanilla rules, one generated symmetric 64 × 64 map, map seed 7301. Both sides start with a medium base, working factories and refineries, no army, 3,000 credits and technology level 9. City rules are off. Each game has a 30-minute limit.</p>
-                <p>So far the ranked games use one geography. There are few games per matchup and model replies vary between runs. House choice, the starting base and the prompt can all change the result. This is not evidence of strength across campaigns, city building, other maps or human play.</p>
+                <p>The standard ranking still uses one geography. There are few games per matchup and model replies vary between runs. House choice, the starting base and the prompt can all change the result. Other-map trials are exploratory, not a settled cross-map ranking. These results do not establish strength in campaigns, city building or human play.</p>
                 <p id="bench-date-range" class="bench-fine"></p>
             </div>
         </section>

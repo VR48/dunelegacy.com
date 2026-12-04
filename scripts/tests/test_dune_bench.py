@@ -325,6 +325,58 @@ class BenchTests(unittest.TestCase):
             self.assertEqual((row['games'], row['wins'], row['reply_failures']), (1, 1, 0))
             self.assertEqual(row['excluded']['interrupted'], 1)
 
+    def test_preserve_standard_keeps_its_records_and_evidence_unchanged(self):
+        self.game('claude-ladders/ladder-first')
+        original = self.snapshot()
+        self.game('new-campaign/ladder-opus', model='claude-opus-5-5')
+        updated = json.loads(bench.build(self.root, standard_snapshot=original))
+        for key in ('models', 'yardstick', 'games', 'unscored_attempts', 'replays', 'excluded'):
+            self.assertEqual(updated[key], original[key])
+        self.assertEqual(updated['standard_generated_at'], original['generated_at'])
+
+    def test_harder_starts_never_pools_old_and_cadence_v2_attempts(self):
+        config = self.anti_rush_pair()
+        for revision, name, outcome in [
+                ('legacy', 'expanded-ladders/MiniMax-M4/anti-rush/old', 'won'),
+                ('cadence-v2', 'throughput-v2/mini/m4-new', 'lost')]:
+            folder, score = self.game(name, model='MiniMax-M4', outcome=outcome)
+            score['run'].update(map=config, minutes=45, mod='vanilla', fog=False,
+                                harness_revision=revision)
+            (folder / 'score.json').write_text(json.dumps(score))
+            if revision == 'cadence-v2':
+                case = dict(model='MiniMax-M4', effort='low', house='harkonnen', seed=42,
+                            swap=False, difficulty='hard',
+                            setup=dict(id='fortress-army0', skirmish=config, minutes=45))
+                (folder / 'harness-revision.json').write_text(json.dumps(dict(revision=revision, case=case)))
+        rows = self.snapshot()['harder_starts']['models']
+        model = next(row for row in rows if row['model'] == 'MiniMax-M4')
+        self.assertEqual((model['wins'], model['games'], model['harness_revision']), (0, 1, 'cadence-v2'))
+        self.assertEqual(model['matched_yardstick']['games'], 1)
+        self.assertIsNone(model['rank'])
+
+    def test_authored_map_fixed_house_cells_match_controls_without_leaking_paths(self):
+        setup = dict(id='Authored test', custom_map='/private/native/Authored test.ini',
+                     minutes=30, named=True)
+        manifest = self.root / 'map-sweep/manifest.json'
+        manifest.parent.mkdir()
+        manifest.write_text(json.dumps([setup]))
+        for name, preset in [('throughput-v2/mini/map-game', 'builder'),
+                             ('map-sweep/controls/fixed-house', 'none')]:
+            folder, score = self.game(name, house=1, seed=42)
+            score['run'].update(map='Authored test.ini', minutes=30, preset=preset,
+                                mod='vanilla', fog=False)
+            (folder / 'score.json').write_text(json.dumps(score))
+            if preset == 'builder':
+                case = dict(model='claude-sonnet-5-5', effort='low', house='atreides',
+                            seed=42, swap=False, difficulty='hard', setup=setup)
+                (folder / 'harness-revision.json').write_text(json.dumps(dict(revision='cadence-v2', case=case)))
+        text = bench.build(self.root)
+        result = json.loads(text)['other_maps']['models'][0]
+        self.assertEqual((result['wins'], result['resolved_cells'], result['planned_cells']), (1, 1, 4))
+        self.assertEqual(result['cells']['Authored test']['matched_yardstick']['games'], 1)
+        self.assertNotIn('/private/native', text)
+        self.assertIsNone(result['rank'])
+
 
 if __name__ == '__main__':
     unittest.main()
