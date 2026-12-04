@@ -24,7 +24,7 @@
       "atreides": 43
     }
   },
-  "ranking": "Rank only after all 8 balanced Hard + Brutal cells are resolved. The first completed battle or model reply failure in a cell counts; later replays are provenance only. Bad format after one correction or an empty reply resolves the cell without a win. Infrastructure interruptions do not resolve it. Score is wins / 8 planned cells; ties use median winning game time.",
+  "ranking": "Rank only after all 8 balanced Hard + Brutal cells are resolved. The first completed battle or model reply failure in a cell counts; later replays are provenance only. Each turn allows exactly one correction for an empty completion or a malformed/invalid decision, against the unchanged paused game state. A second failure resolves the cell without a win. Infrastructure interruptions do not resolve it. Score is wins / 8 planned cells; ties use median winning game time.",
   "models": [
     {
       "model": "claude-sonnet-5-5",
