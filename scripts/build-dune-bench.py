@@ -418,6 +418,8 @@ def extended_attempts(root, aws_root):
                 continue
             folder = receipt.parent
             case = metadata['case']
+            if case.get('family') not in (None, 'ladder', 'thinking-high', 'anti-rush', 'map-sweep'):
+                continue
             setup = case['setup']
             run = dict(model=case['model'], effort=case.get('effort', 'low'),
                        map=setup.get('skirmish') or Path(setup['custom_map']).name,
@@ -518,6 +520,9 @@ def other_maps(root, attempts, ledger):
                          resolved_cells=sum(value['resolved_cells'] for value in cells.values()),
                          planned_cells=sum(value['planned_cells'] for value in cells.values()),
                          cells_remaining=sum(value['cells_remaining'] for value in cells.values()),
+                         games=sum(value['games'] for value in cells.values()),
+                         matched_yardstick={key: sum(value['matched_yardstick'][key] for value in cells.values())
+                                            for key in ('games', 'wins', 'losses', 'time_limits', 'draws')},
                          reply_failures=sum(value['reply_failures'] for value in cells.values())))
     return dict(maps=descriptors, models=rows, games=[*games, *baseline_games.values()],
                 unscored_attempts=failures, pairs=pairs, invalid_setups=list(invalid.values()))
@@ -545,12 +550,12 @@ def label_reference_runs(data):
     for row in [*data['models'], data['yardstick']]:
         row.update(suite=dict(id='dune-bench', version='1.0.0'), tier='core',
                    game_version=data['game_version'],
-                   harness=dict(name='agent-seat-reference', version='5311',
+                   harness=dict(name='agent-seat-reference', version='5311', seat_route='human',
                                 url='#harness-agent-seat-reference-5311'),
                    run_before_release=True, self_reported=False, verification='run_by_us')
 
 
-def build(root, aws_root=None, *, standard_snapshot=None, existing_snapshot=None, harder_models=()):
+def build(root, aws_root=None, *, standard_snapshot=None, existing_snapshot=None, harder_models=(), refresh_rows=()):
     root = Path(root).resolve()
     if not root.is_dir():
         raise ValueError(f'Results folder does not exist: {root}')
@@ -562,6 +567,10 @@ def build(root, aws_root=None, *, standard_snapshot=None, existing_snapshot=None
         ledger = dict(games={**load(aws_root / 'spend-latest.json').get('games', {}),
                              **ledger.get('games', {})})
     existing_ids = {(row['model'], row['effort']) for row in existing_snapshot['models']} if existing_snapshot else set()
+    refresh_ids = {tuple(identity) for identity in refresh_rows}
+    if not refresh_ids <= existing_ids:
+        raise ValueError('Requested refresh row is not in the existing snapshot')
+    existing_ids -= refresh_ids
     commands = started_runs(root, aws_root)
     candidates = set(commands)
     receipts = {'score.json', 'model-turns.jsonl', 'failure.json', 'command.json'}
@@ -590,7 +599,7 @@ def build(root, aws_root=None, *, standard_snapshot=None, existing_snapshot=None
             game['ranking_status'] = 'excluded_replica'
             nonranking.append(game)
     attempts.extend((folder, score, run) for folder, score, run in extended
-                    if run['_ranking_eligible'] and run.get('map') == MAP)
+                    if run['_ranking_eligible'] and run.get('map') == MAP and run['harness_revision'] == 'old5311')
     extra, _, _ = first_resolved_attempts(extended, maps - {MAP})
     attempts, replay_attempts, duplicates = first_resolved_attempts(attempts, maps)
     games, exclusions, unscored, identities, replays = {}, Counter(), [], set(), []
@@ -604,6 +613,8 @@ def build(root, aws_root=None, *, standard_snapshot=None, existing_snapshot=None
     for folder, score, run in attempts:
         if (standard_snapshot is not None or existing_snapshot and
                 (model_identity(run) in existing_ids or model_identity(run)[0] == 'quantbot')) and run.get('map') == MAP:
+            continue
+        if run.get('map') == MAP and run.get('harness_revision') not in (None, 'legacy', '5311', 'old5311'):
             continue
         matchup = cell(run, score)
         if matchup is None:
@@ -670,14 +681,22 @@ def build(root, aws_root=None, *, standard_snapshot=None, existing_snapshot=None
             result[key] = standard_snapshot[key]
         result['standard_generated_at'] = standard_snapshot.get('standard_generated_at', standard_snapshot['generated_at'])
     if existing_snapshot is not None:
-        result['models'] = [*[dict(row) for row in existing_snapshot['models']], *result['models']]
+        replaced = [row for row in existing_snapshot['models'] if (row['model'], row['effort']) in refresh_ids]
+        if refresh_ids - {(row['model'], row['effort']) for row in result['models']}:
+            raise ValueError('Requested refresh row has no eligible source results')
+        result['models'] = [*[dict(row) for row in existing_snapshot['models']
+                             if (row['model'], row['effort']) not in refresh_ids], *result['models']]
         rank_rows(result['models'])
         for key in ('games', 'unscored_attempts', 'replays'):
-            result[key] = [*existing_snapshot[key], *result[key]]
+            result[key] = [*[game for game in existing_snapshot[key]
+                             if (game['model'], game['effort']) not in refresh_ids], *result[key]]
         for key in ('yardstick', 'replications', 'example'):
             result[key] = existing_snapshot[key]
-        result['excluded'] = {reason: existing_snapshot['excluded'][reason] + result['excluded'][reason]
-                              for reason in result['excluded']}
+        result['excluded'] = {
+            reason: existing_snapshot['excluded'][reason] + result['excluded'][reason]
+            - sum(row['reply_failures'] if reason == 'reply_failures' else row['excluded'][reason]
+                  for row in replaced)
+            for reason in result['excluded']}
         dates = [game['completed_date'] for game in result['games']]
         result['date_start'], result['date_end'] = min(dates), max(dates)
     if harder_models:
@@ -702,13 +721,17 @@ def main():
     preservation.add_argument('--preserve-standard', action='store_true', help='Keep the entire existing standard snapshot unchanged')
     preservation.add_argument('--preserve-existing', action='store_true', help='Add new standard rows without changing existing rows or evidence')
     parser.add_argument('--harder-model', action='append', default=[], help='Refresh only this harder-start model while preserving the other snapshots')
+    parser.add_argument('--refresh-row', nargs=2, action='append', default=[], metavar=('MODEL', 'EFFORT'),
+                        help='Refresh this existing core row while preserving other rows; requires --preserve-existing')
     args = parser.parse_args()
     if args.harder_model and not (args.preserve_standard or args.preserve_existing):
         parser.error('--harder-model requires --preserve-standard or --preserve-existing')
+    if args.refresh_row and not args.preserve_existing:
+        parser.error('--refresh-row requires --preserve-existing')
     text = build(args.results, args.aws_results,
                  standard_snapshot=load(args.output) if args.preserve_standard else None,
                  existing_snapshot=load(args.output) if args.preserve_existing else None,
-                 harder_models=args.harder_model)
+                 harder_models=args.harder_model, refresh_rows=args.refresh_row)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temporary = args.output.with_suffix('.json.tmp')
     temporary.write_text(text)

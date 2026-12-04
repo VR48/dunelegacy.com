@@ -171,6 +171,11 @@ Rank positions are recomputed across the combined standard rows. Other maps
 are refreshed. Accidental duplicates listed in
 `throughput-v2/ranking-eligibility.json` remain non-ranked provenance.
 
+Use `--preserve-existing --refresh-row MODEL EFFORT` to update an existing
+core row without rereading other rows into its statistics. It can be repeated.
+New model/effort rows are still discovered automatically. Analyst-brief
+knowledge treatments are not eligible for these historical core rankings.
+
 The harder-starts table uses four setups from `anti-rush/manifest.json`, with
 eight balanced cells per setup and a 45-minute limit. Revision receipts under
 `throughput-v2/mini` and the AWS root identify cadence-v2 attempts. Those replace,
