@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 
 SITE = Path(__file__).resolve().parents[1]
 MAP = 'size=64,base=medium,army=0,city=0,seed=7301,tech=9,credits=3000,symmetric=1'
+LEGACY_GAME_VERSION = '1.0.881dev'
 HARDER_LABELS = {
     'medium-army5000': 'Medium base + 5,000 army',
     'medium-army10000': 'Medium base + 10,000 army',
@@ -547,6 +548,8 @@ def refresh_harder_models(previous, current, models):
 
 
 def label_reference_runs(data):
+    data['game_version'] = LEGACY_GAME_VERSION
+    data['yardstick']['name'] = 'QuantBot (historical reference)'
     for row in [*data['models'], data['yardstick']]:
         row.update(suite=dict(id='dune-bench', version='1.0.0'), tier='core',
                    game_version=data['game_version'],
@@ -656,7 +659,7 @@ def build(root, aws_root=None, *, standard_snapshot=None, existing_snapshot=None
                 replications.append(public_game(folder, score, run, matchup, ledger))
     dates = [game['completed_date'] for game in values]
     result = dict(schema=6, generated_at=datetime.now(timezone.utc).isoformat(timespec='seconds'),
-                  provisional=True, game_version='1.0.881', date_start=min(dates) if dates else None,
+                  provisional=True, game_version=LEGACY_GAME_VERSION, date_start=min(dates) if dates else None,
                   date_end=max(dates) if dates else None, date_timezone='Australia/Melbourne',
                   settings=dict(map=MAP, map_seed=7301, width=64, height=64, symmetric=True,
                                 base='medium', starting_army=0, city=False, technology=9,
@@ -714,7 +717,9 @@ def build(root, aws_root=None, *, standard_snapshot=None, existing_snapshot=None
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--results', type=Path, required=True, help='Skirmish result root (read only)')
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument('--results', type=Path, help='Skirmish result root (read only)')
+    source.add_argument('--refresh-metadata', action='store_true', help='Refresh labels without rereading results or changing scores')
     parser.add_argument('--aws-results', type=Path, help='Optional AWS primary attempts and independent repeat checks (read only)')
     parser.add_argument('--output', type=Path, default=SITE / 'website/data/dune-bench.json')
     preservation = parser.add_mutually_exclusive_group()
@@ -724,19 +729,26 @@ def main():
     parser.add_argument('--refresh-row', nargs=2, action='append', default=[], metavar=('MODEL', 'EFFORT'),
                         help='Refresh this existing core row while preserving other rows; requires --preserve-existing')
     args = parser.parse_args()
+    if args.refresh_metadata and (args.aws_results or args.preserve_standard or args.preserve_existing or args.harder_model or args.refresh_row):
+        parser.error('--refresh-metadata cannot be combined with score refresh options')
     if args.harder_model and not (args.preserve_standard or args.preserve_existing):
         parser.error('--harder-model requires --preserve-standard or --preserve-existing')
     if args.refresh_row and not args.preserve_existing:
         parser.error('--refresh-row requires --preserve-existing')
-    text = build(args.results, args.aws_results,
-                 standard_snapshot=load(args.output) if args.preserve_standard else None,
-                 existing_snapshot=load(args.output) if args.preserve_existing else None,
-                 harder_models=args.harder_model, refresh_rows=args.refresh_row)
+    if args.refresh_metadata:
+        data = load(args.output)
+        label_reference_runs(data)
+        text = json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
+    else:
+        text = build(args.results, args.aws_results,
+                     standard_snapshot=load(args.output) if args.preserve_standard else None,
+                     existing_snapshot=load(args.output) if args.preserve_existing else None,
+                     harder_models=args.harder_model, refresh_rows=args.refresh_row)
+        data = json.loads(text)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temporary = args.output.with_suffix('.json.tmp')
     temporary.write_text(text)
     temporary.replace(args.output)
-    data = json.loads(text)
     for row in data['models'] + [data['yardstick']]:
         print(f"{row['name']}: score {row['ladder_wins']}/{row['planned_cells']}; {row['games']} completed; Hard {row['hard']['wins']}/{row['hard']['resolved_cells']}; Brutal {row['brutal']['wins']}/{row['brutal']['resolved_cells']}; reply failures {row['reply_failures']}")
     print('Excluded:', data['excluded'])

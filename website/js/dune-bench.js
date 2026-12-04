@@ -83,7 +83,7 @@
             sorting(entries);
             const first = entries[0].model;
             const asof = new Date(data.standard_generated_at || data.generated_at).toLocaleString('en-GB', {timeZone: 'Australia/Melbourne', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false});
-            byId('bench-status').textContent = `${first.suite.version}/${first.tier} · game ${data.game_version} · ${asof} AEDT · pre-release runs · small samples.`;
+            byId('bench-status').textContent = `${first.suite.version}/${first.tier} · game ${data.game_version} (development builds) · ${asof} AEDT · pre-release runs · small samples.`;
             if (data.harder_starts) {
                 const harder = data.harder_starts;
                 for (const label of ['Model', ...harder.setups.map(setup => setup.label), 'Total']) {
