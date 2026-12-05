@@ -282,10 +282,12 @@ class RelayEndpointBase(unittest.TestCase):
         cls.url = f'http://127.0.0.1:{cls.port}/relay-events.php'
         for _ in range(40):
             try:
-                urllib.request.urlopen(cls.url, timeout=0.1)
-            except urllib.error.HTTPError:
+                with urllib.request.urlopen(cls.url, timeout=0.1):
+                    break
+            except urllib.error.HTTPError as response:
+                response.close()
                 break
-            except urllib.error.URLError:
+            except (urllib.error.URLError, TimeoutError):
                 time.sleep(0.05)
         else:
             cls.process.terminate(); cls.process.wait(); cls.temp.cleanup()
@@ -309,7 +311,8 @@ class RelayEndpointBase(unittest.TestCase):
             with urllib.request.urlopen(request, timeout=5) as response:
                 return response.status
         except urllib.error.HTTPError as response:
-            return response.code
+            with response:
+                return response.code
 
     def rows(self, statement, *parameters):
         import sqlite3
