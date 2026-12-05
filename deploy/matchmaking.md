@@ -76,7 +76,21 @@ The administrator identity is `dunelegacy_metaserver_admin`, fingerprint
 `private_key` field of Secure Note `SSH claw dunelegacy_metaserver_admin` in
 1Password vault `Agent-Operator`. It is loaded through the existing
 `~/.config/op/ssh-keys` / `~/.ssh/agent-operator.sock` agent, never a private file.
-Use the local public identity to select it:
+Use `ssh metaserver-admin` on the Mini. Its stanza must precede `Host *`, which
+otherwise selects the personal 1Password agent even when `SSH_AUTH_SOCK` is set:
+
+```sshconfig
+Host metaserver-admin
+    HostName 192.81.217.88
+    HostKeyAlias 192.81.217.88
+    User root
+    IdentityFile ~/.ssh/dunelegacy_metaserver_admin.pub
+    IdentitiesOnly yes
+    IdentityAgent ~/.ssh/agent-operator.sock
+    StrictHostKeyChecking yes
+```
+
+Without that alias, select the approved agent and public identity explicitly:
 
 ```sh
 ssh -o IdentityAgent="$HOME/.ssh/agent-operator.sock" -o IdentitiesOnly=yes \
@@ -84,15 +98,23 @@ ssh -o IdentityAgent="$HOME/.ssh/agent-operator.sock" -o IdentitiesOnly=yes \
 ```
 
 To revoke, remove only the line containing this public key's base64 key from
-`/root/.ssh/authorized_keys`, remove its title from the agent's key list, unload
-that public identity with `ssh-add -d`, and archive its vaulted Secure Note.
+`/root/.ssh/authorized_keys`, remove its title from the agent's key list and its
+`metaserver-admin` SSH stanza, unload that public identity with `ssh-add -d`,
+and archive its vaulted Secure Note.
 Preserve every other authorized key. Retire its committed public key in a reviewed
 PR when revoking; do not reinstall a revoked identity.
 
 After an update, verify root and `/matchmaking` WSS handshakes, signaling health
-and a read-only production lobby list. Keep `/play/build.json` and its advertised
-runtime hashes unchanged. A production browser check must use its own private
-invite lobby, quit both clients, and never join a stranger's matchmaking queue.
-For a source undo, revert through a new reviewed PR and redeploy with this same
-operation. Emergency recovery uses the retained previous service pointer and
+and a read-only production lobby list. Confirm `/play` still advertises the same
+game version, game source and runtime artifact hashes.
+
+A no-announcement browser check loads the real `/play` UI with the supported
+`?relay=` override pointing at an existing same-version isolated release preview.
+Create a private invitation lobby, join it from a second isolated browser, confirm
+the direct connection, then leave both clients without starting a match. This
+avoids production Discord announcements and match statistics; it does not test
+a default-production private-lobby join. Never enter a stranger's matchmaking queue.
+
+For a source undo, revert through a new reviewed PR and redeploy with the same
+installer. Emergency recovery uses the retained previous service pointer and
 controlled unit restart described above; do not restore databases or web assets.
