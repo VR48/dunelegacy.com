@@ -717,9 +717,8 @@ def build(root, aws_root=None, *, standard_snapshot=None, existing_snapshot=None
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument('--results', type=Path, help='Skirmish result root (read only)')
-    source.add_argument('--refresh-metadata', action='store_true', help='Refresh labels without rereading results or changing scores')
+    parser.add_argument('--results', type=Path, help='Skirmish result root (read only)')
+    parser.add_argument('--refresh-metadata', action='store_true', help='Refresh labels without rereading results or changing scores')
     parser.add_argument('--aws-results', type=Path, help='Optional AWS primary attempts and independent repeat checks (read only)')
     parser.add_argument('--output', type=Path, default=SITE / 'website/data/dune-bench.json')
     preservation = parser.add_mutually_exclusive_group()
@@ -728,8 +727,15 @@ def main():
     parser.add_argument('--harder-model', action='append', default=[], help='Refresh only this harder-start model while preserving the other snapshots')
     parser.add_argument('--refresh-row', nargs=2, action='append', default=[], metavar=('MODEL', 'EFFORT'),
                         help='Refresh this existing core row while preserving other rows; requires --preserve-existing')
+    parser.add_argument('--validate-submissions', action='store_true', help='Validate the pinned suite, result envelopes and checked-in snapshot')
+    parser.add_argument('--import-suite', type=Path, help='Copy the pinned suite and agent guide from this source Git repository')
+    parser.add_argument('--suite-sha', help='Full immutable commit SHA for --import-suite')
+    parser.add_argument('--import-results', type=Path, help='Import an approved results-home artifact beneath website/')
+    parser.add_argument('--results-inventory', type=Path, help='Approved inventory outside the public payload')
+    parser.add_argument('--results-inventory-sha256', help='Expected SHA-256 of --results-inventory')
+    parser.add_argument('--refresh-submissions', action='store_true', help='Refresh public submissions without rereading local experiments')
     args = parser.parse_args()
-    if args.refresh_metadata and (args.aws_results or args.preserve_standard or args.preserve_existing or args.harder_model or args.refresh_row):
+    if args.refresh_metadata and (args.results or args.aws_results or args.preserve_standard or args.preserve_existing or args.harder_model or args.refresh_row or args.import_results or args.import_suite or args.validate_submissions or args.refresh_submissions):
         parser.error('--refresh-metadata cannot be combined with score refresh options')
     if args.harder_model and not (args.preserve_standard or args.preserve_existing):
         parser.error('--harder-model requires --preserve-standard or --preserve-existing')
@@ -738,17 +744,52 @@ def main():
     if args.refresh_metadata:
         data = load(args.output)
         label_reference_runs(data)
-        text = json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
     else:
-        text = build(args.results, args.aws_results,
-                     standard_snapshot=load(args.output) if args.preserve_standard else None,
-                     existing_snapshot=load(args.output) if args.preserve_existing else None,
-                     harder_models=args.harder_model, refresh_rows=args.refresh_row)
-        data = json.loads(text)
+        from dune_bench_results import enrich, import_suite, import_results, load_suite, read_results_home, RESULTS_INVENTORY
+        if args.import_results:
+            if not (args.results_inventory and args.results_inventory_sha256):
+                parser.error('--import-results requires --results-inventory and --results-inventory-sha256')
+            inventory = import_results(SITE, args.import_results, args.results_inventory, args.results_inventory_sha256)
+            print('Imported approved results:', inventory['counts']['files'], 'JSON files')
+            if not (args.import_suite or args.results or args.validate_submissions or args.refresh_submissions):
+                return 0
+        if args.import_suite:
+            if not args.suite_sha:
+                parser.error('--import-suite requires --suite-sha')
+            import_suite(SITE, args.import_suite, args.suite_sha)
+            load_suite(SITE)
+            if not (args.results or args.validate_submissions or args.refresh_submissions):
+                return 0
+        if args.validate_submissions or args.refresh_submissions:
+            pin = load(SITE / 'website/dune-bench/source.json')
+            read_results_home(SITE / 'website', SITE / RESULTS_INVENTORY, pin['results_inventory_sha256'])
+            data = load(args.output)
+            if args.refresh_submissions:
+                label_reference_runs(data)
+            previous = data.get('public_suite')
+            data = enrich(data, SITE, model_name)
+            if args.validate_submissions:
+                if previous != data['public_suite']:
+                    raise ValueError('Public result snapshot is stale; run --refresh-submissions')
+                print('Public suite, result envelopes and checked-in snapshot are valid.')
+                return 0
+            data['generated_at'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
+        elif not args.results:
+            parser.error('--results is required unless importing, refreshing or validating public results')
+        else:
+            data = json.loads(build(args.results, args.aws_results,
+                                   standard_snapshot=load(args.output) if args.preserve_standard else None,
+                                   existing_snapshot=load(args.output) if args.preserve_existing else None,
+                                   harder_models=args.harder_model, refresh_rows=args.refresh_row))
+            data = enrich(data, SITE, model_name)
+    text = json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
     args.output.parent.mkdir(parents=True, exist_ok=True)
     temporary = args.output.with_suffix('.json.tmp')
     temporary.write_text(text)
     temporary.replace(args.output)
+    if data.get('public_suite'):
+        print('Public suite:', data['public_suite']['source']['suite_version'],
+              len(data['public_suite']['groups']), 'result groups')
     for row in data['models'] + [data['yardstick']]:
         print(f"{row['name']}: score {row['ladder_wins']}/{row['planned_cells']}; {row['games']} completed; Hard {row['hard']['wins']}/{row['hard']['resolved_cells']}; Brutal {row['brutal']['wins']}/{row['brutal']['resolved_cells']}; reply failures {row['reply_failures']}")
     print('Excluded:', data['excluded'])
