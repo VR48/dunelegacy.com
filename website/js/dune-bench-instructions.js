@@ -103,7 +103,7 @@ json.dump({'game_id': state['game_id'], 'turn_id': state['turn_id'],
             ['standard', '40', scores('standard'), '700 to 11,300', '1 to 16 hours'],
             ['full', '144', scores('full'), '2,500 to 41,000', '3.5 to 57 hours']
         ], `Suite 1.0.0 · ${tag} · standard is the default ranked tier; smoke is not ranked.`));
-        root.append(node('p', 'Verified from a clean clone: macOS build + controls + model run; Linux build. Linux control run: in progress.', 'bench-fine'));
+        root.append(node('p', 'Verified from clean clones: macOS build, 10 controls and model run; Linux build and 10 controls.', 'bench-fine'));
         root.append(node('p', 'Planning estimates assume five seconds per decision, not measured wall times. Add native simulation, startup and the first build; latency and retries can change the total.', 'bench-fine'));
         const prerequisites = node('p', 'Python 3.9+, Node 20+ with npm, Git and a C++17 compiler. Game data is included.', 'bench-fine');
         const dependencies = node('p', null, 'bench-fine');
