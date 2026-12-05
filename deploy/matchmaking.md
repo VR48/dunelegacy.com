@@ -52,19 +52,24 @@ reachability are separate checks; successful health or loopback tests do not pro
 ## Controlled service updates and administrator access
 
 Routine **Deploy to Droplet** deployments test this service but do not install or
-restart it. Use **Matchmaking operations**, dispatched manually from `main` with
-the exact reviewed, merged website `source_sha` and `operation=update-service`.
-It archives only the service and its documented installer files, verifies the
-archive hash on the host, refuses to interrupt connected peers, and invokes
-`install-matchmaking.sh`. It verifies the running process's release and `ws`
-version through its `/proc/<pid>/cwd`, plus loopback health. Failed installation
-restores the previous service pointer and restarts only this unit.
+restart it. The deployment pipeline and its `DROPLET_SSH_KEY` have restricted-user
+access only, not root access. Matchmaking installation and other administrator
+work are performed by an agent on the Mini using the vaulted administrator key.
+Do not put that private key in GitHub secrets.
 
-The separate `operation=install-admin-key` is a one-time, idempotent append of
-`deploy/dunelegacy-metaserver-admin.pub` to root's existing `authorized_keys`.
-Both operations use the existing deployment secret and pinned SSH host key;
-neither runs on a push or pull request. The operator workflow never synchronizes
-the webroot or modifies the game/browser release.
+Freeze an exact reviewed, merged website SHA. Create a `git archive --format=tar.gz`
+of `matchmaking-service`, `deploy/install-matchmaking.sh`,
+`deploy/dunecity-matchmaking.service`, and `deploy/dunecity-matchmaking-apache.conf`.
+Compute its SHA-256 locally, transfer it through the agent-backed root SSH
+connection below, and verify the independent digest on the host before extracting
+the installer. Run that exact archived `install-matchmaking.sh BUNDLE SHA256 SHA`.
+This is the installer described above, not a replacement webroot deployment.
+
+Before restarting, verify loopback health and zero waiting/paired/connected peers.
+Retain the previous resolved `current` target. If installation or health fails,
+restore that symlink atomically and restart only `dunecity-matchmaking.service`;
+report the failed attempt and recovery. Verify the running PID's `/proc/<pid>/cwd`,
+its `REVISION` and installed `node_modules/ws/package.json`, plus loopback health.
 
 The administrator identity is `dunelegacy_metaserver_admin`, fingerprint
 `SHA256:btWXNBeIaCxhtYSYNKsPIQg4Tz5ONpHBFsjU5qgRlc8`. Its private key is the
@@ -81,9 +86,8 @@ ssh -o IdentityAgent="$HOME/.ssh/agent-operator.sock" -o IdentitiesOnly=yes \
 To revoke, remove only the line containing this public key's base64 key from
 `/root/.ssh/authorized_keys`, remove its title from the agent's key list, unload
 that public identity with `ssh-add -d`, and archive its vaulted Secure Note.
-Preserve every other authorized key. Retire the one-time workflow operation
-and its committed public key in a reviewed PR when revoking, so it cannot
-reinstall the revoked identity.
+Preserve every other authorized key. Retire its committed public key in a reviewed
+PR when revoking; do not reinstall a revoked identity.
 
 After an update, verify root and `/matchmaking` WSS handshakes, signaling health
 and a read-only production lobby list. Keep `/play/build.json` and its advertised
