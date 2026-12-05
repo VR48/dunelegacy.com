@@ -1,0 +1,142 @@
+name: Matchmaking operations
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact reviewed website commit already merged into main
+        required: true
+        type: string
+      operation:
+        description: Controlled service update or one-time administrator key installation
+        required: true
+        type: choice
+        options: [update-service, install-admin-key]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dunelegacy-production
+  cancel-in-progress: false
+
+jobs:
+  operate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.source_sha }}
+          persist-credentials: false
+      - name: Admit only the exact merged source
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          relation=$(gh api "repos/$GITHUB_REPOSITORY/compare/${SOURCE_SHA}...main" --jq .status)
+          [[ "$relation" == ahead || "$relation" == identical ]]
+      - name: Configure pinned SSH transport without private files
+        env:
+          DEPLOY_KEY: ${{ secrets.DROPLET_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.METASERVER_SSH_KNOWN_HOSTS }}
+          DROPLET_IP: ${{ secrets.METASERVER_DROPLET_IP }}
+        run: |
+          set -euo pipefail
+          test -n "$DEPLOY_KEY" && test -n "$KNOWN_HOSTS" && test -n "$DROPLET_IP"
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh-keygen -F "$DROPLET_IP" -f ~/.ssh/known_hosts >/dev/null
+          eval "$(ssh-agent -s)"
+          printf '%s\n' "$DEPLOY_KEY" | ssh-add -
+          printf 'SSH_AUTH_SOCK=%s\nSSH_AGENT_PID=%s\n' "$SSH_AUTH_SOCK" "$SSH_AGENT_PID" >> "$GITHUB_ENV"
+      - name: Install only the approved administrator public key
+        if: inputs.operation == 'install-admin-key'
+        env:
+          DROPLET_IP: ${{ secrets.METASERVER_DROPLET_IP }}
+        run: |
+          set -euo pipefail
+          ssh-keygen -lf deploy/dunelegacy-metaserver-admin.pub
+          key=$(base64 -w0 deploy/dunelegacy-metaserver-admin.pub)
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes root@"$DROPLET_IP" "python3 - '$key'" <<'PY'
+          import base64, os, stat, sys
+          from pathlib import Path
+          key = base64.b64decode(sys.argv[1], validate=True).decode('ascii').strip()
+          fields = key.split()
+          assert len(fields) == 3 and fields[0] == 'ssh-ed25519' and fields[2] == 'dunelegacy_metaserver_admin'
+          path = Path('/root/.ssh/authorized_keys')
+          info = path.lstat()
+          assert stat.S_ISREG(info.st_mode) and info.st_uid == 0 and not info.st_mode & 0o022
+          with path.open('r+') as stream:
+              import fcntl
+              fcntl.flock(stream, fcntl.LOCK_EX)
+              existing = stream.read()
+              if not any(fields[1] in line.split() for line in existing.splitlines()):
+                  assert not existing or existing.endswith('\n'), 'Existing key file must end with a newline'
+                  stream.write(key + '\n')
+                  stream.flush()
+                  os.fsync(stream.fileno())
+                  print('Appended approved administrator key; existing entries unchanged')
+              else:
+                  print('Approved administrator key already present; no changes')
+          PY
+      - name: Install the verified service bundle and verify the running daemon
+        if: inputs.operation == 'update-service'
+        env:
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          DROPLET_IP: ${{ secrets.METASERVER_DROPLET_IP }}
+        run: |
+          set -euo pipefail
+          bundle="$RUNNER_TEMP/matchmaking.tar.gz"
+          git archive --format=tar.gz "$SOURCE_SHA" matchmaking-service deploy/install-matchmaking.sh \
+            deploy/dunecity-matchmaking.service deploy/dunecity-matchmaking-apache.conf > "$bundle"
+          digest=$(sha256sum "$bundle" | cut -d' ' -f1)
+          remote="/root/matchmaking-operation-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes root@"$DROPLET_IP" "mkdir -m 0700 '$remote'"
+          scp -o BatchMode=yes -o StrictHostKeyChecking=yes "$bundle" root@"$DROPLET_IP":"$remote/source.tar.gz"
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes root@"$DROPLET_IP" \
+            "bash -se -- '$remote' '$digest' '$SOURCE_SHA'" <<'SH'
+          set -euo pipefail
+          temporary=$1; digest=$2; revision=$3
+          trap 'rm -rf -- "$temporary"' EXIT
+          printf '%s  %s\n' "$digest" "$temporary/source.tar.gz" | sha256sum --check --status
+          base=/opt/dunecity-matchmaking
+          previous=$(readlink -f "$base/current")
+          case "$previous" in "$base"/releases/*/matchmaking-service) ;; *) exit 1;; esac
+          curl --fail --silent http://127.0.0.1:8788/health | python3 -c \
+            'import json,sys; h=json.load(sys.stdin); assert h["status"]=="ok" and all(h[k]==0 for k in ("waiting","pairs","peers")), "Connected peers; update refused"'
+          printf 'Before ws: '
+          "$base/node/bin/node" -p "require('$previous/node_modules/ws/package.json').version"
+          rollback() {
+            status=$?
+            trap - ERR
+            ln -s "$previous" "$base/current.rollback"
+            mv -Tf "$base/current.rollback" "$base/current"
+            systemctl restart dunecity-matchmaking.service
+            curl --fail --silent --retry 5 --retry-delay 1 --retry-connrefused http://127.0.0.1:8788/health
+            echo 'Installation failed; restored previous service release' >&2
+            exit "$status"
+          }
+          trap rollback ERR
+          tar -xOf "$temporary/source.tar.gz" deploy/install-matchmaking.sh > "$temporary/install.sh"
+          bash "$temporary/install.sh" "$temporary/source.tar.gz" "$digest" "$revision"
+          pid=$(systemctl show dunecity-matchmaking.service -p MainPID --value)
+          cwd=$(readlink -f "/proc/$pid/cwd")
+          test "$cwd" = "$base/releases/$revision/matchmaking-service"
+          test "$(cat "$cwd/REVISION")" = "$revision"
+          printf 'Running ws: '
+          "$base/node/bin/node" -p "require('$cwd/node_modules/ws/package.json').version"
+          test "$("$base/node/bin/node" -p "require('$cwd/node_modules/ws/package.json').version")" = \
+            "$("$base/node/bin/node" -p "require('$cwd/package.json').dependencies.ws")"
+          systemctl is-active dunecity-matchmaking.service
+          curl --fail --silent http://127.0.0.1:8788/health
+          trap - ERR
+          SH
+      - name: Stop the ephemeral deployment SSH agent
+        if: always()
+        run: |
+          if [ -n "${SSH_AGENT_PID:-}" ]; then ssh-agent -k; fi
