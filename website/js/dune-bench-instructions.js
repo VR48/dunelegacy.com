@@ -62,7 +62,7 @@ json.dump({'game_id': state['game_id'], 'turn_id': state['turn_id'],
         wrap.setAttribute('role', 'region');
         wrap.setAttribute('aria-label', caption);
         const element = node('table', null, 'bench-table');
-        element.append(node('caption', caption));
+        element.append(node('caption', caption, 'bench-sr'));
         const head = node('tr');
         for (const text of headers) {
             const cell = node('th', text);
@@ -74,16 +74,16 @@ json.dump({'game_id': state['game_id'], 'turn_id': state['turn_id'],
         for (const values of rows) {
             const row = node('tr');
             values.forEach((value, index) => {
-                const cell = node(index ? 'td' : 'th');
+                const cell = node(index ? 'td' : 'th', value);
                 if (!index) cell.scope = 'row';
-                if (typeof value === 'string') cell.textContent = value;
-                else cell.append(value);
                 row.append(cell);
             });
             body.append(row);
         }
         element.append(body); wrap.append(element);
-        return wrap;
+        const group = node('div');
+        group.append(node('p', caption, 'bench-fine'), wrap);
+        return group;
     }
     function details(title, children, open) {
         const element = node('details', null, 'bench-details');
@@ -100,15 +100,18 @@ json.dump({'game_id': state['game_id'], 'turn_id': state['turn_id'],
             ['full', '144', '2,500 to 41,000', '3.5 to 57 hours']
         ], `Suite 1.0.0 · ${tag} · standard is the default ranked tier; smoke is not ranked.`));
         root.append(node('p', 'Planning estimates assume five seconds per decision, not measured wall times. Add native simulation, startup and the first build; latency and retries can change the total.', 'bench-fine'));
-        const prerequisites = table(['System', 'Dependencies'], [
-            ['macOS, Apple silicon', code('brew install cmake ninja ccache node sdl2_mixer sdl2_ttf miniupnpc')],
-            ['Debian / Ubuntu', code(linux)]
-        ], 'Python 3.9+, Node 20+ with npm, Git and a C++17 compiler. Game data is included.');
+        const prerequisites = node('p', 'Python 3.9+, Node 20+ with npm, Git and a C++17 compiler. Game data is included.', 'bench-fine');
         const dependencies = node('p', null, 'bench-fine');
         dependencies.append('Install and authenticate Claude Code first, or use another documented adapter. Linux needs a current Node: ', link('checksum-pinned installation', docs + 'AGENTS.md'), '.');
         const afterSmoke = node('p', 'After smoke, use tier standard and a new results directory. Core and full are separate tiers. Repeat the same command and directory to resume; resolved cells are never replayed.', 'bench-fine');
         const yardstick = node('p', 'The runner records a QuantBot yardstick for each cell on your exact build and settings. The published 5/8 reference is historical, not the new suite yardstick.', 'bench-fine');
-        root.append(details('Linux / macOS: build, run smoke and validate', [prerequisites, dependencies, code(setup), afterSmoke, yardstick], open));
+        root.append(details('Linux / macOS: build, run smoke and validate', [
+            prerequisites,
+            node('h4', 'macOS, Apple silicon'),
+            code('brew install cmake ninja ccache node sdl2_mixer sdl2_ttf miniupnpc'),
+            node('h4', 'Debian / Ubuntu'), code(linux),
+            dependencies, code(setup), afterSmoke, yardstick
+        ], open));
 
         const boundary = table(['Input on stdin', 'Output on stdout'], [[
             'Visible-state JSON: economy, owned producers, legal options and sites, enemies, receipts and decision_context.',
@@ -135,5 +138,13 @@ json.dump({'game_id': state['game_id'], 'turn_id': state['turn_id'],
             ['Suite version', 'Major: protocol/scoring/authority. Minor: cells or settings. Patch: compatible fixes or clarification. Keep tier, build, route and harness labels separate.']
         ], 'Suite 1.0.0 · vanilla, fog off, real observer route. Historical human-seat rows remain pre-release.'), submission, link('Suite settings, map caveats and version history', docs + 'SUITE.md')], open));
     }
+    function revealExample() {
+        if (location.hash !== '#harness-example') return;
+        const panel = document.getElementById('harness-example');
+        panel.open = true;
+        panel.scrollIntoView({block: 'start'});
+    }
+    window.addEventListener('hashchange', revealExample);
+    document.addEventListener('DOMContentLoaded', revealExample);
     for (const root of document.querySelectorAll('[data-bench-instructions]')) render(root);
 })();
