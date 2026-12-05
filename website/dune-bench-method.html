@@ -29,9 +29,10 @@
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
     <link rel="stylesheet" href="css/style.css?v=20260914-monthly-downloads">
     <link rel="stylesheet" href="css/play-guide-menu.css">
-    <link rel="stylesheet" href="css/dune-bench.css?v=20261205-tables">
+    <link rel="stylesheet" href="css/dune-bench.css?v=dune-bench-1.0.0">
     <script src="js/play-guide-menu.js" defer></script>
     <script src="js/dune-bench-method.js?v=20261205-tables" defer></script>
+    <script src="js/dune-bench-instructions.js?v=dune-bench-1.0.0" defer></script>
 </head>
 <body class="bench-page bench-method">
     <a class="bench-skip" href="#main-content">Skip to method</a>
@@ -76,7 +77,7 @@
                 <h2>Method and caveats</h2>
                 <p><a href="dune-bench.html">Back to the benchmark tables</a></p>
                 <p class="bench-asof" id="bench-asof">Results as of 4 December 2026. More games running.</p>
-                <div class="bench-jump"><a href="#scoring">Scoring</a><a href="#harder-starts">Harder starts</a><a href="#other-maps">Other maps</a><a href="#how-it-works">How it works</a><a href="#limits">Limits</a><a href="#evidence">Evidence and changes</a></div>
+                <div class="bench-jump"><a href="#run-it-yourself">Run it yourself</a><a href="#harness-example">Bring your own harness</a><a href="#scoring">Scoring</a><a href="#harder-starts">Harder starts</a><a href="#other-maps">Other maps</a><a href="#how-it-works">How it works</a><a href="#limits">Limits</a><a href="#evidence">Evidence and changes</a></div>
             </div>
         </section>
         <section class="section bench-intro" aria-labelledby="scope-heading">
@@ -87,6 +88,13 @@
                     <p><strong>The model only chooses buildings, placement, unit production and research.</strong> QuantBot commands the army, defence and harvesters on both sides, at the same difficulty. Fog of war is off. The game waits while the model thinks.</p>
                     <p>These are small samples, not settled rankings. This tests build-order strategy, not battlefield command or speed of thought.</p>
                 </div>
+            </div>
+        </section>
+        <section class="section bench-copy bench-instructions" id="run-it-yourself" aria-labelledby="run-heading">
+            <div class="container">
+                <h2 id="run-heading">Run it yourself</h2>
+                <div data-bench-instructions="full"></div>
+                <noscript><p>See the <a href="https://github.com/dunecity-project/dunecity/blob/dune-bench-1.0.0/docs/dune-bench/AGENTS.md">tagged running guide</a>.</p></noscript>
             </div>
         </section>
         <section class="section bench-copy" id="scoring" aria-labelledby="rankings-heading">
@@ -100,7 +108,7 @@
                 <p class="bench-fine" id="bench-standard-asof"></p>
                 <p class="bench-status" id="bench-status" role="status">Loading the checked-in results.</p>
                 <noscript><p>Sample counts use JavaScript. <a href="data/dune-bench.json">Read the complete results as JSON</a>.</p></noscript>
-                <p class="bench-fine">Hard and Brutal show wins / resolved cells: four of each in a finished ladder. Reply failures count as resolved without a win. A draw or a completed time limit is not a win. Played games, median win time, calls and costs use only counted completed battles, never later replays. Calls include format-correction attempts. Pay-per-use costs use recorded usage and rates, not subscription fees or computer costs.</p>
+                <p class="bench-fine">Hard and Brutal show wins / resolved cells: four of each in a finished core ladder. Reply failures count as resolved without a win. A draw or a completed time limit is not a win. Median win time, calls/game and cost/game use only counted completed battles, never later replays. Calls/game and cost/game are medians. Calls include format-correction attempts. Pay-per-use costs use recorded usage and rates, not subscription fees or computer costs.</p>
                 <p class="bench-fine"><strong>The first resolved attempt of a cell counts.</strong> Each turn allows exactly one correction for any reply failure, including an empty completion or an invalid decision, against the unchanged, paused game state. A second failure resolves the cell as a reply failure without a win. A later replay does not count. A retry can count only after an infrastructure cutoff: a rate limit, budget stop, provider overload or a harness defect that was later fixed. Those interruptions do not resolve a cell. This rule applies to every model and both starting-setup tables.</p>
                 <div id="bench-exclusions" class="bench-exclusions"></div>
                 <details class="bench-details">
@@ -132,7 +140,7 @@
                 <p class="bench-fine">Generated maps start with a ready-made base. Hand-made maps start with a bare Construction Yard.</p>
                 <p class="bench-fine">On Hard and Brutal, the commander will not launch a main attack until its side has a Repair Yard. The model is told this only by the short status code <code>repair_prerequisite</code>.</p>
                 <p class="bench-fine">Some hand-made maps are one-sided by starting position whoever chooses the builds. Canyon's QuantBot controls won 0/8 from the tested side. On Duality, the west start won 4/4 and the east lost 4/4. On Face Off, south-start QuantBot never built a Refinery. Those results say little about the model.</p>
-                <p class="bench-fine">Measurements made tonight found that the old seat route, with an idle human seat in the model's house, lowers the controlled side's win rate on Construction-Yard maps. On Tuono-Orac, plain all-AI controls won 2/4 and 1/4 by starting position; with the seat, they won 1/4 and 0/4. The QuantBot yardstick on those cells carried the same seat, so model-versus-yardstick stays like for like, but raw win rates there are not comparable with ready-base cells. Public suite 1.0 will use an observer route that removes this.</p>
+                <p class="bench-fine">Measurements taken for these trials found that the old seat route, with an idle human seat in the model's house, lowers the controlled side's win rate on Construction-Yard maps. On Tuono-Orac, plain all-AI controls won 2/4 and 1/4 by starting position; with the seat, they won 1/4 and 0/4. The QuantBot yardstick on those cells carried the same seat, so model-versus-yardstick stays like for like, but raw win rates there are not comparable with ready-base cells. Public suite 1.0 uses an observer route that removes this.</p>
             </div>
         </section>
         <section class="section alt bench-copy" id="how-it-works">
@@ -163,11 +171,13 @@
             <div class="container">
                 <h2>What this does not test</h2>
                 <p>The model does not scout, aim, move troops or drive harvesters. QuantBot does that on both sides at the same named difficulty. With fog off, both sides have information they would not have in a normal fogged match.</p>
-                <p>The two game AIs are not a perfect mirror. The model's side shares its house with an idle human seat, which changes some of the AI's behaviour on that side.</p>
+                <p>The two game AIs were not a perfect mirror in the historical human-seat runs. The model's side shared its house with an idle human seat, which changed some of the AI's behaviour on that side.</p>
                 <p>For example, on maps that start with only a construction yard, the opposing Hard or Brutal AI can raid harvesters with Carryalls. The model's side cannot. Model and yardstick games use the same arrangement, so comparing the model with the game's own builder stays like for like.</p>
+                <p id="seat-routes"><strong>Seat routes:</strong> historical human-seat results are labelled as runs made before the public release. Public suite 1.0 uses a real observer, without an idle human in either AI's house. Human and observer results are never pooled. Public-suite model and QuantBot runs use the same route, binary, data and matchup.</p>
+                <p>Historical receipts include modified working trees and mixed source revisions. Some source or asset hashes are unknown. The old QuantBot row is a historical reference, not a verified same-binary control for every model. These rows stay separate from the public observer suite.</p>
                 <p>Thinking takes no game time. A model can spend seconds or minutes answering while the opponent also waits. These results say nothing about reactions under real-time pressure.</p>
-                <p id="bench-settings">DuneCity 1.0.881dev (development builds). Vanilla rules, one generated symmetric 64 × 64 map, map seed 7301. Both sides start with a medium base, working factories and refineries, no army, 3,000 credits and technology level 9. City rules are off. Each game has a 30-minute limit.</p>
-                <p>The standard ranking still uses one geography. There are few games per matchup and model replies vary between runs. House choice, the starting base and the prompt can all change the result. Other-map trials are exploratory, not a settled cross-map ranking. These results do not establish strength in campaigns, city building or human play.</p>
+                <p id="bench-settings">Historical core: DuneCity 1.0.881dev (development builds). Vanilla rules, one generated symmetric 64 × 64 map, map seed 7301. Both sides start with a medium base, working factories and refineries, no army, 3,000 credits and technology level 9. City rules are off. Each game has a 30-minute limit.</p>
+                <p>The historical core ranking uses one geography. There are few games per matchup and model replies vary between runs. House choice, the starting base and the prompt can all change the result. Other-map trials are exploratory, not a settled cross-map ranking. These results do not establish strength in campaigns, city building or human play.</p>
                 <p id="bench-date-range" class="bench-fine"></p>
             </div>
         </section>

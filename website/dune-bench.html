@@ -29,9 +29,11 @@
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
     <link rel="stylesheet" href="css/style.css?v=20260914-monthly-downloads">
     <link rel="stylesheet" href="css/play-guide-menu.css">
-    <link rel="stylesheet" href="css/dune-bench.css?v=20261205-tables">
+    <link rel="stylesheet" href="css/dune-bench.css?v=dune-bench-1.0.0">
     <script src="js/play-guide-menu.js" defer></script>
     <script src="js/dune-bench.js?v=20261205-prerelease" defer></script>
+    <script src="js/dune-bench-instructions.js?v=dune-bench-1.0.0" defer></script>
+    <link rel="describedby" type="text/markdown" title="Dune Bench agent instructions" href="https://github.com/dunecity-project/dunecity/blob/dune-bench-1.0.0/docs/dune-bench/AGENTS.md">
 </head>
 <body class="bench-page bench-board-page">
     <a class="bench-skip" href="#main-content">Skip to results</a>
@@ -79,7 +81,7 @@
             </table>
         </div>
         <p class="bench-meta" id="bench-status" role="status">Loading results.</p>
-        <p class="bench-links"><a href="dune-bench-method.html">Method and caveats</a> · <a href="data/dune-bench.json">Data</a></p>
+        <p class="bench-links"><a href="dune-bench-method.html">Method and caveats</a> · <a href="#run-it-yourself">Run it yourself</a> · <a href="#harness-example">Bring your own harness</a> · <a href="data/dune-bench.json">Data</a></p>
         <noscript><p><a href="data/dune-bench.json">Read the scores as JSON</a>.</p></noscript>
         <section class="bench-secondary" id="harder-starts" hidden>
             <div class="bench-table-wrap" tabindex="0" role="region" aria-label="Harder starts">
@@ -100,6 +102,11 @@
             <div class="bench-table-wrap" tabindex="0" role="region" aria-label="In progress">
                 <table class="bench-table"><caption><strong>In progress, not ranked</strong> · wins/all planned cells. <a href="dune-bench-method.html#scoring">Scoring</a></caption><thead><tr><th scope="col">Model</th><th scope="col">Thinking</th><th scope="col">Harness</th><th scope="col">Wins/planned</th><th scope="col">Resolved</th><th scope="col">Reply failures</th><th scope="col">Remaining</th></tr></thead><tbody id="bench-progress-body"></tbody></table>
             </div>
+        </section>
+        <section class="bench-secondary bench-instructions" id="run-it-yourself" aria-labelledby="run-heading">
+            <h3 id="run-heading">Run it yourself</h3>
+            <div data-bench-instructions="compact"></div>
+            <noscript><p>See the <a href="https://github.com/dunecity-project/dunecity/blob/dune-bench-1.0.0/docs/dune-bench/AGENTS.md">tagged running guide</a>.</p></noscript>
         </section>
     </main>
     <footer>
