@@ -200,13 +200,25 @@ JSON</pre>
   --command 'python3 ../my-harness.py' --harness-file ../harness.json \
   --runtime "$PWD/../dune-bench-runtime" --results "$PWD/../dune-bench-example-smoke"
 python3 tools/dune-bench/run.py \
-  --validate-result ../dune-bench-example-smoke/result.json</pre>
+  --validate-result ../dune-bench-example-smoke/result.json
+python3 - &lt;&lt;'PY'
+import json
+from pathlib import Path
+result = json.loads(Path('../dune-bench-example-smoke/result.json').read_text())
+assert result['status'] == 'completed', 'Smoke did not complete'
+assert not result['pending_cells'], 'Games are still pending'
+assert result['integrity']['verified'] and result['integrity']['match'], 'Native integrity check failed'
+assert len(result['cells']) == 2 and all(cell['setup_passed'] for cell in result['cells']), 'Native effects missing'
+assert result['summary']['reply_failures'] == 0, 'Harness reply failed'
+print('SETUP PASSED: 2/2 games; native effects observed; no reply failures.')
+PY</pre>
                 <p>Real output from this walkthrough, with the absolute result path omitted:</p>
                 <pre class="bench-code">smoke-harkonnen                                  time_limit       1.00min  calls=1  native=time_limit
 smoke-atreides                                   time_limit       1.00min  calls=1  native=time_limit
 Resolved 2/2; wins 0; reply-failed cells 0; native wins 0/2
 Smoke checks native setup/agent effects only: not a ranked win rate.
-VALID ../dune-bench-example-smoke/result.json</pre>
+VALID ../dune-bench-example-smoke/result.json
+SETUP PASSED: 2/2 games; native effects observed; no reply failures.</pre>
                 <p><strong>Zero wins is expected for this example.</strong> Both games hit their one-minute game-time limit. The check passes only after a valid reply and an actual completed building or produced unit in each game. Here <code>calls=1</code> means one call to your script, not a paid AI call.</p>
                 <p>The runner also checks that the observer route preserves the native game and records matching QuantBot controls. The result should say <code>status: completed</code>, with no reply failures or pending games. Keep the evidence folders beside <code>result.json</code>.</p>
 
