@@ -1,0 +1,496 @@
+"""Pinned public suite imports and independently checked result envelopes."""
+from decimal import Decimal
+from math import fsum
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+import posixpath
+import re
+import subprocess
+from statistics import median
+from urllib.parse import urlparse
+
+from jsonschema import Draft202012Validator
+
+REPOSITORY = 'https://github.com/dunecity-project/dunecity'
+RAW = 'https://raw.githubusercontent.com/dunecity-project/dunecity'
+RESULTS_ORIGIN = 'https://dunelegacy.com'
+RESULTS_INVENTORY = Path('bench-results/inventory-final.json')
+PRIVATE = re.compile(r'/Users/|/home/|/private/|/tmp/|\b[A-Za-z]:[\\/]|\bsk-[A-Za-z0-9]|"(?:api_key|authorization|password|access_token|refresh_token|session_id)"\s*:', re.I)
+
+
+def parse_json(content):
+    def non_json(value):
+        raise ValueError(f'Non-JSON number: {value}')
+    return json.loads(content, parse_constant=non_json)
+
+
+def load(path):
+    return parse_json(path.read_bytes())
+
+
+def digest(content):
+    return hashlib.sha256(content).hexdigest()
+
+
+def money(values):
+    return float(sum((Decimal(str(value)) for value in values), Decimal(0)))
+
+
+def write_changed(path, content):
+    if not path.exists() or path.read_bytes() != content:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+
+
+def result_evidence(result):
+    yield from result['integrity']['evidence']
+    for collection in (result['cells'], result['pending_attempts']):
+        for cell in collection:
+            yield from cell.get('evidence', ())
+            if 'control' in cell:
+                yield from cell['control']['evidence']
+            for attempt in cell['attempts']:
+                yield from attempt['evidence']
+
+
+def url_evidence(value):
+    if isinstance(value, dict):
+        if 'url' in value and 'sha256' in value and 'path' not in value:
+            yield value
+        for child in value.values():
+            yield from url_evidence(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from url_evidence(child)
+
+
+def result_url_path(url):
+    parsed = urlparse(url)
+    if parsed.scheme != 'https' or parsed.netloc != 'dunelegacy.com' or parsed.query or parsed.fragment:
+        raise ValueError('Result reference is outside the website results home')
+    path = PurePosixPath(parsed.path.lstrip('/'))
+    if '..' in path.parts or not path.parts or path.parts[0] != 'bench-results':
+        raise ValueError('Result reference escapes the website results home')
+    return path.as_posix()
+
+
+def read_results_home(base, inventory_path, expected_sha256):
+    inventory_bytes = inventory_path.read_bytes()
+    if digest(inventory_bytes) != expected_sha256:
+        raise ValueError('Results inventory differs from its approved SHA-256')
+    inventory = parse_json(inventory_bytes)
+    if inventory['schema_version'] != 1:
+        raise ValueError('Unsupported results inventory schema')
+    contents, entries = {}, {}
+    public_references = []
+    base = base.resolve()
+    for entry in inventory['files']:
+        relative = PurePosixPath(entry['path'])
+        if (relative.is_absolute() or '..' in relative.parts or '\\' in entry['path'] or len(relative.parts) < 3
+                or relative.parts[:2] not in (('bench-results', 'history'), ('bench-results', 'controls'),
+                                              ('bench-results', 'archives'))
+                or relative.suffix != '.json' or relative.as_posix() != entry['path']):
+            raise ValueError('Unsafe results inventory path')
+        expected_url = f"{RESULTS_ORIGIN}/{relative}"
+        if entry['path'] in entries or entry.get('url', expected_url) != expected_url:
+            raise ValueError('Duplicate result path or inconsistent public URL')
+        path = base / relative
+        path.resolve().relative_to(base)
+        if path.is_symlink():
+            raise ValueError('Results must be regular JSON files, not symlinks')
+        content = path.read_bytes()
+        if len(content) != entry['bytes'] or digest(content) != entry['sha256']:
+            raise ValueError(f"Result bytes differ from the inventory: {relative}")
+        document = parse_json(content)
+        public_references.extend(url_evidence(document))
+        if PRIVATE.search(content.decode()):
+            raise ValueError(f'Private data in results payload: {relative}')
+        if isinstance(document, dict):
+            suite = document.get('suite')
+            if document.get('mode') == 'versus' or isinstance(suite, dict) and suite.get('id') == 'dune-bench-versus':
+                raise ValueError('Held versus records are not part of this results payload')
+        entries[entry['path']], contents[entry['path']] = entry, content
+    actual = {path.relative_to(base).as_posix()
+              for folder in ('history', 'controls', 'archives')
+              for path in (base / 'bench-results' / folder).rglob('*') if path.is_file()}
+    if actual != set(entries):
+        raise ValueError('Results inventory has missing or undeclared payload files')
+    history = [path for path in entries if path.startswith('bench-results/history/')]
+    envelopes = [path for path in history if path.endswith('/result.json')]
+    counts = inventory['counts']
+    if (len(entries), len(history), len(envelopes)) != (counts['files'], counts['history_files'], counts['history_envelopes']):
+        raise ValueError('Results inventory counts disagree with its files')
+    index_path = f"bench-results/controls/{inventory['suite_id']}/{inventory['suite_version']}/index.json"
+    if digest(contents[index_path]) != inventory['compact_index_sha256']:
+        raise ValueError('Compact control index differs from the inventory')
+    controls = parse_json(contents[index_path])['controls']
+    if len(controls) != counts['control_records'] or len({control['cell_id'] for control in controls}) != len(controls):
+        raise ValueError('Compact control index has missing or duplicate cells')
+    for control in controls:
+        target = result_url_path(control['url'])
+        if target not in entries or entries[target]['sha256'] != control['sha256']:
+            raise ValueError('Compact control reference does not match a full website record')
+    references = 0
+    for item in public_references:
+        target = result_url_path(item['url'])
+        if target not in entries or entries[target]['sha256'] != item['sha256']:
+            raise ValueError(f'Public URL evidence does not match its website record: {target}')
+        references += 1
+    for envelope in envelopes:
+        result = parse_json(contents[envelope])
+        for item in result_evidence(result):
+            target = posixpath.normpath(str(PurePosixPath(envelope).parent / item['path']))
+            if target not in entries or entries[target]['sha256'] != item['sha256']:
+                raise ValueError(f'Historical evidence does not match its website record: {target}')
+            if item.get('url') and result_url_path(item['url']) != target:
+                raise ValueError('Historical evidence URL and path disagree')
+            references += 1
+    if references != inventory['regeneration']['typed_evidence_references_verified']:
+        raise ValueError('Typed transported evidence count differs from the inventory')
+    return inventory, contents, inventory_bytes
+
+
+def import_results(repo, artifact, inventory_path, expected_sha256):
+    inventory, contents, inventory_bytes = read_results_home(artifact, inventory_path, expected_sha256)
+    website = (repo / 'website').resolve()
+    for relative in contents:
+        (website / relative).resolve().relative_to(website)
+    for relative, content in contents.items():
+        write_changed(website / relative, content)
+    write_changed(repo / RESULTS_INVENTORY, inventory_bytes)
+    return inventory
+
+
+def reference_summary(manifest, index, url):
+    outcomes = {control['cell_id']: control['outcome'] for control in index['controls']}
+    tiers = {tier: dict(total=0, wins=0, losses=0, time_limits=0) for tier in manifest['tiers']}
+    for cell in manifest['cells']:
+        outcome = outcomes[cell['id']]
+        for tier in cell['tiers']:
+            stats = tiers[tier]
+            stats['total'] += 1
+            stats['wins'] += outcome == 'won'
+            stats['losses'] += outcome == 'lost'
+            stats['time_limits'] += outcome == 'time_limit'
+    return dict(index_url=url, index_sha256=manifest['control_reference']['sha256'], tiers=tiers)
+
+
+def import_suite(repo, source, sha):
+    if not re.fullmatch('[a-f0-9]{40}', sha):
+        raise ValueError('The suite source pin must be a full commit SHA')
+    files = {
+        'benchmarks/dune-bench/1.0.0.json': 'bench-results/suites/1.0.0.json',
+        'tools/dune-bench/suite.schema.json': 'bench-results/schemas/suite.schema.json',
+        'tools/dune-bench/result.schema.json': 'bench-results/schemas/result.schema.json',
+        'docs/dune-bench/AGENTS.md': 'website/dune-bench/AGENTS.md',
+    }
+    contents = {origin: subprocess.check_output(['git', '-C', str(source), 'show', f'{sha}:{origin}'])
+                for origin in files}
+    manifest = contents['benchmarks/dune-bench/1.0.0.json']
+    definition = json.loads(manifest)
+    Draft202012Validator(json.loads(contents['tools/dune-bench/suite.schema.json'])).validate(definition)
+    if definition['seat_route'] != 'observer':
+        raise ValueError('The public suite must use the observer seat route')
+    if any(cell['expected_control']['outcome'] is None for cell in definition['cells']):
+        raise ValueError('The release manifest still has unmeasured native controls')
+    pin = dict(schema_version=1, repository=REPOSITORY, source_sha=sha,
+               suite_id='dune-bench', suite_version='1.0.0', manifest_sha256=digest(manifest),
+               manifest_url=f'{RAW}/{sha}/benchmarks/dune-bench/1.0.0.json',
+               protocol_url=f'{RAW}/{sha}/docs/dune-bench/PROTOCOL.md',
+               agents_url=f'{RAW}/{sha}/docs/dune-bench/AGENTS.md',
+               agents_sha256=digest(contents['docs/dune-bench/AGENTS.md']),
+               result_schema_url=f'{RAW}/{sha}/tools/dune-bench/result.schema.json',
+               result_schema_sha256=digest(contents['tools/dune-bench/result.schema.json']),
+               suite_schema_sha256=digest(contents['tools/dune-bench/suite.schema.json']),
+               results_inventory_sha256=digest((repo / RESULTS_INVENTORY).read_bytes()),
+               historical_results={})
+    inventory, payload, _ = read_results_home(repo / 'website', repo / RESULTS_INVENTORY,
+                                              pin['results_inventory_sha256'])
+    pin['controls_source_sha'] = inventory['recording_source_sha']
+    pin['tiers'] = definition['tiers']
+    if inventory['game_manifest_sha256'] != pin['manifest_sha256']:
+        raise ValueError('Results inventory belongs to a different suite manifest')
+    reference = definition['control_reference']
+    if digest(payload[result_url_path(reference['url'])]) != reference['sha256']:
+        raise ValueError('Suite control reference differs from the website index')
+    pin['quantbot'] = reference_summary(definition, json.loads(payload[result_url_path(reference['url'])]),
+                                        f'{RAW}/{sha}/benchmarks/dune-bench/1.0.0-controls.json')
+    pin['historical_results'] = {
+        f'website/{relative}': digest(content) for relative, content in payload.items()
+        if relative.startswith('bench-results/history/') and relative.endswith('/result.json')}
+    for origin, target in files.items():
+        write_changed(repo / target, contents[origin])
+    write_changed(repo / 'website/dune-bench/source.json', (json.dumps(pin, indent=2) + '\n').encode())
+
+
+def public_url(value):
+    parsed = urlparse(value)
+    if parsed.scheme not in ('http', 'https') or not parsed.hostname or parsed.username or parsed.password:
+        raise ValueError('Harness and evidence links must be public HTTP(S) URLs without credentials')
+    return value
+
+
+def summary(cells, pending, total, tier):
+    outcomes = [cell['outcome'] for cell in cells]
+    attempts = [attempt for cell in [*cells, *pending] for attempt in cell['attempts']]
+    costs = [attempt['cost_usd'] for attempt in attempts]
+    controls = [cell['control']['outcome'] for cell in cells if cell['control']['outcome'] is not None]
+    ranked = tier != 'smoke' and len(cells) == total
+    return dict(resolved=len(cells), total=total, wins=outcomes.count('won'), losses=outcomes.count('lost'),
+                time_limits=outcomes.count('time_limit'), reply_failures=outcomes.count('reply_failure'),
+                infrastructure_attempts=sum(attempt['classification'] == 'infrastructure_failure' for attempt in attempts),
+                model_calls=sum(attempt['model_calls'] for attempt in attempts),
+                cost_usd=money(costs) if costs and all(cost is not None for cost in costs) else None,
+                win_rate=outcomes.count('won') / len(cells) if ranked and cells else None,
+                control_wins=controls.count('won'), control_total=len(controls),
+                control_win_rate=controls.count('won') / len(controls) if ranked and controls else None,
+                ranked=ranked)
+
+
+def validate_attempts(attempts):
+    if [attempt['index'] for attempt in attempts] != list(range(1, len(attempts) + 1)):
+        raise ValueError('Attempt indices must be contiguous and ordered')
+    resolved = None
+    for attempt in attempts:
+        if resolved is not None:
+            raise ValueError('A resolved cell was replayed')
+        if attempt['classification'] == 'resolved':
+            if attempt['outcome'] is None:
+                raise ValueError('Resolved attempt has no outcome')
+            resolved = attempt
+        elif attempt['outcome'] is not None:
+            raise ValueError('Infrastructure interruptions must not be scored')
+    return resolved
+
+
+def public_evidence(items):
+    for item in items:
+        if item.get('url'):
+            public_url(item['url'])
+
+
+def validate_result(result, manifest, manifest_hash, validator):
+    validator.validate(result)
+    if result['harness']['seat_route'] != result['integrity']['seat_route']:
+        raise ValueError('Harness and integrity seat routes disagree')
+    if result['harness']['seat_route'] != manifest['seat_route'] and not result['run_before_release']:
+        raise ValueError('New suite runs must use the canonical observer route')
+    if not result['run_before_release']:
+        if not result['integrity']['verified'] or not result['integrity']['match']:
+            raise ValueError('New runs require a recorded ordinary-native integrity match')
+        if any(result['game'][key] is None for key in ('version', 'source_sha', 'binary_sha256', 'data_sha256')):
+            raise ValueError('New runs require the actual game build identity')
+    configuration = json.dumps(result['harness']['configuration'], sort_keys=True,
+                               separators=(',', ':'), allow_nan=False).encode()
+    if digest(configuration) != result['harness']['configuration_sha256']:
+        raise ValueError('Harness configuration digest does not match its contents')
+    tier = result['tier']
+    expected = [cell['id'] for cell in manifest['cells'] if tier in cell['tiers']]
+    ids = [cell['cell_id'] for cell in result['cells']]
+    if len(ids) != len(set(ids)) or set(ids) - set(expected):
+        raise ValueError('Duplicate or foreign suite cells')
+    if result['suite'] != dict(id=manifest['suite_id'], version=manifest['suite_version'], manifest_sha256=manifest_hash):
+        raise ValueError('Result suite/version/manifest hash does not match the pinned suite')
+    if result['pending_cells'] != [cell for cell in expected if cell not in ids]:
+        raise ValueError('Pending cells do not match the unresolved suite cells')
+    for cell in result['cells']:
+        first = validate_attempts(cell['attempts'])
+        if first is None or first['outcome'] != cell['outcome']:
+            raise ValueError('Cell must score its first resolved attempt')
+    pending_ids = [cell['cell_id'] for cell in result['pending_attempts']]
+    if len(pending_ids) != len(set(pending_ids)) or set(pending_ids) - set(result['pending_cells']):
+        raise ValueError('Censored attempts must belong to pending cells')
+    for cell in result['pending_attempts']:
+        if validate_attempts(cell['attempts']) is not None:
+            raise ValueError('Pending cell already has a resolved attempt')
+    if result['summary'] != summary(result['cells'], result['pending_attempts'], len(expected), tier):
+        raise ValueError('Summary disagrees with the cells and attempts')
+    if result['status'] == 'completed' and result['pending_cells']:
+        raise ValueError('Completed run has unresolved cells')
+    public_url(result['harness']['repository'])
+    public_evidence(result_evidence(result))
+
+
+def sample(values):
+    return dict(median=median(values) if values else None, n=len(values))
+
+
+def result_row(result, manifest, name, evidence_url, *, first_party=False):
+    definitions = {cell['id']: cell for cell in manifest['cells']}
+    cells = result['cells']
+    native = [cell for cell in cells if cell['outcome'] != 'reply_failure']
+    expected = [cell for cell in manifest['cells'] if result['tier'] in cell['tiers']]
+    harness = result['harness']
+    self_reported = not first_party or result['run_before_release'] or result['self_reported']
+    wall_seconds = [cell['wall_seconds'] for cell in cells if cell.get('wall_seconds') is not None]
+
+    def record(selected, total):
+        completed = [cell for cell in selected if cell['outcome'] != 'reply_failure']
+        return dict(games=len(completed), wins=sum(cell['outcome'] == 'won' for cell in selected),
+                    resolved_cells=len(selected), planned_cells=total,
+                    reply_failures=sum(cell['outcome'] == 'reply_failure' for cell in selected))
+
+    row = dict(model=harness['model_id'], effort=harness['thinking_effort'],
+               name=name(harness['model_id'], harness['thinking_effort']),
+               games=len(native), wins=result['summary']['wins'], ladder_wins=result['summary']['wins'],
+               planned_cells=len(expected), resolved_cells=len(cells), cells_remaining=len(result['pending_cells']),
+               reply_failures=result['summary']['reply_failures'], win_rate=result['summary']['win_rate'],
+               reliability_attempts=len(cells),
+               win_seconds=sample([cell['simulated_seconds'] for cell in native if cell['outcome'] == 'won']),
+               calls=sample([cell['model_calls'] for cell in native]),
+               cost_usd=sample([cell['cost_usd'] for cell in native if cell['cost_usd'] is not None]),
+               billing=harness['configuration'].get('billing', 'unreported'),
+               budget=dict(model_calls=result['summary']['model_calls'], cost_usd=result['summary']['cost_usd'],
+                   wall_seconds=dict(n=len(wall_seconds),
+                       minimum=min(wall_seconds) if wall_seconds else None,
+                       maximum=max(wall_seconds) if wall_seconds else None,
+                       total=fsum(wall_seconds) if wall_seconds and len(wall_seconds) == len(cells) else None)),
+               suite=result['suite'], tier=result['tier'], game_version=result['game']['version'],
+               harness=dict(harness, url=harness['repository']), self_reported=self_reported,
+               verification='self_reported' if self_reported else 'run_by_us',
+               run_before_release=result['run_before_release'], run_id=result['run_id'],
+               created_at=result['created_at'],
+               evidence_url=evidence_url, matched_yardstick=dict(wins=result['summary']['control_wins'],
+                   games=result['summary']['control_total']), rank=None)
+    for difficulty in ('medium', 'hard', 'brutal'):
+        row[difficulty] = record([cell for cell in cells if definitions[cell['cell_id']]['difficulty'] == difficulty],
+                                 sum(cell['difficulty'] == difficulty for cell in expected))
+    return row
+
+
+def yardstick_row(result, manifest, *, first_party):
+    definitions = {cell['id']: cell for cell in manifest['cells']}
+    controls = [(definitions[cell['cell_id']], cell['control']) for cell in result['cells']]
+    count = len(controls)
+    wins = sum(control['outcome'] == 'won' for _, control in controls)
+    row = dict(model='quantbot', name='QuantBot', effort='none', games=count, wins=wins,
+               ladder_wins=wins, resolved_cells=count, planned_cells=count, cells_remaining=0,
+               reply_failures=0, reliability_attempts=count, win_rate=wins / count,
+               win_seconds=sample([control['simulated_seconds'] for _, control in controls
+                                   if control['outcome'] == 'won' and control['simulated_seconds'] is not None]),
+               calls=dict(median=0, n=count), cost_usd=dict(median=None, n=0), billing='built_in',
+               suite=result['suite'], tier=result['tier'], game_version=result['game']['version'],
+               harness=dict(name='Native QuantBot', version=result['game']['version'],
+                            seat_route=result['harness']['seat_route'], url='dune-bench-method.html#how-it-works'),
+               run_before_release=result['run_before_release'],
+               self_reported=not first_party or result['run_before_release'] or result['self_reported'], rank=None)
+    for difficulty in ('medium', 'hard', 'brutal'):
+        selected = [control for definition, control in controls if definition['difficulty'] == difficulty]
+        row[difficulty] = dict(games=len(selected), wins=sum(control['outcome'] == 'won' for control in selected),
+                               resolved_cells=len(selected), planned_cells=len(selected), reply_failures=0)
+    return row
+
+
+def load_suite(repo):
+    pin = load(repo / 'website/dune-bench/source.json')
+    if not re.fullmatch('[a-f0-9]{40}', pin['source_sha']):
+        raise ValueError('Invalid public source pin')
+    path = repo / f"bench-results/suites/{pin['suite_version']}.json"
+    manifest_hash = digest(path.read_bytes())
+    if manifest_hash != pin['manifest_sha256']:
+        raise ValueError('Vendored manifest differs from the public source pin')
+    if digest((repo / 'website/dune-bench/AGENTS.md').read_bytes()) != pin['agents_sha256']:
+        raise ValueError('Agent guide differs from its pinned upstream copy')
+    for schema in ('suite', 'result'):
+        if digest((repo / f'bench-results/schemas/{schema}.schema.json').read_bytes()) != pin[f'{schema}_schema_sha256']:
+            raise ValueError('Vendored schema differs from the pinned source')
+    if digest((repo / RESULTS_INVENTORY).read_bytes()) != pin['results_inventory_sha256']:
+        raise ValueError('Results inventory differs from the pinned source')
+    manifest = load(path)
+    Draft202012Validator(load(repo / 'bench-results/schemas/suite.schema.json')).validate(manifest)
+    if pin['tiers'] != manifest['tiers']:
+        raise ValueError('Published planning estimates differ from the pinned manifest')
+    ids = [cell['id'] for cell in manifest['cells']]
+    if len(ids) != len(set(ids)):
+        raise ValueError('Duplicate manifest cell IDs')
+    if any(cell['expected_control']['outcome'] is None for cell in manifest['cells']):
+        raise ValueError('The public suite contains an unmeasured native control')
+    for tier, settings in manifest['tiers'].items():
+        if settings['cell_count'] != sum(tier in cell['tiers'] for cell in manifest['cells']):
+            raise ValueError('Manifest tier count disagrees with its cells')
+    reference = manifest['control_reference']
+    if digest((repo / 'website' / result_url_path(reference['url'])).read_bytes()) != reference['sha256']:
+        raise ValueError('Website control index differs from the pinned manifest')
+    index = load(repo / 'website' / result_url_path(reference['url']))
+    controls = index['controls']
+    if {control['cell_id'] for control in controls} != set(ids):
+        raise ValueError('Reference controls do not cover the pinned suite cells')
+    expected_reference = reference_summary(manifest, index, f"{RAW}/{pin['source_sha']}/benchmarks/dune-bench/1.0.0-controls.json")
+    if pin['quantbot'] != expected_reference:
+        raise ValueError('Published QuantBot reference totals do not match the native index')
+    return pin, manifest, manifest_hash
+
+
+def enrich(data, repo, name):
+    pin, manifest, manifest_hash = load_suite(repo)
+    validator = Draft202012Validator(load(repo / 'bench-results/schemas/result.schema.json'))
+    groups, runs = {}, set()
+    historical = sorted((repo / 'website/bench-results/history').rglob('result.json'))
+    if {path.relative_to(repo).as_posix() for path in historical} != set(pin['historical_results']):
+        raise ValueError('Approved historical exports are missing or unexpected exports were added')
+    inputs = [(True, historical), (False, sorted((repo / 'website/bench-results/submissions').glob('*.json')))]
+    for first_party, paths in inputs:
+        for path in paths:
+            result = load(path)
+            if first_party and pin['historical_results'].get(path.relative_to(repo).as_posix()) != digest(path.read_bytes()):
+                raise ValueError('Historical result is not an approved export from the results inventory')
+            if PRIVATE.search(json.dumps(result)):
+                raise ValueError(f'Private data in {path.relative_to(repo)}')
+            validate_result(result, manifest, manifest_hash, validator)
+            if result['run_id'] in runs:
+                raise ValueError('Duplicate result run_id; runs must not be pooled')
+            runs.add(result['run_id'])
+            if not first_party and result['run_before_release'] and any(result['game'][key] is None for key in ('version', 'source_sha', 'binary_sha256', 'data_sha256')):
+                raise ValueError('New submissions must identify their game version, source, binary and data')
+            evidence = f"{RESULTS_ORIGIN}/{path.relative_to(repo / 'website').as_posix()}"
+            row = result_row(result, manifest, name, evidence, first_party=first_party)
+            if first_party and result['tier'] == 'core' and result['run_before_release'] and result['harness']['seat_route'] == 'human':
+                existing = next((old for old in data['models']
+                                 if (old['model'], old['effort'], old['harness']['name'], old['harness']['version'], old['harness']['seat_route'])
+                                 == (row['model'], row['effort'], row['harness']['name'], row['harness']['version'], row['harness']['seat_route'])), None)
+                if existing is None:
+                    raise ValueError('Historical core export has no matching published row')
+                if result['game']['version'] != existing['game_version']:
+                    raise ValueError('Historical core export changed the game version')
+                for key in ('games', 'wins', 'ladder_wins', 'resolved_cells', 'reply_failures', 'win_seconds', 'calls', 'cost_usd'):
+                    if existing[key] != row[key]:
+                        raise ValueError(f'Historical export disagrees with published {row["name"]}: {key}')
+                for difficulty in ('hard', 'brutal'):
+                    for key in ('wins', 'games', 'resolved_cells', 'reply_failures'):
+                        if existing[difficulty][key] != row[difficulty][key]:
+                            raise ValueError(f'Historical export disagrees with published {row["name"]}: {difficulty}/{key}')
+                existing.update(suite=row['suite'], tier='core', game=result['game'],
+                                integrity=result['integrity'], evidence_url=evidence,
+                                self_reported=row['self_reported'], verification=row['verification'],
+                                budget=row['budget'],
+                                run_before_release=row['run_before_release'])
+                existing['harness'] = dict(row['harness'], url=existing['harness']['url'])
+                continue
+            game = result['game']
+            key = (result['suite']['version'], result['tier'], game['version'], game['source_sha'],
+                   game['binary_sha256'], game['data_sha256'], result['harness']['seat_route'])
+            group = groups.setdefault(key, dict(suite=result['suite'], tier=result['tier'], game=game,
+                                                seat_route=result['harness']['seat_route'], models=[]))
+            group['models'].append(row)
+            if row['win_rate'] is not None:
+                if result['summary']['control_total'] != row['planned_cells']:
+                    raise ValueError('A ranked result must include a matched native control for every cell')
+                controls = {cell['cell_id']: [cell['control'][key] for key in ('outcome', 'digest', 'simulated_seconds')]
+                            for cell in result['cells']}
+                if 'controls' in group and group['controls'] != controls:
+                    raise ValueError('Native controls disagree for the same game build and suite tier')
+                if 'controls' not in group:
+                    group['controls'] = controls
+                    group['yardstick'] = dict(yardstick_row(result, manifest, first_party=first_party), evidence_url=evidence)
+    for group in groups.values():
+        ranked = sorted((row for row in group['models'] if row['win_rate'] is not None),
+                        key=lambda row: (-row['win_rate'], row['win_seconds']['median'] if row['win_seconds']['median'] is not None else float('inf'), row['name'], row['run_id']))
+        for index, row in enumerate(ranked, 1):
+            previous = ranked[index - 2] if index > 1 else None
+            row['rank'] = previous['rank'] if previous and (row['win_rate'], row['win_seconds']['median']) == (previous['win_rate'], previous['win_seconds']['median']) else index
+        group['models'] = [*ranked, *(row for row in group['models'] if row['rank'] is None)]
+    data['public_suite'] = dict(source=pin, manifest=manifest,
+                              reference_controls=load(repo / 'website' / result_url_path(manifest['control_reference']['url']))['controls'],
+                              groups=sorted(groups.values(), key=lambda group: (group['tier'] != 'standard', group['tier'], str(group['game']))))
+    return data

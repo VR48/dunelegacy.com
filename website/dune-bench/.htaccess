@@ -1,0 +1,4 @@
+<IfModule mod_mime.c>
+  AddType text/plain .md
+  AddCharset UTF-8 .md
+</IfModule>

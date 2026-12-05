@@ -10,12 +10,70 @@
     <link rel="stylesheet" href="css/usage.css?v=20261121-likes">
     <link rel="icon" href="img/favicon.ico">
     <script src="js/usage.js?v=20261122-wins" defer></script>
+    <link rel="stylesheet" href="/css/site-navigation.css?v=20261205-left-menu">
+    <script src="/js/site-navigation.js?v=20261205-left-menu" defer></script>
 </head>
-<body>
-<header><div class="container">
-    <div class="logo"><img src="img/logo.png" alt="" class="logo-img"><div class="logo-text"><h1><a href="/">Dune <span>Legacy</span></a></h1><p class="tagline">An open-source remake of Dune II</p></div></div>
-    <nav aria-label="Main navigation"><a href="play/">Play Online</a><a href="/#download">Download</a><a href="dune-city.html">DuneCity</a><a href="tornie.html">Tornie mod</a><a href="changelog.html">What's new</a><a href="usage.html" aria-current="page">Usage stats</a><a href="pipeline.html">How it's built</a><a href="/#download-statistics">Download stats</a></nav>
-</div></header>
+<body class="site-page">
+<header class="site-header">
+    <a class="site-brand" href="/">
+        <img src="/img/logo.png" alt="" width="44" height="44">
+        <span><strong>Dune <span>Legacy</span></strong><small>An open-source remake of Dune II</small></span>
+    </a>
+    <details class="site-menu">
+        <summary aria-controls="site-navigation"><span class="site-menu-open">Menu</span><span class="site-menu-close">Close menu</span></summary>
+    </details>
+    <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+        <section class="site-nav-group" aria-labelledby="site-nav-group-0">
+            <h2 id="site-nav-group-0">Play</h2>
+            <ul>
+                <li><a href="/play/">Play Online</a></li>
+                <li><span class="site-nav-label">Play guide</span><ul class="site-nav-children">
+                    <li><a href="/how-to-play.html">Dune basics</a></li>
+                    <li><a href="/dune-city-guide.html">Dune City</a></li>
+                    <li><a href="/coop.html#ai-support">AI support</a></li>
+                    <li><a href="/coop.html">Multiplayer co-op</a></li>
+                    <li><a href="/modding.html">Modding guide</a></li>
+                </ul></li>
+                <li><a href="/#download">Download</a></li>
+                <li><a href="/tornie.html">Tornie mod</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-1">
+            <h2 id="site-nav-group-1">DuneCity</h2>
+            <ul>
+                <li><a href="/dune-city.html">DuneCity</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-2">
+            <h2 id="site-nav-group-2">Dune Bench</h2>
+            <ul>
+                <li><a href="/dune-bench.html">Scores</a></li>
+                <li><a href="/dune-bench-method.html">How it is scored</a></li>
+                <li><a href="/dune-bench-run.html">Run it yourself</a></li>
+                <li><a href="/dune-bench-harness.html">Set up a harness</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-3">
+            <h2 id="site-nav-group-3">Project</h2>
+            <ul>
+                <li><a href="/changelog.html">What&#x27;s new</a></li>
+                <li><a href="/usage.html" aria-current="page">Usage stats</a></li>
+                <li><a href="/#download-statistics">Download stats</a></li>
+                <li><a href="/pipeline.html">How it&#x27;s built</a></li>
+                <li><a href="/support.html">Support</a></li>
+                <li><a href="/openclaw.html">OpenClaw</a></li>
+                <li><a href="/privacy.html">Privacy</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-4">
+            <h2 id="site-nav-group-4">Community</h2>
+            <ul>
+                <li><a href="https://discord.com/invite/6sAcZr6y3B" target="_blank" rel="noopener noreferrer">Discord</a></li>
+                <li><a href="https://github.com/dunecity-project/dunecity" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+        </section>
+    </nav>
+</header>
 <main class="container usage-page">
     <div class="usage-intro"><p class="eyebrow">The games behind the numbers</p><h2>Game usage</h2><p>Explore how Dune Legacy and Dune City are being played.</p></div>
     <div class="usage-toolbar"><fieldset id="period-controls"><legend>Time period</legend><button type="button" data-period="day" aria-pressed="true">Last 24 hours</button><button type="button" data-period="month" aria-pressed="false">Last 30 days</button><button type="button" data-period="all" aria-pressed="false">All time</button></fieldset><p id="usage-status" role="status">Loading game statistics…</p></div>

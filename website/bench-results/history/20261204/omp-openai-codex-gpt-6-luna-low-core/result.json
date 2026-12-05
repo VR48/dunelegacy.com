@@ -1,0 +1,531 @@
+{
+  "schema_version": 1,
+  "run_id": "historical-20261204-omp-openai-codex-gpt-6-luna-low-core",
+  "created_at": "2026-12-04T12:20:54Z",
+  "suite": {
+    "id": "dune-bench",
+    "version": "1.0.0",
+    "manifest_sha256": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667"
+  },
+  "tier": "core",
+  "status": "completed",
+  "run_before_release": true,
+  "self_reported": true,
+  "game": {
+    "version": "1.0.881dev",
+    "source_sha": null,
+    "binary_sha256": "c5abe07c179db049ab904d63f5d09d65ee5fc9766824ee1edbcf8626b54b7774",
+    "data_sha256": null,
+    "platform": "Mac OS X",
+    "build_description": "Historical instrumented balance probes, including modified working trees and mixed source/observer revisions. Nominal requested build SHAs are retained per game and are not clean-build proof."
+  },
+  "integrity": {
+    "verified": false,
+    "seat_route": "human",
+    "fixture": "Historical generated64 builder/native yardsticks",
+    "ordinary_native_digest": null,
+    "seat_none_digest": null,
+    "expected_digest": null,
+    "match": null,
+    "evidence": [
+      {
+        "path": "../evidence/cohort.json",
+        "sha256": "c68d20cd748a5386afef7c793095f19a8de0a6986c0a354553337012d30dd1f9"
+      },
+      {
+        "path": "../evidence/audit.json",
+        "sha256": "354b8e20aa92c004dd203d381c38eb0ed430a23d7f7f7ca7f082c915fa46d76d"
+      }
+    ],
+    "limitations": "No independent rerun or clean public-build attestation. Mixed/unknown identities are null; per-game actual native source, probe hashes and requested build labels remain in bundled evidence. Controls count only where the observed probe hash matches; asset equality and ordinary-native/seat-none equivalence were not established for every historical build."
+  },
+  "harness": {
+    "name": "agent-seat-reference",
+    "version": "5311",
+    "repository": "https://github.com/dunecity-project/dunecity",
+    "engine": "omp",
+    "model_id": "openai-codex/gpt-6-luna",
+    "thinking_effort": "low",
+    "seat_route": "human",
+    "description": "Historical reference builder seat: recorded engine/model/effort, tuned visible-state prompting, management reports and standing plans; QuantBot retains army/harvester control. Per-game loop hashes/configurations are bundled. Core retains schedule5311.",
+    "learns_across_games": false,
+    "human_in_the_loop": false,
+    "configuration_sha256": "f852e51125247bfbd87ead8fb77fb7e2c1ee323735fe1b036076ccd5bbb6214c",
+    "configuration": {
+      "seat_route": "human",
+      "billing": "subscription",
+      "billing_provenance": "Original experiment owner: OpenAI/Claude Code subscriptions; direct MiniMax API usage. Recorded token-price estimates are not cash invoices.",
+      "token_price_estimates_usd": {
+        "21283c8bb9e641f094786f623f8b769c": 0.0575448,
+        "6380d2b45a5c4a8f91f75f11648925f3": 0.036824300000000004,
+        "89aa4bb877f34af19cc207a79f8200a6": 0.030233100000000002,
+        "e749006cbdf848a2bb51da1dab2556a5": 0.045231600000000004,
+        "4947c59cb9044adbbd89879883394aaa": 0.2705481,
+        "499e4de79c814113b57b2f8df5a4d8c4": 0.0358296,
+        "117c388dfd224aa78cdf82b692ce7184": 0.037037600000000004,
+        "0c1cfb07ebe146b390e6ba9378c2ca91": 0.018351700000000002
+      },
+      "cadences": [
+        "5311"
+      ],
+      "per_game_configuration_sha256": {
+        "21283c8bb9e641f094786f623f8b769c": "60d89ae3204612e19285a497f24940d5ba118ef877099e40045d376f95206f93",
+        "6380d2b45a5c4a8f91f75f11648925f3": "f2bb7b7b5e2fddfdf56ae6571c5d0cf3c871c44db7766a0c1c79333df538d380",
+        "89aa4bb877f34af19cc207a79f8200a6": "f5aad8e3a99c793dc5ac7ef4a5505ff31a103b3e29fe7580a473357639707dac",
+        "e749006cbdf848a2bb51da1dab2556a5": "f6b68ab3b9dabdd4ba4e08d255b088f76010594f4d8ee183956b416c21a7287e",
+        "4947c59cb9044adbbd89879883394aaa": "c077fae39059d81f09dc3cc8c186dd148ade60d0245419008b44d008eab6765d",
+        "499e4de79c814113b57b2f8df5a4d8c4": "5bc7f0fd1e883f35255697f398f8ea03d8caf9edbef69d2532cf007c2d8b4d29",
+        "117c388dfd224aa78cdf82b692ce7184": "47d4de1d036c271d7a195f2aec640d09e63bf85d2ad23fe17bd1e8f5662524b1",
+        "0c1cfb07ebe146b390e6ba9378c2ca91": "2552f5c19773c1d7dc82bf9c7edb1eeb2d9273e3c0218a587a7cb26fe259dad5"
+      },
+      "game_order_basis": "Recorded launch timestamp, then completion timestamp. Censored prefixes without clocks precede timed attempts in stable game-ID order; their actual relative order is unknown.",
+      "prompt": "Recorded tuned builder guidance, management report and standing plans; no cross-game learning or human decisions.",
+      "recorded_runtime_identity": {
+        "planner_source": "e9da349f76b93908b67fd3d8622804c608f6896b",
+        "native_probe_source": "7d0abd5d5298bf7b04b169034f8f64235dc5d872",
+        "native_build_source": "374adbdabc808a1fa57b320556449e3a0cadf166",
+        "probe_sha256": "bced51a4af5610b3bf68b6fe8fdf6ead68e5d4eb4badf2393f31559585e75b2e",
+        "data_manifest_sha256": "1bd3ee1a8d27514bc84b4fbe82a49b4447dbf98812555cacdf4aa20eaaf6ad30"
+      }
+    },
+    "game_order": [
+      "21283c8bb9e641f094786f623f8b769c",
+      "6380d2b45a5c4a8f91f75f11648925f3",
+      "89aa4bb877f34af19cc207a79f8200a6",
+      "e749006cbdf848a2bb51da1dab2556a5",
+      "4947c59cb9044adbbd89879883394aaa",
+      "499e4de79c814113b57b2f8df5a4d8c4",
+      "117c388dfd224aa78cdf82b692ce7184",
+      "0c1cfb07ebe146b390e6ba9378c2ca91"
+    ]
+  },
+  "cells": [
+    {
+      "cell_id": "g64-s7301-medium-a0-hard-harkonnen-g42-p0",
+      "outcome": "won",
+      "simulated_seconds": 831.28,
+      "wall_seconds": null,
+      "model_calls": 68,
+      "reply_failures": 1,
+      "cost_usd": null,
+      "control": {
+        "outcome": null,
+        "simulated_seconds": null,
+        "digest": null,
+        "reference": "native-d900cf10bbc04cc3ba27ba296cdc7c84",
+        "evidence": [
+          {
+            "path": "../evidence/controls.json",
+            "sha256": "6994a47416b846a75930ee88945d5f452e048befe933a71cbfef45230631879a"
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": null,
+          "wall_seconds": null,
+          "model_calls": 68,
+          "reply_failures": 1,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "../evidence/games/21283c8bb9e641f094786f623f8b769c.json",
+              "sha256": "247e03cdaa8989e35765986532bc3b6ea3f920636e0aac9ae471fce83aa95445"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "../evidence/games/21283c8bb9e641f094786f623f8b769c.json",
+          "sha256": "247e03cdaa8989e35765986532bc3b6ea3f920636e0aac9ae471fce83aa95445"
+        }
+      ],
+      "reported_model_ids": [
+        "gpt-6-luna"
+      ],
+      "harness_revision": "5311"
+    },
+    {
+      "cell_id": "g64-s7301-medium-a0-hard-harkonnen-g42-p1",
+      "outcome": "won",
+      "simulated_seconds": 804.72,
+      "wall_seconds": null,
+      "model_calls": 45,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": null,
+        "simulated_seconds": null,
+        "digest": null,
+        "reference": "native-e3d95d7fd7db4ab3bbb29a11e00be4fe",
+        "evidence": [
+          {
+            "path": "../evidence/controls.json",
+            "sha256": "6994a47416b846a75930ee88945d5f452e048befe933a71cbfef45230631879a"
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": null,
+          "wall_seconds": null,
+          "model_calls": 45,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "../evidence/games/6380d2b45a5c4a8f91f75f11648925f3.json",
+              "sha256": "0eebe7d4dbe45614b61ba9afdc4899448e43c23de14a910fa9ed056d461ba5f0"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "../evidence/games/6380d2b45a5c4a8f91f75f11648925f3.json",
+          "sha256": "0eebe7d4dbe45614b61ba9afdc4899448e43c23de14a910fa9ed056d461ba5f0"
+        }
+      ],
+      "reported_model_ids": [
+        "gpt-6-luna"
+      ],
+      "harness_revision": "5311"
+    },
+    {
+      "cell_id": "g64-s7301-medium-a0-hard-atreides-g43-p0",
+      "outcome": "won",
+      "simulated_seconds": 572,
+      "wall_seconds": null,
+      "model_calls": 40,
+      "reply_failures": 7,
+      "cost_usd": null,
+      "control": {
+        "outcome": null,
+        "simulated_seconds": null,
+        "digest": null,
+        "reference": "native-cde2f8ce19d749f599fa4fe8eaffef45",
+        "evidence": [
+          {
+            "path": "../evidence/controls.json",
+            "sha256": "6994a47416b846a75930ee88945d5f452e048befe933a71cbfef45230631879a"
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": null,
+          "wall_seconds": null,
+          "model_calls": 40,
+          "reply_failures": 7,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "../evidence/games/89aa4bb877f34af19cc207a79f8200a6.json",
+              "sha256": "e52b56b81b6453715ef7dafd999e7cd586d55ddc8bbe4cba89dab4fc254369cb"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "../evidence/games/89aa4bb877f34af19cc207a79f8200a6.json",
+          "sha256": "e52b56b81b6453715ef7dafd999e7cd586d55ddc8bbe4cba89dab4fc254369cb"
+        }
+      ],
+      "reported_model_ids": [
+        "gpt-6-luna"
+      ],
+      "harness_revision": "5311"
+    },
+    {
+      "cell_id": "g64-s7301-medium-a0-hard-atreides-g43-p1",
+      "outcome": "won",
+      "simulated_seconds": 657.232,
+      "wall_seconds": null,
+      "model_calls": 55,
+      "reply_failures": 2,
+      "cost_usd": null,
+      "control": {
+        "outcome": null,
+        "simulated_seconds": null,
+        "digest": null,
+        "reference": "native-e4e3c83fc44f4499ac8fc198baf75279",
+        "evidence": [
+          {
+            "path": "../evidence/controls.json",
+            "sha256": "6994a47416b846a75930ee88945d5f452e048befe933a71cbfef45230631879a"
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": null,
+          "wall_seconds": null,
+          "model_calls": 55,
+          "reply_failures": 2,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "../evidence/games/e749006cbdf848a2bb51da1dab2556a5.json",
+              "sha256": "cfd671380b508893bc99119bea3ccb2d6546d908f825d77ce36f51b6453239ef"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "../evidence/games/e749006cbdf848a2bb51da1dab2556a5.json",
+          "sha256": "cfd671380b508893bc99119bea3ccb2d6546d908f825d77ce36f51b6453239ef"
+        }
+      ],
+      "reported_model_ids": [
+        "gpt-6-luna"
+      ],
+      "harness_revision": "5311"
+    },
+    {
+      "cell_id": "g64-s7301-medium-a0-brutal-harkonnen-g42-p0",
+      "outcome": "lost",
+      "simulated_seconds": 1512.128,
+      "wall_seconds": null,
+      "model_calls": 316,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": null,
+        "simulated_seconds": null,
+        "digest": null,
+        "reference": "native-b8c0b05cb1a34a2ebaced9f57a5ac526",
+        "evidence": [
+          {
+            "path": "../evidence/controls.json",
+            "sha256": "6994a47416b846a75930ee88945d5f452e048befe933a71cbfef45230631879a"
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": null,
+          "wall_seconds": null,
+          "model_calls": 316,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "../evidence/games/4947c59cb9044adbbd89879883394aaa.json",
+              "sha256": "0a130f16eeff8a242c26169febe9afbb604dc0c303a0866d35bbe75a4b52a671"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "../evidence/games/4947c59cb9044adbbd89879883394aaa.json",
+          "sha256": "0a130f16eeff8a242c26169febe9afbb604dc0c303a0866d35bbe75a4b52a671"
+        }
+      ],
+      "reported_model_ids": [
+        "gpt-6-luna"
+      ],
+      "harness_revision": "5311"
+    },
+    {
+      "cell_id": "g64-s7301-medium-a0-brutal-harkonnen-g42-p1",
+      "outcome": "won",
+      "simulated_seconds": 659.392,
+      "wall_seconds": null,
+      "model_calls": 45,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": null,
+        "simulated_seconds": null,
+        "digest": null,
+        "reference": "native-8f75a50b71ce4edd817a3685a4198e1c",
+        "evidence": [
+          {
+            "path": "../evidence/controls.json",
+            "sha256": "6994a47416b846a75930ee88945d5f452e048befe933a71cbfef45230631879a"
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": null,
+          "wall_seconds": null,
+          "model_calls": 45,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "../evidence/games/499e4de79c814113b57b2f8df5a4d8c4.json",
+              "sha256": "3b60ad30a09b1c7879dc7eb36e3fdaf247c382efc243137073fc68e644b6f172"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "../evidence/games/499e4de79c814113b57b2f8df5a4d8c4.json",
+          "sha256": "3b60ad30a09b1c7879dc7eb36e3fdaf247c382efc243137073fc68e644b6f172"
+        }
+      ],
+      "reported_model_ids": [
+        "gpt-6-luna"
+      ],
+      "harness_revision": "5311"
+    },
+    {
+      "cell_id": "g64-s7301-medium-a0-brutal-atreides-g43-p0",
+      "outcome": "won",
+      "simulated_seconds": 722.944,
+      "wall_seconds": null,
+      "model_calls": 46,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": null,
+        "simulated_seconds": null,
+        "digest": null,
+        "reference": "native-d640aae1779f497d81a19691a7604fb7",
+        "evidence": [
+          {
+            "path": "../evidence/controls.json",
+            "sha256": "6994a47416b846a75930ee88945d5f452e048befe933a71cbfef45230631879a"
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": null,
+          "wall_seconds": null,
+          "model_calls": 46,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "../evidence/games/117c388dfd224aa78cdf82b692ce7184.json",
+              "sha256": "a6ccb72e87183734d280218ddc219b9dbb7bc20e32f22d959bb4890c36bac148"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "../evidence/games/117c388dfd224aa78cdf82b692ce7184.json",
+          "sha256": "a6ccb72e87183734d280218ddc219b9dbb7bc20e32f22d959bb4890c36bac148"
+        }
+      ],
+      "reported_model_ids": [
+        "gpt-6-luna"
+      ],
+      "harness_revision": "5311"
+    },
+    {
+      "cell_id": "g64-s7301-medium-a0-brutal-atreides-g43-p1",
+      "outcome": "won",
+      "simulated_seconds": 412.336,
+      "wall_seconds": null,
+      "model_calls": 24,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": null,
+        "simulated_seconds": null,
+        "digest": null,
+        "reference": "native-9da3dffaa8be41b7a5511e5e03af8c08",
+        "evidence": [
+          {
+            "path": "../evidence/controls.json",
+            "sha256": "6994a47416b846a75930ee88945d5f452e048befe933a71cbfef45230631879a"
+          }
+        ]
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": null,
+          "wall_seconds": null,
+          "model_calls": 24,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "../evidence/games/0c1cfb07ebe146b390e6ba9378c2ca91.json",
+              "sha256": "d877ce4cbcc16c8a71e7b1091659c87882579aa713869e130b712e2e1b202625"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "../evidence/games/0c1cfb07ebe146b390e6ba9378c2ca91.json",
+          "sha256": "d877ce4cbcc16c8a71e7b1091659c87882579aa713869e130b712e2e1b202625"
+        }
+      ],
+      "reported_model_ids": [
+        "gpt-6-luna"
+      ],
+      "harness_revision": "5311"
+    }
+  ],
+  "pending_cells": [],
+  "pending_attempts": [],
+  "summary": {
+    "resolved": 8,
+    "total": 8,
+    "wins": 7,
+    "losses": 1,
+    "time_limits": 0,
+    "reply_failures": 0,
+    "infrastructure_attempts": 0,
+    "model_calls": 639,
+    "cost_usd": null,
+    "win_rate": 0.875,
+    "control_wins": 0,
+    "control_total": 0,
+    "control_win_rate": null,
+    "ranked": true
+  },
+  "notes": [
+    "First resolved attempt counts, including reply-format and empty-reply failures. Later replay results are retained only in the audit, never selected as best-of.",
+    "Only exact admitted settings/cadence were imported. Native controls are not model rows. Older5311 harder-start runs and excluded authored maps are not substituted for cadence-v2 cells.",
+    "Historical human-seat route: never pool these rows with observer-seat runs, even where suite cell IDs and decision cadence coincide.",
+    "Calls and costs are recorded receipts, not estimates for missing games. Unknown cost is null; wall time is null without a recorded launcher duration. Subscription token cost metadata is not an invoice.",
+    "Game version comes from actual native startup banners, preserving dev suffixes. Base metadata versions are retained separately; missing or mixed runtime versions are null, never guessed from current source.",
+    "Original censored budget prefixes without stored clocks remain explicit attempts with null timestamps. Their relative ordering is not attested and cannot select a better resolved result.",
+    "Partial tiers have explicit pending cells and no ranked full-tier win rate. The completion-only frozen research tables are not the scored leaderboard."
+  ]
+}

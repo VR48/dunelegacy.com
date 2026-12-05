@@ -52,7 +52,7 @@
             "priceCurrency": "USD"
         },
         "description": "Free open-source remake of the classic 1992 RTS game Dune II by Westwood Studios.",
-        "softwareVersion": "1.0.880",
+        "softwareVersion": "1.0.882",
         "downloadUrl": "https://github.com/ggtothemax/dunecity/releases/latest",
         "screenshot": "https://dunelegacy.com/img/screenshot1.png",
         "author": {
@@ -63,43 +63,70 @@
         "license": "https://opensource.org/licenses/GPL-2.0"
     }
     </script>
-    <link rel="stylesheet" href="css/play-guide-menu.css">
-    <script src="js/play-guide-menu.js" defer></script>
+    <link rel="stylesheet" href="/css/site-navigation.css?v=20261205-left-menu">
+    <script src="/js/site-navigation.js?v=20261205-left-menu" defer></script>
 </head>
-<body>
-    <header>
-        <div class="container">
-            <div class="logo">
-                <img src="img/logo.png" alt="Dune Legacy" class="logo-img">
-                <div class="logo-text">
-                    <h1>Dune <span>Legacy</span></h1>
-                    <p class="tagline">An open-source remake of Dune II</p>
-                </div>
-            </div>
-            <nav aria-label="Main navigation">
-                <a href="play/">Play Online</a>
-                <details class="play-guide-menu">
-                    <summary>Play guide <span aria-hidden="true">▾</span></summary>
-                    <ul class="play-guide-links" aria-label="Play guides">
-                        <li><a href="how-to-play.html">Dune basics</a></li>
-                        <li><a href="dune-city-guide.html">Dune City</a></li>
-                        <li><a href="coop.html#ai-support">AI support</a></li>
-                        <li><a href="coop.html">Multiplayer co-op</a></li>
-                        <li><a href="modding.html">Modding guide</a></li>
-                    </ul>
-                </details>
-                <a href="/#download">Download</a>
-                <a href="dune-city.html">DuneCity</a>
-                <a href="tornie.html">Tornie mod</a>
-                <a href="changelog.html">What's new</a>
-                <a href="usage.html">Usage stats</a>
-                <a href="pipeline.html">How it's built</a>
-                <a href="support.html" class="nav-support">Support</a>
-                <a href="https://discord.com/invite/6sAcZr6y3B" target="_blank" rel="noopener">Discord</a>
-                <a href="https://github.com/ggtothemax/dunecity" target="_blank" rel="noopener">GitHub</a>
-            </nav>
-        </div>
-    </header>
+<body class="site-page">
+    <header class="site-header">
+    <a class="site-brand" href="/" aria-current="page">
+        <img src="/img/logo.png" alt="" width="44" height="44">
+        <span><strong>Dune <span>Legacy</span></strong><small>An open-source remake of Dune II</small></span>
+    </a>
+    <details class="site-menu">
+        <summary aria-controls="site-navigation"><span class="site-menu-open">Menu</span><span class="site-menu-close">Close menu</span></summary>
+    </details>
+    <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+        <section class="site-nav-group" aria-labelledby="site-nav-group-0">
+            <h2 id="site-nav-group-0">Play</h2>
+            <ul>
+                <li><a href="/play/">Play Online</a></li>
+                <li><span class="site-nav-label">Play guide</span><ul class="site-nav-children">
+                    <li><a href="/how-to-play.html">Dune basics</a></li>
+                    <li><a href="/dune-city-guide.html">Dune City</a></li>
+                    <li><a href="/coop.html#ai-support">AI support</a></li>
+                    <li><a href="/coop.html">Multiplayer co-op</a></li>
+                    <li><a href="/modding.html">Modding guide</a></li>
+                </ul></li>
+                <li><a href="/#download">Download</a></li>
+                <li><a href="/tornie.html">Tornie mod</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-1">
+            <h2 id="site-nav-group-1">DuneCity</h2>
+            <ul>
+                <li><a href="/dune-city.html">DuneCity</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-2">
+            <h2 id="site-nav-group-2">Dune Bench</h2>
+            <ul>
+                <li><a href="/dune-bench.html">Scores</a></li>
+                <li><a href="/dune-bench-method.html">How it is scored</a></li>
+                <li><a href="/dune-bench-run.html">Run it yourself</a></li>
+                <li><a href="/dune-bench-harness.html">Set up a harness</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-3">
+            <h2 id="site-nav-group-3">Project</h2>
+            <ul>
+                <li><a href="/changelog.html">What&#x27;s new</a></li>
+                <li><a href="/usage.html">Usage stats</a></li>
+                <li><a href="/#download-statistics">Download stats</a></li>
+                <li><a href="/pipeline.html">How it&#x27;s built</a></li>
+                <li><a href="/support.html">Support</a></li>
+                <li><a href="/openclaw.html">OpenClaw</a></li>
+                <li><a href="/privacy.html">Privacy</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-4">
+            <h2 id="site-nav-group-4">Community</h2>
+            <ul>
+                <li><a href="https://discord.com/invite/6sAcZr6y3B" target="_blank" rel="noopener noreferrer">Discord</a></li>
+                <li><a href="https://github.com/dunecity-project/dunecity" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+        </section>
+    </nav>
+</header>
 
     <section class="hero">
         <div class="hero-overlay"></div>
@@ -113,7 +140,7 @@
                     <a href="#download" class="button secondary">Download</a>
                 </div>
                 <p class="coop-hero-link"><a href="coop.html">Play campaign co-op with your friends online!</a></p>
-                <p class="version-info">Windows/Linux: 1.0.880 · macOS: 1.0.880 · Android: 0.2.33 · iPhone &amp; iPad: TestFlight beta</p>
+                <p class="version-info">Windows/Linux: 1.0.882 · macOS: 1.0.882 · Android: 0.2.36 · iPhone &amp; iPad: TestFlight beta</p>
             </div>
         </div>
     </section>
@@ -210,36 +237,36 @@
     <section id="download" class="section">
         <div class="container">
             <h2>Download</h2>
-            <p>New in 1.0.880: <a href="https://github.com/dunecity-project/dunecity/releases/tag/v1.0.880">Release notes and known issues</a> · <a href="changelog.html">What's new in every release</a> · <a href="tornie.html">About the Tornie mod</a> · <a href="coop.html">Play campaign co-op with your friends online!</a></p>
-            <p><strong>Current releases:</strong> Windows and Linux 1.0.880 · macOS 1.0.880 · Android 0.2.33 (engine 1.0.858) · iPhone &amp; iPad TestFlight beta (engine 1.0.857).</p>
+            <p>New in 1.0.882: The map editor opens the maps that ship with the game and saves your changes as your own copy. Dune Bench, a benchmark for AI models playing DuneCity, is in the source repository. All multiplayer players need engine 1.0.882; TestFlight (engine 1.0.881) cannot play online with it until its update is published. <a href="https://github.com/dunecity-project/dunecity/releases/tag/v1.0.882">Release notes and known issues</a> · <a href="changelog.html">What's new in every release</a> · <a href="tornie.html">About the Tornie mod</a> · <a href="coop.html">Play campaign co-op with your friends online!</a></p>
+            <p><strong>Current releases:</strong> Windows and Linux 1.0.882 · macOS 1.0.882 · Android 0.2.36 (engine 1.0.882) · iPhone &amp; iPad TestFlight beta (engine 1.0.881).</p>
 
             <div class="download-grid">
                 <div class="download-card" data-platform="windows">
                     <h3>Windows</h3>
                     <p>Windows 10/11 (64-bit)</p>
-                    <a href="https://github.com/dunecity-project/dunecity/releases/download/v1.0.880/DuneCity-1.0.880-Windows-x64.exe" class="button">Download Installer</a>
+                    <a href="https://github.com/dunecity-project/dunecity/releases/download/v1.0.882/DuneCity-1.0.882-Windows-x64.exe" class="button">Download Installer</a>
                     <span class="download-count"></span>
                 </div>
                 <div class="download-card" data-platform="macos">
                     <h3>macOS</h3>
                     <p>macOS 14.0+ (Apple Silicon)</p>
-                    <a href="https://github.com/dunecity-project/dunecity/releases/download/v1.0.880/DuneCity-1.0.880-macOS.dmg" class="button">Download 1.0.880 DMG</a>
+                    <a href="https://github.com/dunecity-project/dunecity/releases/download/v1.0.882/DuneCity-1.0.882-macOS.dmg" class="button">Download 1.0.882 DMG</a>
                     <p class="small-text">Developer ID signed and Apple notarized. Open the DMG and drag DuneCity into Applications.</p>
                     <span class="download-count"></span>
                 </div>
                 <div class="download-card" data-platform="linux">
                     <h3>Linux</h3>
                     <p>Ubuntu, Fedora, Debian (64-bit)</p>
-                    <a href="https://github.com/dunecity-project/dunecity/releases/download/v1.0.880/dunecity_1.0.880_amd64.deb" class="button">.deb</a>
-                    <a href="https://github.com/dunecity-project/dunecity/releases/download/v1.0.880/DuneCity-1.0.880-Linux-x64.rpm" class="button">.rpm</a>
-                    <a href="https://github.com/dunecity-project/dunecity/releases/download/v1.0.880/DuneCity-1.0.880-Linux-x64.tar.gz" class="button">.tar.gz</a>
-                    <a href="https://github.com/dunecity-project/dunecity/releases/download/v1.0.880/DuneCity-1.0.880-Linux-x86_64.AppImage" class="button">AppImage</a>
+                    <a href="https://github.com/dunecity-project/dunecity/releases/download/v1.0.882/dunecity_1.0.882_amd64.deb" class="button">.deb</a>
+                    <a href="https://github.com/dunecity-project/dunecity/releases/download/v1.0.882/DuneCity-1.0.882-Linux-x64.rpm" class="button">.rpm</a>
+                    <a href="https://github.com/dunecity-project/dunecity/releases/download/v1.0.882/DuneCity-1.0.882-Linux-x64.tar.gz" class="button">.tar.gz</a>
+                    <a href="https://github.com/dunecity-project/dunecity/releases/download/v1.0.882/DuneCity-1.0.882-Linux-x86_64.AppImage" class="button">AppImage</a>
                     <span class="download-count"></span>
                 </div>
                 <div class="download-card" data-platform="android">
                     <h3>Android</h3>
                     <p>Android 6.0+ (ARM64)</p>
-                    <a href="https://github.com/dunecity-project/dunecity/releases/download/android-v0.2.33/DuneLegacy.apk" class="button">Download APK</a>
+                    <a href="https://github.com/dunecity-project/dunecity/releases/download/android-v0.2.36/DuneLegacy.apk" class="button">Download APK</a>
                     <p class="small-text">Optional Dune2R assets download in-game, keeping the initial APK smaller.</p>
                     <span class="download-count"></span>
                 </div>
@@ -255,7 +282,7 @@
             <p class="download-dunecity-total"></p>
             <p class="download-legacy-total"></p>
 
-            <p class="note"><a href="changelog.html">What's new</a> · <a href="https://github.com/dunecity-project/dunecity/releases/tag/v1.0.880">Release notes</a> · <a href="dune-city.html">DuneCity feature page</a></p>
+            <p class="note"><a href="changelog.html">What's new</a> · <a href="https://github.com/dunecity-project/dunecity/releases/tag/v1.0.882">Release notes</a> · <a href="dune-city.html">DuneCity feature page</a></p>
 
             <div class="highlight">
                 <div class="highlight-copy">

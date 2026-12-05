@@ -48,3 +48,73 @@ the backed-up TLS vhost and reload Apache if removing the new routes is necessar
 Tests: `npm ci --prefix matchmaking-service --ignore-scripts` followed by
 `npm test --prefix matchmaking-service`. Public gameplay and Internet NAT
 reachability are separate checks; successful health or loopback tests do not prove them.
+
+## Controlled service updates and administrator access
+
+Routine **Deploy to Droplet** deployments test this service but do not install or
+restart it. The deployment pipeline and its `DROPLET_SSH_KEY` have restricted-user
+access only, not root access. Matchmaking installation and other administrator
+work are performed by an agent on the Mini using the vaulted administrator key.
+Do not put that private key in GitHub secrets.
+
+Freeze an exact reviewed, merged website SHA. Create a `git archive --format=tar.gz`
+of `matchmaking-service`, `deploy/install-matchmaking.sh`,
+`deploy/dunecity-matchmaking.service`, and `deploy/dunecity-matchmaking-apache.conf`.
+Compute its SHA-256 locally, transfer it through the agent-backed root SSH
+connection below, and verify the independent digest on the host before extracting
+the installer. Run that exact archived `install-matchmaking.sh BUNDLE SHA256 SHA`.
+This is the installer described above, not a replacement webroot deployment.
+
+Before restarting, verify loopback health and zero waiting/paired/connected peers.
+Retain the previous resolved `current` target. If installation or health fails,
+restore that symlink atomically and restart only `dunecity-matchmaking.service`;
+report the failed attempt and recovery. Verify the running PID's `/proc/<pid>/cwd`,
+its `REVISION` and installed `node_modules/ws/package.json`, plus loopback health.
+
+The administrator identity is `dunelegacy_metaserver_admin`, fingerprint
+`SHA256:btWXNBeIaCxhtYSYNKsPIQg4Tz5ONpHBFsjU5qgRlc8`. Its private key is the
+`private_key` field of Secure Note `SSH claw dunelegacy_metaserver_admin` in
+1Password vault `Agent-Operator`. It is loaded through the existing
+`~/.config/op/ssh-keys` / `~/.ssh/agent-operator.sock` agent, never a private file.
+Use `ssh metaserver-admin` on the Mini. Its stanza must precede `Host *`, which
+otherwise selects the personal 1Password agent even when `SSH_AUTH_SOCK` is set:
+
+```sshconfig
+Host metaserver-admin
+    HostName 192.81.217.88
+    HostKeyAlias 192.81.217.88
+    User root
+    IdentityFile ~/.ssh/dunelegacy_metaserver_admin.pub
+    IdentitiesOnly yes
+    IdentityAgent ~/.ssh/agent-operator.sock
+    StrictHostKeyChecking yes
+```
+
+Without that alias, select the approved agent and public identity explicitly:
+
+```sh
+ssh -o IdentityAgent="$HOME/.ssh/agent-operator.sock" -o IdentitiesOnly=yes \
+  -i "$HOME/.ssh/dunelegacy_metaserver_admin.pub" root@192.81.217.88
+```
+
+To revoke, remove only the line containing this public key's base64 key from
+`/root/.ssh/authorized_keys`, remove its title from the agent's key list and its
+`metaserver-admin` SSH stanza, unload that public identity with `ssh-add -d`,
+and archive its vaulted Secure Note.
+Preserve every other authorized key. Retire its committed public key in a reviewed
+PR when revoking; do not reinstall a revoked identity.
+
+After an update, verify root and `/matchmaking` WSS handshakes, signaling health
+and a read-only production lobby list. Confirm `/play` still advertises the same
+game version, game source and runtime artifact hashes.
+
+A no-announcement browser check loads the real `/play` UI with the supported
+`?relay=` override pointing at an existing same-version isolated release preview.
+Create a private invitation lobby, join it from a second isolated browser, confirm
+the direct connection, then leave both clients without starting a match. This
+avoids production Discord announcements and match statistics; it does not test
+a default-production private-lobby join. Never enter a stranger's matchmaking queue.
+
+For a source undo, revert through a new reviewed PR and redeploy with the same
+installer. Emergency recovery uses the retained previous service pointer and
+controlled unit restart described above; do not restore databases or web assets.

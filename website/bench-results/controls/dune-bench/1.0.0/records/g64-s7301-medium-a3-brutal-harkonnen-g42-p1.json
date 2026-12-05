@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "suite_id": "dune-bench",
+  "suite_version": "1.0.0",
+  "seat_route": "observer",
+  "status": "recorded",
+  "record_kind": "native_control_record",
+  "id": "native-6e29b1248def4be9873df08af2796864",
+  "cell_id": "g64-s7301-medium-a3-brutal-harkonnen-g42-p1",
+  "game_id": "6e29b1248def4be9873df08af2796864",
+  "outcome": "won",
+  "cycle": 34463,
+  "digest": "9665320021521906329",
+  "simulated_seconds": 551.408,
+  "wall_seconds": 2.938748874992598,
+  "model_calls": 0,
+  "model_cost_usd": 0,
+  "house": "harkonnen",
+  "difficulty": "brutal",
+  "game_seed": 42,
+  "start_slot": 1,
+  "cell": {
+    "id": "g64-s7301-medium-a3-brutal-harkonnen-g42-p1",
+    "tiers": [
+      "standard",
+      "full"
+    ],
+    "map": {
+      "source": "generated",
+      "name": "Random 64x64 seed7301",
+      "size": 64,
+      "seed": 7301,
+      "symmetric": true
+    },
+    "mode": "vanilla",
+    "starting_kit": {
+      "base": "medium",
+      "army_selector": 3,
+      "army_budget": 5000,
+      "city_selector": 0
+    },
+    "credits": 3000,
+    "tech": 9,
+    "fog": false,
+    "time_limit_seconds": 2700,
+    "difficulty": "brutal",
+    "house": "harkonnen",
+    "game_seed": 42,
+    "start_slot": 1,
+    "cadence": "cadence-v2",
+    "expected_control": {
+      "reference": "native-41ff152ad69a4ed5b6b62cf6fee116fa",
+      "outcome": "won",
+      "digest": "9665320021521906329",
+      "simulated_seconds": 551.408
+    }
+  },
+  "cell_note": "cell is byte-for-byte the recorded collector input; its expected_control is the superseded pre-recording reference (input provenance), not this record's result.",
+  "recording": {
+    "repository": "https://github.com/dunecity-project/dunecity",
+    "source_sha": "a3f1003ac81bc9b52c6e95e357b23b36a070dac9",
+    "recipe": "dune-bench-native-observer-release-v1",
+    "build_recipe": "dune-bench-native-release-v1",
+    "build_inputs_sha256": "9fab7c126b4796a74964619955ff1367edfef10744c7feeb04f0f513f43c47f4",
+    "binary_sha256": "7f71a2307a2171a50afa5968d2951f1a05a42dca2630488fa247dbddea2bc109",
+    "data_sha256": "fea857ed0e55a5050d447ff082891c31ac5397c534838a5dfc9fe2124b60426f",
+    "compiler": {
+      "C": {
+        "path": "<unknown-location>",
+        "sha256": "b8763cf250e607a778bb4603cecb5b90338814d0a3dfcba0d57b1de242f610e9",
+        "version": "<unknown-location>"
+      },
+      "CXX": {
+        "path": "<unknown-location>",
+        "sha256": "b8763cf250e607a778bb4603cecb5b90338814d0a3dfcba0d57b1de242f610e9",
+        "version": "<unknown-location>"
+      }
+    },
+    "dependency_sha256": "2f45417a24a52f8a7f1c5436b90cc86caf48b62efb2950f82651699cdca92c59",
+    "preparation_sources": {
+      "scripts/check-build-deps.py": "6f21f7443230d5cf6815b222c1b7636f9c9eb2a97dc8b044d2c3e429f5975ac6",
+      "tests/ai/agent-seat-hooks.h": "cf52b20141643ea411762de3c45b7416b39c4a1f6e0e3159a1e5c22947d7856f",
+      "tests/ai/agent-seat.inc": "65f8f3d76720542a50ee8aa7a81f032e1ef4765b4dc5a838f4ac6ac466a819f6",
+      "tests/ai/agent_seat.py": "c09ab6952838faf51304a530c26621312a3b7089732a259ce5c22d5435e801b7",
+      "tests/ai/campaign-balance-probe.inc": "18f55ee4548249768199f407605cf9ae0b025510d5c4bc0887cdd1344e624179",
+      "tests/ai/robustlist-iterator-traits.inc": "9f7d1a9f5c497194cf4c32702ff2e7efaa6891a542bbb2d873b9f7e1e778bc01",
+      "tests/ai/run-campaign-balance.py": "01aa3da64d1cdef3ce1867c8f70284b9f22f8cd9cd3cfe2af65df9a909009615",
+      "tests/ai/source_provenance.py": "9ea06eda4fa207fb6673f6652c6e5019c5bf77c3e2125a68864baee7f6885cf8",
+      "tests/performance/probe_profile.py": "bf0cde205c196288bb8e90c729408bdbbb4625969020c10cc4675ed770f1b26d",
+      "tools/dune-bench/prepare.py": "3d486404c3f7ecde278d78dc13a830305f4aa7c332a503db4c53259f3b53c6b8"
+    },
+    "recording_manifest_sha256": "bc1e4d2ba8a35fd85a4141727c101a97045b3f4ca4ab9d77512b264de2c2cbce",
+    "driver_sha256": "b63b9941e99dcb89c53312f63734a13a7dd99b18fbe80da8d38592e0962e2670",
+    "collector_sha256": "f892f460e7befc2b5c5c192a6bb9dcc5883648852b3b9ffc9766253843056010",
+    "runtime_receipt_sha256": [
+      "6e8b8ec2dba22e61a6224913d1c38fdb0c9f39f3163f9aa80dae86f85cbc86c3"
+    ],
+    "model_calls": 0,
+    "cost_usd": 0,
+    "seat_route": "observer"
+  },
+  "unit": {
+    "attempt": "00f835b477b2458486f71b27d4c8090d",
+    "collector_sha256": "f892f460e7befc2b5c5c192a6bb9dcc5883648852b3b9ffc9766253843056010",
+    "cost_usd": 0,
+    "driver_sha256": "b63b9941e99dcb89c53312f63734a13a7dd99b18fbe80da8d38592e0962e2670",
+    "id": "g64-s7301-medium-a3-brutal-harkonnen-g42-p1",
+    "kind": "cell",
+    "manifest_sha256": "bc1e4d2ba8a35fd85a4141727c101a97045b3f4ca4ab9d77512b264de2c2cbce",
+    "model_calls": 0,
+    "original_root": "evidence://queue-scratch/g64-s7301-medium-a3-brutal-harkonnen-g42-p1.00f835b477b2458486f71b27d4c8090d",
+    "raw_trace_policy": "Full cell transport/decision traces remain node-local; snapshots are explicitly projected.",
+    "schema_version": 1,
+    "source_sha": "a3f1003ac81bc9b52c6e95e357b23b36a070dac9",
+    "unit_record_sha256": "ddf4b5cd39f10d03629f3919d6f4dd665fd9de8092bee1a19eca326b98d8c4c7",
+    "platform": "darwin",
+    "unit_wall_seconds": 3.165
+  },
+  "integrity": {
+    "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.0.0/integrity.json",
+    "sha256": "c018f495962ab8f7f1dca1f62196b05aa60f036a32ce73bc28d6e00a8fd080db"
+  },
+  "native_control": {
+    "schema_version": 1,
+    "cell_id": "g64-s7301-medium-a3-brutal-harkonnen-g42-p1",
+    "mode": "seat-none",
+    "cell": {
+      "id": "g64-s7301-medium-a3-brutal-harkonnen-g42-p1",
+      "tiers": [
+        "standard",
+        "full"
+      ],
+      "map": {
+        "source": "generated",
+        "name": "Random 64x64 seed7301",
+        "size": 64,
+        "seed": 7301,
+        "symmetric": true
+      },
+      "mode": "vanilla",
+      "starting_kit": {
+        "base": "medium",
+        "army_selector": 3,
+        "army_budget": 5000,
+        "city_selector": 0
+      },
+      "credits": 3000,
+      "tech": 9,
+      "fog": false,
+      "time_limit_seconds": 2700,
+      "difficulty": "brutal",
+      "house": "harkonnen",
+      "game_seed": 42,
+      "start_slot": 1,
+      "cadence": "cadence-v2",
+      "expected_control": {
+        "reference": "native-41ff152ad69a4ed5b6b62cf6fee116fa",
+        "outcome": "won",
+        "digest": "9665320021521906329",
+        "simulated_seconds": 551.408
+      }
+    },
+    "seat_route": "observer",
+    "provenance": {
+      "source_sha": "a3f1003ac81bc9b52c6e95e357b23b36a070dac9",
+      "binary_sha256": "7f71a2307a2171a50afa5968d2951f1a05a42dca2630488fa247dbddea2bc109",
+      "data_sha256": "fea857ed0e55a5050d447ff082891c31ac5397c534838a5dfc9fe2124b60426f",
+      "runtime_receipt": "evidence://observer-runtime/runtime.json",
+      "runtime_receipt_sha256": "6e8b8ec2dba22e61a6224913d1c38fdb0c9f39f3163f9aa80dae86f85cbc86c3",
+      "driver_sha256": "f892f460e7befc2b5c5c192a6bb9dcc5883648852b3b9ffc9766253843056010",
+      "manifest_sha256": "bc1e4d2ba8a35fd85a4141727c101a97045b3f4ca4ab9d77512b264de2c2cbce",
+      "source_root": "evidence://recording-source/",
+      "collector_source_sha": "a3f1003ac81bc9b52c6e95e357b23b36a070dac9",
+      "seat_route": "observer"
+    },
+    "native_summary_source_sha": "a3f1003ac81bc9b52c6e95e357b23b36a070dac9",
+    "native_source_fingerprint_sha256": "8cff375c942ef16870713992a70c80fe2bcbec398088cdf376cd22f13be62df3",
+    "native_summary_sha256": "b0ddef5fd33d98333ce667c31a2b9db633e8df4d468e4100675ff4208f944fae",
+    "native_log_sha256": "ecfd616d1b283635199a26f7704472344d4bdafe3c22f288e492ea6a555046ee",
+    "income_counter": "state_snapshot.economy.harvested_spice_total",
+    "model_calls": 0,
+    "cost_usd": 0,
+    "houses": {
+      "0": {
+        "initial_observation": {
+          "seconds": 0.4,
+          "cycle": 25,
+          "credits": 3000,
+          "refineries": 2,
+          "harvesters": 1,
+          "spice_refined": 0
+        },
+        "first_refinery_seen_seconds": 0.4,
+        "near_four_minutes": {
+          "seconds": 213.20000000000002,
+          "cycle": 13325,
+          "credits": 111,
+          "refineries": 2,
+          "harvesters": 7,
+          "spice_refined": 2119
+        },
+        "last_observation": {
+          "seconds": 547.6,
+          "cycle": 34225,
+          "credits": 678,
+          "refineries": 2,
+          "harvesters": 10,
+          "spice_refined": 13969
+        }
+      },
+      "1": {
+        "initial_observation": {
+          "seconds": 1.264,
+          "cycle": 79,
+          "credits": 3000,
+          "refineries": 2,
+          "harvesters": 1,
+          "spice_refined": 0
+        },
+        "first_refinery_seen_seconds": 1.264,
+        "near_four_minutes": {
+          "seconds": 214.064,
+          "cycle": 13379,
+          "credits": 262,
+          "refineries": 2,
+          "harvesters": 4,
+          "spice_refined": 1419
+        },
+        "last_observation": {
+          "seconds": 548.464,
+          "cycle": 34279,
+          "credits": 0,
+          "refineries": 0,
+          "harvesters": 4,
+          "spice_refined": 6626
+        }
+      }
+    },
+    "outcome": "won",
+    "cycle": 34463,
+    "simulated_seconds": 551.408,
+    "digest": "9665320021521906329",
+    "checkpoints": {
+      "3750": "3684333465308048630",
+      "7500": "16602566108320303597",
+      "11250": "15871379461500192906",
+      "15000": "17665530489410731476",
+      "18750": "16780483977016246773",
+      "22500": "15309072265606466750",
+      "26250": "6839603636385642539",
+      "30000": "6184996091227859811",
+      "33750": "12806261505006663335",
+      "34463": "9665320021521906329"
+    },
+    "game_id": "6e29b1248def4be9873df08af2796864",
+    "first_yards": [
+      [
+        48,
+        48
+      ]
+    ],
+    "initial_positions": {
+      "construction_yards": [
+        [
+          48,
+          48
+        ]
+      ],
+      "mcvs": []
+    },
+    "final_houses": {},
+    "capabilities": {
+      "plan_building_sites": true,
+      "quantbot_ai_plan_building": false
+    },
+    "native_evidence": {
+      "observer_roster": [
+        {
+          "match_id": "6e29b1248def4be9873df08af2796864",
+          "game_id": "6e29b1248def4be9873df08af2796864",
+          "house": "0",
+          "team": "1",
+          "player_id": "1",
+          "class": "qBotBrutal",
+          "preset": "none",
+          "registered_humans": "0",
+          "observing": "1",
+          "plan_building_sites": "1",
+          "plain_control": "0"
+        }
+      ],
+      "observing": [],
+      "roster": [],
+      "finals": [
+        {
+          "cycle": 34463,
+          "digest": "9665320021521906329"
+        }
+      ],
+      "termination": {
+        "level": "4",
+        "seed": "42",
+        "attack_percent": "25",
+        "partner": "brutal",
+        "enemy": "brutal",
+        "cycle": "34463",
+        "outcome": "won"
+      }
+    },
+    "wall_seconds": 2.938748874992598
+  },
+  "original_evidence": {
+    "capabilities.json": {
+      "sha256": "7fd4a104794c94d2c8cb7725e8a4f2fa7397bca4370dd6719f9c8c15ee84020b",
+      "bytes": 72,
+      "exported": false
+    },
+    "cell.json": {
+      "sha256": "0e7788f03554220a6cd763b7c162eb74d2471ab5a94cff1d4273a52edf2e4c22",
+      "bytes": 753,
+      "exported": "sanitized-in-record"
+    },
+    "collector.log": {
+      "sha256": "7268d750f8d43de8b6eddc2213ce3e25f4acccd7736813d3832e1fb93edc3d25",
+      "bytes": 341,
+      "exported": false
+    },
+    "command.json": {
+      "sha256": "cc4ae573230545b1314cec256661fef3ca03ebec09df11bff6a96c060e521600",
+      "bytes": 1345,
+      "exported": false
+    },
+    "final-state.json": {
+      "sha256": "3d2f1b8a59036fd24d8366540e306be07a65de36ce578fd65039bcc96ce14535",
+      "bytes": 60351,
+      "exported": false
+    },
+    "game/profile/ai-decisions/1796429918769792-0/events.jsonl#snapshots-v1": {
+      "sha256": "426c002a26a87b55b7538e1331352770f681cf2735d167cffd8b64ba5379aa5a",
+      "bytes": 5666,
+      "exported": false
+    },
+    "game/run.log": {
+      "sha256": "ecfd616d1b283635199a26f7704472344d4bdafe3c22f288e492ea6a555046ee",
+      "bytes": 87053,
+      "exported": false
+    },
+    "game/summary.json": {
+      "sha256": "b0ddef5fd33d98333ce667c31a2b9db633e8df4d468e4100675ff4208f944fae",
+      "bytes": 24272,
+      "exported": false
+    },
+    "initial-state.json": {
+      "sha256": "a6501110cab0511478f02a90b0b240a559127918bdbbfbd63d7542be22797f19",
+      "bytes": 26642,
+      "exported": false
+    },
+    "native-control.json": {
+      "sha256": "e6fb8c09b0e184d166e9729cecd45753c55460dee9597834a4217076e7978771",
+      "bytes": 5281,
+      "exported": "sanitized-in-record"
+    },
+    "native-outcome.json": {
+      "sha256": "b0f0242bb10ce7994f9d58c349be17bba65b68f564c198b29a5ab08ea326c4d6",
+      "bytes": 1650,
+      "exported": false
+    },
+    "runtime.json": {
+      "sha256": "6e8b8ec2dba22e61a6224913d1c38fdb0c9f39f3163f9aa80dae86f85cbc86c3",
+      "bytes": 2517681,
+      "exported": false
+    }
+  },
+  "telemetry_projections": [
+    {
+      "original": "game/profile/ai-decisions/1796429918769792-0/events.jsonl",
+      "original_bytes": 7955873,
+      "original_exported": false,
+      "original_lines": 8211,
+      "original_sha256": "a2686a21d00136f8183e5d542c4fe527ecbfe920f8d151bdfdc6d11c35eeb869",
+      "projection": "game/profile/ai-decisions/1796429918769792-0/events.jsonl#snapshots-v1",
+      "snapshots": 38
+    }
+  ],
+  "unknown_locations": [
+    "/recording/compiler/C/path",
+    "/recording/compiler/C/version",
+    "/recording/compiler/CXX/path",
+    "/recording/compiler/CXX/version"
+  ]
+}

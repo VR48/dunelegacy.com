@@ -117,6 +117,140 @@ using the same published archive bytes with corrected website code. Do not edit
 the old request or replace its manifest/assets.
 
 
+## Refresh Dune Bench
+
+The score tables at `/dune-bench.html`, method at `/dune-bench-method.html` and
+run instructions at `/dune-bench-run.html` read one checked-in snapshot:
+`website/data/dune-bench.json`. The newcomer walkthrough is `/dune-bench-harness.html`.
+Refreshing the snapshot never calls a model or runs a game.
+
+All four benchmark pages contain their instructions, rules and tables in the
+served HTML. `python3 scripts/build-dune-bench.py --refresh-metadata` regenerates
+that content from the snapshot without running games. `--validate-submissions`
+also rejects stale static pages. JavaScript only enhances leaderboard sorting
+and the setup selector; it is not needed to read the benchmark.
+
+To refresh version and reference labels without changing scores or rereading results:
+`python3 scripts/build-dune-bench.py --refresh-metadata`.
+
+```sh
+python3 -m venv .venv-bench
+. .venv-bench/bin/activate
+python3 -m pip install -r requirements-bench.txt
+python3 scripts/build-dune-bench.py --refresh-submissions
+python3 scripts/build-dune-bench.py --validate-submissions
+python3 -m unittest discover -s scripts/tests -p 'test_dune_bench*.py'
+node --check website/js/dune-bench.js
+python3 deploy/check-web-security.py
+python3 deploy/test-web-sync.py
+python3 -m http.server 8765 --directory website
+```
+
+Submissions live at `website/bench-results/submissions/RUN_ID.json`. The vendored
+Draft 2020-12 schema and semantic checks reject invalid envelopes, duplicate
+cells, inconsistent summaries, resolved-cell replays and mismatched manifests.
+Every external submission is labelled self-reported, regardless of its own
+verification claims. Each run keeps its harness/version, model, effort and
+configuration; runs are never pooled to fill gaps. Different tiers and game
+source/binary/data identities stay separate. Complete standard runs are the
+default ranking; the historical core remains available in the table selector.
+
+The source pin is `/dune-bench/source.json`. To update it from a public source
+commit, use the source repository, not a dirty working-tree copy:
+
+```sh
+python3 scripts/build-dune-bench.py \
+  --import-suite "$DUNECITY_SOURCE" --suite-sha "$PUBLIC_SOURCE_SHA"
+python3 scripts/build-dune-bench.py --refresh-submissions
+python3 scripts/build-dune-bench.py --validate-submissions
+```
+
+The suite importer reads immutable Git blobs for the manifest, schemas and
+`docs/dune-bench/AGENTS.md`. The public agent guide stays byte-for-byte identical.
+Full records live only in this website repository, under `website/bench-results/`.
+Import a reviewed artifact with:
+
+```sh
+python3 scripts/build-dune-bench.py --import-results "$RESULTS_ARTIFACT" \
+  --results-inventory "$RESULTS_INVENTORY" \
+  --results-inventory-sha256 "$APPROVED_INVENTORY_SHA256"
+```
+
+Only the artifact's `bench-results/` subtree goes beneath `website/`; its inventory
+stays outside the public payload at `bench-results/inventory-final.json`. The importer
+checks every file hash, compact control link and typed historical evidence reference
+before writing. This import is not publication. The source pin binds the imported
+inventory and control index. Do not publish a pin until its full source SHA is publicly
+downloadable and the suite admission checks have passed. Converted historical
+core exports must agree with the existing published statistics; discrepancies
+fail the build rather than silently changing a row.
+
+Local experiment receipts can still refresh the research sections:
+
+```sh
+python3 scripts/build-dune-bench.py --preserve-standard \
+  --results "$SKIRMISH_RESULTS" --aws-results "$AWS_RESULTS"
+```
+
+`SKIRMISH_RESULTS` contains `claude-ladders`, `minimax`, `ladder-balanced`,
+`uncapped` and matched controls. Optional `AWS_RESULTS` adds primary attempts
+and separate repeat checks. The historical core has eight balanced Hard/Brutal
+cells. Each public tier uses its manifest's planned cell count. Only a complete
+tier is ranked, by wins/all planned cells, then median winning game time.
+Unfinished ladders appear separately. Calls/game and cost/game are medians of
+counted completed battles; subscription fees are not imputed API charges.
+
+Each turn allows exactly one correction for any reply failure, including an
+empty completion or an invalid decision, against the unchanged paused state.
+A second failure costs the cell without a native battle win. Infrastructure
+cutoffs allow a later attempt. Receipt ordering uses controller start times,
+then score-file timestamps. Later resolved-cell replays remain provenance only.
+
+The legacy flag `--preserve-standard` preserves historical core scores and
+evidence while refreshing research sections. `--preserve-existing` adds model
+rows without changing existing evidence or the harder-start snapshot, then
+recomputes core ranks. Add `--harder-model MODEL_ID` to either flag for a
+model-specific harder-start refresh that preserves the other cohorts and maps.
+Accidental duplicates in `throughput-v2/ranking-eligibility.json` remain
+non-ranking provenance.
+
+Use `--preserve-existing --refresh-row MODEL EFFORT` to update an existing
+core row without rereading other rows into its statistics. It can be repeated.
+New model/effort rows are still discovered automatically. Analyst-brief
+knowledge treatments are not eligible for these historical core rankings.
+
+The harder-starts table uses four setups from `anti-rush/manifest.json`, with
+eight balanced cells per setup and a 45-minute limit. Revision receipts under
+`throughput-v2/mini` and the AWS root identify cadence-v2 attempts. Those replace,
+not mix with, older attempts for the same model and effort. Sonnet's older
+harness is labelled separately; different harness revisions are not ranked.
+Every completed model game must match a control's map, house, seed, start,
+difficulty, rules and time limit. Missing or conflicting controls stop the build.
+Platform build hashes may differ.
+
+The other-maps table uses `map-sweep/manifest.json` and its native controls.
+Each model and harness revision stays separate. Records are wins/resolved cells,
+with reply failures included and infrastructure cutoffs pending. Fixed-house
+maps have four planned cells; the other maps have eight. All rows are unranked.
+`withdrawn-setups.json` is authoritative for invalid setups. Withdrawn model
+and control records remain under `invalid_setups`, marked `INVALID_SETUP`,
+outside wins, losses, resolved counts and planned denominators.
+
+Check `/dune-bench.html` at desktop and phone widths. Commit the refreshed JSON
+and open a PR against `main`. Merging it triggers **Deploy to Droplet**, which
+publishes through the restricted deployment account. Do not copy a checkout into
+the live web root. For an authorised exact-SHA recovery:
+
+```sh
+gh workflow run deploy-metaserver-droplet.yml --repo VR48/dunelegacy.com \
+  --ref main -f source_sha="$FULL_WEBSITE_SHA" -f channel=site
+```
+
+After deployment, check the live page and its data download. To undo, revert the
+website change in a new PR and merge that revert. The same CI deployment
+publishes the undo. There is no instant release-pointer rollback. Persistent
+metaserver data and game binaries are not changed by Dune Bench.
+
 ## Prerequisites
 
 ```bash

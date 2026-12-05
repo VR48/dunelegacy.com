@@ -29,43 +29,70 @@
     <link rel="stylesheet" href="css/style.css?v=20260914-monthly-downloads">
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
     <link rel="stylesheet" href="css/changelog.css">
-    <link rel="stylesheet" href="css/play-guide-menu.css">
-    <script src="js/play-guide-menu.js" defer></script>
+    <link rel="stylesheet" href="/css/site-navigation.css?v=20261205-left-menu">
+    <script src="/js/site-navigation.js?v=20261205-left-menu" defer></script>
 </head>
-<body>
-    <header>
-        <div class="container">
-            <div class="logo">
-                <a href="/"><img src="img/logo.png" alt="Dune Legacy" class="logo-img"></a>
-                <div class="logo-text">
-                    <h1><a href="/">Dune <span>Legacy</span></a></h1>
-                    <p class="tagline">An open-source remake of Dune II</p>
-                </div>
-            </div>
-            <nav aria-label="Main navigation">
-                <a href="play/">Play Online</a>
-                <details class="play-guide-menu">
-                    <summary>Play guide <span aria-hidden="true">▾</span></summary>
-                    <ul class="play-guide-links" aria-label="Play guides">
-                        <li><a href="how-to-play.html">Dune basics</a></li>
-                        <li><a href="dune-city-guide.html">Dune City</a></li>
-                        <li><a href="coop.html#ai-support">AI support</a></li>
-                        <li><a href="coop.html">Multiplayer co-op</a></li>
-                        <li><a href="modding.html">Modding guide</a></li>
-                    </ul>
-                </details>
-                <a href="/#download">Download</a>
-                <a href="dune-city.html">DuneCity</a>
-                <a href="tornie.html">Tornie mod</a>
-                <a href="changelog.html" aria-current="page">What's new</a>
-                <a href="usage.html">Usage stats</a>
-                <a href="pipeline.html">How it's built</a>
-                <a href="support.html" class="nav-support">Support</a>
-                <a href="https://discord.com/invite/6sAcZr6y3B" target="_blank" rel="noopener">Discord</a>
-                <a href="https://github.com/ggtothemax/dunecity" target="_blank" rel="noopener">GitHub</a>
-            </nav>
-        </div>
-    </header>
+<body class="site-page">
+    <header class="site-header">
+    <a class="site-brand" href="/">
+        <img src="/img/logo.png" alt="" width="44" height="44">
+        <span><strong>Dune <span>Legacy</span></strong><small>An open-source remake of Dune II</small></span>
+    </a>
+    <details class="site-menu">
+        <summary aria-controls="site-navigation"><span class="site-menu-open">Menu</span><span class="site-menu-close">Close menu</span></summary>
+    </details>
+    <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+        <section class="site-nav-group" aria-labelledby="site-nav-group-0">
+            <h2 id="site-nav-group-0">Play</h2>
+            <ul>
+                <li><a href="/play/">Play Online</a></li>
+                <li><span class="site-nav-label">Play guide</span><ul class="site-nav-children">
+                    <li><a href="/how-to-play.html">Dune basics</a></li>
+                    <li><a href="/dune-city-guide.html">Dune City</a></li>
+                    <li><a href="/coop.html#ai-support">AI support</a></li>
+                    <li><a href="/coop.html">Multiplayer co-op</a></li>
+                    <li><a href="/modding.html">Modding guide</a></li>
+                </ul></li>
+                <li><a href="/#download">Download</a></li>
+                <li><a href="/tornie.html">Tornie mod</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-1">
+            <h2 id="site-nav-group-1">DuneCity</h2>
+            <ul>
+                <li><a href="/dune-city.html">DuneCity</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-2">
+            <h2 id="site-nav-group-2">Dune Bench</h2>
+            <ul>
+                <li><a href="/dune-bench.html">Scores</a></li>
+                <li><a href="/dune-bench-method.html">How it is scored</a></li>
+                <li><a href="/dune-bench-run.html">Run it yourself</a></li>
+                <li><a href="/dune-bench-harness.html">Set up a harness</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-3">
+            <h2 id="site-nav-group-3">Project</h2>
+            <ul>
+                <li><a href="/changelog.html" aria-current="page">What&#x27;s new</a></li>
+                <li><a href="/usage.html">Usage stats</a></li>
+                <li><a href="/#download-statistics">Download stats</a></li>
+                <li><a href="/pipeline.html">How it&#x27;s built</a></li>
+                <li><a href="/support.html">Support</a></li>
+                <li><a href="/openclaw.html">OpenClaw</a></li>
+                <li><a href="/privacy.html">Privacy</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-4">
+            <h2 id="site-nav-group-4">Community</h2>
+            <ul>
+                <li><a href="https://discord.com/invite/6sAcZr6y3B" target="_blank" rel="noopener noreferrer">Discord</a></li>
+                <li><a href="https://github.com/dunecity-project/dunecity" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+        </section>
+    </nav>
+</header>
 
     <main class="section">
         <div class="container changelog">
@@ -73,6 +100,30 @@
             <p class="lead">Every desktop release, newest first. The game offers each new release on the main menu; saves, settings and your own mods carry over.</p>
             <p class="changelog-note">Recent releases have written notes. For older releases without notes, the list shows the developers' change summaries. "All code changes" opens the full comparison on GitHub.</p>
 <!-- CHANGELOG:START (generated by scripts/build-changelog.py; do not edit by hand) -->
+<section class="release" id="v1.0.882">
+<h3><a href="#v1.0.882">Dune City 1.0.882</a> <time datetime="2026-12-05">5 December 2026</time></h3>
+<h4>Map editor</h4>
+<ul><li><strong>The map editor opens the maps that ship with the game.</strong> Its map list shows the same installed and community maps as the game's map chooser, labelled by where each one comes from.</li><li><strong>Your edits never overwrite a shipped map.</strong> Saving an edited installed map keeps your changes as your own copy.</li><li><strong>Saved maps keep what they had.</strong> Stacked roads and concrete stay in place, and units and buildings placed for a house that is not playing stay with that house. A map that needs a mod names the mod it needs.</li></ul>
+<h4>Dune Bench</h4>
+<ul><li><strong>Dune Bench, a benchmark for AI models playing DuneCity, is in the source repository.</strong> It lets an AI model plan the economy and buildings of a real, paused skirmish, measures it against the game's own AI on the same map and settings, and records results that can be compared. Start with <code>docs/dune-bench/README.md</code> in the source.</li></ul>
+<h4>Compatibility</h4>
+<ul><li>Multiplayer uses <strong>protocol 263</strong>. All players need 1.0.882; it cannot play with 1.0.881.</li><li>Save format <strong>9924</strong> is unchanged from 1.0.881.</li><li>Android 0.2.35 and the current TestFlight build use engine 1.0.881, so they cannot play online with 1.0.882 until their own updates are published.</li></ul>
+<p class="release-links"><a href="https://github.com/dunecity-project/dunecity/releases/tag/v1.0.882">Downloads</a> · <a href="https://github.com/dunecity-project/dunecity/compare/v1.0.881...v1.0.882">All code changes</a></p>
+</section>
+<section class="release" id="v1.0.881">
+<h3><a href="#v1.0.881">Dune City 1.0.881</a> <time datetime="2026-11-30">30 November 2026</time></h3>
+<h4>Building a city</h4>
+<ul><li><strong>AI refineries sit against safe sand, not behind a road ring.</strong> Inland refinery plans are replanned and road maintenance keeps the sand frontage clear.</li><li><strong>A low-cash city can finish its tax-paying opening.</strong> Essential housing and industry can use a future, unfunded production plot when no ordinary safe site remains; paid construction and safety rules still take priority.</li><li><strong>An AI's first Construction Yard leaves room for a safe shore refinery when its opening depends on spice.</strong> Tax-only starts can still deploy inland.</li><li><strong>AI buildings stay outside enemy Rocket Turret range.</strong> Rocket Turrets can advance into enemy range, but only where at most one enemy Rocket Turret can reach them.</li><li><strong>A city is centred on its own house's buildings.</strong> A neighbour's roads no longer join the two cities or move the land-value centre.</li><li><strong>Silos are built before stock overflows.</strong> Storage recovery starts at 80% capacity and continues until stock falls below 60%.</li><li><strong>Finished buildings no longer hold up a human Construction Yard forever.</strong> A building waiting three minutes for placement is cancelled and refunded.</li></ul>
+<h4>Controls and infantry</h4>
+<ul><li><strong>Grab the map with the right mouse button when nothing is selected.</strong> Drag more than four pixels to pan. Controls has an optional Invert right-drag pan setting, off by default.</li><li><strong>Hospitals heal their own house's infantry for free.</strong> Each Hospital keeps a saved count of the infantry it has healed. Wounded infantry can seek a bed under the hospital game rule.</li><li><strong>Captured buildings show who built them.</strong> A house cannot sell, demolish or bulldoze a building it captured rather than built.</li><li><strong>Garrison and Palace controls are clearer.</strong> Garrisoned infantry keep their unit identity. A Fremen Palace shows WORM OUT when its worm is already deployed, rather than READY.</li></ul>
+<h4>Combat and city planes</h4>
+<ul><li>Launcher and Deviator rockets aim at a building's centre.</li><li>City plane purchases launch without a build-time wait. Plane radar icons use their owner's house colour.</li><li>Turrets and garrisons respect the city's building-fire rule and leave a building that their side is capturing to the capturer.</li><li>Custom AI skips impossible refinery sites and can chase down visible enemy aircraft after the ground targets are gone.</li><li>Fixes include infantry tile positions, hospital ownership, high-resolution panel readback and Windows compilation.</li></ul>
+<h4>AI options</h4>
+<p>This release includes optional AI research, building plans, parallel yards, rock expansion, pooled strikes and infantry beachheads. Existing switch defaults are preserved: shipping these options does not turn experimental behaviours on. The Air developer build's enabled options are not the production defaults.</p>
+<h4>Compatibility</h4>
+<ul><li>Multiplayer uses <strong>protocol 262</strong>. All players need 1.0.881; it cannot play with 1.0.880.</li><li>Save format <strong>9924</strong>: older supported saves can be opened, but 1.0.880 cannot open saves made by 1.0.881.</li><li>Android and TestFlight remain separate channels. This release does not publish a mobile update.</li></ul>
+<p class="release-links"><a href="https://github.com/dunecity-project/dunecity/releases/tag/v1.0.881">Downloads</a> · <a href="https://github.com/dunecity-project/dunecity/compare/v1.0.880...v1.0.881">All code changes</a></p>
+</section>
 <section class="release" id="v1.0.880">
 <h3><a href="#v1.0.880">Dune City 1.0.880</a> <time datetime="2026-11-26">26 November 2026</time></h3>
 <h4>City airplanes</h4>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YZX2NQVEPK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-YZX2NQVEPK');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Set up a Dune Bench harness from a public download. Build the game, run a free working example, then connect your own model.">
+    <meta name="author" content="DuneCity">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://dunelegacy.com/dune-bench-harness.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dunelegacy.com/dune-bench-harness.html">
+    <meta property="og:title" content="Set up your own Dune Bench harness">
+    <meta property="og:description" content="What to download, what to install and a working example with no AI account or API key.">
+    <meta property="og:image" content="https://dunelegacy.com/img/dunecity/dunecity-01.png">
+    <meta property="og:site_name" content="Dune Legacy">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>Set up a harness | Dune Bench | DuneCity</title>
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+    <link rel="stylesheet" href="css/style.css?v=20260914-monthly-downloads">
+    <link rel="stylesheet" href="css/dune-bench.css?v=dune-bench-1.0.0-blind2">
+    <link rel="stylesheet" href="/css/site-navigation.css?v=20261205-left-menu">
+    <script src="/js/site-navigation.js?v=20261205-left-menu" defer></script>
+</head>
+<body class="bench-page bench-method site-page">
+    <a class="bench-skip" href="#main-content">Skip to setup</a>
+    <header class="site-header">
+    <a class="site-brand" href="/">
+        <img src="/img/logo.png" alt="" width="44" height="44">
+        <span><strong>Dune <span>Legacy</span></strong><small>An open-source remake of Dune II</small></span>
+    </a>
+    <details class="site-menu">
+        <summary aria-controls="site-navigation"><span class="site-menu-open">Menu</span><span class="site-menu-close">Close menu</span></summary>
+    </details>
+    <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+        <section class="site-nav-group" aria-labelledby="site-nav-group-0">
+            <h2 id="site-nav-group-0">Play</h2>
+            <ul>
+                <li><a href="/play/">Play Online</a></li>
+                <li><span class="site-nav-label">Play guide</span><ul class="site-nav-children">
+                    <li><a href="/how-to-play.html">Dune basics</a></li>
+                    <li><a href="/dune-city-guide.html">Dune City</a></li>
+                    <li><a href="/coop.html#ai-support">AI support</a></li>
+                    <li><a href="/coop.html">Multiplayer co-op</a></li>
+                    <li><a href="/modding.html">Modding guide</a></li>
+                </ul></li>
+                <li><a href="/#download">Download</a></li>
+                <li><a href="/tornie.html">Tornie mod</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-1">
+            <h2 id="site-nav-group-1">DuneCity</h2>
+            <ul>
+                <li><a href="/dune-city.html">DuneCity</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-2">
+            <h2 id="site-nav-group-2">Dune Bench</h2>
+            <ul>
+                <li><a href="/dune-bench.html">Scores</a></li>
+                <li><a href="/dune-bench-method.html">How it is scored</a></li>
+                <li><a href="/dune-bench-run.html">Run it yourself</a></li>
+                <li><a href="/dune-bench-harness.html" aria-current="page">Set up a harness</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-3">
+            <h2 id="site-nav-group-3">Project</h2>
+            <ul>
+                <li><a href="/changelog.html">What&#x27;s new</a></li>
+                <li><a href="/usage.html">Usage stats</a></li>
+                <li><a href="/#download-statistics">Download stats</a></li>
+                <li><a href="/pipeline.html">How it&#x27;s built</a></li>
+                <li><a href="/support.html">Support</a></li>
+                <li><a href="/openclaw.html">OpenClaw</a></li>
+                <li><a href="/privacy.html">Privacy</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-4">
+            <h2 id="site-nav-group-4">Community</h2>
+            <ul>
+                <li><a href="https://discord.com/invite/6sAcZr6y3B" target="_blank" rel="noopener noreferrer">Discord</a></li>
+                <li><a href="https://github.com/dunecity-project/dunecity" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+        </section>
+    </nav>
+</header>
+    <main id="main-content">
+        <section class="hero dunecity-hero bench-hero">
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <h2>Set up your own harness</h2>
+                <p><a href="dune-bench.html">Scores</a> · <a href="dune-bench-run.html">Run tiers and submit</a> · <a href="dune-bench-method.html">Method and caveats</a></p>
+            </div>
+        </section>
+        <section class="section bench-copy bench-setup bench-instructions">
+            <div class="container">
+                <p>A harness is a program that reads the game's current state and returns the next build orders. Start with this working script. <strong>No AI account or API key is needed.</strong></p>
+                <p class="bench-fine">Each command block sets its own working folder and needed PATH, so separate terminals or agent tool calls do not need to preserve shell state. Step 2 uses <code>$HOME/dune-bench</code> as the working area.</p>
+                <div class="bench-warning" id="what-you-need">
+                    <h2>What you need</h2>
+                    <dl>
+                        <dt>Download</dt><dd>The <a href="https://github.com/dunecity-project/dunecity/tree/dune-bench-1.0.0">public game source at tag dune-bench-1.0.0</a>. The runner, protocol and game data are included. No app installer or original Dune II files needed.</dd>
+                        <dt>Install first</dt><dd>macOS 14+ on Apple silicon, or Debian/Ubuntu Linux; a C++17 compiler, CMake 3.15+, Ninja, Git, Python 3.9+ and Node 20+ with npm. Commands below.</dd>
+                        <dt>Time</dt><dd>On the test Mac: 66 seconds to clone, 98 seconds to prepare and 18 seconds for the example check. Dependencies and compiler cache were already present. First builds and slower downloads take longer.</dd>
+                        <dt>Disk</dt><dd>About 1.8 GB measured for source, build and runtime on the test Mac. Allow 5 GB plus room for system packages, compiler cache and later results.</dd>
+                        <dt>Cost</dt><dd>The scripted example makes no AI calls and has no API charge. Your own model needs your own subscription or API account.</dd>
+                    </dl>
+                </div>
+                <p class="bench-fine">Two independent readers, given only this page, completed the free setup on macOS on 5 December 2026; the second also completed the Haiku subscription run. All tools were already installed. Installation on a machine missing the tools has not been tested.</p>
+                <p class="bench-fine">Linux was checked separately on 5 December 2026 during public-tag qualification: an anonymous clean clone, native build and ten observer control games matched the published outcomes, end cycles and digests. The blind checks used macOS, not Linux. Native Windows is not supported by this POSIX runner; WSL has not been verified.</p>
+
+                <h3 id="install">1. Install the build tools</h3>
+                <p>Open a terminal or use an agent's command tool. You do not need a display server, Docker, a running game or a separate harness download.</p>
+                <details class="bench-details" open>
+                    <summary>macOS, Apple silicon</summary>
+                    <p>Install <a href="https://brew.sh/">Homebrew</a> if missing. If <code>clang++ --version</code> fails, install Apple's Command Line Tools with <code>xcode-select --install</code> and finish its installer first.</p>
+                    <pre class="bench-code">cd "$HOME" || exit 1
+for package in cmake ninja ccache node python pkg-config sdl2_mixer sdl2_ttf miniupnpc; do
+  brew list --versions "$package" &gt; /dev/null 2&gt;&amp;1 || brew install "$package"
+done
+python3 --version
+node --version
+npm --version
+cmake --version
+clang++ --version</pre>
+                </details>
+                <details class="bench-details">
+                    <summary>Linux, Debian or Ubuntu, arm64 or x86-64</summary>
+                    <pre class="bench-code">cd "$HOME" || exit 1
+sudo apt-get update
+sudo apt-get install -y git python3 cmake ninja-build ccache g++ pkg-config \
+  curl ca-certificates xz-utils libsdl2-dev libsdl2-mixer-dev libsdl2-ttf-dev \
+  libcurl4-openssl-dev zlib1g-dev libminiupnpc-dev</pre>
+                    <p>If Node 20+ and npm already work, skip the next block. Otherwise this installs a checksum-checked Node 22 binary for this terminal session.</p>
+                    <pre class="bench-code">cd "$HOME" || exit 1
+case "$(uname -m)" in
+  aarch64|arm64) node_arch=arm64
+    node_sha=2babb9eb5264860d540849f4b064a6fbdebcdc323657d9d382ce23d313fd5e09 ;;
+  x86_64) node_arch=x64
+    node_sha=cdeb8670a0c81f51b4dc4ac61919f9b1ad917b304bf8221eb939570663d240f8 ;;
+  *) echo "Unsupported Node binary architecture" >&amp;2; exit 1 ;;
+esac
+node_archive="node-v22.23.5-linux-$node_arch.tar.xz"
+node_download="$(mktemp -d)"
+curl --fail --location --proto '=https' --tlsv1.2 \
+  "https://nodejs.org/dist/v22.23.5/$node_archive" -o "$node_download/$node_archive"
+printf '%s  %s\n' "$node_sha" "$node_download/$node_archive" | sha256sum --check -
+mkdir -p "$HOME/.local/opt"
+tar -xJf "$node_download/$node_archive" -C "$HOME/.local/opt"
+export PATH="$HOME/.local/opt/node-v22.23.5-linux-$node_arch/bin:$PATH"
+node --version
+npm --version
+rm -r "$node_download"</pre>
+                </details>
+
+                <p><strong>Check the tools before you clone.</strong> Run this single block after installation. It lists missing tools, checks Python 3.9+, Node 20+ and CMake 3.15+ and compiles a tiny C++17 check. Git, Ninja, npm, ccache and pkg-config must be present; the runner declares no further version minimum for them. Native libraries are checked during preparation.</p>
+                <pre class="bench-code">cd "$HOME" || exit 1
+export PATH="$HOME/.local/opt/node-v22.23.5-linux-arm64/bin:$HOME/.local/opt/node-v22.23.5-linux-x64/bin:$HOME/.local/bin:$PATH"
+if ! command -v python3 &gt; /dev/null 2&gt;&amp;1; then
+  printf 'MISSING: Python 3.9+; finish the install step first.\n'
+  false
+else
+python3 - &lt;&lt;'PY'
+import re
+import shutil
+import subprocess
+import sys
+missing = []
+if sys.version_info &lt; (3, 9):
+    print('MISSING: Python 3.9+')
+    raise SystemExit(1)
+for tool, minimum in [('git', None), ('cmake', (3, 15)), ('ninja', None),
+                      ('node', (20, 0)), ('npm', None), ('ccache', None),
+                      ('pkg-config', None), ('c++', None)]:
+    if not shutil.which(tool):
+        missing.append(tool)
+        continue
+    check = subprocess.run([tool, '--version'], capture_output=True, text=True)
+    text = (check.stdout or check.stderr).splitlines()
+    version = text[0] if text else 'no version output'
+    found = re.search(r'(\d+)\.(\d+)', version)
+    if check.returncode or (minimum and (not found or tuple(map(int, found.groups())) &lt; minimum)):
+        missing.append(tool + ' (too old or not working)')
+    else:
+        print('OK:', tool, version)
+if shutil.which('c++'):
+    check = subprocess.run(['c++', '-std=c++17', '-x', 'c++', '-fsyntax-only', '-'],
+        input='#include &lt;optional&gt;\nint main() { std::optional&lt;int&gt; n{1}; return *n - 1; }\n',
+        capture_output=True, text=True)
+    if check.returncode:
+        missing.append('C++17 compiler and standard library')
+for tool in missing:
+    print('MISSING:', tool)
+if missing:
+    raise SystemExit(1)
+print('TOOLS READY: required build tools found; minimum versions met.')
+PY
+fi</pre>
+                <p>Do not continue until it prints <code>TOOLS READY</code>. These checks were run on an already provisioned Mac, not a fresh operating-system installation.</p>
+
+                <h3 id="download">2. Download the benchmark source</h3>
+                <p>The working area is <code>$HOME/dune-bench</code>, with the game source inside <code>dune-bench-source</code>. Start without that source folder, or skip cloning if you already have this exact tag. The commands fetch the benchmark tag, not the latest game release.</p>
+                <pre class="bench-code">cd "$HOME" || exit 1
+mkdir -p dune-bench
+cd "$HOME/dune-bench" || exit 1
+git clone --depth 1 --branch dune-bench-1.0.0 --single-branch \
+  https://github.com/dunecity-project/dunecity.git dune-bench-source
+cd dune-bench-source || exit 1
+git rev-parse HEAD</pre>
+                <p>The last command should print:</p>
+                <pre class="bench-code">34853f0d3a458db9d87b6056a60e1fad07023f94</pre>
+                <p>Keep your script, build, runtime and results outside this source folder. The runner refuses changed or extra game files.</p>
+
+                <h3 id="build">3. Build the game once</h3>
+                <pre class="bench-code">cd "$HOME/dune-bench/dune-bench-source" || exit 1
+export PATH="$HOME/.local/opt/node-v22.23.5-linux-arm64/bin:$HOME/.local/opt/node-v22.23.5-linux-x64/bin:$HOME/.local/bin:$PATH"
+nice -n 10 python3 tools/dune-bench/prepare.py \
+  --root "$PWD" --build-dir "$PWD/../dune-bench-build" \
+  --runtime-dir "$PWD/../dune-bench-runtime" --jobs 4 \
+  &gt; ../dune-bench-prepared.json</pre>
+                <p>This installs the locked Node dependency, builds the native game and prepares its headless runtime. It does not call a model. Keep the source, build and runtime at these paths; do not move an existing CMake build.</p>
+                <p>On success the command exits without an error and writes <code>../dune-bench-prepared.json</code>. Build diagnostics are saved in <code>../dune-bench-build/dune-bench-prepare.log</code>.</p>
+
+                <h3 id="connection">How the pieces talk</h3>
+                <pre class="bench-code">Game process &lt;-- build orders / visible state --&gt; Python runner
+                                                    |
+                                    one JSON state on stdin
+                                                    v
+                                           Your harness
+                                                    |
+                                  one JSON decision on stdout
+                                                    v
+                                              Python runner</pre>
+                <p>The runner starts your program once per decision. Read one JSON object, write one JSON object and exit. <strong>No TCP port, HTTP server or socket setup is needed.</strong> Only your model client needs a network connection if it calls an online service.</p>
+                <p>The runner owns the clock and pauses the game while you decide. Your program must not talk to the game process directly. QuantBot still commands both armies and harvesters.</p>
+
+                <h3 id="example">4. Save the smallest working harness</h3>
+                <p>Paste both blocks. Each returns to the source folder and saves a file beside it. The script chooses an affordable Windtrap, the game's power building, at one of its offered legal sites.</p>
+                <pre class="bench-code">cd "$HOME/dune-bench/dune-bench-source" || exit 1
+cat &gt; ../my-harness.py &lt;&lt;'PY'
+import json
+import sys
+
+state = json.load(sys.stdin)
+choice = next(
+    ((builder, option) for builder in state['builders'] if builder['idle']
+     for option in builder['options']
+     if option['name'].lower().replace(' ', '') == 'windtrap'
+     and option.get('sites') and not option['at_unit_cap']
+     and option['cost'] &lt;= state['economy']['credits']),
+    None,
+)
+orders = []
+if choice is not None:
+    builder, option = choice
+    orders.append({'op': 'plan', 'builder': builder['id'],
+                   'item': option['item'], 'at': option['sites'][0]})
+json.dump({'game_id': state['game_id'], 'turn_id': state['turn_id'],
+           'orders': orders}, sys.stdout)
+PY</pre>
+                <pre class="bench-code">cd "$HOME/dune-bench/dune-bench-source" || exit 1
+cat &gt; ../harness.json &lt;&lt;'JSON'
+{"name":"windtrap-example","version":"1.0.0","repository":"https://dunelegacy.com/dune-bench-harness.html#example","description":"Scripted Windtrap policy; no language model, external tools, persistent memory, playbook, cross-game learning or human assistance.","learns_across_games":false,"human_in_the_loop":false}
+JSON</pre>
+                <ul>
+                    <li><code>json.load</code> reads the visible game state from standard input.</li>
+                    <li><code>choice</code> checks the real builder, price and legal sites. It does not guess IDs or coordinates.</li>
+                    <li><code>plan</code> asks the chosen builder to construct that Windtrap. No legal choice means an empty order list.</li>
+                    <li>The reply copies <code>game_id</code> and the integer <code>turn_id</code>. Write only JSON to stdout; send debug messages to stderr.</li>
+                </ul>
+                <p>The JSON file describes what your harness actually does. When you change its code, prompt, tools or model, use your own name, repository and version. See the <a href="https://github.com/dunecity-project/dunecity/blob/dune-bench-1.0.0/docs/dune-bench/PROTOCOL.md">full input, order and metadata format</a>.</p>
+
+                <h3 id="check">5. Run the free two-game setup check</h3>
+                <pre class="bench-code">cd "$HOME/dune-bench/dune-bench-source" || exit 1
+export PATH="$HOME/.local/opt/node-v22.23.5-linux-arm64/bin:$HOME/.local/opt/node-v22.23.5-linux-x64/bin:$HOME/.local/bin:$PATH"
+nice -n 10 python3 tools/dune-bench/run.py --suite dune-bench --tier smoke \
+  --engine command --model scripted-no-llm --effort auto --billing unreported \
+  --command 'python3 ../my-harness.py' --harness-file ../harness.json \
+  --runtime "$PWD/../dune-bench-runtime" --results "$PWD/../dune-bench-example-smoke"
+python3 tools/dune-bench/run.py \
+  --validate-result ../dune-bench-example-smoke/result.json
+python3 - &lt;&lt;'PY'
+import json
+from pathlib import Path
+result = json.loads(Path('../dune-bench-example-smoke/result.json').read_text())
+assert result['status'] == 'completed', 'Smoke did not complete'
+assert not result['pending_cells'], 'Games are still pending'
+assert result['integrity']['verified'] and result['integrity']['match'], 'Native integrity check failed'
+assert len(result['cells']) == 2 and all(cell['setup_passed'] for cell in result['cells']), 'Native effects missing'
+assert result['summary']['reply_failures'] == 0, 'Harness reply failed'
+print('SETUP PASSED: 2/2 games; native effects observed; no reply failures.')
+PY</pre>
+                <p>Real output from this walkthrough, with the absolute result path omitted:</p>
+                <pre class="bench-code">smoke-harkonnen                                  time_limit       1.00min  calls=1  native=time_limit
+smoke-atreides                                   time_limit       1.00min  calls=1  native=time_limit
+Resolved 2/2; wins 0; reply-failed cells 0; native wins 0/2
+Smoke checks native setup/agent effects only: not a ranked win rate.
+VALID ../dune-bench-example-smoke/result.json
+SETUP PASSED: 2/2 games; native effects observed; no reply failures.</pre>
+                <p><strong>Zero wins is expected for this example.</strong> Both games hit their one-minute game-time limit. The check passes only after a valid reply and an actual completed building or produced unit in each game. Here <code>calls=1</code> means one call to your script, not a paid AI call.</p>
+                <p>The runner also checks that the observer route preserves the native game and records matching QuantBot controls. The result should say <code>status: completed</code>, with no reply failures or pending games. Keep the evidence folders beside <code>result.json</code>.</p>
+
+                <h3 id="own-model">6. Run a model: Claude Haiku 5.5 at low effort</h3>
+                <p>This complete subscription-client route was verified end to end by an independent reader on macOS on 5 December 2026, using Claude Code 2.1.337. Your plan must include <code>claude-haiku-5-5</code>; a login check does not guarantee remaining quota.</p>
+                <p>The command installs the CLI in your own account only if it is missing. If the login check fails, use the sign-in block below, then repeat the check. Do not buy an API key for this route.</p>
+                <p><strong>The pay-per-call API route below describes the interface only.</strong> No provider-specific API adapter is shipped or tested by this walkthrough.</p>
+                <pre class="bench-code">cd "$HOME/dune-bench/dune-bench-source" || exit 1
+export PATH="$HOME/.local/opt/node-v22.23.5-linux-arm64/bin:$HOME/.local/opt/node-v22.23.5-linux-x64/bin:$HOME/.local/bin:$PATH"
+if ! command -v claude &gt; /dev/null 2&gt;&amp;1; then
+  npm install --global --prefix "$HOME/.local" @anthropic-ai/claude-code
+fi
+claude --version
+env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN claude auth status --json | \
+  python3 -c "import json,sys; s=json.load(sys.stdin); assert s.get('loggedIn') and s.get('authMethod') in ('oauth_token','claude.ai') and s.get('apiProvider') == 'firstParty', 'Use a first-party account login, not API-key authentication'; print('CLAUDE LOGIN READY: account login, not an API key')"</pre>
+                <p>Do not continue unless the last line says <code>CLAUDE LOGIN READY: account login, not an API key</code>. The next command removes API-key overrides from its child processes. It does not change your account or install a client.</p>
+                <details class="bench-details">
+                    <summary>Only if the login check fails: sign in</summary>
+                    <pre class="bench-code">cd "$HOME/dune-bench/dune-bench-source" || exit 1
+export PATH="$HOME/.local/opt/node-v22.23.5-linux-arm64/bin:$HOME/.local/opt/node-v22.23.5-linux-x64/bin:$HOME/.local/bin:$PATH"
+env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN claude auth login</pre>
+                    <p>Finish the account sign-in, then repeat the login check above. The blind test used an existing login; this sign-in flow was not part of that test.</p>
+                </details>
+                <pre class="bench-code">cd "$HOME/dune-bench/dune-bench-source" || exit 1
+export PATH="$HOME/.local/opt/node-v22.23.5-linux-arm64/bin:$HOME/.local/opt/node-v22.23.5-linux-x64/bin:$HOME/.local/bin:$PATH"
+env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN \
+  nice -n 10 python3 tools/dune-bench/run.py --suite dune-bench --tier smoke \
+  --engine claude --model claude-haiku-5-5 --effort low --billing subscription \
+  --runtime "$PWD/../dune-bench-runtime" --results "$PWD/../dune-bench-haiku-smoke"
+python3 tools/dune-bench/run.py \
+  --validate-result ../dune-bench-haiku-smoke/result.json
+python3 - &lt;&lt;'PY'
+import json
+from pathlib import Path
+result = json.loads(Path('../dune-bench-haiku-smoke/result.json').read_text())
+assert result['status'] == 'completed' and not result['pending_cells'], 'Smoke did not complete'
+assert result['integrity']['verified'] and result['integrity']['match'], 'Native integrity check failed'
+assert len(result['cells']) == 2 and all(cell['setup_passed'] for cell in result['cells']), 'Native effects missing'
+assert result['summary']['reply_failures'] == 0, 'Model reply failed'
+assert result['harness']['model_id'] == 'claude-haiku-5-5' and result['harness']['thinking_effort'] == 'low'
+print('MODEL SETUP PASSED: Claude Haiku 5.5, low; 2/2 games; native effects observed.')
+PY</pre>
+                <p>Smoke always runs two games; there is no one-game tier. This is a real earlier Haiku-low public-tag check, with its absolute result path omitted:</p>
+                <pre class="bench-code">smoke-harkonnen                                  time_limit       1.00min  calls=1  native=time_limit
+smoke-atreides                                   time_limit       1.00min  calls=1  native=time_limit
+Resolved 2/2; wins 0; reply-failed cells 0; native wins 0/2
+Smoke checks native setup/agent effects only: not a ranked win rate.</pre>
+                <p>Your model's call count and orders can differ. The validation command must print <code>VALID ../dune-bench-haiku-smoke/result.json</code>; the final check must print <code>MODEL SETUP PASSED: Claude Haiku 5.5, low; 2/2 games; native effects observed.</code> Subscription cash cost is recorded as null, not $0. Keep the new result directory separate from the scripted run.</p>
+                <h4>Change the model or thinking level</h4>
+                <p>The runner accepts thinking settings <code>auto</code>, <code>low</code>, <code>medium</code> and <code>high</code>. The client and model must support the setting you choose. Model IDs are passed to the client, not chosen from a universal Dune Bench catalogue. There is no automatic fallback.</p>
+                <div class="bench-table-wrap" tabindex="0" role="region" aria-label="Model adapter settings">
+                    <table class="bench-table">
+                        <thead><tr><th scope="col">Client</th><th scope="col">Model and command settings</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Claude Code</th><td>The worked choice is <code>--engine claude --model claude-haiku-5-5 --effort low</code>. Other recorded IDs include <code>claude-sonnet-5-5</code> and <code>claude-opus-5-5</code>. Availability depends on your account. The benchmark calls your installed Claude CLI.</td></tr>
+                            <tr><th scope="row">OMP</th><td>Use <code>--engine omp</code> with the exact provider/model ID configured in that client, for example <code>openai-codex/gpt-6.1-sol</code>. Its login and provider must already work.</td></tr>
+                            <tr><th scope="row">Codex</th><td>Use <code>--engine codex</code> and the model ID supported by your installed Codex provider. Dune Bench does not translate Claude or OMP IDs into Codex IDs.</td></tr>
+                            <tr><th scope="row">Your own API client</th><td>Save your provider-calling program beside the source, for example <code>../model-harness.py</code>. Use <code>--engine command</code> and put <code>--command 'python3 ../model-harness.py' --harness-file ../harness.json</code> in the same place as step 5's command flags. Supply your actual <code>--model</code>, effort and <code>--billing pay_per_use</code>.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h4>What your API program must do</h4>
+                <ol>
+                    <li>Read the supplied state with <code>json.load(sys.stdin)</code>, as in the Windtrap script. It includes the economy, legal options/sites and <code>decision_context.instructions</code>.</li>
+                    <li>Read <code>DUNE_BENCH_MODEL_ID</code> and <code>DUNE_BENCH_THINKING_EFFORT</code> from the environment. Call that model through your provider's SDK or HTTP API. Keep its key in the environment: <code>OPENAI_API_KEY</code> for OpenAI or <code>ANTHROPIC_API_KEY</code> for Anthropic, for example. Do not put a key in <code>--command</code>, source or metadata.</li>
+                    <li>Parse the model's answer and emit one JSON object containing the copied <code>game_id</code>, integer <code>turn_id</code> and an <code>orders</code> array using actual offered IDs/sites. Send diagnostics to stderr and exit 0. No web server is needed.</li>
+                    <li>Use your real harness name, repository, version and prompt/tool/memory description in <code>harness.json</code>. Use a new results folder when any of these change. Start with smoke.</li>
+                </ol>
+                <p>There is no universal API request format. That provider call is the part you implement, not something the Windtrap script secretly does. An optional reply wrapper may contain <code>decision</code>, the actual <code>model</code> and a <code>usage</code> object with real <code>input_tokens</code>, <code>output_tokens</code> and <code>cost_usd</code> receipts. Missing cost stays null. The <a href="https://github.com/dunecity-project/dunecity/blob/dune-bench-1.0.0/docs/dune-bench/PROTOCOL.md">full protocol</a> lists every order and limit.</p>
+
+                <h3 id="tiers">7. Choose a scored tier</h3>
+                <p>Smoke has two setup games. Core has eight games, not five: QuantBot's 5/8 reference is its win record. Standard is the default ranked tier. Each tier is separate.</p>
+                <div data-bench-instructions="tiers"><div class="bench-table-wrap" tabindex="0" role="region" aria-label="Suite 1.0.0 · dune-bench-1.0.0 · standard is the default ranked tier; smoke is not ranked."><table class="bench-table"><caption>Suite 1.0.0 · dune-bench-1.0.0 · standard is the default ranked tier; smoke is not ranked.</caption><thead><tr><th scope="col">Tier</th><th scope="col">Games</th><th scope="col">QuantBot reference</th><th scope="col">Decision calls, estimate</th><th scope="col">Model-wait time, estimate</th><th scope="col">M4 cost/tier, estimate (USD)</th></tr></thead><tbody><tr><th scope="row">smoke</th><td>2</td><td>0/2; 2 time limits</td><td>2 to 12</td><td>10 seconds to 1 minute</td><td>$0.01 to $0.15</td></tr><tr><th scope="row">core</th><td>8</td><td>5/8</td><td>140 to 2,200</td><td>12 minutes to 3.1 hours</td><td>$1 to $5</td></tr><tr><th scope="row">standard</th><td>40</td><td>20/40</td><td>700 to 11,000</td><td>58 minutes to 15.3 hours</td><td>$6 to $40</td></tr><tr><th scope="row">full</th><td>144</td><td>70/144; 9 time limits</td><td>3,000 to 45,000</td><td>4.2 hours to 62.5 hours</td><td>$30 to $150</td></tr></tbody></table></div><p class="bench-fine">Verified from clean clones: macOS build, 10 controls and model run; Linux build and 10 controls.</p><p class="bench-fine">Planning estimates use historical M4 ranges and assume five seconds per decision, not measured wall times, provider quotes or spending caps. Add simulation, startup and build time; larger models can cost more.</p></div>
+                <noscript><p><a href="dune-bench/source.json">Read the pinned tier counts and planning ranges</a>.</p></noscript>
+                <p>To score your working model, change step 5 to <code>--tier core</code>, <code>standard</code> or <code>full</code> and use a new results folder. To resume, repeat the exact command and folder. Resolved games are not replayed. The one-minute Windtrap policy is a connection check, not a competitive strategy.</p>
+                <h4>What an eight-game core run has actually cost</h4>
+                <div data-bench-core-budgets><div class="bench-table-wrap" tabindex="0" role="region" aria-label="Observed pre-release core runs, not current price quotes: one complete eight-cell ladder per row."><table class="bench-table"><caption>Observed pre-release core runs, not current price quotes: one complete eight-cell ladder per row.</caption><thead><tr><th scope="col">Model</th><th scope="col">Thinking</th><th scope="col">Resolved cells</th><th scope="col">Total calls</th><th scope="col">Total cost (USD)</th><th scope="col">Recorded cell wall time</th></tr></thead><tbody><tr><th scope="row">MiniMax M4 (low)</th><td>low</td><td>8/8</td><td>273</td><td>$2.05</td><td>Not fully recorded (n=0)</td></tr><tr><th scope="row">MiniMax M4 (high)</th><td>high</td><td>8/8</td><td>476</td><td>$7.87</td><td>7.4 hours summed; 29 to 82 min/cell (n=8)</td></tr></tbody></table></div></div>
+                <p>These are two recorded M4 ladders, one at each thinking level, not a price promise for Haiku or another model. Totals include retained attempts and reply failures. Wall time is summed across cells, not end-to-end duration when games overlap. Build work, controls, queues and provider limits can add time. The low-effort run did not retain complete wall timings; it is not labelled fast.</p>
+                <p>Evidence: <a href="bench-results/history/20261204/minimax-minimax-m4-low-core/result.json">M4 low</a> and <a href="bench-results/history/20261204/minimax-minimax-m4-high-core/result.json">M4 high</a>. Subscription runs consume your plan's quota even though their cash cost is null.</p>
+
+                <h3 id="errors">Common errors</h3>
+                <ul>
+                    <li><strong>Python, npm or compiler not found:</strong> finish step 1 in this terminal. Node must be version 20 or newer. The native runner needs no Python packages from pip.</li>
+                    <li><strong>Wrong CMake path, moved build or runtime:</strong> do not reuse another checkout's build. Use fresh sibling build and runtime folders and repeat step 3.</li>
+                    <li><strong>Dirty or untracked build inputs:</strong> save your harness and results beside the source, not inside it. Do not edit game files to make the check pass.</li>
+                    <li><strong>Empty reply or JSON error:</strong> print one JSON object, keep diagnostics on stderr and copy the exact IDs. There is one correction; a second bad reply costs the game.</li>
+                    <li><strong>Resume identity differs:</strong> a changed model, prompt or harness needs a new results folder. Keep the old evidence.</li>
+                    <li><strong>Timeout, rate limit or provider balance error:</strong> stop, keep the failed attempt, fix the provider problem and resume the same run. Do not turn an interrupted attempt into a model loss.</li>
+                    <li><strong>Smoke failed:</strong> valid JSON alone is not enough. Inspect the turn receipts: each game needs a completed building or produced unit. Orders can be rejected for a bad site, price or prerequisite.</li>
+                </ul>
+
+                <h3 id="submit">8. Validate and submit</h3>
+                <p>Validate the final result as in step 5. Publish its hashed evidence and open a result PR to <a href="https://github.com/VR48/dunelegacy.com/compare?template=bench-result.md">the website repository</a>. Add <code>website/bench-results/submissions/RUN_ID.json</code>, not your API key or private paths.</p>
+                <p>Read the <a href="dune-bench-run.html#submission-rules">valid-run rules and submission requirements</a> before a scored run. They cover the first resolved attempt, assistance, learning and unchanged game settings. External results are self-reported until independently re-run.</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Dune Legacy Team | Licensed under GPL-2.0+</p>
+            <p>DuneCity development: <a href="https://github.com/VR48">VR48</a> and contributors. Dune II &copy; 1992 Westwood Studios.</p>
+            <p>Unofficial fan project, not affiliated with or endorsed by Electronic Arts, Westwood Studios, the Herbert estate or any Dune licensee.</p>
+            <p><a href="/">Home</a> | <a href="dune-bench.html">Dune Bench</a> | <a href="privacy.html">Privacy</a></p>
+        </div>
+    </footer>
+</body>
+</html>
