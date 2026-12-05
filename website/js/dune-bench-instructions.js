@@ -91,20 +91,25 @@ json.dump({'game_id': state['game_id'], 'turn_id': state['turn_id'],
         element.append(node('summary', title), ...children);
         return element;
     }
-    function render(root) {
+    function render(root, reference) {
         const open = root.dataset.benchInstructions === 'full';
-        root.append(table(['Tier', 'Games', 'Decision calls, estimate', 'Model-wait time, estimate'], [
-            ['smoke', '2', '2 to 12', '10 to 60 seconds'],
-            ['core', '8', '140 to 2,200', '12 minutes to 3 hours'],
-            ['standard', '40', '700 to 11,300', '1 to 16 hours'],
-            ['full', '144', '2,500 to 41,000', '3.5 to 57 hours']
+        const scores = tier => {
+            const result = reference.tiers[tier];
+            return `${result.wins}/${result.total}${result.time_limits ? `; ${result.time_limits} time limits` : ''}`;
+        };
+        root.append(table(['Tier', 'Games', 'QuantBot reference', 'Decision calls, estimate', 'Model-wait time, estimate'], [
+            ['smoke', '2', scores('smoke'), '2 to 12', '10 to 60 seconds'],
+            ['core', '8', scores('core'), '140 to 2,200', '12 minutes to 3 hours'],
+            ['standard', '40', scores('standard'), '700 to 11,300', '1 to 16 hours'],
+            ['full', '144', scores('full'), '2,500 to 41,000', '3.5 to 57 hours']
         ], `Suite 1.0.0 · ${tag} · standard is the default ranked tier; smoke is not ranked.`));
         root.append(node('p', 'Planning estimates assume five seconds per decision, not measured wall times. Add native simulation, startup and the first build; latency and retries can change the total.', 'bench-fine'));
         const prerequisites = node('p', 'Python 3.9+, Node 20+ with npm, Git and a C++17 compiler. Game data is included.', 'bench-fine');
         const dependencies = node('p', null, 'bench-fine');
         dependencies.append('Install and authenticate Claude Code first, or use another documented adapter. Linux needs a current Node: ', link('checksum-pinned installation', docs + 'AGENTS.md'), '.');
         const afterSmoke = node('p', 'After smoke, use tier standard and a new results directory. Core and full are separate tiers. Repeat the same command and directory to resume; resolved cells are never replayed.', 'bench-fine');
-        const yardstick = node('p', 'The runner records a QuantBot yardstick for each cell on your exact build and settings. The published 5/8 reference is historical, not the new suite yardstick.', 'bench-fine');
+        const yardstick = node('p', null, 'bench-fine');
+        yardstick.append('The reference column uses ', link('fresh observer QuantBot controls', reference.index_url), '. The published 5/8 historical row is separate. The runner also records controls on your exact build.');
         root.append(details('Linux / macOS: build, run smoke and validate', [
             prerequisites,
             node('h4', 'macOS, Apple silicon'),
@@ -144,7 +149,20 @@ json.dump({'game_id': state['game_id'], 'turn_id': state['turn_id'],
         panel.open = true;
         panel.scrollIntoView({block: 'start'});
     }
-    window.addEventListener('hashchange', revealExample);
-    document.addEventListener('DOMContentLoaded', revealExample);
-    for (const root of document.querySelectorAll('[data-bench-instructions]')) render(root);
+    async function initialise() {
+        const response = await fetch('dune-bench/source.json', {cache: 'no-store'});
+        if (!response.ok) throw new Error('Release pin unavailable');
+        const pin = await response.json();
+        for (const root of document.querySelectorAll('[data-bench-instructions]')) render(root, pin.quantbot);
+        window.addEventListener('hashchange', revealExample);
+        revealExample();
+    }
+    initialise().catch(error => {
+        for (const root of document.querySelectorAll('[data-bench-instructions]')) {
+            const message = node('p', 'The running guide could not be loaded. ', 'bench-fine');
+            message.append(link('Read the tagged guide', docs + 'AGENTS.md'));
+            root.append(message);
+        }
+        console.error(error);
+    });
 })();
