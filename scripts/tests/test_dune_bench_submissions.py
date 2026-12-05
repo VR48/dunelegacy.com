@@ -180,6 +180,29 @@ class SubmissionTests(unittest.TestCase):
         self.assertTrue(row['self_reported'])
         self.assertEqual(row['verification'], 'self_reported')
 
+    def test_existing_core_scores_get_updated_reporting_status(self):
+        payload = self.payload()
+        payload['run_before_release'] = True
+        payload['harness']['seat_route'] = 'human'
+        payload['integrity']['seat_route'] = 'human'
+        row = results.result_row(payload, self.manifest, lambda model, effort: model,
+                                 'https://example.test/result.json', first_party=True)
+        row.update(self_reported=False, verification='run_by_us')
+        expected_score = (row['wins'], row['games'], copy.deepcopy(row['calls']))
+        relative = 'website/bench-results/history/run-a/result.json'
+        path = self.root / relative
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps(payload))
+        pin_path = self.root / 'website/dune-bench/source.json'
+        pin = results.load(pin_path)
+        pin['historical_results'] = {relative: results.digest(path.read_bytes())}
+        pin_path.write_text(json.dumps(pin))
+        data = results.enrich(dict(models=[row]), self.root, lambda model, effort: model)
+        model = data['models'][0]
+        self.assertTrue(model['self_reported'])
+        self.assertEqual(model['verification'], 'self_reported')
+        self.assertEqual((model['wins'], model['games'], model['calls']), expected_score)
+
     def test_approved_post_release_core_run_is_not_folded_into_legacy_models(self):
         payload = self.payload()
         relative = 'website/bench-results/history/run-a/result.json'

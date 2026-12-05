@@ -767,9 +767,10 @@ def main():
             if args.refresh_submissions:
                 label_reference_runs(data)
             previous = data.get('public_suite')
+            previous_models = [row.copy() for row in data['models']] if args.validate_submissions else None
             data = enrich(data, SITE, model_name)
             if args.validate_submissions:
-                if previous != data['public_suite']:
+                if previous != data['public_suite'] or previous_models != data['models']:
                     raise ValueError('Public result snapshot is stale; run --refresh-submissions')
                 print('Public suite, result envelopes and checked-in snapshot are valid.')
                 return 0

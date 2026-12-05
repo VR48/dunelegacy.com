@@ -451,7 +451,9 @@ def enrich(data, repo, name):
                         if existing[difficulty][key] != row[difficulty][key]:
                             raise ValueError(f'Historical export disagrees with published {row["name"]}: {difficulty}/{key}')
                 existing.update(suite=row['suite'], tier='core', game=result['game'],
-                                integrity=result['integrity'], evidence_url=evidence)
+                                integrity=result['integrity'], evidence_url=evidence,
+                                self_reported=row['self_reported'], verification=row['verification'],
+                                run_before_release=row['run_before_release'])
                 existing['harness'] = dict(row['harness'], url=existing['harness']['url'])
                 continue
             game = result['game']
