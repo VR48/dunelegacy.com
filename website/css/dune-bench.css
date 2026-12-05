@@ -6,6 +6,14 @@
 .bench-summary { margin: 0 0 18px; font-size: .95rem; }
 .bench-board a { color: var(--primary); text-underline-offset: 3px; }
 .bench-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bench-code { overflow-x: auto; max-width: 100%; padding: 18px; margin: 16px 0 24px; border: 1px solid #48402b; background: var(--darker); color: #dedbd2; font-size: .8rem; line-height: 1.6; }
+.bench-instructions { min-width: 0; }
+.bench-instructions h3 { color: var(--primary); margin: 0 0 16px; font-size: 1.35rem; }
+.bench-secondary.bench-instructions .bench-table th:first-child { min-width: 0; }
+.bench-instructions .bench-fine { font-size: .85rem; text-align: left; max-width: none; margin: 14px 0; color: #c6c1b2; }
+.bench-instructions .bench-code { box-sizing: border-box; text-align: left; }
+.bench-instructions .bench-details { margin: 18px 0; scroll-margin-top: 160px; }
+.bench-instructions h4 { color: var(--primary); margin: 20px 0 8px; }
 .bench-table-wrap { width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
 .bench-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .82rem; font-variant-numeric: tabular-nums; }
 .bench-table[hidden], .bench-secondary[hidden] { display: none; }

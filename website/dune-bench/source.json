@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/dunecity-project/dunecity",
+  "source_sha": "34853f0d3a458db9d87b6056a60e1fad07023f94",
+  "controls_source_sha": "a3f1003ac81bc9b52c6e95e357b23b36a070dac9",
+  "suite_id": "dune-bench",
+  "suite_version": "1.0.0",
+  "manifest_sha256": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667",
+  "manifest_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/34853f0d3a458db9d87b6056a60e1fad07023f94/benchmarks/dune-bench/1.0.0.json",
+  "protocol_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/34853f0d3a458db9d87b6056a60e1fad07023f94/docs/dune-bench/PROTOCOL.md",
+  "agents_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/34853f0d3a458db9d87b6056a60e1fad07023f94/docs/dune-bench/AGENTS.md",
+  "result_schema_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/34853f0d3a458db9d87b6056a60e1fad07023f94/tools/dune-bench/result.schema.json",
+  "quantbot": {
+    "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/34853f0d3a458db9d87b6056a60e1fad07023f94/benchmarks/dune-bench/1.0.0-controls.json",
+    "index_sha256": "edbe84f1ea989c80dc78198d6275c17862f1336ef7a8c571dcbd7f86e88562c7",
+    "tiers": {
+      "smoke": {
+        "total": 2,
+        "wins": 0,
+        "losses": 0,
+        "time_limits": 2
+      },
+      "core": {
+        "total": 8,
+        "wins": 5,
+        "losses": 3,
+        "time_limits": 0
+      },
+      "standard": {
+        "total": 40,
+        "wins": 20,
+        "losses": 20,
+        "time_limits": 0
+      },
+      "full": {
+        "total": 144,
+        "wins": 70,
+        "losses": 65,
+        "time_limits": 9
+      }
+    }
+  }
+}
