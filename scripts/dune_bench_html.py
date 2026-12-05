@@ -114,8 +114,8 @@ def row(values):
 
 
 def table(headers, rows, caption):
-    return (paragraph(caption) + '<div class="bench-table-wrap" tabindex="0" role="region" aria-label="' + text(caption) + '">'
-            '<table class="bench-table"><caption class="bench-sr">' + text(caption) + '</caption><thead><tr>'
+    return ('<div class="bench-table-wrap" tabindex="0" role="region" aria-label="' + text(caption) + '">'
+            '<table class="bench-table"><caption>' + text(caption) + '</caption><thead><tr>'
             + ''.join(f'<th scope="col">{text(header)}</th>' for header in headers)
             + '</tr></thead><tbody>' + ''.join(row([cell(value, heading=index == 0) for index, value in enumerate(values)]) for values in rows)
             + '</tbody></table></div>')
@@ -299,6 +299,7 @@ def method(data):
 
 
 def render_pages(repo, data, *, check=False):
+    from site_navigation import render_page
     website = repo / 'website'
     for filename in ('dune-bench.html', 'dune-bench-run.html', 'dune-bench-method.html', 'dune-bench-harness.html'):
         path = website / filename
@@ -314,7 +315,7 @@ def render_pages(repo, data, *, check=False):
             values.update(more)
         elif filename == 'dune-bench-harness.html':
             values['@budgets'] = budgets(data)
-        result = rewrite(source, values, visibility)
+        result = render_page(rewrite(source, values, visibility), filename)
         if result != source:
             if check:
                 raise ValueError(f'{filename} has stale static content; run --refresh-metadata')

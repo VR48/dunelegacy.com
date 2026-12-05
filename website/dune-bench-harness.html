@@ -25,45 +25,72 @@
     <title>Set up a harness | Dune Bench | DuneCity</title>
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
     <link rel="stylesheet" href="css/style.css?v=20260914-monthly-downloads">
-    <link rel="stylesheet" href="css/play-guide-menu.css">
     <link rel="stylesheet" href="css/dune-bench.css?v=dune-bench-1.0.0-blind2">
-    <script src="js/play-guide-menu.js" defer></script>
+    <link rel="stylesheet" href="/css/site-navigation.css?v=20261205-left-menu">
+    <script src="/js/site-navigation.js?v=20261205-left-menu" defer></script>
 </head>
-<body class="bench-page bench-method">
+<body class="bench-page bench-method site-page">
     <a class="bench-skip" href="#main-content">Skip to setup</a>
-    <header>
-        <div class="container">
-            <div class="logo">
-                <a href="/"><img src="img/logo.png" alt="Dune Legacy" class="logo-img"></a>
-                <div class="logo-text">
-                    <h1><a href="/">Dune <span>Legacy</span></a></h1>
-                    <p class="tagline">An open-source remake of Dune II</p>
-                </div>
-            </div>
-            <nav aria-label="Main navigation">
-                <a href="play/">Play Online</a>
-                <details class="play-guide-menu">
-                    <summary>Play guide <span aria-hidden="true">▾</span></summary>
-                    <ul class="play-guide-links" aria-label="Play guides">
-                        <li><a href="how-to-play.html">Dune basics</a></li>
-                        <li><a href="dune-city-guide.html">Dune City</a></li>
-                        <li><a href="coop.html#ai-support">AI support</a></li>
-                        <li><a href="coop.html">Multiplayer co-op</a></li>
-                        <li><a href="modding.html">Modding guide</a></li>
-                    </ul>
-                </details>
-                <a href="/#download">Download</a>
-                <a href="dune-city.html">DuneCity</a>
-                <a href="dune-bench.html" aria-current="page">Dune Bench</a>
-                <a href="changelog.html">What's new</a>
-                <a href="usage.html">Usage stats</a>
-                <a href="pipeline.html">How it's built</a>
-                <a href="support.html" class="nav-support">Support</a>
-                <a href="https://discord.com/invite/6sAcZr6y3B" target="_blank" rel="noopener">Discord</a>
-                <a href="https://github.com/dunecity-project/dunecity" target="_blank" rel="noopener">GitHub</a>
-            </nav>
-        </div>
-    </header>
+    <header class="site-header">
+    <a class="site-brand" href="/">
+        <img src="/img/logo.png" alt="" width="44" height="44">
+        <span><strong>Dune <span>Legacy</span></strong><small>An open-source remake of Dune II</small></span>
+    </a>
+    <details class="site-menu">
+        <summary aria-controls="site-navigation"><span class="site-menu-open">Menu</span><span class="site-menu-close">Close menu</span></summary>
+    </details>
+    <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+        <section class="site-nav-group" aria-labelledby="site-nav-group-0">
+            <h2 id="site-nav-group-0">Play</h2>
+            <ul>
+                <li><a href="/play/">Play Online</a></li>
+                <li><span class="site-nav-label">Play guide</span><ul class="site-nav-children">
+                    <li><a href="/how-to-play.html">Dune basics</a></li>
+                    <li><a href="/dune-city-guide.html">Dune City</a></li>
+                    <li><a href="/coop.html#ai-support">AI support</a></li>
+                    <li><a href="/coop.html">Multiplayer co-op</a></li>
+                    <li><a href="/modding.html">Modding guide</a></li>
+                </ul></li>
+                <li><a href="/#download">Download</a></li>
+                <li><a href="/tornie.html">Tornie mod</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-1">
+            <h2 id="site-nav-group-1">DuneCity</h2>
+            <ul>
+                <li><a href="/dune-city.html">DuneCity</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-2">
+            <h2 id="site-nav-group-2">Dune Bench</h2>
+            <ul>
+                <li><a href="/dune-bench.html">Scores</a></li>
+                <li><a href="/dune-bench-method.html">How it is scored</a></li>
+                <li><a href="/dune-bench-run.html">Run it yourself</a></li>
+                <li><a href="/dune-bench-harness.html" aria-current="page">Set up a harness</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-3">
+            <h2 id="site-nav-group-3">Project</h2>
+            <ul>
+                <li><a href="/changelog.html">What&#x27;s new</a></li>
+                <li><a href="/usage.html">Usage stats</a></li>
+                <li><a href="/#download-statistics">Download stats</a></li>
+                <li><a href="/pipeline.html">How it&#x27;s built</a></li>
+                <li><a href="/support.html">Support</a></li>
+                <li><a href="/openclaw.html">OpenClaw</a></li>
+                <li><a href="/privacy.html">Privacy</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-4">
+            <h2 id="site-nav-group-4">Community</h2>
+            <ul>
+                <li><a href="https://discord.com/invite/6sAcZr6y3B" target="_blank" rel="noopener noreferrer">Discord</a></li>
+                <li><a href="https://github.com/dunecity-project/dunecity" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+        </section>
+    </nav>
+</header>
     <main id="main-content">
         <section class="hero dunecity-hero bench-hero">
             <div class="hero-overlay"></div>
@@ -349,11 +376,11 @@ Smoke checks native setup/agent effects only: not a ranked win rate.</pre>
 
                 <h3 id="tiers">7. Choose a scored tier</h3>
                 <p>Smoke has two setup games. Core has eight games, not five: QuantBot's 5/8 reference is its win record. Standard is the default ranked tier. Each tier is separate.</p>
-                <div data-bench-instructions="tiers"><p class="bench-fine">Suite 1.0.0 · dune-bench-1.0.0 · standard is the default ranked tier; smoke is not ranked.</p><div class="bench-table-wrap" tabindex="0" role="region" aria-label="Suite 1.0.0 · dune-bench-1.0.0 · standard is the default ranked tier; smoke is not ranked."><table class="bench-table"><caption class="bench-sr">Suite 1.0.0 · dune-bench-1.0.0 · standard is the default ranked tier; smoke is not ranked.</caption><thead><tr><th scope="col">Tier</th><th scope="col">Games</th><th scope="col">QuantBot reference</th><th scope="col">Decision calls, estimate</th><th scope="col">Model-wait time, estimate</th><th scope="col">M4 cost/tier, estimate (USD)</th></tr></thead><tbody><tr><th scope="row">smoke</th><td>2</td><td>0/2; 2 time limits</td><td>2 to 12</td><td>10 seconds to 1 minute</td><td>$0.01 to $0.15</td></tr><tr><th scope="row">core</th><td>8</td><td>5/8</td><td>140 to 2,200</td><td>12 minutes to 3.1 hours</td><td>$1 to $5</td></tr><tr><th scope="row">standard</th><td>40</td><td>20/40</td><td>700 to 11,000</td><td>58 minutes to 15.3 hours</td><td>$6 to $40</td></tr><tr><th scope="row">full</th><td>144</td><td>70/144; 9 time limits</td><td>3,000 to 45,000</td><td>4.2 hours to 62.5 hours</td><td>$30 to $150</td></tr></tbody></table></div><p class="bench-fine">Verified from clean clones: macOS build, 10 controls and model run; Linux build and 10 controls.</p><p class="bench-fine">Planning estimates use historical M4 ranges and assume five seconds per decision, not measured wall times, provider quotes or spending caps. Add simulation, startup and build time; larger models can cost more.</p></div>
+                <div data-bench-instructions="tiers"><div class="bench-table-wrap" tabindex="0" role="region" aria-label="Suite 1.0.0 · dune-bench-1.0.0 · standard is the default ranked tier; smoke is not ranked."><table class="bench-table"><caption>Suite 1.0.0 · dune-bench-1.0.0 · standard is the default ranked tier; smoke is not ranked.</caption><thead><tr><th scope="col">Tier</th><th scope="col">Games</th><th scope="col">QuantBot reference</th><th scope="col">Decision calls, estimate</th><th scope="col">Model-wait time, estimate</th><th scope="col">M4 cost/tier, estimate (USD)</th></tr></thead><tbody><tr><th scope="row">smoke</th><td>2</td><td>0/2; 2 time limits</td><td>2 to 12</td><td>10 seconds to 1 minute</td><td>$0.01 to $0.15</td></tr><tr><th scope="row">core</th><td>8</td><td>5/8</td><td>140 to 2,200</td><td>12 minutes to 3.1 hours</td><td>$1 to $5</td></tr><tr><th scope="row">standard</th><td>40</td><td>20/40</td><td>700 to 11,000</td><td>58 minutes to 15.3 hours</td><td>$6 to $40</td></tr><tr><th scope="row">full</th><td>144</td><td>70/144; 9 time limits</td><td>3,000 to 45,000</td><td>4.2 hours to 62.5 hours</td><td>$30 to $150</td></tr></tbody></table></div><p class="bench-fine">Verified from clean clones: macOS build, 10 controls and model run; Linux build and 10 controls.</p><p class="bench-fine">Planning estimates use historical M4 ranges and assume five seconds per decision, not measured wall times, provider quotes or spending caps. Add simulation, startup and build time; larger models can cost more.</p></div>
                 <noscript><p><a href="dune-bench/source.json">Read the pinned tier counts and planning ranges</a>.</p></noscript>
                 <p>To score your working model, change step 5 to <code>--tier core</code>, <code>standard</code> or <code>full</code> and use a new results folder. To resume, repeat the exact command and folder. Resolved games are not replayed. The one-minute Windtrap policy is a connection check, not a competitive strategy.</p>
                 <h4>What an eight-game core run has actually cost</h4>
-                <div data-bench-core-budgets><p class="bench-fine">Observed pre-release core runs, not current price quotes: one complete eight-cell ladder per row.</p><div class="bench-table-wrap" tabindex="0" role="region" aria-label="Observed pre-release core runs, not current price quotes: one complete eight-cell ladder per row."><table class="bench-table"><caption class="bench-sr">Observed pre-release core runs, not current price quotes: one complete eight-cell ladder per row.</caption><thead><tr><th scope="col">Model</th><th scope="col">Thinking</th><th scope="col">Resolved cells</th><th scope="col">Total calls</th><th scope="col">Total cost (USD)</th><th scope="col">Recorded cell wall time</th></tr></thead><tbody><tr><th scope="row">MiniMax M4 (low)</th><td>low</td><td>8/8</td><td>273</td><td>$2.05</td><td>Not fully recorded (n=0)</td></tr><tr><th scope="row">MiniMax M4 (high)</th><td>high</td><td>8/8</td><td>476</td><td>$7.87</td><td>7.4 hours summed; 29 to 82 min/cell (n=8)</td></tr></tbody></table></div></div>
+                <div data-bench-core-budgets><div class="bench-table-wrap" tabindex="0" role="region" aria-label="Observed pre-release core runs, not current price quotes: one complete eight-cell ladder per row."><table class="bench-table"><caption>Observed pre-release core runs, not current price quotes: one complete eight-cell ladder per row.</caption><thead><tr><th scope="col">Model</th><th scope="col">Thinking</th><th scope="col">Resolved cells</th><th scope="col">Total calls</th><th scope="col">Total cost (USD)</th><th scope="col">Recorded cell wall time</th></tr></thead><tbody><tr><th scope="row">MiniMax M4 (low)</th><td>low</td><td>8/8</td><td>273</td><td>$2.05</td><td>Not fully recorded (n=0)</td></tr><tr><th scope="row">MiniMax M4 (high)</th><td>high</td><td>8/8</td><td>476</td><td>$7.87</td><td>7.4 hours summed; 29 to 82 min/cell (n=8)</td></tr></tbody></table></div></div>
                 <p>These are two recorded M4 ladders, one at each thinking level, not a price promise for Haiku or another model. Totals include retained attempts and reply failures. Wall time is summed across cells, not end-to-end duration when games overlap. Build work, controls, queues and provider limits can add time. The low-effort run did not retain complete wall timings; it is not labelled fast.</p>
                 <p>Evidence: <a href="bench-results/history/20261204/minimax-minimax-m4-low-core/result.json">M4 low</a> and <a href="bench-results/history/20261204/minimax-minimax-m4-high-core/result.json">M4 high</a>. Subscription runs consume your plan's quota even though their cash cost is null.</p>
 

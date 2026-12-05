@@ -1,0 +1,122 @@
+"""Render the shared, static site menu. Run this file after adding a site page."""
+import argparse
+from html import escape
+from pathlib import Path
+import re
+
+
+GROUPS = (
+    ('Play', (
+        ('Play Online', '/play/'),
+        ('Play guide', (
+            ('Dune basics', '/how-to-play.html'),
+            ('Dune City', '/dune-city-guide.html'),
+            ('AI support', '/coop.html#ai-support'),
+            ('Multiplayer co-op', '/coop.html'),
+            ('Modding guide', '/modding.html'),
+        )),
+        ('Download', '/#download'),
+        ('Tornie mod', '/tornie.html'),
+    )),
+    ('DuneCity', (('DuneCity', '/dune-city.html'),)),
+    ('Dune Bench', (
+        ('Scores', '/dune-bench.html'),
+        ('How it is scored', '/dune-bench-method.html'),
+        ('Run it yourself', '/dune-bench-run.html'),
+        ('Set up a harness', '/dune-bench-harness.html'),
+    )),
+    ('Project', (
+        ("What's new", '/changelog.html'),
+        ('Usage stats', '/usage.html'),
+        ('Download stats', '/#download-statistics'),
+        ("How it's built", '/pipeline.html'),
+        ('Support', '/support.html'),
+        ('OpenClaw', '/openclaw.html'),
+        ('Privacy', '/privacy.html'),
+    )),
+    ('Community', (
+        ('Discord', 'https://discord.com/invite/6sAcZr6y3B'),
+        ('GitHub', 'https://github.com/dunecity-project/dunecity'),
+    )),
+)
+ASSETS = ('    <link rel="stylesheet" href="/css/site-navigation.css?v=20261205-left-menu">\n'
+          '    <script src="/js/site-navigation.js?v=20261205-left-menu" defer></script>\n')
+
+
+def header(filename):
+    current = '/' if filename == 'index.html' else '/' + filename
+
+    def link(label, href):
+        attributes = ' aria-current="page"' if href == current else ''
+        if href.startswith('https://'):
+            attributes += ' target="_blank" rel="noopener noreferrer"'
+        return f'<a href="{escape(href, quote=True)}"{attributes}>{escape(label)}</a>'
+
+    home_current = ' aria-current="page"' if current == '/' else ''
+    lines = [
+        '<header class="site-header">',
+        f'    <a class="site-brand" href="/"{home_current}>',
+        '        <img src="/img/logo.png" alt="" width="44" height="44">',
+        '        <span><strong>Dune <span>Legacy</span></strong><small>An open-source remake of Dune II</small></span>',
+        '    </a>',
+        '    <details class="site-menu">',
+        '        <summary aria-controls="site-navigation"><span class="site-menu-open">Menu</span><span class="site-menu-close">Close menu</span></summary>',
+        '    </details>',
+        '    <nav class="site-nav" id="site-navigation" aria-label="Main navigation">',
+    ]
+    for index, (group, entries) in enumerate(GROUPS):
+        lines.extend([
+            f'        <section class="site-nav-group" aria-labelledby="site-nav-group-{index}">',
+            f'            <h2 id="site-nav-group-{index}">{escape(group)}</h2>',
+            '            <ul>',
+        ])
+        for label, destination in entries:
+            if isinstance(destination, str):
+                lines.append('                <li>' + link(label, destination) + '</li>')
+            else:
+                lines.append(f'                <li><span class="site-nav-label">{escape(label)}</span><ul class="site-nav-children">')
+                lines.extend('                    <li>' + link(child, href) + '</li>' for child, href in destination)
+                lines.append('                </ul></li>')
+        lines.extend(['            </ul>', '        </section>'])
+    lines.extend(['    </nav>', '</header>'])
+    return '\n'.join(lines)
+
+
+def render_page(source, filename):
+    source, count = re.subn(r'<header\b[^>]*>.*?</header>', lambda _: header(filename), source, count=1, flags=re.S)
+    if not count:
+        raise ValueError(f'{filename} has no site header')
+    source = re.sub(r'[ \t]*<(?:link|script)\b[^\n]*(?:css/(?:play-guide-menu|site-navigation)\.css|js/(?:play-guide-menu|site-navigation)\.js)[^\n]*\n', '', source)
+    source = source.replace('</head>', ASSETS + '</head>', 1)
+
+    def body(match):
+        attributes = match.group(1)
+        classes = re.search(r'\bclass="([^"]*)"', attributes)
+        if classes:
+            names = classes.group(1).split()
+            if 'site-page' not in names:
+                names.append('site-page')
+            attributes = attributes[:classes.start()] + 'class="' + ' '.join(names) + '"' + attributes[classes.end():]
+        else:
+            attributes += ' class="site-page"'
+        return '<body' + attributes + '>'
+
+    return re.sub(r'<body([^>]*)>', body, source, count=1)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true', help='Fail if any checked-in menu is stale')
+    args = parser.parse_args()
+    website = Path(__file__).resolve().parents[1] / 'website'
+    for path in sorted(website.glob('*.html')):
+        source = path.read_text()
+        result = render_page(source, path.name)
+        if result != source:
+            if args.check:
+                raise ValueError(f'{path.name} has a stale menu; run python3 scripts/site_navigation.py')
+            path.write_text(result)
+
+
+if __name__ == '__main__':
+    main()
