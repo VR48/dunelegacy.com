@@ -88,14 +88,8 @@ def copy_runtime(browser, target):
     return build
 
 
-def prepare_copy(repository, game, manifest, evidence):
-    website = evidence / 'prepared-website'
-    website.mkdir()
-    for name in PAGES:
-        shutil.copyfile(repository / 'website' / name, website / name)
-    source, version = manifest['sourceCommit'], manifest['version']
-    notes = run('git', '-C', game, 'show', source + ':releases/desktop/' + version + '.md')
-    # Release notes are reviewed with the frozen game source, not invented after publication.
+def reviewed_news(html, notes, version, inline):
+    # Use reviewed source text, not a later model-authored feature claim.
     bullets = []
     for line in notes.splitlines():
         if line.startswith('## Compatibility'):
@@ -105,19 +99,34 @@ def prepare_copy(repository, game, manifest, evidence):
             bullets.append(lead[1] if lead else line[2:])
     if not bullets:
         raise ValueError('The exact release needs reviewed player-facing notes')
+    prose = ('<p>New in ' + version + ': ' + inline(' '.join(bullets[:3])) +
+             ' <a href="https://github.com/' + GAME + '/releases/tag/v' + version +
+             '">Release notes and compatibility</a> · <a href="changelog.html">What\'s new in every release</a>')
+
+    def replace(match):
+        navigation = re.findall(r'<a\b[^>]*href="(?:tornie|coop)\.html"[^>]*>.*?</a>', match[0], re.S)
+        return prose + ''.join(' · ' + link for link in navigation) + '</p>'
+
+    result, count = re.subn(r'<p>New in [0-9]+\.[0-9]+\.[0-9]+[\s\S]*?</p>', replace, html)
+    if count != 1:
+        raise ValueError('Expected one reviewed current-release paragraph per download page')
+    return result
+
+
+def prepare_copy(repository, game, manifest, evidence):
+    website = evidence / 'prepared-website'
+    website.mkdir()
+    for name in PAGES:
+        shutil.copyfile(repository / 'website' / name, website / name)
+    source, version = manifest['sourceCommit'], manifest['version']
+    notes = run('git', '-C', game, 'show', source + ':releases/desktop/' + version + '.md')
     spec = importlib.util.spec_from_file_location('release_changelog', repository / 'scripts/build-changelog.py')
     changelog = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(changelog)
     run('python3', game / 'scripts/update-website-release.py', '--version', version, '--website', website)
-    prose = ('<p>New in ' + version + ': ' + changelog.inline(' '.join(bullets[:3])) +
-             ' <a href="https://github.com/' + GAME + '/releases/tag/v' + version +
-             '">Release notes and compatibility</a> · <a href="changelog.html">What\'s new in every release</a></p>')
     for name in PAGES[:2]:
         path = website / name
-        html, count = re.subn(r'<p>New in [0-9]+\.[0-9]+\.[0-9]+[\s\S]*?</p>', lambda _: prose, path.read_text())
-        if count != 1:
-            raise ValueError('Expected one reviewed current-release paragraph per download page')
-        path.write_text(html)
+        path.write_text(reviewed_news(path.read_text(), notes, version, changelog.inline))
     releases = evidence / 'releases.jsonl'
     releases.write_text(run('gh', 'api', '--paginate', 'repos/' + GAME + '/releases?per_page=100', '--jq',
         '.[] | select(.draft == false and .prerelease == false) | {tag: .tag_name, published: .published_at}') + '\n')

@@ -344,19 +344,20 @@ jobs:
           DEPLOY_FROZEN
           } | ssh "${SSH_ARGS[@]}" dunelegacy-deploy@"$DROPLET_IP" bash -se
 
-          if [ "$DEPLOY_CHANNEL" != staging ] && [ -n "$FEEDBACK_GITHUB_TOKEN" ]; then
+          if [ "$DEPLOY_CHANNEL" = site ] && [ -n "$FEEDBACK_GITHUB_TOKEN" ]; then
             printf '%s' "$FEEDBACK_GITHUB_TOKEN" \
               | ssh "${SSH_ARGS[@]}" dunelegacy-deploy@"$DROPLET_IP" \
                   'umask 027; token_file=$(mktemp /var/www/data/.feedback-token.XXXXXX); cat > "$token_file"; chmod 0640 "$token_file"; mv -f "$token_file" /var/www/data/feedback_github_token.txt'
           fi
 
-          if [ "$DEPLOY_CHANNEL" != staging ] && [ -n "$DISCORD_WEBHOOK_URL" ]; then
+          if [ "$DEPLOY_CHANNEL" = site ] && [ -n "$DISCORD_WEBHOOK_URL" ]; then
             printf '%s' "$DISCORD_WEBHOOK_URL" \
               | ssh "${SSH_ARGS[@]}" dunelegacy-deploy@"$DROPLET_IP" \
                   'umask 027; cat > /var/www/data/discord_webhook.txt'
           fi
 
       - name: Verify production security headers
+        if: env.DEPLOY_CHANNEL != 'preview'
         run: |
           set -euo pipefail
           # Exercises the Apache storage backend without creating an issue.

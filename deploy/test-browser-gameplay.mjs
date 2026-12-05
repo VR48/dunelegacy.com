@@ -31,3 +31,9 @@ for (const [reason, mutate] of [
     assert.throws(() => compareGameplay(result));
   });
 }
+
+test('duplicate observations of one tick cannot qualify gameplay progress', () => {
+  const result = clients();
+  for (const client of result) client.handles[0].sentDigests = [client.handles[0].sentDigests[0], client.handles[0].sentDigests[0]];
+  assert.throws(() => compareGameplay(result), /digests/);
+});

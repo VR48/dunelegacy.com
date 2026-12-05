@@ -167,6 +167,25 @@ class PublicationTests(unittest.TestCase):
         network.assert_not_called()
         self.assertEqual(list((self.root / 'legacy').iterdir()), [])
 
+    def test_reviewed_prose_keeps_navigation_mobile_copy_and_history_without_old_claims(self):
+        import html
+        original = ('<p>Current releases: Android 0.2.36</p>'
+                    '<p>New in 1.0.882: old features <a href="tornie.html">Tornie</a>'
+                    ' · <a href="coop.html">Co-op</a></p><p>History: 1.0.800</p>')
+        notes = '# DuneCity 1.0.883\n\n- **New map editor.** Longer detail.\n\n## Compatibility\n- Android uses 1.0.882.\n'
+        updated = publication.reviewed_news(original, notes, '1.0.883', html.escape)
+        self.assertIn('New in 1.0.883: New map editor.', updated)
+        for kept in ('<a href="tornie.html">Tornie</a>', '<a href="coop.html">Co-op</a>',
+                     'Current releases: Android 0.2.36', 'History: 1.0.800'):
+            self.assertIn(kept, updated)
+        self.assertNotIn('old features', updated)
+        self.assertNotIn('Android uses', updated)
+        with self.assertRaisesRegex(ValueError, 'reviewed player-facing'):
+            publication.reviewed_news(original, '# Heading only', '1.0.883', html.escape)
+        with self.assertRaisesRegex(ValueError, 'Expected one'):
+            publication.reviewed_news('missing news slot', notes, '1.0.883', html.escape)
+
+
 
 if __name__ == '__main__':
     unittest.main()
