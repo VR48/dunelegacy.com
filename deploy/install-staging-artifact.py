@@ -231,6 +231,10 @@ def prepare(inputs, repository, website, website_revision):
     expected_files = {'build.json', '.htaccess'}
     for name in build['artifacts']:
         expected_files.update((build.get('split') or {}).get(name, [name]))
+    if (play / 'browser-precompressed.json').exists():
+        expected_files.add('browser-precompressed.json')
+        expected_files.update(name + '.br' for name in
+                              ('dunecity.data', 'dunecity.wasm', 'dunecity.js', 'p2p-direct.js', 'shell.js', 'shell.css'))
     if {path.relative_to(play).as_posix() for path in play.rglob('*') if path.is_file()} != expected_files:
         raise ValueError('Staging browser archive contains unlisted runtime files')
     join(play)

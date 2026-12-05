@@ -15,8 +15,17 @@ from play_parts import join
 
 def preview_spec(repository: Path, website: Path) -> dict:
     descriptor = json.loads((repository / 'deploy/release-preview.json').read_text())
-    if set(descriptor) != {'path', 'sourceCommit', 'version', 'gameProtocol'}:
+    if set(descriptor) not in ({'path', 'sourceCommit', 'version', 'gameProtocol'},
+                               {'path', 'sourceCommit', 'version', 'gameProtocol', 'publication'}):
         raise ValueError('Unexpected preview descriptor fields')
+    if 'publication' in descriptor:
+        publication = descriptor['publication']
+        if (publication['sourceCommit'] != descriptor['sourceCommit']
+                or publication['releaseTag'] != 'v' + descriptor['version']
+                or any(not re.fullmatch(r'[0-9a-f]{64}', publication[key]) for key in
+                       ('publicationManifestSha256', 'browserArchiveSha256', 'serviceArchiveSha256'))
+                or any(type(publication[key]) is not int or publication[key] < 1 for key in ('runId', 'runAttempt'))):
+            raise ValueError('Preview publication must bind its exact source, archives and producer')
     name, source = descriptor['path'], descriptor['sourceCommit']
     if not isinstance(source, str) or not re.fullmatch(r'[0-9a-f]{40}', source):
         raise ValueError('Invalid preview source commit')

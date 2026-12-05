@@ -64,6 +64,58 @@ Auto-deploys via GitHub Actions (~20 sec)
 
 In-game anonymous GitHub issue submission is documented in [game feedback](docs/game-feedback.md), including the repo-scoped token and deployment secret.
 
+## One stable release, one website deployment
+
+The game's browser publisher now owns the whole stable website update. The
+desktop release job does not push a separate version bump. Release notes
+committed with the exact game source supply the reviewed player-facing prose.
+
+The publisher prepares and hashes both download pages and the changelog before
+testing. It then commits an isolated `play-test-<version>-<source>` preview.
+That push selects the `preview` deployment channel: only that preview and its
+private signaling service change. Stable `/play`, production services, website
+copy and `/play-staging` stay untouched.
+
+Two fresh Chromium contexts run the official browser package through the real
+UI. They create a private skirmish, join by invitation and exchange matching game
+state digests over non-relay WebRTC. The guest's preview signaling is blocked
+briefly; gameplay must continue, signaling must recover and both clients must
+leave normally. This is browser/browser coverage, not stock-native coverage.
+No person has to launch, observe or approve the game.
+
+Only a passing receipt allows the single stable website commit. It includes the
+prepared pages, exact browser runtime, matching signaling snapshot,
+`deploy/stable-browser.json` and `deploy/stable-gameplay.json`. The receipt binds
+the release source, archive hashes, original producing run and attempt, preview
+commit and runtime hashes. A failed or mismatched gate leaves stable unchanged.
+Racing website pushes are rejected, not rebased into the frozen deployment.
+Normal later editorial changes remain possible without relabelling the receipt.
+
+### Reuse the producer's Brotli files
+
+New `DuneCity-browser.tar.gz` archives contain `browser-precompressed.json` and
+six `.br` files: `dunecity.data`, `dunecity.wasm`, `dunecity.js`, `p2p-direct.js`,
+`shell.js` and `shell.css`. The manifest uses schema 1, recipe
+`brotli-q11-v1`, the full `sourceCommit` and a `files` map. Every entry has
+`sourceSha256` and `encodedSha256`.
+
+The deployment downloads only the frozen release archive named by its stable
+metadata. Before reusing the encodings it verifies the archive hash, all six
+source and encoded hashes and byte-for-byte Brotli decompression equivalence.
+Restored transfer caches receive the same checks. Staging uses the encodings
+from its independently verified archive and keeps its separate cache.
+Only an old package with no precompressed files falls back to local Brotli-11
+compression. Partial, corrupt or foreign-source encodings fail closed.
+
+The browser runtime remains unchanged in Git; compressed files stay in release
+archives and deployment caches. Existing no-downgrade guards, pinned recovery,
+immutable previews and independent live manifest/hash checks still apply.
+
+Install the website helpers and workflows before enabling the game's updated
+browser publisher. The first real producer, preview, gameplay receipt and
+stable deployment remain the rollout proof. Do not create or retag a release to
+manufacture that proof.
+
 ## Immutable staging browser recovery
 
 The game browser publisher writes only `deploy/staging-browser.json` to this
