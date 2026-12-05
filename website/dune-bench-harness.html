@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="css/play-guide-menu.css">
     <link rel="stylesheet" href="css/dune-bench.css?v=dune-bench-1.0.0-setup">
     <script src="js/play-guide-menu.js" defer></script>
-    <script src="js/dune-bench-instructions.js?v=dune-bench-1.0.0-setup" defer></script>
+    <script src="js/dune-bench-instructions.js?v=dune-bench-1.0.0-blind2" defer></script>
 </head>
 <body class="bench-page bench-method">
     <a class="bench-skip" href="#main-content">Skip to setup</a>
@@ -129,6 +129,49 @@ npm --version
 rm -r "$node_download"</pre>
                 </details>
 
+                <p><strong>Check the tools before you clone.</strong> Run this single block after installation. It lists missing tools, checks Python 3.9+, Node 20+ and CMake 3.15+ and compiles a tiny C++17 check. Git, Ninja, npm, ccache and pkg-config must be present; the runner declares no further version minimum for them. Native libraries are checked during preparation.</p>
+                <pre class="bench-code">if ! command -v python3 &gt; /dev/null 2&gt;&amp;1; then
+  printf 'MISSING: Python 3.9+; finish the install step first.\n'
+  false
+else
+python3 - &lt;&lt;'PY'
+import re
+import shutil
+import subprocess
+import sys
+missing = []
+if sys.version_info &lt; (3, 9):
+    print('MISSING: Python 3.9+')
+    raise SystemExit(1)
+for tool, minimum in [('git', None), ('cmake', (3, 15)), ('ninja', None),
+                      ('node', (20, 0)), ('npm', None), ('ccache', None),
+                      ('pkg-config', None), ('c++', None)]:
+    if not shutil.which(tool):
+        missing.append(tool)
+        continue
+    check = subprocess.run([tool, '--version'], capture_output=True, text=True)
+    text = (check.stdout or check.stderr).splitlines()
+    version = text[0] if text else 'no version output'
+    found = re.search(r'(\d+)\.(\d+)', version)
+    if check.returncode or (minimum and (not found or tuple(map(int, found.groups())) &lt; minimum)):
+        missing.append(tool + ' (too old or not working)')
+    else:
+        print('OK:', tool, version)
+if shutil.which('c++'):
+    check = subprocess.run(['c++', '-std=c++17', '-x', 'c++', '-fsyntax-only', '-'],
+        input='#include &lt;optional&gt;\nint main() { std::optional&lt;int&gt; n{1}; return *n - 1; }\n',
+        capture_output=True, text=True)
+    if check.returncode:
+        missing.append('C++17 compiler and standard library')
+for tool in missing:
+    print('MISSING:', tool)
+if missing:
+    raise SystemExit(1)
+print('TOOLS READY: required build tools found; minimum versions met.')
+PY
+fi</pre>
+                <p>Do not continue until it prints <code>TOOLS READY</code>. These checks were run on an already provisioned Mac, not a fresh operating-system installation.</p>
+
                 <h3 id="download">2. Download the benchmark source</h3>
                 <p>Start in an empty working folder. These commands fetch the benchmark tag, not the latest game release. Do not use the old general README's clone command.</p>
                 <pre class="bench-code">git clone --depth 1 --branch dune-bench-1.0.0 --single-branch \
@@ -222,26 +265,67 @@ SETUP PASSED: 2/2 games; native effects observed; no reply failures.</pre>
                 <p><strong>Zero wins is expected for this example.</strong> Both games hit their one-minute game-time limit. The check passes only after a valid reply and an actual completed building or produced unit in each game. Here <code>calls=1</code> means one call to your script, not a paid AI call.</p>
                 <p>The runner also checks that the observer route preserves the native game and records matching QuantBot controls. The result should say <code>status: completed</code>, with no reply failures or pending games. Keep the evidence folders beside <code>result.json</code>.</p>
 
-                <h3 id="own-model">6. Connect your own model</h3>
-                <p>The free script is not an AI model. You can use a supplied model adapter or replace the script's choice with your own model client.</p>
-                <div class="bench-table-wrap" tabindex="0" role="region" aria-label="Ways to connect a model">
+                <h3 id="own-model">6. Run a model: Claude Haiku 5.5 at low effort</h3>
+                <p>This complete route uses an existing Claude Code subscription login. It is separate from the free script. The earlier public-tag model check used Claude Code 2.1.336; the login check below was also exercised with 2.1.337. Your plan must include <code>claude-haiku-5-5</code>; a login check does not guarantee remaining quota.</p>
+                <p>If the CLI is missing, install Claude Code with <code>npm install -g @anthropic-ai/claude-code</code>. If it is not signed in, run <code>claude auth login</code> and choose your subscription account. Do not buy an API key for this route. Then, still inside <code>dune-bench-source</code>:</p>
+                <pre class="bench-code">claude --version
+env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN claude auth status --json | \
+  python3 -c "import json,sys; s=json.load(sys.stdin); assert s.get('loggedIn') and s.get('authMethod') in ('oauth_token','claude.ai') and s.get('apiProvider') == 'firstParty', 'Use a first-party account login, not API-key authentication'; print('CLAUDE LOGIN READY: account login, not an API key')"</pre>
+                <p>Do not continue unless the last line says <code>CLAUDE LOGIN READY: account login, not an API key</code>. The next command removes API-key overrides from its child processes. It does not change your account or install a client.</p>
+                <pre class="bench-code">env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN \
+  nice -n 10 python3 tools/dune-bench/run.py --suite dune-bench --tier smoke \
+  --engine claude --model claude-haiku-5-5 --effort low --billing subscription \
+  --runtime "$PWD/../dune-bench-runtime" --results "$PWD/../dune-bench-haiku-smoke"
+python3 tools/dune-bench/run.py \
+  --validate-result ../dune-bench-haiku-smoke/result.json
+python3 - &lt;&lt;'PY'
+import json
+from pathlib import Path
+result = json.loads(Path('../dune-bench-haiku-smoke/result.json').read_text())
+assert result['status'] == 'completed' and not result['pending_cells'], 'Smoke did not complete'
+assert result['integrity']['verified'] and result['integrity']['match'], 'Native integrity check failed'
+assert len(result['cells']) == 2 and all(cell['setup_passed'] for cell in result['cells']), 'Native effects missing'
+assert result['summary']['reply_failures'] == 0, 'Model reply failed'
+assert result['harness']['model_id'] == 'claude-haiku-5-5' and result['harness']['thinking_effort'] == 'low'
+print('MODEL SETUP PASSED: Claude Haiku 5.5, low; 2/2 games; native effects observed.')
+PY</pre>
+                <p>Smoke always runs two games; there is no one-game tier. This is a real earlier Haiku-low public-tag check, with its absolute result path omitted:</p>
+                <pre class="bench-code">smoke-harkonnen                                  time_limit       1.00min  calls=1  native=time_limit
+smoke-atreides                                   time_limit       1.00min  calls=1  native=time_limit
+Resolved 2/2; wins 0; reply-failed cells 0; native wins 0/2
+Smoke checks native setup/agent effects only: not a ranked win rate.</pre>
+                <p>Your model's call count and orders can differ. The validation command must print <code>VALID ../dune-bench-haiku-smoke/result.json</code>; the final check must print <code>MODEL SETUP PASSED: Claude Haiku 5.5, low; 2/2 games; native effects observed.</code> Subscription cash cost is recorded as null, not $0. Keep the new result directory separate from the scripted run.</p>
+                <h4>Change the model or thinking level</h4>
+                <p>The runner accepts thinking settings <code>auto</code>, <code>low</code>, <code>medium</code> and <code>high</code>. The client and model must support the setting you choose. Model IDs are passed to the client, not chosen from a universal Dune Bench catalogue. There is no automatic fallback.</p>
+                <div class="bench-table-wrap" tabindex="0" role="region" aria-label="Model adapter settings">
                     <table class="bench-table">
-                        <thead><tr><th scope="col">Route</th><th scope="col">What to install or change</th></tr></thead>
+                        <thead><tr><th scope="col">Client</th><th scope="col">Model and command settings</th></tr></thead>
                         <tbody>
-                            <tr><th scope="row">Claude Code subscription</th><td>Install and sign in to <a href="https://code.claude.com/docs/en/quickstart">Claude Code</a> using your own account. In step 5 use <code>--engine claude --model claude-haiku-5-5 --effort low --billing subscription</code>. Remove <code>--command</code> and <code>--harness-file</code>. Use a new results folder.</td></tr>
-                            <tr><th scope="row">OMP or Codex</th><td>Install and authenticate your chosen CLI separately. Select <code>--engine omp</code> or <code>--engine codex</code>, its exact supported <code>--model</code> and your real billing basis. Remove the custom-command flags. The benchmark does not install these clients or sign in for you.</td></tr>
-                            <tr><th scope="row">Your own API client</th><td>Keep <code>--engine command</code>. Replace the Windtrap choice with your provider's SDK or HTTP call. Send the supplied state to your model, parse its reply and emit the same decision JSON. Read the provider key from the environment, never from a command argument or public file. Use <code>--billing pay_per_use</code> and the exact model ID your program really calls.</td></tr>
+                            <tr><th scope="row">Claude Code</th><td>The worked choice is <code>--engine claude --model claude-haiku-5-5 --effort low</code>. Other recorded IDs include <code>claude-sonnet-5-5</code> and <code>claude-opus-5-5</code>. Availability depends on your account. The benchmark calls your installed Claude CLI.</td></tr>
+                            <tr><th scope="row">OMP</th><td>Use <code>--engine omp</code> with the exact provider/model ID configured in that client, for example <code>openai-codex/gpt-6.1-sol</code>. Its login and provider must already work.</td></tr>
+                            <tr><th scope="row">Codex</th><td>Use <code>--engine codex</code> and the model ID supported by your installed Codex provider. Dune Bench does not translate Claude or OMP IDs into Codex IDs.</td></tr>
+                            <tr><th scope="row">Your own API client</th><td>Save your provider-calling program beside the source, for example <code>../model-harness.py</code>. Use <code>--engine command</code> and put <code>--command 'python3 ../model-harness.py' --harness-file ../harness.json</code> in the same place as step 5's command flags. Supply your actual <code>--model</code>, effort and <code>--billing pay_per_use</code>.</td></tr>
                         </tbody>
                     </table>
                 </div>
-                <p>Your program receives the requested model and effort in <code>DUNE_BENCH_MODEL_ID</code> and <code>DUNE_BENCH_THINKING_EFFORT</code>. Honour those settings. For example, an OpenAI client reads its secret from <code>OPENAI_API_KEY</code>; an Anthropic client uses <code>ANTHROPIC_API_KEY</code>. These keys are not supplied by Dune Bench. Follow your provider's own client setup and keep keys out of source, output and submissions.</p>
-                <p>Record the actual model and provider usage if you return them. An unknown cost is null, not zero. API formats differ, so the Windtrap script is not a universal API client. The <a href="https://github.com/dunecity-project/dunecity/blob/dune-bench-1.0.0/docs/dune-bench/AGENTS.md#4-configure-an-engine-and-play-smoke">tagged adapter guide</a> covers the supplied clients. Start the new harness with smoke before a scored tier.</p>
+                <h4>What your API program must do</h4>
+                <ol>
+                    <li>Read the supplied state with <code>json.load(sys.stdin)</code>, as in the Windtrap script. It includes the economy, legal options/sites and <code>decision_context.instructions</code>.</li>
+                    <li>Read <code>DUNE_BENCH_MODEL_ID</code> and <code>DUNE_BENCH_THINKING_EFFORT</code> from the environment. Call that model through your provider's SDK or HTTP API. Keep its key in the environment: <code>OPENAI_API_KEY</code> for OpenAI or <code>ANTHROPIC_API_KEY</code> for Anthropic, for example. Do not put a key in <code>--command</code>, source or metadata.</li>
+                    <li>Parse the model's answer and emit one JSON object containing the copied <code>game_id</code>, integer <code>turn_id</code> and an <code>orders</code> array using actual offered IDs/sites. Send diagnostics to stderr and exit 0. No web server is needed.</li>
+                    <li>Use your real harness name, repository, version and prompt/tool/memory description in <code>harness.json</code>. Use a new results folder when any of these change. Start with smoke.</li>
+                </ol>
+                <p>There is no universal API request format. That provider call is the part you implement, not something the Windtrap script secretly does. An optional reply wrapper may contain <code>decision</code>, the actual <code>model</code> and a <code>usage</code> object with real <code>input_tokens</code>, <code>output_tokens</code> and <code>cost_usd</code> receipts. Missing cost stays null. The <a href="https://github.com/dunecity-project/dunecity/blob/dune-bench-1.0.0/docs/dune-bench/PROTOCOL.md">full protocol</a> lists every order and limit.</p>
 
                 <h3 id="tiers">7. Choose a scored tier</h3>
                 <p>Smoke has two setup games. Core has eight games, not five: QuantBot's 5/8 reference is its win record. Standard is the default ranked tier. Each tier is separate.</p>
                 <div data-bench-instructions="tiers"></div>
                 <noscript><p><a href="dune-bench/source.json">Read the pinned tier counts and planning ranges</a>.</p></noscript>
                 <p>To score your working model, change step 5 to <code>--tier core</code>, <code>standard</code> or <code>full</code> and use a new results folder. To resume, repeat the exact command and folder. Resolved games are not replayed. The one-minute Windtrap policy is a connection check, not a competitive strategy.</p>
+                <h4>What an eight-game core run has actually cost</h4>
+                <div data-bench-core-budgets></div>
+                <p>These are two recorded M4 ladders, one at each thinking level, not a price promise for Haiku or another model. Totals include retained attempts and reply failures. Wall time is summed across cells, not end-to-end duration when games overlap. Build work, controls, queues and provider limits can add time. The low-effort run did not retain complete wall timings; it is not labelled fast.</p>
+                <p>Evidence: <a href="bench-results/history/20261204/minimax-minimax-m4-low-core/result.json">M4 low</a> and <a href="bench-results/history/20261204/minimax-minimax-m4-high-core/result.json">M4 high</a>. Subscription runs consume your plan's quota even though their cash cost is null.</p>
 
                 <h3 id="errors">Common errors</h3>
                 <ul>

@@ -103,16 +103,40 @@
         panel.open = true;
         panel.scrollIntoView({block: 'start'});
     }
+    async function renderCoreBudgets() {
+        const roots = document.querySelectorAll('[data-bench-core-budgets]');
+        if (!roots.length) return;
+        const response = await fetch('data/dune-bench.json', {cache: 'no-store'});
+        if (!response.ok) throw new Error('Recorded run budgets unavailable');
+        const data = await response.json();
+        const examples = data.models
+            .filter(row => row.tier === 'core' && row.model === 'MiniMax-M4' && row.run_before_release
+                && row.resolved_cells === row.planned_cells)
+            .sort((left, right) => (left.effort === 'low' ? -1 : 1) - (right.effort === 'low' ? -1 : 1));
+        for (const root of roots) {
+            const rows = examples.map(row => {
+                const wall = row.budget.wall_seconds;
+                const timing = wall.total === null ? `Not fully recorded (n=${wall.n})`
+                    : `${duration(wall.total)} summed; ${Math.round(wall.minimum / 60)} to ${Math.round(wall.maximum / 60)} min/cell (n=${wall.n})`;
+                return [row.name, row.effort, `${row.resolved_cells}/${row.planned_cells}`,
+                    numbers.format(row.budget.model_calls),
+                    row.budget.cost_usd === null ? 'Unknown' : `$${row.budget.cost_usd.toFixed(2)}`, timing];
+            });
+            root.append(table(['Model', 'Thinking', 'Resolved cells', 'Total calls', 'Total cost (USD)', 'Recorded cell wall time'], rows,
+                'Observed pre-release core runs, not current price quotes: one complete eight-cell ladder per row.'));
+        }
+    }
     async function initialise() {
         const response = await fetch('dune-bench/source.json', {cache: 'no-store'});
         if (!response.ok) throw new Error('Release pin unavailable');
         const pin = await response.json();
         for (const root of document.querySelectorAll('[data-bench-instructions]')) render(root, pin);
+        await renderCoreBudgets();
         window.addEventListener('hashchange', revealExample);
         revealExample();
     }
     initialise().catch(error => {
-        for (const root of document.querySelectorAll('[data-bench-instructions]')) {
+        for (const root of document.querySelectorAll('[data-bench-instructions], [data-bench-core-budgets]')) {
             const message = node('p', 'The running guide could not be loaded. ', 'bench-fine');
             message.append(link('Read the tagged guide', docs + 'AGENTS.md'));
             root.append(message);
