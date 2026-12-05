@@ -3,7 +3,6 @@
     const byId = id => document.getElementById(id);
     const number = value => new Intl.NumberFormat('en-GB', {maximumFractionDigits: 1}).format(value);
     const time = seconds => `${Math.floor(Math.round(seconds) / 60)}:${String(Math.round(seconds) % 60).padStart(2, '0')}`;
-    const record = value => `${value.wins}/${value.games}`;
     const modelName = model => {
         const suffix = ` (${model.effort})`;
         return model.name.endsWith(suffix) ? model.name.slice(0, -suffix.length) : model.name;
@@ -93,6 +92,7 @@
             const groups = [legacy, ...(data.public_suite?.groups || []).filter(group => group.models.some(model => model.rank !== null))];
             const state = {entries: [], active: 'rank', ascending: true};
             const selector = byId('bench-group');
+            selector.replaceChildren();
             for (const [index, group] of groups.entries()) {
                 const option = document.createElement('option');
                 option.value = String(index);
@@ -123,83 +123,8 @@
             showGroup(Number(selector.value));
             sorting(state);
             byId('bench-table').hidden = false;
-            if (data.harder_starts) {
-                const harder = data.harder_starts;
-                for (const label of ['Model', ...harder.setups.map(setup => setup.label), 'Total']) {
-                    const heading = document.createElement('th');
-                    heading.scope = 'col';
-                    heading.textContent = label;
-                    byId('bench-harder-head').append(heading);
-                }
-                for (const model of harder.models) {
-                    const row = document.createElement('tr');
-                    add(row, modelName(model), `${model.effort}; ${model.harness_revision === 'cadence-v2' ? 'cadence-v2' : 'older harness'}`, true);
-                    for (const setup of harder.setups) {
-                        const result = model.cells[setup.id];
-                        add(row, record(result), `QuantBot ${record(result.matched_yardstick)}; n = ${result.games}${result.reply_failures ? `; ${result.reply_failures} reply failures` : ''}`);
-                    }
-                    add(row, record(model), `QuantBot ${record(model.matched_yardstick)}; ${model.resolved_cells}/${model.planned_cells} resolved`);
-                    byId('bench-harder-models').append(row);
-                }
-                byId('harder-starts').hidden = false;
-            }
-            if (data.other_maps) {
-                for (const map of data.other_maps.maps) {
-                    for (const model of data.other_maps.models) {
-                        const result = model.cells[map.id];
-                        const row = document.createElement('tr');
-                        add(row, map.label, `${map.minutes} min; ${map.planned_cells} cells`, true);
-                        add(row, modelName(model), `${model.effort}; ${model.harness_revision}`);
-                        add(row, `${result.wins}/${result.resolved_cells}`, `${result.games} completed games`);
-                        add(row, record(result.matched_yardstick), `n = ${result.matched_yardstick.games}`);
-                        add(row, String(result.reply_failures));
-                        add(row, String(result.cells_remaining));
-                        byId('bench-maps-body').append(row);
-                    }
-                }
-                for (const model of data.other_maps.models) {
-                    const row = document.createElement('tr');
-                    add(row, 'All valid maps', `${model.planned_cells} planned cells`, true);
-                    add(row, modelName(model), `${model.effort}; ${model.harness_revision}`);
-                    add(row, `${model.wins}/${model.resolved_cells}`, `${model.games} completed games`);
-                    add(row, record(model.matched_yardstick), `n = ${model.matched_yardstick.games}`);
-                    add(row, String(model.reply_failures));
-                    add(row, String(model.cells_remaining));
-                    byId('bench-maps-body').append(row);
-                }
-                byId('other-maps').hidden = false;
-            }
-            const variants = new Map();
-            for (const model of data.models) {
-                if (!variants.has(model.model)) variants.set(model.model, new Map());
-                variants.get(model.model).set(model.effort, model);
-            }
-            for (const efforts of variants.values()) {
-                if (!efforts.has('low') || !efforts.has('high')) continue;
-                const row = document.createElement('tr');
-                add(row, modelName(efforts.get('low')), null, true);
-                for (const effort of ['low', 'high']) {
-                    const model = efforts.get(effort);
-                    add(row, `${model.ladder_wins}/${model.planned_cells}`, `${number(model.calls.median)} calls (n=${model.calls.n}); ${cost(model)} (n=${model.cost_usd.n})`);
-                }
-                byId('bench-thinking-body').append(row);
-                byId('thinking-effort').hidden = false;
-            }
-            const allModels = [...data.models, ...(data.public_suite?.groups || []).flatMap(group => group.models)];
-            for (const model of allModels.filter(model => model.rank === null && model.tier !== 'smoke' && !model.run_before_release)) {
-                const row = document.createElement('tr');
-                add(row, modelName(model), `${model.games} games; ${model.tier} ${model.suite.version}; game ${model.game_version}; ${model.harness.seat_route} route; ${model.run_before_release ? 'pre-release' : 'current run'}; ${model.self_reported ? 'self-reported' : 'run by us'}`, true);
-                add(row, model.effort);
-                harness(row, model);
-                add(row, `${model.ladder_wins}/${model.planned_cells}`);
-                add(row, `${model.resolved_cells}/${model.planned_cells}`);
-                add(row, String(model.reply_failures));
-                add(row, String(model.cells_remaining));
-                byId('bench-progress-body').append(row);
-                byId('in-progress').hidden = false;
-            }
         } catch (error) {
-            byId('bench-status').textContent = 'Results could not be loaded. Use the data link.';
+            byId('bench-status').append(' Live updates unavailable; the static snapshot is shown. Use the data link for the full records.');
             console.error(error);
         }
     }

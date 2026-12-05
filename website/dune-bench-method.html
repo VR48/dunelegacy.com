@@ -31,8 +31,6 @@
     <link rel="stylesheet" href="css/play-guide-menu.css">
     <link rel="stylesheet" href="css/dune-bench.css?v=dune-bench-1.0.0-results">
     <script src="js/play-guide-menu.js" defer></script>
-    <script src="js/dune-bench-method.js?v=20261205-tables" defer></script>
-    <script src="js/dune-bench-instructions.js?v=dune-bench-1.0.0-blind2" defer></script>
 </head>
 <body class="bench-page bench-method">
     <a class="bench-skip" href="#main-content">Skip to method</a>
@@ -76,7 +74,7 @@
                 <p class="bench-eyebrow">DUNE BENCH</p>
                 <h2>Method and caveats</h2>
                 <p><a href="dune-bench.html">Back to the benchmark tables</a></p>
-                <p class="bench-asof" id="bench-asof">Results as of 4 December 2026. More games running.</p>
+                <p class="bench-asof" id="bench-asof">Results as of 5 December 2026 at 19:31 AEDT. More games running.</p>
                 <div class="bench-jump"><a href="dune-bench-harness.html">Set up your own harness</a><a href="#run-it-yourself">Run it yourself</a><a href="#scoring">Scoring</a><a href="#harder-starts">Harder starts</a><a href="#other-maps">Other maps</a><a href="#how-it-works">How it works</a><a href="#limits">Limits</a><a href="#evidence">Evidence and changes</a></div>
             </div>
         </section>
@@ -93,7 +91,7 @@
         <section class="section bench-copy bench-instructions" id="run-it-yourself" aria-labelledby="run-heading">
             <div class="container">
                 <h2 id="run-heading">Run it yourself</h2>
-                <div data-bench-instructions="full"></div>
+                <div data-bench-instructions="full"><p class="bench-fine">Suite 1.0.0 · dune-bench-1.0.0 · standard is the default ranked tier; smoke is not ranked.</p><div class="bench-table-wrap" tabindex="0" role="region" aria-label="Suite 1.0.0 · dune-bench-1.0.0 · standard is the default ranked tier; smoke is not ranked."><table class="bench-table"><caption class="bench-sr">Suite 1.0.0 · dune-bench-1.0.0 · standard is the default ranked tier; smoke is not ranked.</caption><thead><tr><th scope="col">Tier</th><th scope="col">Games</th><th scope="col">QuantBot reference</th><th scope="col">Decision calls, estimate</th><th scope="col">Model-wait time, estimate</th><th scope="col">M4 cost/tier, estimate (USD)</th></tr></thead><tbody><tr><th scope="row">smoke</th><td>2</td><td>0/2; 2 time limits</td><td>2 to 12</td><td>10 seconds to 1 minute</td><td>$0.01 to $0.15</td></tr><tr><th scope="row">core</th><td>8</td><td>5/8</td><td>140 to 2,200</td><td>12 minutes to 3.1 hours</td><td>$1 to $5</td></tr><tr><th scope="row">standard</th><td>40</td><td>20/40</td><td>700 to 11,000</td><td>58 minutes to 15.3 hours</td><td>$6 to $40</td></tr><tr><th scope="row">full</th><td>144</td><td>70/144; 9 time limits</td><td>3,000 to 45,000</td><td>4.2 hours to 62.5 hours</td><td>$30 to $150</td></tr></tbody></table></div><p class="bench-fine">Verified from clean clones: macOS build, 10 controls and model run; Linux build and 10 controls.</p><p class="bench-fine">Planning estimates use historical M4 ranges and assume five seconds per decision, not measured wall times, provider quotes or spending caps. Add simulation, startup and build time; larger models can cost more.</p><details class="bench-details" id="harness-example" open><summary>Set up your own harness</summary><p class="bench-fine"><a href="dune-bench-harness.html">Set up your own harness</a>. Start with a working script, without an AI account or API key. Includes downloads, installation, the connection to the game and troubleshooting.</p></details><details class="bench-details" id="submission-rules" open><summary>Valid runs, submissions and versions</summary><p class="bench-fine">Suite 1.0.0 · vanilla, fog off, real observer route. Historical human-seat rows remain pre-release.</p><div class="bench-table-wrap" tabindex="0" role="region" aria-label="Suite 1.0.0 · vanilla, fog off, real observer route. Historical human-seat rows remain pre-release."><table class="bench-table"><caption class="bench-sr">Suite 1.0.0 · vanilla, fog off, real observer route. Historical human-seat rows remain pre-release.</caption><thead><tr><th scope="col">Rule</th><th scope="col">Requirement</th></tr></thead><tbody><tr><th scope="row">Model identity</th><td>Name the model actually called. Do not label scripted policies as an AI model.</td></tr><tr><th scope="row">Provider errors</th><td>Void infrastructure attempts, not losses. Keep evidence; stop on HTTP 402, restore balance and resume the same directory.</td></tr><tr><th scope="row">Reply errors</th><td>Exactly one correction; a second reply failure costs the cell. First resolved attempt counts.</td></tr><tr><th scope="row">Human help and learning</th><td>Declare assistance, prompts, tools, memory, playbooks, learning and game order. External submissions are self-reported.</td></tr><tr><th scope="row">Game boundary</th><td>Do not change game/data/cells, native permissions or pause rules. Do not read hidden state, private logs or native pipes.</td></tr><tr><th scope="row">Suite version</th><td>Major: protocol/scoring/authority. Minor: cells or settings. Patch: compatible fixes or clarification. Keep tier, build, route and harness labels separate.</td></tr></tbody></table></div><p class="bench-fine">Validate result.json, preserve its hashed evidence and <a href="https://github.com/VR48/dunelegacy.com/compare?template=bench-result.md">open a result PR</a> adding website/bench-results/submissions/RUN_ID.json. Include model/effort, harness version/configuration, game source SHA and evidence URL. <a href="https://github.com/dunecity-project/dunecity/blob/dune-bench-1.0.0/docs/dune-bench/SUBMITTING.md">Submission rules</a>.</p><a href="https://github.com/dunecity-project/dunecity/blob/dune-bench-1.0.0/docs/dune-bench/SUITE.md">Suite settings, map caveats and version history</a></details></div>
                 <noscript><p>See the <a href="https://github.com/dunecity-project/dunecity/blob/dune-bench-1.0.0/docs/dune-bench/AGENTS.md">tagged running guide</a>.</p></noscript>
             </div>
         </section>
@@ -106,27 +104,26 @@
                 <p class="bench-fine">These games were run before the suite's public release. They map to its eight core cells. The harness was <a href="#harness-agent-seat-reference-5311">agent-seat-reference, revision 5311</a>. Thinking levels stay in separate rows.</p>
                 <p class="bench-fine">Suite 1.0 ranks each tier separately, with 40-game standard as the default; smoke is not ranked. A ranked run must resolve every cell in its tier. Builds, routes, harnesses and thinking levels are not pooled.</p>
                 <p class="bench-fine" id="bench-thinking">Thinking levels are shown in the row names. Different levels are not pooled.</p>
-                <p class="bench-fine" id="bench-standard-asof"></p>
-                <p class="bench-status" id="bench-status" role="status">Loading the checked-in results.</p>
-                <noscript><p>Sample counts use JavaScript. <a href="data/dune-bench.json">Read the complete results as JSON</a>.</p></noscript>
+                <p class="bench-fine" id="bench-standard-asof">Historical core snapshot: 5 December 2026 at 01:52 AEDT. Other sections may have newer results.</p>
+                <p class="bench-status" id="bench-status" role="status">13 models have all balanced cells resolved. 94 counted completed model games, plus 8 QuantBot yardstick games. Results are provisional.</p>
                 <p class="bench-fine">Hard and Brutal show wins / resolved cells: four of each in a finished core ladder. Reply failures count as resolved without a win. A draw or a completed time limit is not a win. Median win time, calls/game and cost/game use only counted completed battles, never later replays. Calls/game and cost/game are medians. Calls include format-correction attempts. Pay-per-use costs use recorded usage and rates, not subscription fees or computer costs.</p>
                 <p class="bench-fine"><strong>The first resolved attempt of a cell counts.</strong> Each turn allows exactly one correction for any reply failure, including an empty completion or an invalid decision, against the unchanged, paused game state. A second failure resolves the cell as a reply failure without a win. A later replay does not count. A retry can count only after an infrastructure cutoff: a rate limit, budget stop, provider overload or a harness defect that was later fixed. Those interruptions do not resolve a cell. This rule applies to every model and both starting-setup tables.</p>
-                <div id="bench-exclusions" class="bench-exclusions"></div>
+                <div id="bench-exclusions" class="bench-exclusions"><p class="bench-fine">10 model reply failures cost their first-resolved matchup cell. 10 interrupted attempts (rate limits, budget, provider overload or harness faults) and 0 unfinished attempts do not resolve a cell. 3 later core-ladder replays are kept as provenance only, not counted again. Short checks and games outside these sets are not included.</p></div>
                 <details class="bench-details">
                     <summary>House balance and missing matchups</summary>
                     <p>The pre-release core ladder has eight cells per model: Hard and Brutal, Harkonnen with game seed 42 and Atreides with game seed 43, each with normal and reversed starting positions. Reversing positions does not change the house.</p>
                     <p>QuantBot plays Atreides better than Harkonnen in these matchups. Equal house and starting-position counts keep a finished ladder from leaning on that advantage. An unfinished ladder is not balanced: its house counts are shown below.</p>
-                    <ul id="bench-coverage"></ul>
+                    <ul id="bench-coverage"><li>Claude Sonnet 5.5 (low): counted completed games, Harkonnen 4/4, Atreides 4/4 wins. Starts: 4 normal, 4 reversed. 8/8 cells resolved; 0 remaining. Reply failures: 0.</li><li>GPT-6 Astra (low): counted completed games, Harkonnen 4/4, Atreides 4/4 wins. Starts: 4 normal, 4 reversed. 8/8 cells resolved; 0 remaining. Reply failures: 0.</li><li>MiniMax M4 (low): counted completed games, Harkonnen 4/4, Atreides 4/4 wins. Starts: 4 normal, 4 reversed. 8/8 cells resolved; 0 remaining. Reply failures: 0.</li><li>Claude Opus 5.5 (low): counted completed games, Harkonnen 4/4, Atreides 4/4 wins. Starts: 4 normal, 4 reversed. 8/8 cells resolved; 0 remaining. Reply failures: 0.</li><li>GPT-6.1 Sol (low): counted completed games, Harkonnen 3/4, Atreides 4/4 wins. Starts: 4 normal, 4 reversed. 8/8 cells resolved; 0 remaining. Reply failures: 0.</li><li>Claude Sonnet 5.5 (high): counted completed games, Harkonnen 3/4, Atreides 4/4 wins. Starts: 4 normal, 4 reversed. 8/8 cells resolved; 0 remaining. Reply failures: 0.</li><li>GPT-6.1 Terra (low): counted completed games, Harkonnen 4/4, Atreides 3/4 wins. Starts: 4 normal, 4 reversed. 8/8 cells resolved; 0 remaining. Reply failures: 0.</li><li>GPT-6 Luna (low): counted completed games, Harkonnen 3/4, Atreides 4/4 wins. Starts: 4 normal, 4 reversed. 8/8 cells resolved; 0 remaining. Reply failures: 0.</li><li>MiniMax M4 (high): counted completed games, Harkonnen 3/3, Atreides 4/4 wins. Starts: 4 normal, 3 reversed. 8/8 cells resolved; 0 remaining. Reply failures: 1.</li><li>Claude Fable 5.2 (low): counted completed games, Harkonnen 3/4, Atreides 3/4 wins. Starts: 4 normal, 4 reversed. 8/8 cells resolved; 0 remaining. Reply failures: 0.</li><li>Claude Haiku 5.5 (low): counted completed games, Harkonnen 2/4, Atreides 3/4 wins. Starts: 4 normal, 4 reversed. 8/8 cells resolved; 0 remaining. Reply failures: 0.</li><li>MiniMax M3.1-Flash (low): counted completed games, Harkonnen 1/3, Atreides 2/2 wins. Starts: 2 normal, 3 reversed. 8/8 cells resolved; 0 remaining. Reply failures: 3.</li><li>MiniMax M3 (low): counted completed games, Harkonnen 1/1, Atreides 1/1 wins. Starts: 0 normal, 2 reversed. 8/8 cells resolved; 0 remaining. Reply failures: 6.</li><li>QuantBot (historical reference): counted completed games, Harkonnen 1/4, Atreides 4/4 wins. Starts: 4 normal, 4 reversed. 8/8 cells resolved; 0 remaining. Reply failures: 0.</li></ul>
                     <p>Repeated checks, short harness checks, Easy and Medium games, learning runs and different starting setups are not pooled into these rankings. That keeps one repeated or easier matchup from carrying extra weight.</p>
                 </details>
-                <div id="bench-replications" class="bench-replications" hidden></div>
+                <div id="bench-replications" class="bench-replications"><h3>Independent repeat checks</h3><p class="bench-fine">Repeated matchups run separately on Linux. Shown here, not added to the ladder: repeated cells would upset its house balance.</p><p class="bench-fine">MiniMax M4 (low), hard, atreides: won at 7:18; 19 calls; $0.145. n = 1 game.</p><p class="bench-fine">MiniMax M4 (low), hard, harkonnen: won at 15:09; 49 calls; $0.384. n = 1 game.</p></div>
             </div>
         </section>
         <section class="section bench-rankings" id="harder-starts" aria-labelledby="harder-heading">
             <div class="container">
                 <h2 id="harder-heading">Harder starts</h2>
                 <p>The early rush that wins the standard setup does not carry over to these starts.</p>
-                <p class="bench-status" id="bench-harder-status" role="status">Loading the checked-in results.</p>
+                <p class="bench-status" id="bench-harder-status" role="status">1 incomplete model sets. Each has 32 planned cells across 4 starts, with a 45-minute game limit. Different harness revisions are not ranked against each other.</p>
                 <p class="bench-fine">Each start has eight planned matchups: Hard and Brutal, two houses, normal and reversed positions. The same first-resolved-attempt rule applies: reply failures cost a cell and later replays do not replace it.</p>
                 <p class="bench-fine"><strong>Cadence-v2 uses a revised decision schedule. Sonnet's older cohort uses the previous harness.</strong> These rows are not strictly like for like, so they are not ranked against each other. Earlier M4 games are not pooled into its new set. QuantBot covers the same completed matchups; each model's cells and total show its exact matched controls.</p>
             </div>
@@ -135,7 +132,7 @@
             <div class="container">
                 <h2 id="maps-heading">Other maps</h2>
                 <p>Unranked map trials. These are separate results, not extra weight in the standard ranking. A sweep is complete when no cells remain.</p>
-                <p class="bench-status" id="bench-maps-status" role="status">Loading the checked-in results.</p>
+                <p class="bench-status" id="bench-maps-status" role="status">MiniMax M4 (low), cadence-v2: 32/72 wins / resolved cells, 36 battle losses, 4 reply failures and 0/72 cells remaining. Claude Sonnet 5.5 (low), cadence-v2: 29/72 wins / resolved cells, 40 battle losses, 1 reply failures and 0/72 cells remaining.</p>
                 <p class="bench-fine">Generated maps include a second symmetric 64 x 64 map, a 128 x 128 map and an asymmetric 64 x 64 map. Authored maps use their own starting layouts, units and credits. Most have eight planned cells. Maps with fixed house slots have four. Limits vary from 30 to 60 game minutes and are shown per map.</p>
                 <p class="bench-fine"><strong>Invalid setup withdrawn:</strong> 3P - 128x128 - Habbanya Narrows put the model against two allied enemy QuantBots. Its model and control games are invalid setups, not losses, and are excluded from all totals. The valid sweep has 72 cells per model.</p>
                 <p class="bench-fine">Generated maps start with a ready-made base. Hand-made maps start with a bare Construction Yard.</p>
@@ -149,14 +146,17 @@
                 <h2>How it works</h2>
                 <p>The game runs headless, without a window, and pauses every 30 to 60 game seconds. An idle factory or another useful event can bring the next decision forward.</p>
                 <p>The model gets a short text report: the economy, what its last orders did, kills and losses and time left. It also gets the legal building and production options. It replies with a build plan. The agent-seat harness turns that plan into ordinary game orders.</p>
-                <div class="bench-example" id="bench-example" hidden>
+                <div class="bench-example" id="bench-example">
                     <h3>A real turn, trimmed</h3>
-                    <p id="bench-example-label"></p>
+                    <p id="bench-example-label">Claude Sonnet 5.5, Hard, 2:43 elapsed, 27:17 left. n = 1 turn.</p>
                     <div class="bench-example-grid">
-                        <div><h4>Report received</h4><pre id="bench-report"></pre></div>
-                        <div><h4>Model's reply</h4><pre id="bench-reply"></pre></div>
+                        <div><h4>Report received</h4><pre id="bench-report">Economy: income 1013 (1371/min; previous 0, 350, 465; game 525/min; total 1427). Spent economy/military/buildings 47/840/0 (total 1242/2342/700); credits 142.
+Orders: #2 queue Harvester: completed; #5 queue Quad: completed x2; #2 queue Tank: completed; #2 queue Tank: in progress 46%, ETA 8s (if continuously funded)
+Quad kills 0 (total 0), building kills 0 (total 0), damage 42 HP/84 credits (total 42 HP/84 credits)
+Value killed/lost 0/0 (total 0/0); exchange n/a (no losses) (total n/a (no losses)).</pre></div>
+                        <div><h4>Model's reply</h4><pre id="bench-reply">{&quot;orders&quot;: [{&quot;op&quot;: &quot;queue&quot;, &quot;builder&quot;: 5, &quot;item&quot;: 36}, {&quot;op&quot;: &quot;queue&quot;, &quot;builder&quot;: 2, &quot;item&quot;: 41}], &quot;notes&quot;: &quot;Income 525/min with 6 harvesters, 3 refineries. Next: 7th/8th harvester and 4th refinery when credits allow (trigger: bank &gt;400). Then keep tanks and quads flowing. Goals: harvesters 8, income 700/min.&quot;}</pre></div>
                     </div>
-                    <p class="bench-fine" id="bench-example-note"></p>
+                    <p class="bench-fine" id="bench-example-note">Report lines and reply identifiers, standing plans and goals omitted. Item 36 is a Quad; item 41 is a Tank. Builder 5 is the Light Factory; builder 2 is the Heavy Factory.</p>
                 </div>
             </div>
         </section>
@@ -179,7 +179,7 @@
                 <p>Thinking takes no game time. A model can spend seconds or minutes answering while the opponent also waits. These results say nothing about reactions under real-time pressure.</p>
                 <p id="bench-settings">Historical core: DuneCity 1.0.881dev (development builds). Vanilla rules, one generated symmetric 64 × 64 map, map seed 7301. Both sides start with a medium base, working factories and refineries, no army, 3,000 credits and technology level 9. City rules are off. Each game has a 30-minute limit.</p>
                 <p>The historical core ranking uses one geography. There are few games per matchup and model replies vary between runs. House choice, the starting base and the prompt can all change the result. Other-map trials are exploratory, not a settled cross-map ranking. These results do not establish strength in campaigns, city building or human play.</p>
-                <p id="bench-date-range" class="bench-fine"></p>
+                <p id="bench-date-range" class="bench-fine">Ranked games completed 2026-12-04 to 2026-12-05 (AEDT). All figures come from the downloadable snapshot.</p>
             </div>
         </section>
         <section class="section alt bench-copy" id="observations">
