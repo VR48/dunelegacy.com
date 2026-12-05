@@ -48,3 +48,47 @@ the backed-up TLS vhost and reload Apache if removing the new routes is necessar
 Tests: `npm ci --prefix matchmaking-service --ignore-scripts` followed by
 `npm test --prefix matchmaking-service`. Public gameplay and Internet NAT
 reachability are separate checks; successful health or loopback tests do not prove them.
+
+## Controlled service updates and administrator access
+
+Routine **Deploy to Droplet** deployments test this service but do not install or
+restart it. Use **Matchmaking operations**, dispatched manually from `main` with
+the exact reviewed, merged website `source_sha` and `operation=update-service`.
+It archives only the service and its documented installer files, verifies the
+archive hash on the host, refuses to interrupt connected peers, and invokes
+`install-matchmaking.sh`. It verifies the running process's release and `ws`
+version through its `/proc/<pid>/cwd`, plus loopback health. Failed installation
+restores the previous service pointer and restarts only this unit.
+
+The separate `operation=install-admin-key` is a one-time, idempotent append of
+`deploy/dunelegacy-metaserver-admin.pub` to root's existing `authorized_keys`.
+Both operations use the existing deployment secret and pinned SSH host key;
+neither runs on a push or pull request. The operator workflow never synchronizes
+the webroot or modifies the game/browser release.
+
+The administrator identity is `dunelegacy_metaserver_admin`, fingerprint
+`SHA256:btWXNBeIaCxhtYSYNKsPIQg4Tz5ONpHBFsjU5qgRlc8`. Its private key is the
+`private_key` field of Secure Note `SSH claw dunelegacy_metaserver_admin` in
+1Password vault `Agent-Operator`. It is loaded through the existing
+`~/.config/op/ssh-keys` / `~/.ssh/agent-operator.sock` agent, never a private file.
+Use the local public identity to select it:
+
+```sh
+ssh -o IdentityAgent="$HOME/.ssh/agent-operator.sock" -o IdentitiesOnly=yes \
+  -i "$HOME/.ssh/dunelegacy_metaserver_admin.pub" root@192.81.217.88
+```
+
+To revoke, remove only the line containing this public key's base64 key from
+`/root/.ssh/authorized_keys`, remove its title from the agent's key list, unload
+that public identity with `ssh-add -d`, and archive its vaulted Secure Note.
+Preserve every other authorized key. Retire the one-time workflow operation
+and its committed public key in a reviewed PR when revoking, so it cannot
+reinstall the revoked identity.
+
+After an update, verify root and `/matchmaking` WSS handshakes, signaling health
+and a read-only production lobby list. Keep `/play/build.json` and its advertised
+runtime hashes unchanged. A production browser check must use its own private
+invite lobby, quit both clients, and never join a stranger's matchmaking queue.
+For a source undo, revert through a new reviewed PR and redeploy with this same
+operation. Emergency recovery uses the retained previous service pointer and
+controlled unit restart described above; do not restore databases or web assets.
