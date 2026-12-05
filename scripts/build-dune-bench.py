@@ -551,11 +551,16 @@ def label_reference_runs(data):
     data['game_version'] = LEGACY_GAME_VERSION
     data['yardstick']['name'] = 'QuantBot (historical reference)'
     for row in [*data['models'], data['yardstick']]:
-        row.update(suite=dict(id='dune-bench', version='1.0.0'), tier='core',
-                   game_version=data['game_version'],
-                   harness=dict(name='agent-seat-reference', version='5311', seat_route='human',
-                                url='#harness-agent-seat-reference-5311'),
-                   run_before_release=True, self_reported=False, verification='run_by_us')
+        harness = row.setdefault('harness', {})
+        harness.update(name='agent-seat-reference', version='5311', seat_route='human',
+                       url='#harness-agent-seat-reference-5311')
+        suite = row.setdefault('suite', {})
+        suite.update(id='dune-bench', version='1.0.0')
+        self_reported = row is not data['yardstick']
+        row.update(suite=suite, tier='core',
+                   game_version=data['game_version'], harness=harness,
+                   run_before_release=True, self_reported=self_reported,
+                   verification='self_reported' if self_reported else 'run_by_us')
 
 
 def build(root, aws_root=None, *, standard_snapshot=None, existing_snapshot=None, harder_models=(), refresh_rows=()):
@@ -716,9 +721,10 @@ def build(root, aws_root=None, *, standard_snapshot=None, existing_snapshot=None
 
 
 def main():
+    from dune_bench_html import render_pages
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--results', type=Path, help='Skirmish result root (read only)')
-    parser.add_argument('--refresh-metadata', action='store_true', help='Refresh labels without rereading results or changing scores')
+    parser.add_argument('--refresh-metadata', action='store_true', help='Refresh labels and static pages without rereading results or changing scores')
     parser.add_argument('--aws-results', type=Path, help='Optional AWS primary attempts and independent repeat checks (read only)')
     parser.add_argument('--output', type=Path, default=SITE / 'website/data/dune-bench.json')
     preservation = parser.add_mutually_exclusive_group()
@@ -772,6 +778,8 @@ def main():
             if args.validate_submissions:
                 if previous != data['public_suite'] or previous_models != data['models']:
                     raise ValueError('Public result snapshot is stale; run --refresh-submissions')
+                if args.output.resolve() == (SITE / 'website/data/dune-bench.json').resolve():
+                    render_pages(SITE, data, check=True)
                 print('Public suite, result envelopes and checked-in snapshot are valid.')
                 return 0
             data['generated_at'] = datetime.now(timezone.utc).isoformat(timespec='seconds')
@@ -788,6 +796,8 @@ def main():
     temporary = args.output.with_suffix('.json.tmp')
     temporary.write_text(text)
     temporary.replace(args.output)
+    if args.output.resolve() == (SITE / 'website/data/dune-bench.json').resolve():
+        render_pages(SITE, data)
     if data.get('public_suite'):
         print('Public suite:', data['public_suite']['source']['suite_version'],
               len(data['public_suite']['groups']), 'result groups')

@@ -124,6 +124,12 @@ run instructions at `/dune-bench-run.html` read one checked-in snapshot:
 `website/data/dune-bench.json`. The newcomer walkthrough is `/dune-bench-harness.html`.
 Refreshing the snapshot never calls a model or runs a game.
 
+All four benchmark pages contain their instructions, rules and tables in the
+served HTML. `python3 scripts/build-dune-bench.py --refresh-metadata` regenerates
+that content from the snapshot without running games. `--validate-submissions`
+also rejects stale static pages. JavaScript only enhances leaderboard sorting
+and the setup selector; it is not needed to read the benchmark.
+
 To refresh version and reference labels without changing scores or rereading results:
 `python3 scripts/build-dune-bench.py --refresh-metadata`.
 
@@ -135,8 +141,6 @@ python3 scripts/build-dune-bench.py --refresh-submissions
 python3 scripts/build-dune-bench.py --validate-submissions
 python3 -m unittest discover -s scripts/tests -p 'test_dune_bench*.py'
 node --check website/js/dune-bench.js
-node --check website/js/dune-bench-method.js
-node --check website/js/dune-bench-instructions.js
 python3 deploy/check-web-security.py
 python3 deploy/test-web-sync.py
 python3 -m http.server 8765 --directory website
