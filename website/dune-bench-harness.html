@@ -76,6 +76,7 @@
         <section class="section bench-copy bench-setup bench-instructions">
             <div class="container">
                 <p>A harness is a program that reads the game's current state and returns the next build orders. Start with this working script. <strong>No AI account or API key is needed.</strong></p>
+                <p class="bench-fine">Each command block sets its own working folder and needed PATH, so separate terminals or agent tool calls do not need to preserve shell state. Step 2 uses <code>$HOME/dune-bench</code> as the working area.</p>
                 <div class="bench-warning" id="what-you-need">
                     <h2>What you need</h2>
                     <dl>
@@ -86,14 +87,16 @@
                         <dt>Cost</dt><dd>The scripted example makes no AI calls and has no API charge. Your own model needs your own subscription or API account.</dd>
                     </dl>
                 </div>
-                <p class="bench-fine">The free walkthrough was replayed from an anonymous public-tag clone on an Apple silicon Mac on 5 December 2026. Linux build and controls were verified separately at the same tag. Native Windows is not supported by this POSIX runner; WSL has not been verified.</p>
+                <p class="bench-fine">Two independent readers, given only this page, completed the free setup on macOS on 5 December 2026; the second also completed the Haiku subscription run. All tools were already installed. Installation on a machine missing the tools has not been tested.</p>
+                <p class="bench-fine">Linux was checked separately on 5 December 2026 during public-tag qualification: an anonymous clean clone, native build and ten observer control games matched the published outcomes, end cycles and digests. The blind checks used macOS, not Linux. Native Windows is not supported by this POSIX runner; WSL has not been verified.</p>
 
                 <h3 id="install">1. Install the build tools</h3>
-                <p>Open a terminal. Use one Bash session for the commands below. You do not need a display server, Docker, a running game or a separate harness download.</p>
+                <p>Open a terminal or use an agent's command tool. You do not need a display server, Docker, a running game or a separate harness download.</p>
                 <details class="bench-details" open>
                     <summary>macOS, Apple silicon</summary>
                     <p>Install <a href="https://brew.sh/">Homebrew</a> if missing. If <code>clang++ --version</code> fails, install Apple's Command Line Tools with <code>xcode-select --install</code> and finish its installer first.</p>
-                    <pre class="bench-code">for package in cmake ninja ccache node python pkg-config sdl2_mixer sdl2_ttf miniupnpc; do
+                    <pre class="bench-code">cd "$HOME" || exit 1
+for package in cmake ninja ccache node python pkg-config sdl2_mixer sdl2_ttf miniupnpc; do
   brew list --versions "$package" &gt; /dev/null 2&gt;&amp;1 || brew install "$package"
 done
 python3 --version
@@ -104,12 +107,14 @@ clang++ --version</pre>
                 </details>
                 <details class="bench-details">
                     <summary>Linux, Debian or Ubuntu, arm64 or x86-64</summary>
-                    <pre class="bench-code">sudo apt-get update
+                    <pre class="bench-code">cd "$HOME" || exit 1
+sudo apt-get update
 sudo apt-get install -y git python3 cmake ninja-build ccache g++ pkg-config \
   curl ca-certificates xz-utils libsdl2-dev libsdl2-mixer-dev libsdl2-ttf-dev \
   libcurl4-openssl-dev zlib1g-dev libminiupnpc-dev</pre>
                     <p>If Node 20+ and npm already work, skip the next block. Otherwise this installs a checksum-checked Node 22 binary for this terminal session.</p>
-                    <pre class="bench-code">case "$(uname -m)" in
+                    <pre class="bench-code">cd "$HOME" || exit 1
+case "$(uname -m)" in
   aarch64|arm64) node_arch=arm64
     node_sha=2babb9eb5264860d540849f4b064a6fbdebcdc323657d9d382ce23d313fd5e09 ;;
   x86_64) node_arch=x64
@@ -130,7 +135,9 @@ rm -r "$node_download"</pre>
                 </details>
 
                 <p><strong>Check the tools before you clone.</strong> Run this single block after installation. It lists missing tools, checks Python 3.9+, Node 20+ and CMake 3.15+ and compiles a tiny C++17 check. Git, Ninja, npm, ccache and pkg-config must be present; the runner declares no further version minimum for them. Native libraries are checked during preparation.</p>
-                <pre class="bench-code">if ! command -v python3 &gt; /dev/null 2&gt;&amp;1; then
+                <pre class="bench-code">cd "$HOME" || exit 1
+export PATH="$HOME/.local/opt/node-v22.23.5-linux-arm64/bin:$HOME/.local/opt/node-v22.23.5-linux-x64/bin:$HOME/.local/bin:$PATH"
+if ! command -v python3 &gt; /dev/null 2&gt;&amp;1; then
   printf 'MISSING: Python 3.9+; finish the install step first.\n'
   false
 else
@@ -173,17 +180,22 @@ fi</pre>
                 <p>Do not continue until it prints <code>TOOLS READY</code>. These checks were run on an already provisioned Mac, not a fresh operating-system installation.</p>
 
                 <h3 id="download">2. Download the benchmark source</h3>
-                <p>Start in an empty working folder. These commands fetch the benchmark tag, not the latest game release. Do not use the old general README's clone command.</p>
-                <pre class="bench-code">git clone --depth 1 --branch dune-bench-1.0.0 --single-branch \
+                <p>The working area is <code>$HOME/dune-bench</code>, with the game source inside <code>dune-bench-source</code>. Start without that source folder, or skip cloning if you already have this exact tag. The commands fetch the benchmark tag, not the latest game release.</p>
+                <pre class="bench-code">cd "$HOME" || exit 1
+mkdir -p dune-bench
+cd "$HOME/dune-bench" || exit 1
+git clone --depth 1 --branch dune-bench-1.0.0 --single-branch \
   https://github.com/dunecity-project/dunecity.git dune-bench-source
-cd dune-bench-source
+cd dune-bench-source || exit 1
 git rev-parse HEAD</pre>
                 <p>The last command should print:</p>
                 <pre class="bench-code">34853f0d3a458db9d87b6056a60e1fad07023f94</pre>
                 <p>Keep your script, build, runtime and results outside this source folder. The runner refuses changed or extra game files.</p>
 
                 <h3 id="build">3. Build the game once</h3>
-                <pre class="bench-code">nice -n 10 python3 tools/dune-bench/prepare.py \
+                <pre class="bench-code">cd "$HOME/dune-bench/dune-bench-source" || exit 1
+export PATH="$HOME/.local/opt/node-v22.23.5-linux-arm64/bin:$HOME/.local/opt/node-v22.23.5-linux-x64/bin:$HOME/.local/bin:$PATH"
+nice -n 10 python3 tools/dune-bench/prepare.py \
   --root "$PWD" --build-dir "$PWD/../dune-bench-build" \
   --runtime-dir "$PWD/../dune-bench-runtime" --jobs 4 \
   &gt; ../dune-bench-prepared.json</pre>
@@ -204,8 +216,9 @@ git rev-parse HEAD</pre>
                 <p>The runner owns the clock and pauses the game while you decide. Your program must not talk to the game process directly. QuantBot still commands both armies and harvesters.</p>
 
                 <h3 id="example">4. Save the smallest working harness</h3>
-                <p>Still inside <code>dune-bench-source</code>, paste both blocks. They save two files beside the source folder. The script chooses an affordable Windtrap, the game's power building, at one of its offered legal sites.</p>
-                <pre class="bench-code">cat &gt; ../my-harness.py &lt;&lt;'PY'
+                <p>Paste both blocks. Each returns to the source folder and saves a file beside it. The script chooses an affordable Windtrap, the game's power building, at one of its offered legal sites.</p>
+                <pre class="bench-code">cd "$HOME/dune-bench/dune-bench-source" || exit 1
+cat &gt; ../my-harness.py &lt;&lt;'PY'
 import json
 import sys
 
@@ -226,7 +239,8 @@ if choice is not None:
 json.dump({'game_id': state['game_id'], 'turn_id': state['turn_id'],
            'orders': orders}, sys.stdout)
 PY</pre>
-                <pre class="bench-code">cat &gt; ../harness.json &lt;&lt;'JSON'
+                <pre class="bench-code">cd "$HOME/dune-bench/dune-bench-source" || exit 1
+cat &gt; ../harness.json &lt;&lt;'JSON'
 {"name":"windtrap-example","version":"1.0.0","repository":"https://dunelegacy.com/dune-bench-harness.html#example","description":"Scripted Windtrap policy; no language model, external tools, persistent memory, playbook, cross-game learning or human assistance.","learns_across_games":false,"human_in_the_loop":false}
 JSON</pre>
                 <ul>
@@ -238,7 +252,9 @@ JSON</pre>
                 <p>The JSON file describes what your harness actually does. When you change its code, prompt, tools or model, use your own name, repository and version. See the <a href="https://github.com/dunecity-project/dunecity/blob/dune-bench-1.0.0/docs/dune-bench/PROTOCOL.md">full input, order and metadata format</a>.</p>
 
                 <h3 id="check">5. Run the free two-game setup check</h3>
-                <pre class="bench-code">nice -n 10 python3 tools/dune-bench/run.py --suite dune-bench --tier smoke \
+                <pre class="bench-code">cd "$HOME/dune-bench/dune-bench-source" || exit 1
+export PATH="$HOME/.local/opt/node-v22.23.5-linux-arm64/bin:$HOME/.local/opt/node-v22.23.5-linux-x64/bin:$HOME/.local/bin:$PATH"
+nice -n 10 python3 tools/dune-bench/run.py --suite dune-bench --tier smoke \
   --engine command --model scripted-no-llm --effort auto --billing unreported \
   --command 'python3 ../my-harness.py' --harness-file ../harness.json \
   --runtime "$PWD/../dune-bench-runtime" --results "$PWD/../dune-bench-example-smoke"
@@ -266,13 +282,28 @@ SETUP PASSED: 2/2 games; native effects observed; no reply failures.</pre>
                 <p>The runner also checks that the observer route preserves the native game and records matching QuantBot controls. The result should say <code>status: completed</code>, with no reply failures or pending games. Keep the evidence folders beside <code>result.json</code>.</p>
 
                 <h3 id="own-model">6. Run a model: Claude Haiku 5.5 at low effort</h3>
-                <p>This complete route uses an existing Claude Code subscription login. It is separate from the free script. The earlier public-tag model check used Claude Code 2.1.336; the login check below was also exercised with 2.1.337. Your plan must include <code>claude-haiku-5-5</code>; a login check does not guarantee remaining quota.</p>
-                <p>If the CLI is missing, install Claude Code with <code>npm install -g @anthropic-ai/claude-code</code>. If it is not signed in, run <code>claude auth login</code> and choose your subscription account. Do not buy an API key for this route. Then, still inside <code>dune-bench-source</code>:</p>
-                <pre class="bench-code">claude --version
+                <p>This complete subscription-client route was verified end to end by an independent reader on macOS on 5 December 2026, using Claude Code 2.1.337. Your plan must include <code>claude-haiku-5-5</code>; a login check does not guarantee remaining quota.</p>
+                <p>The command installs the CLI in your own account only if it is missing. If the login check fails, use the sign-in block below, then repeat the check. Do not buy an API key for this route.</p>
+                <p><strong>The pay-per-call API route below describes the interface only.</strong> No provider-specific API adapter is shipped or tested by this walkthrough.</p>
+                <pre class="bench-code">cd "$HOME/dune-bench/dune-bench-source" || exit 1
+export PATH="$HOME/.local/opt/node-v22.23.5-linux-arm64/bin:$HOME/.local/opt/node-v22.23.5-linux-x64/bin:$HOME/.local/bin:$PATH"
+if ! command -v claude &gt; /dev/null 2&gt;&amp;1; then
+  npm install --global --prefix "$HOME/.local" @anthropic-ai/claude-code
+fi
+claude --version
 env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN claude auth status --json | \
   python3 -c "import json,sys; s=json.load(sys.stdin); assert s.get('loggedIn') and s.get('authMethod') in ('oauth_token','claude.ai') and s.get('apiProvider') == 'firstParty', 'Use a first-party account login, not API-key authentication'; print('CLAUDE LOGIN READY: account login, not an API key')"</pre>
                 <p>Do not continue unless the last line says <code>CLAUDE LOGIN READY: account login, not an API key</code>. The next command removes API-key overrides from its child processes. It does not change your account or install a client.</p>
-                <pre class="bench-code">env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN \
+                <details class="bench-details">
+                    <summary>Only if the login check fails: sign in</summary>
+                    <pre class="bench-code">cd "$HOME/dune-bench/dune-bench-source" || exit 1
+export PATH="$HOME/.local/opt/node-v22.23.5-linux-arm64/bin:$HOME/.local/opt/node-v22.23.5-linux-x64/bin:$HOME/.local/bin:$PATH"
+env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN claude auth login</pre>
+                    <p>Finish the account sign-in, then repeat the login check above. The blind test used an existing login; this sign-in flow was not part of that test.</p>
+                </details>
+                <pre class="bench-code">cd "$HOME/dune-bench/dune-bench-source" || exit 1
+export PATH="$HOME/.local/opt/node-v22.23.5-linux-arm64/bin:$HOME/.local/opt/node-v22.23.5-linux-x64/bin:$HOME/.local/bin:$PATH"
+env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN \
   nice -n 10 python3 tools/dune-bench/run.py --suite dune-bench --tier smoke \
   --engine claude --model claude-haiku-5-5 --effort low --billing subscription \
   --runtime "$PWD/../dune-bench-runtime" --results "$PWD/../dune-bench-haiku-smoke"
