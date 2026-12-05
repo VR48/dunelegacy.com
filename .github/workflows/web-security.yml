@@ -7,6 +7,7 @@ on:
       - 'website/play/**'
       - 'website/play-test-*/**'
       - 'p2p-preview/**'
+      - 'matchmaking-service/**'
       - 'deploy/**'
       - '.github/workflows/deploy-metaserver-droplet.yml'
       - '.github/workflows/web-security.yml'
@@ -17,6 +18,7 @@ on:
       - 'website/play/**'
       - 'website/play-test-*/**'
       - 'p2p-preview/**'
+      - 'matchmaking-service/**'
       - 'deploy/**'
       - '.github/workflows/deploy-metaserver-droplet.yml'
       - '.github/workflows/web-security.yml'
@@ -48,3 +50,10 @@ jobs:
           node-version: '22'
       - name: Test compressed download progress
         run: node --test deploy/test-loading-progress.mjs
+      - name: Test matchmaking and relay compatibility
+        run: |
+          npm ci --prefix matchmaking-service --ignore-scripts
+          npm test --prefix matchmaking-service
+          python3 -m unittest discover -s scripts/tests -p 'test_relay_analytics.py'
+          php scripts/tests/test_relay_analytics.php
+          php -n scripts/tests/test_relay_analytics.php --python
