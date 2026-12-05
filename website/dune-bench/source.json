@@ -2,6 +2,7 @@
   "schema_version": 1,
   "repository": "https://github.com/dunecity-project/dunecity",
   "source_sha": "34853f0d3a458db9d87b6056a60e1fad07023f94",
+  "controls_source_sha": "a3f1003ac81bc9b52c6e95e357b23b36a070dac9",
   "suite_id": "dune-bench",
   "suite_version": "1.0.0",
   "manifest_sha256": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667",
