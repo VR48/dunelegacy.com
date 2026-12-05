@@ -100,10 +100,11 @@
         <section class="section bench-copy" id="scoring" aria-labelledby="rankings-heading">
             <div class="container">
                 <h2 id="rankings-heading">Scoring and sample sizes</h2>
-                <p>A model is ranked only after all eight balanced Hard and Brutal matchups are resolved by a completed battle or a model reply failure. Its score is wins divided by eight planned cells, not just the games it finished.</p>
+                <p>The pre-release core leaderboard ranks a model only after all eight balanced Hard and Brutal matchups are resolved by a completed battle or a model reply failure. Its score is wins divided by eight planned cells, not just the games it finished.</p>
                 <p class="bench-fine">Tie-break: equal scores are ordered by median winning game time, shortest first.</p>
                 <p>The historical core setup no longer separates the strongest models: four have won all eight matchups.</p>
                 <p class="bench-fine">These games were run before the suite's public release. They map to its eight core cells. The harness was <a href="#harness-agent-seat-reference-5311">agent-seat-reference, revision 5311</a>. Thinking levels stay in separate rows.</p>
+                <p class="bench-fine">Suite 1.0 ranks each tier separately, with 40-game standard as the default; smoke is not ranked. A ranked run must resolve every cell in its tier. Builds, routes, harnesses and thinking levels are not pooled.</p>
                 <p class="bench-fine" id="bench-thinking">Thinking levels are shown in the row names. Different levels are not pooled.</p>
                 <p class="bench-fine" id="bench-standard-asof"></p>
                 <p class="bench-status" id="bench-status" role="status">Loading the checked-in results.</p>
@@ -113,7 +114,7 @@
                 <div id="bench-exclusions" class="bench-exclusions"></div>
                 <details class="bench-details">
                     <summary>House balance and missing matchups</summary>
-                    <p>The planned ladder has eight cells per model: Hard and Brutal, Harkonnen with game seed 42 and Atreides with game seed 43, each with normal and reversed starting positions. Reversing positions does not change the house.</p>
+                    <p>The pre-release core ladder has eight cells per model: Hard and Brutal, Harkonnen with game seed 42 and Atreides with game seed 43, each with normal and reversed starting positions. Reversing positions does not change the house.</p>
                     <p>QuantBot plays Atreides better than Harkonnen in these matchups. Equal house and starting-position counts keep a finished ladder from leaning on that advantage. An unfinished ladder is not balanced: its house counts are shown below.</p>
                     <ul id="bench-coverage"></ul>
                     <p>Repeated checks, short harness checks, Easy and Medium games, learning runs and different starting setups are not pooled into these rankings. That keeps one repeated or easier matchup from carrying extra weight.</p>
