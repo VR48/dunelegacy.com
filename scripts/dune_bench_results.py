@@ -1,5 +1,6 @@
 """Pinned public suite imports and independently checked result envelopes."""
 from decimal import Decimal
+from math import fsum
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
@@ -322,6 +323,7 @@ def result_row(result, manifest, name, evidence_url, *, first_party=False):
     expected = [cell for cell in manifest['cells'] if result['tier'] in cell['tiers']]
     harness = result['harness']
     self_reported = not first_party or result['run_before_release'] or result['self_reported']
+    wall_seconds = [cell['wall_seconds'] for cell in cells if cell.get('wall_seconds') is not None]
 
     def record(selected, total):
         completed = [cell for cell in selected if cell['outcome'] != 'reply_failure']
@@ -339,6 +341,11 @@ def result_row(result, manifest, name, evidence_url, *, first_party=False):
                calls=sample([cell['model_calls'] for cell in native]),
                cost_usd=sample([cell['cost_usd'] for cell in native if cell['cost_usd'] is not None]),
                billing=harness['configuration'].get('billing', 'unreported'),
+               budget=dict(model_calls=result['summary']['model_calls'], cost_usd=result['summary']['cost_usd'],
+                   wall_seconds=dict(n=len(wall_seconds),
+                       minimum=min(wall_seconds) if wall_seconds else None,
+                       maximum=max(wall_seconds) if wall_seconds else None,
+                       total=fsum(wall_seconds) if wall_seconds and len(wall_seconds) == len(cells) else None)),
                suite=result['suite'], tier=result['tier'], game_version=result['game']['version'],
                harness=dict(harness, url=harness['repository']), self_reported=self_reported,
                verification='self_reported' if self_reported else 'run_by_us',
@@ -456,6 +463,7 @@ def enrich(data, repo, name):
                 existing.update(suite=row['suite'], tier='core', game=result['game'],
                                 integrity=result['integrity'], evidence_url=evidence,
                                 self_reported=row['self_reported'], verification=row['verification'],
+                                budget=row['budget'],
                                 run_before_release=row['run_before_release'])
                 existing['harness'] = dict(row['harness'], url=existing['harness']['url'])
                 continue

@@ -119,60 +119,96 @@ the old request or replace its manifest/assets.
 
 ## Refresh Dune Bench
 
-The rankings at `/dune-bench.html` read one checked-in snapshot:
-`website/data/dune-bench.json`. Build it from the experiment's read-only result
-folders. No provider login, model call or game run is needed.
+The score tables at `/dune-bench.html`, method at `/dune-bench-method.html` and
+run instructions at `/dune-bench-run.html` read one checked-in snapshot:
+`website/data/dune-bench.json`. The newcomer walkthrough is `/dune-bench-harness.html`.
+Refreshing the snapshot never calls a model or runs a game.
 
 To refresh version and reference labels without changing scores or rereading results:
 `python3 scripts/build-dune-bench.py --refresh-metadata`.
 
 ```sh
-python3 scripts/build-dune-bench.py \
-  --results "$SKIRMISH_RESULTS" --aws-results "$AWS_RESULTS"
-python3 -m unittest discover -s scripts/tests -p 'test_dune_bench.py'
+python3 -m venv .venv-bench
+. .venv-bench/bin/activate
+python3 -m pip install -r requirements-bench.txt
+python3 scripts/build-dune-bench.py --refresh-submissions
+python3 scripts/build-dune-bench.py --validate-submissions
+python3 -m unittest discover -s scripts/tests -p 'test_dune_bench*.py'
 node --check website/js/dune-bench.js
+node --check website/js/dune-bench-method.js
+node --check website/js/dune-bench-instructions.js
 python3 deploy/check-web-security.py
 python3 deploy/test-web-sync.py
 python3 -m http.server 8765 --directory website
 ```
 
-`SKIRMISH_RESULTS` is the ladder result root containing `claude-ladders`,
-`minimax`, `ladder-balanced`, `uncapped` and the matched controls. Optional
-`AWS_RESULTS` supplies new primary attempts and separate repeat checks.
-The builder writes only the public snapshot. A model is ranked only when all
-eight balanced Hard/Brutal cells have a completed battle or model reply failure.
-Its score is wins divided by eight planned cells. The first resolved attempt
-counts: a reply failure costs the cell and later replays cannot replace it.
-Models with missing cells appear separately as in progress.
-Models are discovered from result receipts, including new model folders. The
-requested thinking effort is part of each row's identity, so low and high runs
-cannot fill each other's cells. Existing runs use the harness's low default.
+Submissions live at `website/bench-results/submissions/RUN_ID.json`. The vendored
+Draft 2020-12 schema and semantic checks reject invalid envelopes, duplicate
+cells, inconsistent summaries, resolved-cell replays and mismatched manifests.
+Every external submission is labelled self-reported, regardless of its own
+verification claims. Each run keeps its harness/version, model, effort and
+configuration; runs are never pooled to fill gaps. Different tiers and game
+source/binary/data identities stay separate. Complete standard runs are the
+default ranking; the historical core remains available in the table selector.
 
-Each model turn allows exactly one correction for any reply failure, including
-an empty completion or an invalid decision, against the unchanged paused state.
-A second failure is a reply failure and costs the cell, not a native battle
-loss. Rate limits, budget stops, provider overload and harness defects remain
-interruptions and allow a later attempt to count.
-Attempt order uses controller start receipts, falling back to score-file
-timestamps when no start receipt exists. Later replays remain in the public
-`replays` array with the first resolved game ID, never in ranking statistics.
-Hard/Brutal records use wins divided by resolved cells; completed battle counts
-remain separate. This rule applies to both tables and every thinking level.
-Other maps, starting setups and lower difficulties are not pooled into the
-standard ladder. Subscription estimates are not pay-per-use charges.
+The source pin is `/dune-bench/source.json`. To update it from a public source
+commit, use the source repository, not a dirty working-tree copy:
 
-Use `--preserve-standard` to update only the harder starts and other maps,
-leaving the existing standard rankings and their evidence unchanged. The
-snapshot records a separate standard-ladder timestamp.
-Use `--preserve-existing` to add new standard model/effort rows while retaining
-every existing row's evidence and statistics, plus the harder-start snapshot.
-Use `--preserve-standard --harder-model MODEL_ID` to refresh one harder-start
-model without changing the other models' chosen harness cohorts or other maps.
-It can be repeated for more than one model. Historical core rows are labelled
-with suite/tier, game version, harness revision and first-party provenance.
-Rank positions are recomputed across the combined standard rows. Other maps
-are refreshed. Accidental duplicates listed in
-`throughput-v2/ranking-eligibility.json` remain non-ranked provenance.
+```sh
+python3 scripts/build-dune-bench.py \
+  --import-suite "$DUNECITY_SOURCE" --suite-sha "$PUBLIC_SOURCE_SHA"
+python3 scripts/build-dune-bench.py --refresh-submissions
+python3 scripts/build-dune-bench.py --validate-submissions
+```
+
+The suite importer reads immutable Git blobs for the manifest, schemas and
+`docs/dune-bench/AGENTS.md`. The public agent guide stays byte-for-byte identical.
+Full records live only in this website repository, under `website/bench-results/`.
+Import a reviewed artifact with:
+
+```sh
+python3 scripts/build-dune-bench.py --import-results "$RESULTS_ARTIFACT" \
+  --results-inventory "$RESULTS_INVENTORY" \
+  --results-inventory-sha256 "$APPROVED_INVENTORY_SHA256"
+```
+
+Only the artifact's `bench-results/` subtree goes beneath `website/`; its inventory
+stays outside the public payload at `bench-results/inventory-final.json`. The importer
+checks every file hash, compact control link and typed historical evidence reference
+before writing. This import is not publication. The source pin binds the imported
+inventory and control index. Do not publish a pin until its full source SHA is publicly
+downloadable and the suite admission checks have passed. Converted historical
+core exports must agree with the existing published statistics; discrepancies
+fail the build rather than silently changing a row.
+
+Local experiment receipts can still refresh the research sections:
+
+```sh
+python3 scripts/build-dune-bench.py --preserve-standard \
+  --results "$SKIRMISH_RESULTS" --aws-results "$AWS_RESULTS"
+```
+
+`SKIRMISH_RESULTS` contains `claude-ladders`, `minimax`, `ladder-balanced`,
+`uncapped` and matched controls. Optional `AWS_RESULTS` adds primary attempts
+and separate repeat checks. The historical core has eight balanced Hard/Brutal
+cells. Each public tier uses its manifest's planned cell count. Only a complete
+tier is ranked, by wins/all planned cells, then median winning game time.
+Unfinished ladders appear separately. Calls/game and cost/game are medians of
+counted completed battles; subscription fees are not imputed API charges.
+
+Each turn allows exactly one correction for any reply failure, including an
+empty completion or an invalid decision, against the unchanged paused state.
+A second failure costs the cell without a native battle win. Infrastructure
+cutoffs allow a later attempt. Receipt ordering uses controller start times,
+then score-file timestamps. Later resolved-cell replays remain provenance only.
+
+The legacy flag `--preserve-standard` preserves historical core scores and
+evidence while refreshing research sections. `--preserve-existing` adds model
+rows without changing existing evidence or the harder-start snapshot, then
+recomputes core ranks. Add `--harder-model MODEL_ID` to either flag for a
+model-specific harder-start refresh that preserves the other cohorts and maps.
+Accidental duplicates in `throughput-v2/ranking-eligibility.json` remain
+non-ranking provenance.
 
 Use `--preserve-existing --refresh-row MODEL EFFORT` to update an existing
 core row without rereading other rows into its statistics. It can be repeated.

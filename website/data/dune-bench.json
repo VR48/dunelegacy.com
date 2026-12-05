@@ -1,6 +1,6 @@
 {
   "schema": 6,
-  "generated_at": "2026-12-05T02:16:39+00:00",
+  "generated_at": "2026-12-05T07:55:45+00:00",
   "provisional": true,
   "game_version": "1.0.881dev",
   "date_start": "2026-12-04",
@@ -192,7 +192,17 @@
         ],
         "limitations": "No independent rerun or clean public-build attestation. Mixed/unknown identities are null; per-game actual native source, probe hashes and requested build labels remain in bundled evidence. Controls count only where the observed probe hash matches; asset equality and ordinary-native/seat-none equivalence were not established for every historical build."
       },
-      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/claude-claude-sonnet-5-5-low-core/result.json"
+      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/claude-claude-sonnet-5-5-low-core/result.json",
+      "budget": {
+        "model_calls": 172,
+        "cost_usd": null,
+        "wall_seconds": {
+          "n": 0,
+          "minimum": null,
+          "maximum": null,
+          "total": null
+        }
+      }
     },
     {
       "model": "openai-codex/gpt-6-astra",
@@ -369,7 +379,17 @@
         ],
         "limitations": "No independent rerun or clean public-build attestation. Mixed/unknown identities are null; per-game actual native source, probe hashes and requested build labels remain in bundled evidence. Controls count only where the observed probe hash matches; asset equality and ordinary-native/seat-none equivalence were not established for every historical build."
       },
-      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/omp-openai-codex-gpt-6-astra-low-core/result.json"
+      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/omp-openai-codex-gpt-6-astra-low-core/result.json",
+      "budget": {
+        "model_calls": 487,
+        "cost_usd": null,
+        "wall_seconds": {
+          "n": 0,
+          "minimum": null,
+          "maximum": null,
+          "total": null
+        }
+      }
     },
     {
       "model": "MiniMax-M4",
@@ -537,7 +557,17 @@
         ],
         "limitations": "No independent rerun or clean public-build attestation. Mixed/unknown identities are null; per-game actual native source, probe hashes and requested build labels remain in bundled evidence. Controls count only where the observed probe hash matches; asset equality and ordinary-native/seat-none equivalence were not established for every historical build."
       },
-      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/minimax-minimax-m4-low-core/result.json"
+      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/minimax-minimax-m4-low-core/result.json",
+      "budget": {
+        "model_calls": 273,
+        "cost_usd": 2.0471265,
+        "wall_seconds": {
+          "n": 0,
+          "minimum": null,
+          "maximum": null,
+          "total": null
+        }
+      }
     },
     {
       "model": "claude-opus-5-5",
@@ -705,7 +735,17 @@
         ],
         "limitations": "No independent rerun or clean public-build attestation. Mixed/unknown identities are null; per-game actual native source, probe hashes and requested build labels remain in bundled evidence. Controls count only where the observed probe hash matches; asset equality and ordinary-native/seat-none equivalence were not established for every historical build."
       },
-      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/claude-claude-opus-5-5-low-core/result.json"
+      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/claude-claude-opus-5-5-low-core/result.json",
+      "budget": {
+        "model_calls": 342,
+        "cost_usd": null,
+        "wall_seconds": {
+          "n": 0,
+          "minimum": null,
+          "maximum": null,
+          "total": null
+        }
+      }
     },
     {
       "model": "openai-codex/gpt-6.1-sol",
@@ -882,7 +922,17 @@
         ],
         "limitations": "No independent rerun or clean public-build attestation. Mixed/unknown identities are null; per-game actual native source, probe hashes and requested build labels remain in bundled evidence. Controls count only where the observed probe hash matches; asset equality and ordinary-native/seat-none equivalence were not established for every historical build."
       },
-      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/omp-openai-codex-gpt-6-1-sol-low-core/result.json"
+      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/omp-openai-codex-gpt-6-1-sol-low-core/result.json",
+      "budget": {
+        "model_calls": 651,
+        "cost_usd": null,
+        "wall_seconds": {
+          "n": 0,
+          "minimum": null,
+          "maximum": null,
+          "total": null
+        }
+      }
     },
     {
       "model": "claude-sonnet-5-5",
@@ -1050,7 +1100,17 @@
         ],
         "limitations": "No independent rerun or clean public-build attestation. Mixed/unknown identities are null; per-game actual native source, probe hashes and requested build labels remain in bundled evidence. Controls count only where the observed probe hash matches; asset equality and ordinary-native/seat-none equivalence were not established for every historical build."
       },
-      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/claude-claude-sonnet-5-5-high-core/result.json"
+      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/claude-claude-sonnet-5-5-high-core/result.json",
+      "budget": {
+        "model_calls": 497,
+        "cost_usd": null,
+        "wall_seconds": {
+          "n": 0,
+          "minimum": null,
+          "maximum": null,
+          "total": null
+        }
+      }
     },
     {
       "model": "openai-codex/gpt-6.1-terra",
@@ -1227,7 +1287,17 @@
         ],
         "limitations": "No independent rerun or clean public-build attestation. Mixed/unknown identities are null; per-game actual native source, probe hashes and requested build labels remain in bundled evidence. Controls count only where the observed probe hash matches; asset equality and ordinary-native/seat-none equivalence were not established for every historical build."
       },
-      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/omp-openai-codex-gpt-6-1-terra-low-core/result.json"
+      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/omp-openai-codex-gpt-6-1-terra-low-core/result.json",
+      "budget": {
+        "model_calls": 631,
+        "cost_usd": null,
+        "wall_seconds": {
+          "n": 0,
+          "minimum": null,
+          "maximum": null,
+          "total": null
+        }
+      }
     },
     {
       "model": "openai-codex/gpt-6-luna",
@@ -1404,7 +1474,17 @@
         ],
         "limitations": "No independent rerun or clean public-build attestation. Mixed/unknown identities are null; per-game actual native source, probe hashes and requested build labels remain in bundled evidence. Controls count only where the observed probe hash matches; asset equality and ordinary-native/seat-none equivalence were not established for every historical build."
       },
-      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/omp-openai-codex-gpt-6-luna-low-core/result.json"
+      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/omp-openai-codex-gpt-6-luna-low-core/result.json",
+      "budget": {
+        "model_calls": 639,
+        "cost_usd": null,
+        "wall_seconds": {
+          "n": 0,
+          "minimum": null,
+          "maximum": null,
+          "total": null
+        }
+      }
     },
     {
       "model": "MiniMax-M4",
@@ -1572,7 +1652,17 @@
         ],
         "limitations": "No independent rerun or clean public-build attestation. Mixed/unknown identities are null; per-game actual native source, probe hashes and requested build labels remain in bundled evidence. Controls count only where the observed probe hash matches; asset equality and ordinary-native/seat-none equivalence were not established for every historical build."
       },
-      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/minimax-minimax-m4-high-core/result.json"
+      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/minimax-minimax-m4-high-core/result.json",
+      "budget": {
+        "model_calls": 476,
+        "cost_usd": 7.8679285,
+        "wall_seconds": {
+          "n": 8,
+          "minimum": 1743.854161708,
+          "maximum": 4896.5780992499995,
+          "total": 26725.348445834
+        }
+      }
     },
     {
       "model": "claude-fable-5-2",
@@ -1740,7 +1830,17 @@
         ],
         "limitations": "No independent rerun or clean public-build attestation. Mixed/unknown identities are null; per-game actual native source, probe hashes and requested build labels remain in bundled evidence. Controls count only where the observed probe hash matches; asset equality and ordinary-native/seat-none equivalence were not established for every historical build."
       },
-      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/claude-claude-fable-5-2-low-core/result.json"
+      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/claude-claude-fable-5-2-low-core/result.json",
+      "budget": {
+        "model_calls": 527,
+        "cost_usd": null,
+        "wall_seconds": {
+          "n": 0,
+          "minimum": null,
+          "maximum": null,
+          "total": null
+        }
+      }
     },
     {
       "model": "claude-haiku-5-5",
@@ -1910,7 +2010,17 @@
         ],
         "limitations": "No independent rerun or clean public-build attestation. Mixed/unknown identities are null; per-game actual native source, probe hashes and requested build labels remain in bundled evidence. Controls count only where the observed probe hash matches; asset equality and ordinary-native/seat-none equivalence were not established for every historical build."
       },
-      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/claude-claude-haiku-5-5-low-core/result.json"
+      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/claude-claude-haiku-5-5-low-core/result.json",
+      "budget": {
+        "model_calls": 1104,
+        "cost_usd": null,
+        "wall_seconds": {
+          "n": 0,
+          "minimum": null,
+          "maximum": null,
+          "total": null
+        }
+      }
     },
     {
       "model": "MiniMax-M3.1-Flash",
@@ -2078,7 +2188,17 @@
         ],
         "limitations": "No independent rerun or clean public-build attestation. Mixed/unknown identities are null; per-game actual native source, probe hashes and requested build labels remain in bundled evidence. Controls count only where the observed probe hash matches; asset equality and ordinary-native/seat-none equivalence were not established for every historical build."
       },
-      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/minimax-minimax-m3-1-flash-low-core/result.json"
+      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/minimax-minimax-m3-1-flash-low-core/result.json",
+      "budget": {
+        "model_calls": 1006,
+        "cost_usd": 1.66522197,
+        "wall_seconds": {
+          "n": 0,
+          "minimum": null,
+          "maximum": null,
+          "total": null
+        }
+      }
     },
     {
       "model": "MiniMax-M3",
@@ -2262,7 +2382,17 @@
         ],
         "limitations": "No independent rerun or clean public-build attestation. Mixed/unknown identities are null; per-game actual native source, probe hashes and requested build labels remain in bundled evidence. Controls count only where the observed probe hash matches; asset equality and ordinary-native/seat-none equivalence were not established for every historical build."
       },
-      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/minimax-minimax-m3-low-core/result.json"
+      "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/minimax-minimax-m3-low-core/result.json",
+      "budget": {
+        "model_calls": 716,
+        "cost_usd": 15.13831986,
+        "wall_seconds": {
+          "n": 4,
+          "minimum": 6068.670517708,
+          "maximum": 22064.075575500003,
+          "total": null
+        }
+      }
     }
   ],
   "yardstick": {
@@ -19505,6 +19635,16 @@
               "n": 0
             },
             "billing": "subscription",
+            "budget": {
+              "model_calls": 298,
+              "cost_usd": null,
+              "wall_seconds": {
+                "n": 0,
+                "minimum": null,
+                "maximum": null,
+                "total": null
+              }
+            },
             "suite": {
               "id": "dune-bench",
               "version": "1.0.0",
@@ -19640,6 +19780,16 @@
               "n": 34
             },
             "billing": "pay_per_use",
+            "budget": {
+              "model_calls": 801,
+              "cost_usd": 6.2986818,
+              "wall_seconds": {
+                "n": 26,
+                "minimum": 90.752736584,
+                "maximum": 1559.991165583,
+                "total": null
+              }
+            },
             "suite": {
               "id": "dune-bench",
               "version": "1.0.0",
@@ -19832,6 +19982,16 @@
               "n": 0
             },
             "billing": "subscription",
+            "budget": {
+              "model_calls": 541,
+              "cost_usd": null,
+              "wall_seconds": {
+                "n": 0,
+                "minimum": null,
+                "maximum": null,
+                "total": null
+              }
+            },
             "suite": {
               "id": "dune-bench",
               "version": "1.0.0",
@@ -19999,6 +20159,16 @@
               "n": 70
             },
             "billing": "pay_per_use",
+            "budget": {
+              "model_calls": 1470,
+              "cost_usd": 11.3938005,
+              "wall_seconds": {
+                "n": 64,
+                "minimum": 90.752736584,
+                "maximum": 1559.991165583,
+                "total": null
+              }
+            },
             "suite": {
               "id": "dune-bench",
               "version": "1.0.0",
