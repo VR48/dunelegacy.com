@@ -79,8 +79,6 @@
 .bench-setup li { margin-bottom: 8px; }
 .bench-setup .bench-table td { white-space: normal; text-align: left; min-width: 150px; }
 @media (max-width: 780px) {
-    .bench-page header { position: relative; }
-    .bench-page header nav { font-size: .88rem; gap: 8px 16px; }
     .bench-board { padding-top: 18px; }
     .bench-table { font-size: .78rem; }
     .bench-leaderboard th:nth-child(2) { position: sticky; left: 0; z-index: 1; background: #191919; }
