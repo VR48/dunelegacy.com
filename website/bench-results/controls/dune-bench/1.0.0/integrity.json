@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "suite_id": "dune-bench",
+  "suite_version": "1.0.0",
+  "seat_route": "observer",
+  "status": "recorded",
+  "record_kind": "native_observer_integrity_record",
+  "recording": {
+    "repository": "https://github.com/dunecity-project/dunecity",
+    "source_sha": "a3f1003ac81bc9b52c6e95e357b23b36a070dac9",
+    "recipe": "dune-bench-native-observer-release-v1",
+    "build_recipe": "dune-bench-native-release-v1",
+    "build_inputs_sha256": "9fab7c126b4796a74964619955ff1367edfef10744c7feeb04f0f513f43c47f4",
+    "binary_sha256": "7f71a2307a2171a50afa5968d2951f1a05a42dca2630488fa247dbddea2bc109",
+    "data_sha256": "fea857ed0e55a5050d447ff082891c31ac5397c534838a5dfc9fe2124b60426f",
+    "compiler": {
+      "C": {
+        "path": "<unknown-location>",
+        "sha256": "b8763cf250e607a778bb4603cecb5b90338814d0a3dfcba0d57b1de242f610e9",
+        "version": "<unknown-location>"
+      },
+      "CXX": {
+        "path": "<unknown-location>",
+        "sha256": "b8763cf250e607a778bb4603cecb5b90338814d0a3dfcba0d57b1de242f610e9",
+        "version": "<unknown-location>"
+      }
+    },
+    "dependency_sha256": "2f45417a24a52f8a7f1c5436b90cc86caf48b62efb2950f82651699cdca92c59",
+    "preparation_sources": {
+      "scripts/check-build-deps.py": "6f21f7443230d5cf6815b222c1b7636f9c9eb2a97dc8b044d2c3e429f5975ac6",
+      "tests/ai/agent-seat-hooks.h": "cf52b20141643ea411762de3c45b7416b39c4a1f6e0e3159a1e5c22947d7856f",
+      "tests/ai/agent-seat.inc": "65f8f3d76720542a50ee8aa7a81f032e1ef4765b4dc5a838f4ac6ac466a819f6",
+      "tests/ai/agent_seat.py": "c09ab6952838faf51304a530c26621312a3b7089732a259ce5c22d5435e801b7",
+      "tests/ai/campaign-balance-probe.inc": "18f55ee4548249768199f407605cf9ae0b025510d5c4bc0887cdd1344e624179",
+      "tests/ai/robustlist-iterator-traits.inc": "9f7d1a9f5c497194cf4c32702ff2e7efaa6891a542bbb2d873b9f7e1e778bc01",
+      "tests/ai/run-campaign-balance.py": "01aa3da64d1cdef3ce1867c8f70284b9f22f8cd9cd3cfe2af65df9a909009615",
+      "tests/ai/source_provenance.py": "9ea06eda4fa207fb6673f6652c6e5019c5bf77c3e2125a68864baee7f6885cf8",
+      "tests/performance/probe_profile.py": "bf0cde205c196288bb8e90c729408bdbbb4625969020c10cc4675ed770f1b26d",
+      "tools/dune-bench/prepare.py": "3d486404c3f7ecde278d78dc13a830305f4aa7c332a503db4c53259f3b53c6b8"
+    },
+    "recording_manifest_sha256": "bc1e4d2ba8a35fd85a4141727c101a97045b3f4ca4ab9d77512b264de2c2cbce",
+    "driver_sha256": "b63b9941e99dcb89c53312f63734a13a7dd99b18fbe80da8d38592e0962e2670",
+    "collector_sha256": "f892f460e7befc2b5c5c192a6bb9dcc5883648852b3b9ffc9766253843056010",
+    "runtime_receipt_sha256": [
+      "6e8b8ec2dba22e61a6224913d1c38fdb0c9f39f3163f9aa80dae86f85cbc86c3"
+    ],
+    "model_calls": 0,
+    "cost_usd": 0,
+    "seat_route": "observer"
+  },
+  "unit": {
+    "attempt": "dea3010d20b04f38a43ad0cc14dbc56f",
+    "collector_sha256": "f892f460e7befc2b5c5c192a6bb9dcc5883648852b3b9ffc9766253843056010",
+    "cost_usd": 0,
+    "driver_sha256": "b63b9941e99dcb89c53312f63734a13a7dd99b18fbe80da8d38592e0962e2670",
+    "id": "dune-bench-observer-integrity-v1",
+    "kind": "integrity",
+    "manifest_sha256": "bc1e4d2ba8a35fd85a4141727c101a97045b3f4ca4ab9d77512b264de2c2cbce",
+    "model_calls": 0,
+    "original_root": "evidence://queue-scratch/dune-bench-observer-integrity-v1.dea3010d20b04f38a43ad0cc14dbc56f",
+    "raw_trace_policy": "Full cell transport/decision traces remain node-local; snapshots are explicitly projected.",
+    "schema_version": 1,
+    "source_sha": "a3f1003ac81bc9b52c6e95e357b23b36a070dac9",
+    "unit_record_sha256": "328d689e55135d8edf84d08db0172e2671dd1462401f73718329fe42eef4fc33",
+    "platform": "darwin",
+    "unit_wall_seconds": 7.868
+  },
+  "receipt": {
+    "integrity": {
+      "evidence": [
+        {
+          "path": "integrity/attempt-erp14afr/game/control.json",
+          "sha256": "e2b6e79ce42faa56de2b187d65c470824d4abb60b82753d6b542e05b8d942675"
+        },
+        {
+          "path": "integrity/attempt-erp14afr/game/ordinary/run.log",
+          "sha256": "c75683e2f669951de951fec190d8378fc7bc6860c2c7f1c72d9bb51ab631bcae"
+        },
+        {
+          "path": "integrity/attempt-erp14afr/game/none/game/run.log",
+          "sha256": "10c457bc7d626ea88ac33b9f855cbd90f5de088b7367948a07e27910e9a5bdd5"
+        }
+      ],
+      "expected_digest": null,
+      "fixture": "observer-vanilla-64-7301-symmetric-medium-hard-atreides-seed43-60s-v1",
+      "limitations": "One detached-observer fixture at cycles0/1875/3750, not all states. Both arms use the same private native probe and data; ordinary native runs without agent-seat transport or any AGENT_SEAT environment. Digests are not attestation.",
+      "match": true,
+      "ordinary_native_digest": "6bea0ec7c5529f3a",
+      "seat_none_digest": "6bea0ec7c5529f3a",
+      "seat_route": "observer",
+      "verified": true
+    },
+    "runtime": {
+      "binary_sha256": "7f71a2307a2171a50afa5968d2951f1a05a42dca2630488fa247dbddea2bc109",
+      "data_sha256": "fea857ed0e55a5050d447ff082891c31ac5397c534838a5dfc9fe2124b60426f",
+      "recipe": "dune-bench-native-observer-release-v1",
+      "seat_route": "observer",
+      "source_sha": "a3f1003ac81bc9b52c6e95e357b23b36a070dac9"
+    }
+  },
+  "fixture_control": {
+    "binary_sha256": "7f71a2307a2171a50afa5968d2951f1a05a42dca2630488fa247dbddea2bc109",
+    "capabilities": {
+      "plan_building_sites": true,
+      "quantbot_ai_plan_building": false
+    },
+    "checkpoints": [
+      {
+        "cycle": 0,
+        "match": true,
+        "ordinary_native_digest": "e3aee8b3321e5e45",
+        "seat_none_digest": "e3aee8b3321e5e45"
+      },
+      {
+        "cycle": 1875,
+        "match": true,
+        "ordinary_native_digest": "aa31663d5938c318",
+        "seat_none_digest": "aa31663d5938c318"
+      },
+      {
+        "cycle": 3750,
+        "match": true,
+        "ordinary_native_digest": "6bea0ec7c5529f3a",
+        "seat_none_digest": "6bea0ec7c5529f3a"
+      }
+    ],
+    "cycle": 3750,
+    "data_sha256": "fea857ed0e55a5050d447ff082891c31ac5397c534838a5dfc9fe2124b60426f",
+    "expected_digest": null,
+    "fixture": {
+      "difficulty": "hard",
+      "game_seed": 43,
+      "house": "atreides",
+      "minutes": 1,
+      "skirmish": "size=64,base=medium,army=0,city=0,seed=7301,tech=9,credits=3000,symmetric=1"
+    },
+    "match": true,
+    "native_observer": {
+      "class": "qBotHard",
+      "game_id": "18ba13713a1e4ff1bc48c21b65d2d402",
+      "house": "1",
+      "match_id": "18ba13713a1e4ff1bc48c21b65d2d402",
+      "observing": "1",
+      "plain_control": "0",
+      "plan_building_sites": "1",
+      "player_id": "17",
+      "preset": "none",
+      "registered_humans": "0",
+      "team": "1"
+    },
+    "ordinary_native_digest": "6bea0ec7c5529f3a",
+    "ordinary_roster": [
+      {
+        "house": 0,
+        "players": "qBotHard",
+        "team": 2
+      },
+      {
+        "house": 1,
+        "players": "qBotHard",
+        "team": 1
+      }
+    ],
+    "recipe": "dune-bench-native-observer-release-v1",
+    "seat_none_digest": "6bea0ec7c5529f3a",
+    "seat_route": "observer",
+    "source_sha": "a3f1003ac81bc9b52c6e95e357b23b36a070dac9"
+  },
+  "capabilities": {
+    "advance_cycles_max": 18750,
+    "game_id": "18ba13713a1e4ff1bc48c21b65d2d402",
+    "plan_building_sites": true,
+    "quantbot_ai_plan_building": false,
+    "turn_id": 0
+  },
+  "original_evidence": {
+    "integrity/attempt-erp14afr/game/control.json": {
+      "sha256": "e2b6e79ce42faa56de2b187d65c470824d4abb60b82753d6b542e05b8d942675",
+      "bytes": 1768,
+      "exported": "sanitized-in-record"
+    },
+    "integrity/attempt-erp14afr/game/none/capabilities.json": {
+      "sha256": "44b09afbdaff816d2417199537ddf14dcfb05cdab145b64af08a14d6d4a24d26",
+      "bytes": 168,
+      "exported": "sanitized-in-record"
+    },
+    "integrity/attempt-erp14afr/game/none/game/run.log": {
+      "sha256": "10c457bc7d626ea88ac33b9f855cbd90f5de088b7367948a07e27910e9a5bdd5",
+      "bytes": 37025,
+      "exported": false
+    },
+    "integrity/attempt-erp14afr/game/none/game/summary.json": {
+      "sha256": "0f9a328b948355ace5e7a74d8e745d46937c37e44de8d188e6c94864396b2783",
+      "bytes": 739,
+      "exported": false
+    },
+    "integrity/attempt-erp14afr/game/none/turns.jsonl": {
+      "sha256": "3824ad6e0a055bed60295fc14bdf55a21edb6204dece59551d7a686133a4208c",
+      "bytes": 323557,
+      "exported": false
+    },
+    "integrity/attempt-erp14afr/game/ordinary/run.log": {
+      "sha256": "c75683e2f669951de951fec190d8378fc7bc6860c2c7f1c72d9bb51ab631bcae",
+      "bytes": 45472,
+      "exported": false
+    },
+    "integrity/attempt-erp14afr/game/ordinary/summary.json": {
+      "sha256": "0f9a328b948355ace5e7a74d8e745d46937c37e44de8d188e6c94864396b2783",
+      "bytes": 739,
+      "exported": false
+    },
+    "integrity/control.json": {
+      "sha256": "ae791245ecda33c2df72c1092c17eaeae39b6acfa299da215d009ffebd3f5308",
+      "bytes": 1433,
+      "exported": "sanitized-in-record"
+    },
+    "runtime.json": {
+      "sha256": "6e8b8ec2dba22e61a6224913d1c38fdb0c9f39f3163f9aa80dae86f85cbc86c3",
+      "bytes": 2517681,
+      "exported": false
+    }
+  },
+  "limitations": "Native logs and observer turn traces are not exported; their original SHA-256/bytes are listed. One detached-observer fixture at cycles 0/1875/3750, not all states.",
+  "unknown_locations": [
+    "/recording/compiler/C/path",
+    "/recording/compiler/C/version",
+    "/recording/compiler/CXX/path",
+    "/recording/compiler/CXX/version"
+  ]
+}

@@ -29,9 +29,9 @@
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
     <link rel="stylesheet" href="css/style.css?v=20260914-monthly-downloads">
     <link rel="stylesheet" href="css/play-guide-menu.css">
-    <link rel="stylesheet" href="css/dune-bench.css?v=dune-bench-1.0.0">
+    <link rel="stylesheet" href="css/dune-bench.css?v=dune-bench-1.0.0-results">
     <script src="js/play-guide-menu.js" defer></script>
-    <script src="js/dune-bench.js?v=20261205-prerelease" defer></script>
+    <script src="js/dune-bench.js?v=dune-bench-1.0.0-results" defer></script>
     <script src="js/dune-bench-instructions.js?v=dune-bench-1.0.0" defer></script>
     <link rel="describedby" type="text/markdown" title="Dune Bench agent instructions" href="https://raw.githubusercontent.com/dunecity-project/dunecity/dune-bench-1.0.0/docs/dune-bench/AGENTS.md">
 </head>
@@ -75,7 +75,7 @@
         <p class="bench-summary">Models choose the builds; the game's AI does the fighting.</p>
         <div class="bench-table-wrap" tabindex="0" role="region" aria-label="Leaderboard, scroll for more columns">
             <table class="bench-table bench-leaderboard" id="bench-table" hidden>
-                <caption class="bench-sr">Historical core Hard and Brutal leaderboard</caption>
+                <caption class="bench-filter"><label for="bench-group">Setup</label> <select id="bench-group"></select></caption>
                 <thead><tr><th scope="col" aria-sort="ascending"><button type="button" data-sort="rank">Rank</button></th><th scope="col"><button type="button" data-sort="model">Model</button></th><th scope="col"><button type="button" data-sort="score">Score</button></th><th scope="col"><button type="button" data-sort="effort">Thinking</button></th><th scope="col"><button type="button" data-sort="harness">Harness</button></th><th scope="col"><button type="button" data-sort="hard">Hard</button></th><th scope="col"><button type="button" data-sort="brutal">Brutal</button></th><th scope="col"><button type="button" data-sort="time">Median win</button></th><th scope="col"><button type="button" data-sort="calls">Calls/game</button></th><th scope="col"><button type="button" data-sort="cost">Cost/game</button></th></tr></thead>
                 <tbody id="bench-models"></tbody><tbody id="bench-yardstick"></tbody>
             </table>

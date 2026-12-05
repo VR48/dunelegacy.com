@@ -19,5 +19,6 @@
 - [ ] The game, data, suite, settings and native authority boundary are unchanged.
 - [ ] No hidden state, process memory or private native evidence was exposed to the decision process.
 - [ ] The envelope passes `python3 tools/dune-bench/run.py --validate-result RESULT.json` from the pinned game source.
+- [ ] The website snapshot was refreshed with `python3 scripts/build-dune-bench.py --refresh-submissions`.
 - [ ] Evidence is accessible and contains no credentials, personal data or machine-specific paths.
 - [ ] I understand this submission is self-reported until independently re-run.
