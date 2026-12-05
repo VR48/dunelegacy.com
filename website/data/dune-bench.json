@@ -1,6 +1,6 @@
 {
   "schema": 6,
-  "generated_at": "2026-12-05T02:01:38+00:00",
+  "generated_at": "2026-12-05T02:10:39+00:00",
   "provisional": true,
   "game_version": "1.0.881dev",
   "date_start": "2026-12-04",
@@ -162,8 +162,8 @@
         "url": "#harness-agent-seat-reference-5311"
       },
       "run_before_release": true,
-      "self_reported": false,
-      "verification": "run_by_us",
+      "self_reported": true,
+      "verification": "self_reported",
       "game": {
         "version": "1.0.881dev",
         "source_sha": "9a8f33648015da863449471fce1bf3395e421c39",
@@ -339,8 +339,8 @@
         "url": "#harness-agent-seat-reference-5311"
       },
       "run_before_release": true,
-      "self_reported": false,
-      "verification": "run_by_us",
+      "self_reported": true,
+      "verification": "self_reported",
       "game": {
         "version": "1.0.881dev",
         "source_sha": null,
@@ -507,8 +507,8 @@
         "url": "#harness-agent-seat-reference-5311"
       },
       "run_before_release": true,
-      "self_reported": false,
-      "verification": "run_by_us",
+      "self_reported": true,
+      "verification": "self_reported",
       "game": {
         "version": "1.0.881dev",
         "source_sha": "afb7f3dcaf4ac47c22a2af6b3ccc4d6fa8874c86",
@@ -675,8 +675,8 @@
         "url": "#harness-agent-seat-reference-5311"
       },
       "run_before_release": true,
-      "self_reported": false,
-      "verification": "run_by_us",
+      "self_reported": true,
+      "verification": "self_reported",
       "game": {
         "version": "1.0.881dev",
         "source_sha": null,
@@ -852,8 +852,8 @@
         "url": "#harness-agent-seat-reference-5311"
       },
       "run_before_release": true,
-      "self_reported": false,
-      "verification": "run_by_us",
+      "self_reported": true,
+      "verification": "self_reported",
       "game": {
         "version": "1.0.881dev",
         "source_sha": null,
@@ -1020,8 +1020,8 @@
         "url": "#harness-agent-seat-reference-5311"
       },
       "run_before_release": true,
-      "self_reported": false,
-      "verification": "run_by_us",
+      "self_reported": true,
+      "verification": "self_reported",
       "game": {
         "version": "1.0.881dev",
         "source_sha": null,
@@ -1197,8 +1197,8 @@
         "url": "#harness-agent-seat-reference-5311"
       },
       "run_before_release": true,
-      "self_reported": false,
-      "verification": "run_by_us",
+      "self_reported": true,
+      "verification": "self_reported",
       "game": {
         "version": "1.0.881dev",
         "source_sha": null,
@@ -1374,8 +1374,8 @@
         "url": "#harness-agent-seat-reference-5311"
       },
       "run_before_release": true,
-      "self_reported": false,
-      "verification": "run_by_us",
+      "self_reported": true,
+      "verification": "self_reported",
       "game": {
         "version": "1.0.881dev",
         "source_sha": null,
@@ -1542,8 +1542,8 @@
         "url": "#harness-agent-seat-reference-5311"
       },
       "run_before_release": true,
-      "self_reported": false,
-      "verification": "run_by_us",
+      "self_reported": true,
+      "verification": "self_reported",
       "game": {
         "version": "1.0.881dev",
         "source_sha": "5311f4a66a1e3a31e5df5059d2a2dfa3ae051bcc",
@@ -1710,8 +1710,8 @@
         "url": "#harness-agent-seat-reference-5311"
       },
       "run_before_release": true,
-      "self_reported": false,
-      "verification": "run_by_us",
+      "self_reported": true,
+      "verification": "self_reported",
       "game": {
         "version": "1.0.881dev",
         "source_sha": null,
@@ -1880,8 +1880,8 @@
         "url": "#harness-agent-seat-reference-5311"
       },
       "run_before_release": true,
-      "self_reported": false,
-      "verification": "run_by_us",
+      "self_reported": true,
+      "verification": "self_reported",
       "game": {
         "version": "1.0.881dev",
         "source_sha": null,
@@ -2048,8 +2048,8 @@
         "url": "#harness-agent-seat-reference-5311"
       },
       "run_before_release": true,
-      "self_reported": false,
-      "verification": "run_by_us",
+      "self_reported": true,
+      "verification": "self_reported",
       "game": {
         "version": "1.0.881dev",
         "source_sha": "afb7f3dcaf4ac47c22a2af6b3ccc4d6fa8874c86",
@@ -2232,8 +2232,8 @@
         "url": "#harness-agent-seat-reference-5311"
       },
       "run_before_release": true,
-      "self_reported": false,
-      "verification": "run_by_us",
+      "self_reported": true,
+      "verification": "self_reported",
       "game": {
         "version": "1.0.881dev",
         "source_sha": null,
