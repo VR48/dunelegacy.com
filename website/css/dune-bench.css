@@ -71,6 +71,13 @@
 .bench-example pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; color: #dedbd2; }
 .section p.bench-observation-label { font-size: .85rem; color: #f5d88c; font-weight: 600; }
 .section p.bench-source { border-top: 1px solid #48402b; padding-top: 20px; margin-top: 28px; font-size: .9rem; }
+.bench-setup h3 { color: var(--primary); text-align: left; margin: 30px 0 12px; }
+.bench-setup dl { display: grid; grid-template-columns: minmax(80px, auto) 1fr; gap: 10px 18px; margin: 12px 0 0; font-size: .9rem; }
+.bench-setup dt { font-weight: 700; color: #d8c78f; }
+.bench-setup dd { margin: 0; min-width: 0; }
+.bench-setup ul, .bench-setup ol { padding-left: 22px; margin: 12px 0 20px; }
+.bench-setup li { margin-bottom: 8px; }
+.bench-setup .bench-table td { white-space: normal; text-align: left; min-width: 150px; }
 @media (max-width: 780px) {
     .bench-page header { position: relative; }
     .bench-page header nav { font-size: .88rem; gap: 8px 16px; }

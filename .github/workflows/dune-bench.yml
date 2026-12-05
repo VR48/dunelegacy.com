@@ -12,6 +12,7 @@ on:
       - 'website/dune-bench.html'
       - 'website/dune-bench-run.html'
       - 'website/dune-bench-method.html'
+      - 'website/dune-bench-harness.html'
       - 'website/js/dune-bench-instructions.js'
       - 'website/js/dune-bench-method.js'
       - 'website/dune-bench/**'
