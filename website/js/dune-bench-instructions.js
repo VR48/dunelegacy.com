@@ -51,6 +51,16 @@ json.dump({'game_id': state['game_id'], 'turn_id': state['turn_id'],
         return element;
     }
     function code(text) { return node('pre', text, 'bench-code'); }
+    const numbers = new Intl.NumberFormat('en-GB', {maximumFractionDigits: 1});
+    function duration(seconds) {
+        let amount = seconds, unit = 'second';
+        if (seconds >= 3600) {
+            amount = Math.round(seconds / 360) / 10; unit = 'hour';
+        } else if (seconds >= 60) {
+            amount = Math.round(seconds / 60); unit = 'minute';
+        }
+        return `${numbers.format(amount)} ${unit}${amount === 1 ? '' : 's'}`;
+    }
     function link(label, path) {
         const element = node('a', label);
         element.href = path;
@@ -91,20 +101,25 @@ json.dump({'game_id': state['game_id'], 'turn_id': state['turn_id'],
         element.append(node('summary', title), ...children);
         return element;
     }
-    function render(root, reference) {
+    function render(root, pin) {
+        const reference = pin.quantbot;
         const open = root.dataset.benchInstructions === 'full';
         const scores = tier => {
             const result = reference.tiers[tier];
             return `${result.wins}/${result.total}${result.time_limits ? `; ${result.time_limits} time limits` : ''}`;
         };
-        root.append(table(['Tier', 'Games', 'QuantBot reference', 'Decision calls, estimate', 'Model-wait time, estimate'], [
-            ['smoke', '2', scores('smoke'), '2 to 12', '10 to 60 seconds'],
-            ['core', '8', scores('core'), '140 to 2,200', '12 minutes to 3 hours'],
-            ['standard', '40', scores('standard'), '700 to 11,300', '1 to 16 hours'],
-            ['full', '144', scores('full'), '2,500 to 41,000', '3.5 to 57 hours']
-        ], `Suite 1.0.0 · ${tag} · standard is the default ranked tier; smoke is not ranked.`));
+        const rows = Object.entries(pin.tiers).map(([tier, settings]) => {
+            const [minimum, maximum] = settings.estimated_calls;
+            const costs = settings.estimated_m4_cost_usd;
+            return [tier, String(settings.cell_count), scores(tier),
+                `${numbers.format(minimum)} to ${numbers.format(maximum)}`,
+                `${duration(minimum * 5)} to ${duration(maximum * 5)}`,
+                `$${costs[0]} to $${costs[1]}`];
+        });
+        root.append(table(['Tier', 'Games', 'QuantBot reference', 'Decision calls, estimate', 'Model-wait time, estimate', 'M4 cost/tier, estimate (USD)'], rows,
+            `Suite ${pin.suite_version} · ${tag} · standard is the default ranked tier; smoke is not ranked.`));
         root.append(node('p', 'Verified from clean clones: macOS build, 10 controls and model run; Linux build and 10 controls.', 'bench-fine'));
-        root.append(node('p', 'Planning estimates assume five seconds per decision, not measured wall times. Add native simulation, startup and the first build; latency and retries can change the total.', 'bench-fine'));
+        root.append(node('p', 'Planning estimates use historical M4 ranges and assume five seconds per decision, not measured wall times, provider quotes or spending caps. Add simulation, startup and build time; larger models can cost more.', 'bench-fine'));
         const prerequisites = node('p', 'Python 3.9+, Node 20+ with npm, Git and a C++17 compiler. Game data is included.', 'bench-fine');
         const dependencies = node('p', null, 'bench-fine');
         dependencies.append('Install and authenticate Claude Code first, or use another documented adapter. Linux needs a current Node: ', link('checksum-pinned installation', docs + 'AGENTS.md'), '.');
@@ -154,7 +169,7 @@ json.dump({'game_id': state['game_id'], 'turn_id': state['turn_id'],
         const response = await fetch('dune-bench/source.json', {cache: 'no-store'});
         if (!response.ok) throw new Error('Release pin unavailable');
         const pin = await response.json();
-        for (const root of document.querySelectorAll('[data-bench-instructions]')) render(root, pin.quantbot);
+        for (const root of document.querySelectorAll('[data-bench-instructions]')) render(root, pin);
         window.addEventListener('hashchange', revealExample);
         revealExample();
     }

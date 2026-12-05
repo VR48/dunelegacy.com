@@ -1,6 +1,6 @@
 {
   "schema": 6,
-  "generated_at": "2026-12-05T02:10:39+00:00",
+  "generated_at": "2026-12-05T02:16:39+00:00",
   "provisional": true,
   "game_version": "1.0.881dev",
   "date_start": "2026-12-04",
@@ -13009,6 +13009,60 @@
         "website/bench-results/history/20261204/omp-openai-codex-gpt-6-luna-low-core/result.json": "e80c6c7959cd3b72c3ce9691d7e58640d27ed46e0491d53502e38593c5873989"
       },
       "controls_source_sha": "a3f1003ac81bc9b52c6e95e357b23b36a070dac9",
+      "tiers": {
+        "smoke": {
+          "description": "Two separate one-minute Medium setup checks, one per house; no ranking.",
+          "cell_count": 2,
+          "ranked": false,
+          "estimated_calls": [
+            2,
+            12
+          ],
+          "estimated_m4_cost_usd": [
+            0.01,
+            0.15
+          ]
+        },
+        "core": {
+          "description": "Eight unchanged legacy Hard/Brutal generated64 seed7301 game settings, cadence5311; real observer route.",
+          "cell_count": 8,
+          "ranked": true,
+          "estimated_calls": [
+            140,
+            2200
+          ],
+          "estimated_m4_cost_usd": [
+            1,
+            5
+          ]
+        },
+        "standard": {
+          "description": "Default ranked breadth: core8, other generated maps8, harder starts16, authored8. Balanced houses, slot flags, actual physical starts and Hard/Brutal; every admitted family sampled.",
+          "cell_count": 40,
+          "ranked": true,
+          "estimated_calls": [
+            700,
+            11000
+          ],
+          "estimated_m4_cost_usd": [
+            6,
+            40
+          ]
+        },
+        "full": {
+          "description": "All144 cells: generated maps48, harder starts48, four admitted authored families48; Medium/Hard/Brutal, both houses and starts.",
+          "cell_count": 144,
+          "ranked": true,
+          "estimated_calls": [
+            3000,
+            45000
+          ],
+          "estimated_m4_cost_usd": [
+            30,
+            150
+          ]
+        }
+      },
       "quantbot": {
         "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/34853f0d3a458db9d87b6056a60e1fad07023f94/benchmarks/dune-bench/1.0.0-controls.json",
         "index_sha256": "edbe84f1ea989c80dc78198d6275c17862f1336ef7a8c571dcbd7f86e88562c7",

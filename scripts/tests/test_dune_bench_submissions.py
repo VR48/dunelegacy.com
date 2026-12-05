@@ -277,6 +277,15 @@ class SubmissionTests(unittest.TestCase):
             results.load_suite(self.root)
 
 
+    def test_hand_edited_planning_calls_are_rejected(self):
+        path = self.root / 'website/dune-bench/source.json'
+        pin = json.loads(path.read_text())
+        pin['tiers']['standard']['estimated_calls'][1] += 1
+        path.write_text(json.dumps(pin))
+        with self.assertRaisesRegex(ValueError, 'planning estimates'):
+            results.load_suite(self.root)
+
+
 class MoneyTests(unittest.TestCase):
     def cell(self, cost):
         return dict(outcome='won', control=dict(outcome='lost'),

@@ -207,6 +207,7 @@ def import_suite(repo, source, sha):
     inventory, payload, _ = read_results_home(repo / 'website', repo / RESULTS_INVENTORY,
                                               pin['results_inventory_sha256'])
     pin['controls_source_sha'] = inventory['recording_source_sha']
+    pin['tiers'] = definition['tiers']
     if inventory['game_manifest_sha256'] != pin['manifest_sha256']:
         raise ValueError('Results inventory belongs to a different suite manifest')
     reference = definition['control_reference']
@@ -391,6 +392,8 @@ def load_suite(repo):
         raise ValueError('Results inventory differs from the pinned source')
     manifest = load(path)
     Draft202012Validator(load(repo / 'bench-results/schemas/suite.schema.json')).validate(manifest)
+    if pin['tiers'] != manifest['tiers']:
+        raise ValueError('Published planning estimates differ from the pinned manifest')
     ids = [cell['id'] for cell in manifest['cells']]
     if len(ids) != len(set(ids)):
         raise ValueError('Duplicate manifest cell IDs')
