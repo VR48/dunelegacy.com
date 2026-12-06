@@ -30,6 +30,35 @@
     // A game that reaches its time limit without an elimination is a draw.
     const draws = value => (value.draws || 0) + (value.time_limits || 0);
     const wld = value => `${value.wins} / ${value.losses} / ${draws(value)}`;
+    function mapsRow(model, columns) {
+        if (!model.maps || !model.maps.length) return null;
+        const row = document.createElement('tr');
+        row.className = 'bench-maps';
+        row.hidden = true;
+        const holder = document.createElement('td');
+        holder.colSpan = columns;
+        const table = document.createElement('table');
+        table.className = 'bench-table bench-maps-table';
+        const head = table.createTHead().insertRow();
+        for (const label of ['Map', 'Games', 'Win / Loss / Draw', 'QuantBot W / L / D', 'Game']) {
+            const th = document.createElement('th');
+            th.scope = 'col';
+            th.textContent = label;
+            head.append(th);
+        }
+        const body = table.createTBody();
+        for (const item of model.maps) {
+            const line = body.insertRow();
+            add(line, item.map, null, true);
+            add(line, String(item.cells));
+            add(line, wld(item));
+            add(line, item.native ? wld(item.native) : '—');
+            add(line, item.game_versions.join(', ') || '—');
+        }
+        holder.append(table);
+        row.append(holder);
+        return row;
+    }
     function leaderRow(model) {
         const row = document.createElement('tr');
         add(row, model.rank === null || model.rank === undefined ? '' : String(model.rank));
@@ -40,6 +69,22 @@
             link.href = model.evidence_url;
             link.textContent = model.self_reported ? 'Self-reported' : 'Run by us';
             detail.append(link);
+            name.append(detail);
+        }
+        if (model.maps && model.maps.length) {
+            const detail = document.createElement('small');
+            const toggle = document.createElement('button');
+            toggle.type = 'button';
+            toggle.className = 'bench-maps-toggle';
+            toggle.textContent = 'Maps';
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.addEventListener('click', () => {
+                const maps = row.nextElementSibling;
+                if (!maps || !maps.classList.contains('bench-maps')) return;
+                maps.hidden = !maps.hidden;
+                toggle.setAttribute('aria-expanded', String(!maps.hidden));
+            });
+            detail.append(toggle);
             name.append(detail);
         }
         add(row, `${model.ladder_wins}/${model.planned_cells} (${number(model.win_rate * 100)}%)`, `${model.games} games${model.reply_failures ? `; ${model.reply_failures} reply failures` : ''}`);
@@ -81,7 +126,7 @@
                     const order = typeof left === 'string' ? left.localeCompare(right) : left - right;
                     return (state.ascending ? order : -order) || a.model.rank - b.model.rank;
                 });
-                byId('bench-models').replaceChildren(...state.entries.map(entry => entry.node));
+                byId('bench-models').replaceChildren(...state.entries.flatMap(entry => entry.maps ? [entry.node, entry.maps] : [entry.node]));
                 for (const header of document.querySelectorAll('#bench-table thead th')) header.removeAttribute('aria-sort');
                 button.parentElement.setAttribute('aria-sort', state.ascending ? 'ascending' : 'descending');
             });
@@ -94,29 +139,40 @@
             const data = await response.json();
             const legacy = {suite: data.models[0].suite, tier: 'core', game: {version: data.game_version},
                 models: data.models, yardstick: data.yardstick, historical: true, seat_route: 'human'};
-            const groups = [legacy, ...(data.public_suite?.groups || []).filter(group => group.models.some(model => model.rank !== null))];
+            const groups = [legacy, ...(data.public_suite?.groups || []).filter(group => !group.models.length || group.models.some(model => model.rank !== null))];
             const state = {entries: [], active: 'rank', ascending: true};
             const selector = byId('bench-group');
             selector.replaceChildren();
             for (const [index, group] of groups.entries()) {
                 const option = document.createElement('option');
                 option.value = String(index);
-                option.textContent = group.historical ? `Pre-release core / human seat / game ${group.game.version}` : `${group.tier} ${group.suite.version} / ${group.seat_route} / game ${group.game.version} / ${group.game.source_sha ? group.game.source_sha.slice(0, 8) : 'unrecorded source'}`;
+                option.textContent = group.historical ? `Pre-release core / human seat / game ${group.game.version}` : `${group.tier} ${group.suite.version} / ${group.seat_route}${group.game.version ? ` / game ${group.game.version}` : ' / no model runs yet'}${group.game.source_sha ? ` / ${group.game.source_sha.slice(0, 8)}` : ''}`;
                 selector.append(option);
             }
             function showGroup(index) {
                 const group = groups[index];
-                state.entries = group.models.filter(model => model.rank !== null).map(model => ({model, node: leaderRow(model)}));
+                const columns = document.querySelectorAll('#bench-table thead th').length;
+                state.entries = group.models.filter(model => model.rank !== null).map(model => ({model, node: leaderRow(model), maps: mapsRow(model, columns)}));
                 state.active = 'rank';
                 state.ascending = true;
-                byId('bench-models').replaceChildren(...state.entries.map(entry => entry.node));
-                byId('bench-yardstick').replaceChildren(leaderRow(group.yardstick));
+                byId('bench-models').replaceChildren(...state.entries.flatMap(entry => entry.maps ? [entry.node, entry.maps] : [entry.node]));
+                if (!state.entries.length) {
+                    const empty = document.createElement('tr');
+                    const message = document.createElement('td');
+                    empty.className = 'bench-empty';
+                    message.colSpan = columns;
+                    message.textContent = 'No model has played this tier yet.';
+                    empty.append(message);
+                    byId('bench-models').append(empty);
+                }
+                const yardstick = mapsRow(group.yardstick, columns);
+                byId('bench-yardstick').replaceChildren(leaderRow(group.yardstick), ...(yardstick ? [yardstick] : []));
                 for (const header of document.querySelectorAll('#bench-table thead th')) header.removeAttribute('aria-sort');
                 document.querySelector('[data-sort="rank"]').parentElement.setAttribute('aria-sort', 'ascending');
-                const timestamp = group.historical ? data.standard_generated_at || data.generated_at : group.models.reduce((latest, model) => model.created_at > latest ? model.created_at : latest, '');
+                const timestamp = group.historical ? data.standard_generated_at || data.generated_at : group.models.reduce((latest, model) => model.created_at > latest ? model.created_at : latest, '') || data.generated_at;
                 const asof = new Date(timestamp).toLocaleString('en-GB', {timeZone: 'Australia/Melbourne', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false});
                 const medium = group.models.some(model => model.medium?.planned_cells);
-                byId('bench-status').textContent = `${group.historical ? 'Pre-release core' : `${group.suite.version}/${group.tier}`} · ${group.seat_route} route · game ${group.game.version}${group.game.version.endsWith('dev') ? ' (development builds)' : ''} · ${asof} AEDT${!group.historical && group.models.some(model => model.run_before_release) ? ' · pre-release runs' : ''}${group.historical ? ' · QuantBot: historical reference' : ''}${medium ? ' · Medium also in score' : ''} · small samples.`;
+                byId('bench-status').textContent = `${group.historical ? 'Pre-release core' : `${group.suite.version}/${group.tier}`} · ${group.seat_route} route${group.game.version ? ` · game ${group.game.version}` : ''}${group.game.version.endsWith('dev') ? ' (development builds)' : ''} · ${asof} AEDT${!group.historical && group.models.some(model => model.run_before_release) ? ' · pre-release runs' : ''}${group.historical ? ' · QuantBot: historical reference' : ''}${medium ? ' · Medium also in score' : ''} · small samples.`;
                 const route = document.createElement('a');
                 route.href = 'dune-bench-method.html#seat-routes';
                 route.textContent = 'Seat routes';

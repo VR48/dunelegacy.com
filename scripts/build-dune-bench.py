@@ -736,6 +736,8 @@ def main():
     parser.add_argument('--validate-submissions', action='store_true', help='Validate the pinned suite, result envelopes and checked-in snapshot')
     parser.add_argument('--import-suite', type=Path, help='Copy the pinned suite and agent guide from this source Git repository')
     parser.add_argument('--suite-sha', help='Full immutable commit SHA for --import-suite')
+    parser.add_argument('--register-controls', action='store_true',
+                        help="With --import-suite: add the newest suite's published native-control records to the results inventory first")
     parser.add_argument('--import-results', type=Path, help='Import an approved results-home artifact beneath website/')
     parser.add_argument('--results-inventory', type=Path, help='Approved inventory outside the public payload')
     parser.add_argument('--results-inventory-sha256', help='Expected SHA-256 of --results-inventory')
@@ -751,7 +753,7 @@ def main():
         data = load(args.output)
         label_reference_runs(data)
     else:
-        from dune_bench_results import enrich, import_suite, import_results, load_suite, read_results_home, RESULTS_INVENTORY
+        from dune_bench_results import enrich, import_suite, import_results, load_suite, read_results_home, register_controls, RESULTS_INVENTORY
         if args.import_results:
             if not (args.results_inventory and args.results_inventory_sha256):
                 parser.error('--import-results requires --results-inventory and --results-inventory-sha256')
@@ -762,6 +764,8 @@ def main():
         if args.import_suite:
             if not args.suite_sha:
                 parser.error('--import-suite requires --suite-sha')
+            if args.register_controls:
+                register_controls(SITE, args.import_suite, args.suite_sha)
             import_suite(SITE, args.import_suite, args.suite_sha)
             load_suite(SITE)
             if not (args.results or args.validate_submissions or args.refresh_submissions):

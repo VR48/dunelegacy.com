@@ -1,9 +1,9 @@
 {
-  "compact_index_sha256": "edbe84f1ea989c80dc78198d6275c17862f1336ef7a8c571dcbd7f86e88562c7",
+  "compact_index_sha256": "21412765fc63b03bc337d2b1bb67f283f16849a7d580c801f84e14fe1fb9df56",
   "counts": {
     "archive_files": 11,
-    "control_records": 146,
-    "files": 388,
+    "control_records": 152,
+    "files": 395,
     "history_envelopes": 17,
     "history_files": 229,
     "integrity_records": 1
@@ -1917,6 +1917,55 @@
       "path": "bench-results/controls/dune-bench/1.0.0/records/smoke-harkonnen.json",
       "recording_source_sha": "a3f1003ac81bc9b52c6e95e357b23b36a070dac9",
       "sha256": "240cfd835b3d6d72708e154fd9d23cca1d15c2eb9d53d80a326ebda777c2e1a8"
+    },
+    {
+      "bytes": 58939,
+      "kind": "sanitized_native_observer_reference",
+      "path": "bench-results/controls/dune-bench/1.1.0/index.json",
+      "recording_source_sha": "48340776e0ee36508148b4c80742e2238b4cb226",
+      "sha256": "21412765fc63b03bc337d2b1bb67f283f16849a7d580c801f84e14fe1fb9df56"
+    },
+    {
+      "bytes": 9845,
+      "kind": "sanitized_native_observer_reference",
+      "path": "bench-results/controls/dune-bench/1.1.0/records/all-against-atreides-hard-atreides-g1430976924.json",
+      "recording_source_sha": "48caf0441444abf9768e2dcca39c63a385bf5fbc",
+      "sha256": "22bb8b3e25066fc3b73fc4dcf2869e9530aa5b4fefa090788c07818d3fa98b15"
+    },
+    {
+      "bytes": 9793,
+      "kind": "sanitized_native_observer_reference",
+      "path": "bench-results/controls/dune-bench/1.1.0/records/all-against-atreides-hard-atreides-g1756374161.json",
+      "recording_source_sha": "48caf0441444abf9768e2dcca39c63a385bf5fbc",
+      "sha256": "d656d23b0e7a9c0e47f00af09326290d739f4833d1344d55c27aef545a3a6ed1"
+    },
+    {
+      "bytes": 9810,
+      "kind": "sanitized_native_observer_reference",
+      "path": "bench-results/controls/dune-bench/1.1.0/records/all-against-atreides-hard-atreides-g1804669015.json",
+      "recording_source_sha": "48caf0441444abf9768e2dcca39c63a385bf5fbc",
+      "sha256": "fcc9cda972b1698a2b362c316fb41fddf9bdfa557ed52d8561c1363d7c569488"
+    },
+    {
+      "bytes": 9925,
+      "kind": "sanitized_native_observer_reference",
+      "path": "bench-results/controls/dune-bench/1.1.0/records/all-against-atreides-hard-atreides-g1841712204.json",
+      "recording_source_sha": "48caf0441444abf9768e2dcca39c63a385bf5fbc",
+      "sha256": "bb87b455624aa81665eda906774f2629151daafeb388dea3fb763afa1fc95ba4"
+    },
+    {
+      "bytes": 9833,
+      "kind": "sanitized_native_observer_reference",
+      "path": "bench-results/controls/dune-bench/1.1.0/records/all-against-atreides-hard-atreides-g41562270.json",
+      "recording_source_sha": "48caf0441444abf9768e2dcca39c63a385bf5fbc",
+      "sha256": "5de8d680eb7c70a6ea7e1739751c1c485224a0062004d3770efb6b5dee138f6b"
+    },
+    {
+      "bytes": 9879,
+      "kind": "sanitized_native_observer_reference",
+      "path": "bench-results/controls/dune-bench/1.1.0/records/all-against-atreides-hard-atreides-g906213928.json",
+      "recording_source_sha": "48caf0441444abf9768e2dcca39c63a385bf5fbc",
+      "sha256": "05041014d76ec70478e1bd1d3cd4eb74e59b2f3c5508e5c95822066be2d8a355"
     },
     {
       "bytes": 18385,
@@ -4980,7 +5029,7 @@
       "url": "https://dunelegacy.com/bench-results/history/20261204/omp-openai-codex-gpt-6-luna-low-core/result.json"
     }
   ],
-  "game_manifest_sha256": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667",
+  "game_manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791",
   "previous_inventory": {
     "path": "evidence://prior-website-package/inventory-final.json",
     "sha256": "02b690c5592d0982854015301a7e94dbe503eb6d68bb4b1fa661bf77146ef8fe"
@@ -4997,10 +5046,10 @@
     "live_log_discovery": false,
     "outcomes_calls_costs_order_and_game_builds_unchanged": true,
     "raw_original_locators_not_transported": 332,
-    "typed_evidence_references_verified": 1112,
+    "typed_evidence_references_verified": 1264,
     "versus_records": 0
   },
   "schema_version": 1,
   "suite_id": "dune-bench",
-  "suite_version": "1.0.0"
+  "suite_version": "1.1.0"
 }

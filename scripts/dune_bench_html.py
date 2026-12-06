@@ -196,6 +196,21 @@ def wld(value):
     return f'{value["wins"]} / {value["losses"]} / {draws(value)}'
 
 
+MAP_HEADERS = ['Map', 'Games', 'Win / Loss / Draw', 'QuantBot W / L / D', 'Game']
+
+
+def maps_row(model, columns):
+    """Hidden per-map breakdown under a leaderboard row; the Maps button opens it."""
+    if not model.get('maps'):
+        return ''
+    body = ''.join(row([cell(item['map'], heading=True), cell(item['cells']), cell(wld(item)),
+                        cell(wld(item['native']) if item['native'] else '—'),
+                        cell(', '.join(item['game_versions']) or '—')]) for item in model['maps'])
+    return (f'<tr class="bench-maps" hidden><td colspan="{columns}"><table class="bench-table bench-maps-table"><thead><tr>'
+            + ''.join(f'<th scope="col">{text(header)}</th>' for header in MAP_HEADERS)
+            + '</tr></thead><tbody>' + body + '</tbody></table></td></tr>')
+
+
 def harness_cell(model):
     harness = model['harness']
     url = harness['url']
@@ -204,10 +219,12 @@ def harness_cell(model):
     return cell(link(f'{harness["name"]} {harness["version"]}', url), markup=True)
 
 
-def leader(model):
+def leader_cells(model):
     name = text(model_name(model))
     if model.get('evidence_url'):
         name += '<small>' + link('Self-reported' if model['self_reported'] else 'Run by us', model['evidence_url']) + '</small>'
+    if model.get('maps'):
+        name += '<small><button type="button" class="bench-maps-toggle" aria-expanded="false">Maps</button></small>'
     cells = [cell(model.get('rank') or ''), cell(name, heading=True, markup=True),
              cell(f'{model["ladder_wins"]}/{model["planned_cells"]} ({number(model["win_rate"] * 100)}%)', f'{model["games"]} games' + (f'; {model["reply_failures"]} reply failures' if model['reply_failures'] else '')),
              cell(wld(model), f'{model["games"]} games'),
@@ -219,20 +236,30 @@ def leader(model):
     cells += [cell(clock(wins['median']) if wins['n'] else 'Not recorded' if model['wins'] else 'No wins', f'n = {wins["n"]}'),
               cell(number(model['calls']['median']) if model['calls']['n'] else 'Not recorded', f'n = {model["calls"]["n"]}'),
               cell(cost(model), f'n = {cost_n(model)}')]
-    return row(cells)
+    return cells
+
+
+def leader(model):
+    cells = leader_cells(model)
+    return row(cells) + maps_row(model, len(cells))
+
+
+def empty_tier(columns):
+    return f'<tr class="bench-empty"><td colspan="{columns}">No model has played this tier yet.</td></tr>'
 
 
 def board(data):
     legacy = dict(suite=data['models'][0]['suite'], tier='core', game={'version': data['game_version']}, models=data['models'], yardstick=data['yardstick'], historical=True, seat_route='human')
-    groups = [legacy] + [group for group in data['public_suite']['groups'] if any(model['rank'] is not None for model in group['models'])]
+    groups = [legacy] + [group for group in data['public_suite']['groups']
+                         if not group['models'] or any(model['rank'] is not None for model in group['models'])]
     selected = next((index for index, group in enumerate(groups) if group['tier'] == 'standard' and group['seat_route'] == 'observer'), 0)
     group = groups[selected]
     options = []
     for index, item in enumerate(groups):
-        label = f'Pre-release core / human seat / game {item["game"]["version"]}' if item.get('historical') else f'{item["tier"]} {item["suite"]["version"]} / {item["seat_route"]} / game {item["game"]["version"]} / {item["game"]["source_sha"][:8] if item["game"]["source_sha"] else "unrecorded source"}'
+        label = f'Pre-release core / human seat / game {item["game"]["version"]}' if item.get('historical') else f'{item["tier"]} {item["suite"]["version"]} / {item["seat_route"]}' + (f' / game {item["game"]["version"]}' if item['game']['version'] else ' / no model runs yet') + (f' / {item["game"]["source_sha"][:8]}' if item['game'].get('source_sha') else '')
         options.append(f'<option value="{index}"' + (' selected' if index == selected else '') + '>' + text(label) + '</option>')
-    values = {'bench-group': ''.join(options), 'bench-models': ''.join(leader(model) for model in group['models'] if model['rank'] is not None), 'bench-yardstick': leader(group['yardstick']),
-              'bench-status': text(f'{"Pre-release core" if group.get("historical") else group["suite"]["version"] + "/" + group["tier"]} · {group["seat_route"]} route · game {group["game"]["version"]} · small samples. Snapshot: {stamp(data["generated_at"])}. ') + link('Raw scores', 'data/dune-bench.json')}
+    values = {'bench-group': ''.join(options), 'bench-models': ''.join(leader(model) for model in group['models'] if model['rank'] is not None) or empty_tier(len(leader_cells(group['yardstick']))), 'bench-yardstick': leader(group['yardstick']),
+              'bench-status': text(f'{"Pre-release core" if group.get("historical") else group["suite"]["version"] + "/" + group["tier"]} · {group["seat_route"]} route{" · game " + group["game"]["version"] if group["game"]["version"] else ""} · small samples. Snapshot: {stamp(data["generated_at"])}. ') + link('Raw scores', 'data/dune-bench.json')}
     visible = {'bench-table': True}
     harder = data['harder_starts']
     values['bench-harder-head'] = ''.join(f'<th scope="col">{text(label)}</th>' for label in ['Model', *(setup['label'] for setup in harder['setups']), 'Total'])
