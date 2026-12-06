@@ -1,6 +1,6 @@
 {
   "schema": 6,
-  "generated_at": "2026-12-05T08:31:22+00:00",
+  "generated_at": "2026-12-06T08:14:39+00:00",
   "provisional": true,
   "game_version": "1.0.881dev",
   "date_start": "2026-12-04",
@@ -13107,15 +13107,15 @@
     "source": {
       "schema_version": 1,
       "repository": "https://github.com/dunecity-project/dunecity",
-      "source_sha": "34853f0d3a458db9d87b6056a60e1fad07023f94",
+      "source_sha": "48caf0441444abf9768e2dcca39c63a385bf5fbc",
       "suite_id": "dune-bench",
       "suite_version": "1.0.0",
       "manifest_sha256": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667",
-      "manifest_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/34853f0d3a458db9d87b6056a60e1fad07023f94/benchmarks/dune-bench/1.0.0.json",
-      "protocol_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/34853f0d3a458db9d87b6056a60e1fad07023f94/docs/dune-bench/PROTOCOL.md",
-      "agents_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/34853f0d3a458db9d87b6056a60e1fad07023f94/docs/dune-bench/AGENTS.md",
-      "agents_sha256": "799e0d31f78361163e2106d5448f3c3cb22b5fd69a3aa85dff5a140e882ae17e",
-      "result_schema_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/34853f0d3a458db9d87b6056a60e1fad07023f94/tools/dune-bench/result.schema.json",
+      "manifest_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48caf0441444abf9768e2dcca39c63a385bf5fbc/benchmarks/dune-bench/1.0.0.json",
+      "protocol_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48caf0441444abf9768e2dcca39c63a385bf5fbc/docs/dune-bench/PROTOCOL.md",
+      "agents_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48caf0441444abf9768e2dcca39c63a385bf5fbc/docs/dune-bench/AGENTS.md",
+      "agents_sha256": "171c408734ca1a8db3a7c77016bcfac8ba553ea51ff06957eeb8de9d98c4f359",
+      "result_schema_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48caf0441444abf9768e2dcca39c63a385bf5fbc/tools/dune-bench/result.schema.json",
       "result_schema_sha256": "45cd7fa465dbc05a9b1c74dcfce5e330d0d7e2971dc9873fb85d1680bfa148c3",
       "suite_schema_sha256": "cbce57acb9cbd521c33d180913b475de996fd665a4a80db9f17a11890cfd62e1",
       "results_inventory_sha256": "521177ac795147b123a9d60e41fbe99f5e90d1e00eefd9bb5981be3293a941aa",
@@ -13194,7 +13194,7 @@
         }
       },
       "quantbot": {
-        "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/34853f0d3a458db9d87b6056a60e1fad07023f94/benchmarks/dune-bench/1.0.0-controls.json",
+        "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48caf0441444abf9768e2dcca39c63a385bf5fbc/benchmarks/dune-bench/1.0.0-controls.json",
         "index_sha256": "edbe84f1ea989c80dc78198d6275c17862f1336ef7a8c571dcbd7f86e88562c7",
         "tiers": {
           "smoke": {
@@ -19938,6 +19938,442 @@
             }
           }
         ]
+      },
+      {
+        "suite": {
+          "id": "dune-bench",
+          "version": "1.0.0",
+          "manifest_sha256": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667"
+        },
+        "tier": "standard",
+        "game": {
+          "version": "1.0.884dev",
+          "source_sha": "48caf0441444abf9768e2dcca39c63a385bf5fbc",
+          "binary_sha256": "f77108f4661f899930c86f3175d91c355b22131f79f58173ccaa32eec0c2096b",
+          "data_sha256": "9fb23a5ebc3dc2b0d5eab64b70c9192ac68a3442e6a23879998111cc3c5096b1",
+          "platform": "macOS-26.6.2-arm64-arm-64bit",
+          "build_description": "Detached observer; Ninja Release; direct P2P OFF; sanitizers OFF; Apple clang version 21.0.0 (clang-2100.1.1.101)"
+        },
+        "seat_route": "observer",
+        "models": [
+          {
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "name": "Claude Sonnet 5.5 (low)",
+            "games": 40,
+            "wins": 18,
+            "ladder_wins": 18,
+            "planned_cells": 40,
+            "resolved_cells": 40,
+            "cells_remaining": 0,
+            "reply_failures": 0,
+            "win_rate": 0.45,
+            "reliability_attempts": 40,
+            "win_seconds": {
+              "median": 509.91999999999996,
+              "n": 18
+            },
+            "calls": {
+              "median": 24.5,
+              "n": 40
+            },
+            "cost_usd": {
+              "median": null,
+              "n": 0
+            },
+            "billing": "subscription",
+            "budget": {
+              "model_calls": 987,
+              "cost_usd": null,
+              "wall_seconds": {
+                "n": 40,
+                "minimum": 29.703759915999967,
+                "maximum": 339.619246333,
+                "total": 5080.267915126
+              }
+            },
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.0.0",
+              "manifest_sha256": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667"
+            },
+            "tier": "standard",
+            "game_version": "1.0.884dev",
+            "harness": {
+              "name": "agent-seat-reference",
+              "version": "1.0.0",
+              "repository": "https://github.com/dunecity-project/dunecity",
+              "engine": "claude",
+              "model_id": "claude-sonnet-5-5",
+              "thinking_effort": "low",
+              "description": "Shipped reference prompt, visible native state, management report and finite standing plans; no external tools, cross-game memory, coaching or post-game review. Observer route, frozen5311/core or cadence-v2/new cells, with reply-format correctness patch1.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "seat_route": "observer",
+              "configuration": {
+                "engine": "claude",
+                "model": "claude-sonnet-5-5",
+                "effort": "low",
+                "command": null,
+                "schedules": {
+                  "5311": "130ece22547e6052907f04dc611dc097452096888c873a2b0b7f8c81d5f2ad66",
+                  "cadence-v2": "0c393de3da001b284b212e7aa2765802a21db67f73325ac8ab42c1df611d6575"
+                },
+                "seconds": 60,
+                "max_turns": 3000,
+                "strategy": "standing",
+                "observation_detail": 6,
+                "wake_policy": "all",
+                "management_report": true,
+                "describe_match": "new-cells-only",
+                "billing": "subscription"
+              },
+              "configuration_sha256": "cebfa5dac7a4e7c771e2db127ce8687a3e73656fd999868313bf014439c4e8e3",
+              "game_order": [
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-hard-atreides-g43-p0",
+                "g64-s7301-medium-a0-hard-atreides-g43-p1",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p1",
+                "g64-s7302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7302-medium-a0-brutal-atreides-g43-p1",
+                "g64-s8302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s8302-medium-a0-brutal-atreides-g43-p1",
+                "g128-s8301-medium-a0-hard-harkonnen-g42-p0",
+                "g128-s8301-medium-a0-hard-atreides-g43-p1",
+                "g128-s8301-medium-a0-brutal-harkonnen-g42-p1",
+                "g128-s8301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a3-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a3-hard-atreides-g43-p1",
+                "g64-s7301-medium-a3-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a3-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a4-hard-atreides-g43-p1",
+                "g64-s7301-medium-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a4-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a0-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a0-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a4-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a4-brutal-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0",
+                "a-2p-128x128-four-quadrants-hard-atreides-g43-p1",
+                "a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1",
+                "a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0",
+                "a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0",
+                "a-2p-32x128-canyon-hard-harkonnen-g42-p1",
+                "a-2p-32x128-canyon-brutal-atreides-g43-p1"
+              ],
+              "url": "https://github.com/dunecity-project/dunecity"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": false,
+            "run_id": "0e6bd7038cf2490cbe35522d1f609df9",
+            "created_at": "2026-12-06T07:46:21.824821Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/submissions/0e6bd7038cf2490cbe35522d1f609df9.json",
+            "matched_yardstick": {
+              "wins": 20,
+              "games": 40
+            },
+            "rank": 1,
+            "medium": {
+              "games": 0,
+              "wins": 0,
+              "resolved_cells": 0,
+              "planned_cells": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 20,
+              "wins": 9,
+              "resolved_cells": 20,
+              "planned_cells": 20,
+              "reply_failures": 0
+            },
+            "brutal": {
+              "games": 20,
+              "wins": 9,
+              "resolved_cells": 20,
+              "planned_cells": 20,
+              "reply_failures": 0
+            }
+          }
+        ],
+        "controls": {
+          "g64-s7301-medium-a0-hard-harkonnen-g42-p0": [
+            "lost",
+            "4181403226211520117",
+            720.816
+          ],
+          "g64-s7301-medium-a0-hard-harkonnen-g42-p1": [
+            "lost",
+            "15464561167680049367",
+            776.224
+          ],
+          "g64-s7301-medium-a0-hard-atreides-g43-p0": [
+            "won",
+            "13638417174019285110",
+            684
+          ],
+          "g64-s7301-medium-a0-hard-atreides-g43-p1": [
+            "won",
+            "9678449975043835861",
+            700.944
+          ],
+          "g64-s7301-medium-a0-brutal-harkonnen-g42-p0": [
+            "lost",
+            "5013110548818073538",
+            821.12
+          ],
+          "g64-s7301-medium-a0-brutal-harkonnen-g42-p1": [
+            "won",
+            "11507937134159645583",
+            757.92
+          ],
+          "g64-s7301-medium-a0-brutal-atreides-g43-p0": [
+            "won",
+            "14419463310631016902",
+            1424.464
+          ],
+          "g64-s7301-medium-a0-brutal-atreides-g43-p1": [
+            "won",
+            "17643618683331416063",
+            1018.512
+          ],
+          "g64-s7302-medium-a0-hard-harkonnen-g42-p0": [
+            "lost",
+            "1644120896122947706",
+            824.528
+          ],
+          "g64-s7302-medium-a0-brutal-atreides-g43-p1": [
+            "lost",
+            "4676389109115556508",
+            1010.576
+          ],
+          "g64-s8302-medium-a0-hard-harkonnen-g42-p0": [
+            "lost",
+            "9682423552504890211",
+            836.368
+          ],
+          "g64-s8302-medium-a0-brutal-atreides-g43-p1": [
+            "won",
+            "3979037418838016643",
+            942.272
+          ],
+          "g128-s8301-medium-a0-hard-harkonnen-g42-p0": [
+            "won",
+            "12582715438047441265",
+            1747.28
+          ],
+          "g128-s8301-medium-a0-hard-atreides-g43-p1": [
+            "won",
+            "10850921898793294538",
+            1330.048
+          ],
+          "g128-s8301-medium-a0-brutal-harkonnen-g42-p1": [
+            "lost",
+            "12014024302927454095",
+            1884.768
+          ],
+          "g128-s8301-medium-a0-brutal-atreides-g43-p0": [
+            "won",
+            "7546850441686483594",
+            1638.768
+          ],
+          "g64-s7301-medium-a3-hard-harkonnen-g42-p0": [
+            "won",
+            "4046244223065415264",
+            304.512
+          ],
+          "g64-s7301-medium-a3-hard-atreides-g43-p1": [
+            "lost",
+            "10884332943733033483",
+            789.216
+          ],
+          "g64-s7301-medium-a3-brutal-harkonnen-g42-p1": [
+            "won",
+            "9665320021521906329",
+            551.408
+          ],
+          "g64-s7301-medium-a3-brutal-atreides-g43-p0": [
+            "lost",
+            "1059790625294442126",
+            683.936
+          ],
+          "g64-s7301-medium-a4-hard-harkonnen-g42-p0": [
+            "won",
+            "5251265719906191684",
+            314.576
+          ],
+          "g64-s7301-medium-a4-hard-atreides-g43-p1": [
+            "lost",
+            "15067192934678142715",
+            321.984
+          ],
+          "g64-s7301-medium-a4-brutal-harkonnen-g42-p1": [
+            "won",
+            "16166096636288129",
+            665.584
+          ],
+          "g64-s7301-medium-a4-brutal-atreides-g43-p0": [
+            "lost",
+            "6940511660050438115",
+            735.44
+          ],
+          "g64-s7301-fortress-a0-hard-harkonnen-g42-p0": [
+            "lost",
+            "8517063939997795225",
+            1413.872
+          ],
+          "g64-s7301-fortress-a0-hard-atreides-g43-p1": [
+            "won",
+            "16247055991596956248",
+            1342.88
+          ],
+          "g64-s7301-fortress-a0-brutal-harkonnen-g42-p1": [
+            "lost",
+            "5231505121486440653",
+            1522.288
+          ],
+          "g64-s7301-fortress-a0-brutal-atreides-g43-p0": [
+            "lost",
+            "3507252737117171583",
+            799.824
+          ],
+          "g64-s7301-fortress-a4-hard-harkonnen-g42-p0": [
+            "won",
+            "14654260990938289009",
+            486.496
+          ],
+          "g64-s7301-fortress-a4-hard-atreides-g43-p1": [
+            "lost",
+            "10616009011739467271",
+            1593.712
+          ],
+          "g64-s7301-fortress-a4-brutal-harkonnen-g42-p1": [
+            "won",
+            "13059265316272021802",
+            1389.024
+          ],
+          "g64-s7301-fortress-a4-brutal-atreides-g43-p0": [
+            "lost",
+            "5289514210664316066",
+            691.168
+          ],
+          "a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0": [
+            "won",
+            "16195491655605300732",
+            1538.08
+          ],
+          "a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0": [
+            "lost",
+            "5983925310143629937",
+            1663.376
+          ],
+          "a-2p-128x128-four-quadrants-hard-atreides-g43-p1": [
+            "lost",
+            "769913791471270850",
+            1686.736
+          ],
+          "a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1": [
+            "lost",
+            "1911302887627200388",
+            2886
+          ],
+          "a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0": [
+            "lost",
+            "5652471247429733856",
+            760.464
+          ],
+          "a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0": [
+            "won",
+            "2193791025116897970",
+            1457.888
+          ],
+          "a-2p-32x128-canyon-hard-harkonnen-g42-p1": [
+            "won",
+            "17424704001200313259",
+            1903.888
+          ],
+          "a-2p-32x128-canyon-brutal-atreides-g43-p1": [
+            "won",
+            "278196439067944278",
+            1827.776
+          ]
+        },
+        "yardstick": {
+          "model": "quantbot",
+          "name": "QuantBot",
+          "effort": "none",
+          "games": 40,
+          "wins": 20,
+          "ladder_wins": 20,
+          "resolved_cells": 40,
+          "planned_cells": 40,
+          "cells_remaining": 0,
+          "reply_failures": 0,
+          "reliability_attempts": 40,
+          "win_rate": 0.5,
+          "win_seconds": {
+            "median": 1174.28,
+            "n": 20
+          },
+          "calls": {
+            "median": 0,
+            "n": 40
+          },
+          "cost_usd": {
+            "median": null,
+            "n": 0
+          },
+          "billing": "built_in",
+          "suite": {
+            "id": "dune-bench",
+            "version": "1.0.0",
+            "manifest_sha256": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667"
+          },
+          "tier": "standard",
+          "game_version": "1.0.884dev",
+          "harness": {
+            "name": "Native QuantBot",
+            "version": "1.0.884dev",
+            "seat_route": "observer",
+            "url": "dune-bench-method.html#how-it-works"
+          },
+          "run_before_release": false,
+          "self_reported": true,
+          "rank": null,
+          "medium": {
+            "games": 0,
+            "wins": 0,
+            "resolved_cells": 0,
+            "planned_cells": 0,
+            "reply_failures": 0
+          },
+          "hard": {
+            "games": 20,
+            "wins": 10,
+            "resolved_cells": 20,
+            "planned_cells": 20,
+            "reply_failures": 0
+          },
+          "brutal": {
+            "games": 20,
+            "wins": 10,
+            "resolved_cells": 20,
+            "planned_cells": 20,
+            "reply_failures": 0
+          },
+          "evidence_url": "https://dunelegacy.com/bench-results/submissions/0e6bd7038cf2490cbe35522d1f609df9.json"
+        }
       },
       {
         "suite": {
