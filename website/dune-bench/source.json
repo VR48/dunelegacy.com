@@ -88,7 +88,7 @@
     }
   },
   "quantbot": {
-    "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/34853f0d3a458db9d87b6056a60e1fad07023f94/benchmarks/dune-bench/1.0.0-controls.json",
+    "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48caf0441444abf9768e2dcca39c63a385bf5fbc/benchmarks/dune-bench/1.0.0-controls.json",
     "index_sha256": "edbe84f1ea989c80dc78198d6275c17862f1336ef7a8c571dcbd7f86e88562c7",
     "tiers": {
       "smoke": {
