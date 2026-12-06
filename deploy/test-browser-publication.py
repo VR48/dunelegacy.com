@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise exact-source publication, failed gameplay, immutable previews and legacy transfer recovery."""
+"""Exercise exact-source publication, failed gameplay, immutable previews and producer transfer recovery."""
 import copy
 import hashlib
 import importlib.util
@@ -161,11 +161,27 @@ class PublicationTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'archive hash mismatch'):
                     publication.fetch_precompressed(self.repository, self.root / (destination.name + '-bad'))
 
-    def test_legacy_site_has_an_explicit_local_compression_path_without_network(self):
-        with patch.object(publication.urllib.request, 'urlopen') as network:
-            publication.fetch_precompressed(self.repository, self.root / 'legacy')
+    def test_stable_without_delivery_receipt_fetches_the_exact_published_encodings(self):
+        publication.copy_runtime(self.browser, self.repository / 'website/play')
+        manifest = dict(repository=publication.GAME, releaseBuild='ON', tag='v' + self.build['version'],
+                        sourceCommit=self.build['sourceCommit'], sha256={publication.BROWSER: 'f' * 64})
+        with patch.object(publication, 'get_json', return_value=manifest) as metadata, \
+             patch.object(publication.urllib.request, 'urlopen', return_value=io.BytesIO(b'wrong archive')) as network:
+            with self.assertRaisesRegex(ValueError, 'archive hash mismatch'):
+                publication.fetch_precompressed(self.repository, self.root / 'transfer')
+        metadata.assert_called_once_with('https://github.com/' + publication.GAME +
+                                         '/releases/download/v1.0.883/publication-inputs.json')
+        self.assertIn('/v1.0.883/' + publication.BROWSER, network.call_args.args[0])
+
+    def test_wrong_published_source_is_rejected_before_downloading_encodings(self):
+        publication.copy_runtime(self.browser, self.repository / 'website/play')
+        manifest = dict(repository=publication.GAME, releaseBuild='ON', tag='v' + self.build['version'],
+                        sourceCommit='0' * 40)
+        with patch.object(publication, 'get_json', return_value=manifest), \
+             patch.object(publication.urllib.request, 'urlopen') as network:
+            with self.assertRaisesRegex(ValueError, 'inputs differ'):
+                publication.fetch_precompressed(self.repository, self.root / 'transfer')
         network.assert_not_called()
-        self.assertEqual(list((self.root / 'legacy').iterdir()), [])
 
     def test_reviewed_prose_keeps_navigation_mobile_copy_and_history_without_old_claims(self):
         import html

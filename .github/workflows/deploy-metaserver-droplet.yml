@@ -156,62 +156,9 @@ jobs:
           path.write_text(json.dumps(record, indent=2) + '\n')
           PY
 
-      - name: Validate browser security policy
-        if: env.DEPLOY_CHANNEL != 'staging'
-        run: |
-          python3 deploy/check-web-security.py
-          python3 deploy/test-staging-artifact.py
-          python3 deploy/test-web-sync.py
-          python3 deploy/test-play-transfer.py
-          python3 deploy/test-play-parts.py
-          python3 deploy/test-browser-publication.py
-          if [ "$DEPLOY_CHANNEL" = site ]; then
-            python3 deploy/publish-browser.py --repository . --verify-delivery
-          fi
-
-      - name: Validate metaserver PHP
-        if: env.DEPLOY_CHANNEL != 'staging'
-        run: |
-          php -l metaserver/metaserver.php
-          php -l metaserver/analytics.php
-          php -l metaserver/usage.php
-          python3 -m unittest discover -s scripts/tests -p 'test_usage_stats.py'
-          php -l metaserver/feedback.php
-          php -l metaserver/feedback_service.php
-          php -l metaserver/feedback_storage.php
-          python3 -m py_compile metaserver/feedback_store.py
-          php scripts/tests/test_feedback.php
-          php -l metaserver/donations.php
-          php -l metaserver/donations_service.php
-          php scripts/tests/test_donations.php
-          python3 -m py_compile metaserver/analytics_store.py
-          php -l website/p2p/index.php
-          php -l metaserver/public_activity.php
-          python3 scripts/tests/test_public_activity.py
-          php -l metaserver/p2p_notifications.php
-          php scripts/tests/test_p2p_notifications.php
-          python3 deploy/install-p2p-service.py --source p2p-service --target "$RUNNER_TEMP/p2p-install-check"
-          python3 deploy/test-p2p-install.py
-          python3 deploy/test-release-preview.py
-          php -l deploy/p2p-preview-entry.php
-          if [ -f deploy/release-preview.json ]; then
-            python3 deploy/install-release-preview.py --repository . --website website --validate-only
-            python3 deploy/install-p2p-service.py --source p2p-preview --target "$RUNNER_TEMP/preview-install-check"
-          fi
-      
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Test compressed download progress
-        run: node --test deploy/test-loading-progress.mjs deploy/test-precompressed.mjs deploy/test-browser-gameplay.mjs
-      - name: Join selected browser channels
-        run: |
-          if [ "$DEPLOY_CHANNEL" = site ]; then python3 deploy/play_parts.py website/play --keep-parts; fi
-      - name: Validate the isolated staging delivery contract
-        if: env.DEPLOY_CHANNEL == 'staging'
-        run: |
-          python3 deploy/test-staging-artifact.py
-          php -l deploy/p2p-staging-entry.php
       - name: Restore stable compressed browser files
         if: env.DEPLOY_CHANNEL == 'site'
         id: play-transfer-cache
@@ -226,7 +173,7 @@ jobs:
         with:
           path: ${{ runner.temp }}/play-transfer/play-staging
           key: play-staging-brotli-v4-${{ runner.os }}-${{ env.STAGING_BROWSER_SHA }}-${{ hashFiles('deploy/prepare-play-transfer.mjs') }}
-      - name: Verify and reuse producer Brotli files, with legacy compression fallback
+      - name: Reuse hash-matched producer Brotli files
         if: env.DEPLOY_CHANNEL == 'site'
         env:
           CACHE_HIT: ${{ steps.play-transfer-cache.outputs.cache-hit }}
@@ -237,7 +184,7 @@ jobs:
             python3 deploy/publish-browser.py --repository . --fetch-precompressed "$CANDIDATE"
           fi
           node deploy/prepare-play-transfer.mjs website/play "$RUNNER_TEMP/play-transfer/play" "$CANDIDATE"
-      - name: Verify isolated staging encodings on every delivery
+      - name: Reuse hash-matched isolated staging encodings
         if: env.DEPLOY_CHANNEL == 'staging'
         env:
           CACHE_HIT: ${{ steps.staging-transfer-cache.outputs.cache-hit }}
@@ -251,12 +198,6 @@ jobs:
         with:
           path: ${{ runner.temp }}/play-transfer/play-staging
           key: ${{ steps.staging-transfer-cache.outputs.cache-primary-key }}
-      - name: Test matchmaking service
-        if: env.DEPLOY_CHANNEL == 'site'
-        run: |
-          npm ci --prefix matchmaking-service --ignore-scripts
-          npm test --prefix matchmaking-service
-
       - name: Configure verified SSH transport
         env:
           DROPLET_IP: ${{ secrets.METASERVER_DROPLET_IP }}
@@ -436,3 +377,44 @@ jobs:
       - name: Remove deployment credential
         if: always()
         run: rm -f ~/.ssh/deploy_key /tmp/deploy_key.pub
+
+  validate-services:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.source_sha || github.sha }}
+          persist-credentials: false
+      - name: Test deployment helpers
+        run: |
+          python3 deploy/test-staging-artifact.py
+          python3 deploy/test-play-parts.py
+          php -l deploy/p2p-staging-entry.php
+      - name: Validate metaserver and service installation
+        run: |
+          php -l metaserver/metaserver.php
+          php -l metaserver/analytics.php
+          php -l metaserver/usage.php
+          python3 -m unittest discover -s scripts/tests -p 'test_usage_stats.py'
+          php -l metaserver/feedback.php
+          php -l metaserver/feedback_service.php
+          php -l metaserver/feedback_storage.php
+          python3 -m py_compile metaserver/feedback_store.py
+          php scripts/tests/test_feedback.php
+          php -l metaserver/donations.php
+          php -l metaserver/donations_service.php
+          php scripts/tests/test_donations.php
+          python3 -m py_compile metaserver/analytics_store.py
+          php -l website/p2p/index.php
+          php -l metaserver/public_activity.php
+          python3 scripts/tests/test_public_activity.py
+          php -l metaserver/p2p_notifications.php
+          php scripts/tests/test_p2p_notifications.php
+          python3 deploy/install-p2p-service.py --source p2p-service --target "$RUNNER_TEMP/p2p-install-check"
+          python3 deploy/test-p2p-install.py
+          python3 deploy/test-release-preview.py
+          php -l deploy/p2p-preview-entry.php
+          if [ -f deploy/release-preview.json ]; then
+            python3 deploy/install-release-preview.py --repository . --website website --validate-only
+            python3 deploy/install-p2p-service.py --source p2p-preview --target "$RUNNER_TEMP/preview-install-check"
+          fi

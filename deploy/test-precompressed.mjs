@@ -38,20 +38,13 @@ test('producer Brotli bytes survive unchanged and a restored cache is reverified
   assert.throws(() => prepare(f.source, f.destination, f.destination), /hash mismatch/);
 });
 
-test('old archives without encodings compress locally and can reuse that cache', t => {
+test('archives without producer encodings fail before creating transfer files', t => {
   const f = fixture(t, false);
-  prepare(f.source, f.destination);
-  for (const name of names) assert.deepEqual(brotliDecompressSync(readFileSync(join(f.destination, name + '.br'))), readFileSync(join(f.source, name)));
-  prepare(f.source, f.destination, f.destination);
+  assert.throws(() => prepare(f.source, f.destination), /Missing precompressed/);
+  assert.equal(existsSync(f.destination), false);
 });
 
 for (const name of names) {
-  test('changed official source is rejected before delivery: ' + name, t => {
-    const f = fixture(t);
-    writeFileSync(join(f.source, name), 'another game release');
-    assert.throws(() => prepare(f.source, f.destination), /source hash mismatch/);
-    assert.equal(existsSync(f.destination), false);
-  });
   test('corrupt producer encoding is rejected before delivery: ' + name, t => {
     const f = fixture(t);
     writeFileSync(join(f.source, name + '.br'), 'truncated');
@@ -60,22 +53,18 @@ for (const name of names) {
   });
 }
 
-test('a hash-consistent encoding of other content cannot masquerade as the source', t => {
+test('producer source hashes must match the selected build', t => {
   const f = fixture(t);
-  const raw = readFileSync(join(f.source, 'shell.js'));
-  raw[0] ^= 1;
-  const encoded = brotliCompressSync(raw);
-  writeFileSync(join(f.source, 'shell.js.br'), encoded);
-  f.manifest.files['shell.js'].encodedSha256 = digest(encoded);
+  f.manifest.files['shell.js'].sourceSha256 = '0'.repeat(64);
   f.save();
-  assert.throws(() => prepare(f.source, f.destination), /content mismatch/);
+  assert.throws(() => prepare(f.source, f.destination), /hash mismatch/);
   assert.equal(existsSync(f.destination), false);
 });
 
-test('partial encodings and foreign manifests never fall back to compression', t => {
+test('partial encodings and foreign manifests fail closed', t => {
   const f = fixture(t, false);
   writeFileSync(join(f.source, 'shell.js.br'), 'orphan');
-  assert.throws(() => prepare(f.source, f.destination), /Incomplete/);
+  assert.throws(() => prepare(f.source, f.destination), /Missing precompressed/);
   f.manifest.sourceCommit = 'b'.repeat(40); f.save();
   assert.throws(() => prepare(f.source, f.destination), /manifest\/source/);
   f.manifest.sourceCommit = 'a'.repeat(40); f.manifest.files['../escape'] = {}; f.save();

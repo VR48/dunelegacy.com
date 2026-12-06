@@ -99,13 +99,13 @@ six `.br` files: `dunecity.data`, `dunecity.wasm`, `dunecity.js`, `p2p-direct.js
 `brotli-q11-v1`, the full `sourceCommit` and a `files` map. Every entry has
 `sourceSha256` and `encodedSha256`.
 
-The deployment downloads only the frozen release archive named by its stable
-metadata. Before reusing the encodings it verifies the archive hash, all six
-source and encoded hashes and byte-for-byte Brotli decompression equivalence.
-Restored transfer caches receive the same checks. Staging uses the encodings
-from its independently verified archive and keeps its separate cache.
-Only an old package with no precompressed files falls back to local Brotli-11
-compression. Partial, corrupt or foreign-source encodings fail closed.
+The deployment downloads the exact frozen release archive. Sites predating the
+stable delivery receipt select it using their checked-in browser version and
+the release's matching publication inputs. It checks the archive hash and matches
+the producer's source hashes to `build.json` and encoded hashes to the `.br` bytes.
+Restored transfer caches receive the same hash checks. There is no decompression
+or local compression fallback: missing, partial, corrupt or foreign-source
+encodings fail closed. Staging uses its verified archive and separate cache.
 
 The browser runtime remains unchanged in Git; compressed files stay in release
 archives and deployment caches. Existing no-downgrade guards, pinned recovery,

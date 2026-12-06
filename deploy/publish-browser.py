@@ -246,8 +246,15 @@ def fetch_precompressed(repository, destination):
     delivery = verify_delivery(repository)
     destination.mkdir(parents=True, exist_ok=True)
     if delivery is None:
-        return
-    record = delivery['publication']
+        build = json.loads((repository / 'website/play/build.json').read_text())
+        tag = 'v' + build['version']
+        manifest = get_json('https://github.com/' + GAME + '/releases/download/' + tag + '/publication-inputs.json')
+        if (manifest['repository'] != GAME or manifest['releaseBuild'] != 'ON'
+                or manifest['tag'] != tag or manifest['sourceCommit'] != build['sourceCommit']):
+            raise ValueError('Published browser inputs differ from the selected stable runtime')
+        record = dict(releaseTag=tag, browserArchiveSha256=manifest['sha256'][BROWSER])
+    else:
+        record = delivery['publication']
     url = 'https://github.com/' + GAME + '/releases/download/' + record['releaseTag'] + '/' + BROWSER
     with tempfile.TemporaryDirectory(prefix='browser-transfer-') as directory:
         archive = Path(directory) / BROWSER
@@ -267,7 +274,7 @@ def fetch_precompressed(repository, destination):
                 seen.add(name)
                 with source.extractfile(member) as stream, (destination / name).open('xb') as output:
                     shutil.copyfileobj(stream, output, length=1 << 20)
-        if seen and seen != allowed:
+        if seen != allowed:
             raise ValueError('Incomplete published precompressed browser package')
 
 
