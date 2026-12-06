@@ -127,7 +127,7 @@ def instructions(pin, mode):
         reference = pin['quantbot']['tiers'][tier]
         score = f'{reference["wins"]}/{reference["total"]}'
         if reference['time_limits']:
-            score += f'; {reference["time_limits"]} time limits'
+            score += f'; {reference["time_limits"]} draws'
         minimum, maximum = settings['estimated_calls']
         costs = settings['estimated_m4_cost_usd']
         rows.append([tier, settings['cell_count'], score, f'{number(minimum)} to {number(maximum)}',
@@ -187,6 +187,15 @@ def record(value):
     return f'{value["wins"]}/{value["games"]}'
 
 
+def draws(value):
+    # A game that reaches its time limit without an elimination is a draw.
+    return value.get('draws', 0) + value.get('time_limits', 0)
+
+
+def wld(value):
+    return f'{value["wins"]} / {value["losses"]} / {draws(value)}'
+
+
 def harness_cell(model):
     harness = model['harness']
     url = harness['url']
@@ -201,10 +210,11 @@ def leader(model):
         name += '<small>' + link('Self-reported' if model['self_reported'] else 'Run by us', model['evidence_url']) + '</small>'
     cells = [cell(model.get('rank') or ''), cell(name, heading=True, markup=True),
              cell(f'{model["ladder_wins"]}/{model["planned_cells"]} ({number(model["win_rate"] * 100)}%)', f'{model["games"]} games' + (f'; {model["reply_failures"]} reply failures' if model['reply_failures'] else '')),
+             cell(wld(model), f'{model["games"]} games'),
              cell(model['effort']), harness_cell(model)]
     for difficulty in ('hard', 'brutal'):
         result = model[difficulty]
-        cells.append(cell(f'{result["wins"]}/{result["resolved_cells"]}', f'{result["games"]} games' + (f'; {result["reply_failures"]} reply failed' if result['reply_failures'] else '')))
+        cells.append(cell(f'{result["wins"]}/{result["resolved_cells"]}', f'W/L/D {wld(result)}' + (f'; {result["reply_failures"]} reply failed' if result['reply_failures'] else '')))
     wins = model['win_seconds']
     cells += [cell(clock(wins['median']) if wins['n'] else 'Not recorded' if model['wins'] else 'No wins', f'n = {wins["n"]}'),
               cell(number(model['calls']['median']) if model['calls']['n'] else 'Not recorded', f'n = {model["calls"]["n"]}'),

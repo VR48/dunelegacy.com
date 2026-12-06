@@ -27,6 +27,9 @@
         link.textContent = `${model.harness.name} ${model.harness.version}`;
         node.append(link);
     }
+    // A game that reaches its time limit without an elimination is a draw.
+    const draws = value => (value.draws || 0) + (value.time_limits || 0);
+    const wld = value => `${value.wins} / ${value.losses} / ${draws(value)}`;
     function leaderRow(model) {
         const row = document.createElement('tr');
         add(row, model.rank === null || model.rank === undefined ? '' : String(model.rank));
@@ -40,6 +43,7 @@
             name.append(detail);
         }
         add(row, `${model.ladder_wins}/${model.planned_cells} (${number(model.win_rate * 100)}%)`, `${model.games} games${model.reply_failures ? `; ${model.reply_failures} reply failures` : ''}`);
+        add(row, wld(model), `${model.games} games`);
         add(row, model.effort);
         harness(row, model);
         if (model.harness.human_in_the_loop || model.harness.learns_across_games) {
@@ -49,7 +53,7 @@
         }
         for (const difficulty of ['hard', 'brutal']) {
             const result = model[difficulty];
-            add(row, `${result.wins}/${result.resolved_cells}`, `${result.games} games${result.reply_failures ? `; ${result.reply_failures} reply failed` : ''}`);
+            add(row, `${result.wins}/${result.resolved_cells}`, `W/L/D ${wld(result)}${result.reply_failures ? `; ${result.reply_failures} reply failed` : ''}`);
         }
         add(row, model.win_seconds.n ? time(model.win_seconds.median) : model.wins ? 'Not recorded' : 'No wins', `n = ${model.win_seconds.n}`);
         add(row, model.calls.n ? number(model.calls.median) : 'Not recorded', `n = ${model.calls.n}`);
@@ -60,6 +64,7 @@
         const getters = {
             rank: model => model.rank, model: model => modelName(model), effort: model => model.effort,
             harness: model => `${model.harness.name} ${model.harness.version}`, score: model => model.win_rate,
+            draws: model => model.games ? draws(model) / model.games : null,
             hard: model => model.hard.wins / model.hard.resolved_cells,
             brutal: model => model.brutal.wins / model.brutal.resolved_cells,
             time: model => model.win_seconds.median, calls: model => model.calls.median,
@@ -68,7 +73,7 @@
         for (const button of document.querySelectorAll('[data-sort]')) {
             button.addEventListener('click', () => {
                 const key = button.dataset.sort;
-                state.ascending = key === state.active ? !state.ascending : !['score', 'hard', 'brutal'].includes(key);
+                state.ascending = key === state.active ? !state.ascending : !['score', 'draws', 'hard', 'brutal'].includes(key);
                 state.active = key;
                 state.entries.sort((a, b) => {
                     const left = getters[key](a.model), right = getters[key](b.model);
