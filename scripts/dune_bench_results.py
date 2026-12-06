@@ -176,18 +176,78 @@ def reference_summary(manifest, index, url):
     return dict(index_url=url, index_sha256=manifest['control_reference']['sha256'], tiers=tiers)
 
 
+def version_key(version):
+    return tuple(int(part) for part in version.split('.'))
+
+
+def source_suite_versions(source, sha):
+    """Suite manifests in the pinned source (benchmarks/dune-bench/X.Y.Z.json), oldest first."""
+    names = subprocess.check_output(['git', '-C', str(source), 'ls-tree', '--name-only', sha, 'benchmarks/dune-bench/'],
+                                    text=True).split()
+    versions = [PurePosixPath(name).stem for name in names if re.fullmatch(r'\d+\.\d+\.\d+', PurePosixPath(name).stem)]
+    if not versions:
+        raise ValueError('The pinned source has no suite manifest')
+    return sorted(versions, key=version_key)
+
+
+def register_controls(repo, source, sha):
+    """Add native-control records published for the source's newest suite to the results inventory.
+
+    The game's publish-controls.py writes them under website/bench-results/controls/; this binds
+    them, and the new compact index, into the inventory the pin hashes."""
+    version = source_suite_versions(source, sha)[-1]
+    manifest_bytes = subprocess.check_output(['git', '-C', str(source), 'show', f'{sha}:benchmarks/dune-bench/{version}.json'])
+    manifest = parse_json(manifest_bytes)
+    index_bytes = subprocess.check_output(['git', '-C', str(source), 'show', f"{sha}:{manifest['control_reference']['path']}"])
+    index_target = repo / 'website' / result_url_path(manifest['control_reference']['url'])
+    if not index_target.is_file() or index_target.read_bytes() != index_bytes:
+        raise ValueError('The website control index is not byte-identical to the pinned game index')
+    path = repo / RESULTS_INVENTORY
+    inventory = load(path)
+    known = {entry['path'] for entry in inventory['files']}
+    added = []
+    for control in parse_json(index_bytes)['controls']:
+        relative = result_url_path(control['url'])
+        content = (repo / 'website' / relative).read_bytes()
+        if digest(content) != control['sha256']:
+            raise ValueError(f'Published control record differs from the index: {relative}')
+        if relative not in known:
+            recording = parse_json(content).get('recording', {})
+            inventory['files'].append(dict(bytes=len(content), kind='sanitized_native_observer_reference',
+                                           path=relative, recording_source_sha=recording.get('source_sha'),
+                                           sha256=digest(content)))
+            known.add(relative)
+            added.append(content)
+    relative = result_url_path(manifest['control_reference']['url'])
+    if relative not in known:
+        inventory['files'].append(dict(bytes=len(index_bytes), kind='sanitized_native_observer_reference',
+                                       path=relative, recording_source_sha=sha, sha256=digest(index_bytes)))
+        added.append(index_bytes)
+    # Every URL-plus-hash reference inside a payload file is verified on read; count the new ones.
+    inventory['regeneration']['typed_evidence_references_verified'] += sum(
+        len(list(url_evidence(parse_json(content)))) for content in added)
+    inventory['files'].sort(key=lambda entry: entry['path'])
+    inventory.update(suite_version=version, game_manifest_sha256=digest(manifest_bytes),
+                     compact_index_sha256=digest(index_bytes))
+    inventory['counts'].update(files=len(inventory['files']), control_records=len(parse_json(index_bytes)['controls']))
+    write_changed(path, (json.dumps(inventory, indent=2, sort_keys=True) + '\n').encode())
+    return inventory
+
+
 def import_suite(repo, source, sha):
     if not re.fullmatch('[a-f0-9]{40}', sha):
         raise ValueError('The suite source pin must be a full commit SHA')
-    files = {
-        'benchmarks/dune-bench/1.0.0.json': 'bench-results/suites/1.0.0.json',
+    versions = source_suite_versions(source, sha)
+    version = versions[-1]
+    files = {f'benchmarks/dune-bench/{item}.json': f'bench-results/suites/{item}.json' for item in versions}
+    files.update({
         'tools/dune-bench/suite.schema.json': 'bench-results/schemas/suite.schema.json',
         'tools/dune-bench/result.schema.json': 'bench-results/schemas/result.schema.json',
         'docs/dune-bench/AGENTS.md': 'website/dune-bench/AGENTS.md',
-    }
+    })
     contents = {origin: subprocess.check_output(['git', '-C', str(source), 'show', f'{sha}:{origin}'])
                 for origin in files}
-    manifest = contents['benchmarks/dune-bench/1.0.0.json']
+    manifest = contents[f'benchmarks/dune-bench/{version}.json']
     definition = json.loads(manifest)
     Draft202012Validator(json.loads(contents['tools/dune-bench/suite.schema.json'])).validate(definition)
     if definition['seat_route'] != 'observer':
@@ -195,8 +255,9 @@ def import_suite(repo, source, sha):
     if any(cell['expected_control']['outcome'] is None for cell in definition['cells']):
         raise ValueError('The release manifest still has unmeasured native controls')
     pin = dict(schema_version=1, repository=REPOSITORY, source_sha=sha,
-               suite_id='dune-bench', suite_version='1.0.0', manifest_sha256=digest(manifest),
-               manifest_url=f'{RAW}/{sha}/benchmarks/dune-bench/1.0.0.json',
+               suite_id='dune-bench', suite_version=version, manifest_sha256=digest(manifest),
+               suites={item: digest(contents[f'benchmarks/dune-bench/{item}.json']) for item in versions},
+               manifest_url=f'{RAW}/{sha}/benchmarks/dune-bench/{version}.json',
                protocol_url=f'{RAW}/{sha}/docs/dune-bench/PROTOCOL.md',
                agents_url=f'{RAW}/{sha}/docs/dune-bench/AGENTS.md',
                agents_sha256=digest(contents['docs/dune-bench/AGENTS.md']),
@@ -215,7 +276,7 @@ def import_suite(repo, source, sha):
     if digest(payload[result_url_path(reference['url'])]) != reference['sha256']:
         raise ValueError('Suite control reference differs from the website index')
     pin['quantbot'] = reference_summary(definition, json.loads(payload[result_url_path(reference['url'])]),
-                                        f'{RAW}/{sha}/benchmarks/dune-bench/1.0.0-controls.json')
+                                        f'{RAW}/{sha}/benchmarks/dune-bench/{version}-controls.json')
     pin['historical_results'] = {
         f'website/{relative}': digest(content) for relative, content in payload.items()
         if relative.startswith('bench-results/history/') and relative.endswith('/result.json')}
@@ -231,12 +292,12 @@ def public_url(value):
     return value
 
 
-def summary(cells, pending, total, tier):
+def summary(cells, pending, total, tier, gap_fill=False):
     outcomes = [cell['outcome'] for cell in cells]
     attempts = [attempt for cell in [*cells, *pending] for attempt in cell['attempts']]
     costs = [attempt['cost_usd'] for attempt in attempts]
     controls = [cell['control']['outcome'] for cell in cells if cell['control']['outcome'] is not None]
-    ranked = tier != 'smoke' and len(cells) == total
+    ranked = tier != 'smoke' and len(cells) == total and not gap_fill
     return dict(resolved=len(cells), total=total, wins=outcomes.count('won'), losses=outcomes.count('lost'),
                 time_limits=outcomes.count('time_limit'), reply_failures=outcomes.count('reply_failure'),
                 infrastructure_attempts=sum(attempt['classification'] == 'infrastructure_failure' for attempt in attempts),
@@ -286,7 +347,11 @@ def validate_result(result, manifest, manifest_hash, validator):
     if digest(configuration) != result['harness']['configuration_sha256']:
         raise ValueError('Harness configuration digest does not match its contents')
     tier = result['tier']
+    filled = [row['cell_id'] for row in result.get('filled_elsewhere', [])]
     expected = [cell['id'] for cell in manifest['cells'] if tier in cell['tiers']]
+    if len(filled) != len(set(filled)) or set(filled) - set(expected):
+        raise ValueError('Gap-filled cells must be distinct cells of the tier')
+    expected = [cell for cell in expected if cell not in filled]
     ids = [cell['cell_id'] for cell in result['cells']]
     if len(ids) != len(set(ids)) or set(ids) - set(expected):
         raise ValueError('Duplicate or foreign suite cells')
@@ -304,7 +369,7 @@ def validate_result(result, manifest, manifest_hash, validator):
     for cell in result['pending_attempts']:
         if validate_attempts(cell['attempts']) is not None:
             raise ValueError('Pending cell already has a resolved attempt')
-    if result['summary'] != summary(result['cells'], result['pending_attempts'], len(expected), tier):
+    if result['summary'] != summary(result['cells'], result['pending_attempts'], len(expected), tier, bool(filled)):
         raise ValueError('Summary disagrees with the cells and attempts')
     if result['status'] == 'completed' and result['pending_cells']:
         raise ValueError('Completed run has unresolved cells')
@@ -423,16 +488,28 @@ def load_suite(repo):
     controls = index['controls']
     if {control['cell_id'] for control in controls} != set(ids):
         raise ValueError('Reference controls do not cover the pinned suite cells')
-    expected_reference = reference_summary(manifest, index, f"{RAW}/{pin['source_sha']}/benchmarks/dune-bench/1.0.0-controls.json")
+    expected_reference = reference_summary(manifest, index, f"{RAW}/{pin['source_sha']}/benchmarks/dune-bench/{pin['suite_version']}-controls.json")
     if pin['quantbot'] != expected_reference:
         raise ValueError('Published QuantBot reference totals do not match the native index')
     return pin, manifest, manifest_hash
 
 
+def suite_manifests(repo, pin, manifest, manifest_hash):
+    """Every pinned suite version, so each result is checked against the manifest it ran."""
+    manifests = {pin['suite_version']: (manifest, manifest_hash)}
+    for version, expected in pin.get('suites', {}).items():
+        path = repo / f'bench-results/suites/{version}.json'
+        if digest(path.read_bytes()) != expected:
+            raise ValueError(f'Vendored suite {version} differs from the pin')
+        manifests.setdefault(version, (load(path), expected))
+    return manifests
+
+
 def enrich(data, repo, name):
     pin, manifest, manifest_hash = load_suite(repo)
+    manifests = suite_manifests(repo, pin, manifest, manifest_hash)
     validator = Draft202012Validator(load(repo / 'bench-results/schemas/result.schema.json'))
-    groups, runs = {}, set()
+    entries, runs = [], set()
     historical = sorted((repo / 'website/bench-results/history').rglob('result.json'))
     if {path.relative_to(repo).as_posix() for path in historical} != set(pin['historical_results']):
         raise ValueError('Approved historical exports are missing or unexpected exports were added')
@@ -444,14 +521,17 @@ def enrich(data, repo, name):
                 raise ValueError('Historical result is not an approved export from the results inventory')
             if PRIVATE.search(json.dumps(result)):
                 raise ValueError(f'Private data in {path.relative_to(repo)}')
-            validate_result(result, manifest, manifest_hash, validator)
+            if result['suite']['version'] not in manifests:
+                raise ValueError(f"Result uses unpinned suite version {result['suite']['version']}")
+            own_manifest, own_hash = manifests[result['suite']['version']]
+            validate_result(result, own_manifest, own_hash, validator)
             if result['run_id'] in runs:
-                raise ValueError('Duplicate result run_id; runs must not be pooled')
+                raise ValueError('Duplicate result run_id')
             runs.add(result['run_id'])
             if not first_party and result['run_before_release'] and any(result['game'][key] is None for key in ('version', 'source_sha', 'binary_sha256', 'data_sha256')):
                 raise ValueError('New submissions must identify their game version, source, binary and data')
             evidence = f"{RESULTS_ORIGIN}/{path.relative_to(repo / 'website').as_posix()}"
-            row = result_row(result, manifest, name, evidence, first_party=first_party)
+            row = result_row(result, own_manifest, name, evidence, first_party=first_party)
             if first_party and result['tier'] == 'core' and result['run_before_release'] and result['harness']['seat_route'] == 'human':
                 existing = next((old for old in data['models']
                                  if (old['model'], old['effort'], old['harness']['name'], old['harness']['version'], old['harness']['seat_route'])
@@ -474,30 +554,150 @@ def enrich(data, repo, name):
                                 run_before_release=row['run_before_release'])
                 existing['harness'] = dict(row['harness'], url=existing['harness']['url'])
                 continue
-            game = result['game']
-            key = (result['suite']['version'], result['tier'], game['version'], game['source_sha'],
-                   game['binary_sha256'], game['data_sha256'], result['harness']['seat_route'])
-            group = groups.setdefault(key, dict(suite=result['suite'], tier=result['tier'], game=game,
-                                                seat_route=result['harness']['seat_route'], models=[]))
-            group['models'].append(row)
-            if row['win_rate'] is not None:
-                if result['summary']['control_total'] != row['planned_cells']:
-                    raise ValueError('A ranked result must include a matched native control for every cell')
-                controls = {cell['cell_id']: [cell['control'][key] for key in ('outcome', 'digest', 'simulated_seconds')]
-                            for cell in result['cells']}
-                if 'controls' in group and group['controls'] != controls:
-                    raise ValueError('Native controls disagree for the same game build and suite tier')
-                if 'controls' not in group:
-                    group['controls'] = controls
-                    group['yardstick'] = dict(yardstick_row(result, manifest, first_party=first_party), evidence_url=evidence)
-    for group in groups.values():
-        ranked = sorted((row for row in group['models'] if row['win_rate'] is not None),
-                        key=lambda row: (-row['win_rate'], row['win_seconds']['median'] if row['win_seconds']['median'] is not None else float('inf'), row['name'], row['run_id']))
+            if row['win_rate'] is not None and result['summary']['control_total'] != row['planned_cells']:
+                raise ValueError('A ranked result must include a matched native control for every cell')
+            entries.append(dict(result=result, manifest=own_manifest, evidence=evidence, self_reported=row['self_reported']))
+    groups = ledger_groups(entries, manifest, pin, name)
+    data['public_suite'] = dict(source=pin, manifest=manifest,
+                              reference_controls=load(repo / 'website' / result_url_path(manifest['control_reference']['url']))['controls'],
+                              groups=groups)
+    return data
+
+
+def cell_definition(cell):
+    """What a game plays: an unchanged definition is the same test in every suite version."""
+    return {key: value for key, value in cell.items() if key not in ('tiers', 'expected_control')}
+
+
+def outcome_counts(outcomes):
+    outcomes = list(outcomes)
+    return dict(wins=outcomes.count('won'), losses=outcomes.count('lost'), draws=0,
+                time_limits=outcomes.count('time_limit'), reply_failures=outcomes.count('reply_failure'))
+
+
+def map_breakdown(chosen, definitions):
+    """Win / loss / draw per map for the board's drill-down; native = the matched QuantBot control."""
+    maps = {}
+    for item in chosen:
+        name = definitions[item['cell']['cell_id']]['map']['name']
+        maps.setdefault(name, []).append(item)
+    rows = []
+    for name, items in maps.items():
+        native = [item['cell']['control']['outcome'] for item in items if item['cell'].get('control', {}).get('outcome')]
+        rows.append(dict(map=name, cells=len(items), **outcome_counts(item['cell']['outcome'] for item in items),
+                         native=outcome_counts(native) if native else None,
+                         game_versions=sorted({item['game_version'] for item in items if item['game_version']})))
+    return sorted(rows, key=lambda row: row['map'])
+
+
+def aggregate_row(chosen, tier, tier_cells, definitions):
+    """Board statistics over the chosen cell results of one tier."""
+    cells = [item['cell'] for item in chosen]
+    native = [cell for cell in cells if cell['outcome'] != 'reply_failure']
+    planned = len(tier_cells)
+    counts = outcome_counts(cell['outcome'] for cell in cells)
+    controls = [cell['control']['outcome'] for cell in cells if cell.get('control', {}).get('outcome')]
+
+    def record(selected, total):
+        return dict(games=sum(cell['outcome'] != 'reply_failure' for cell in selected),
+                    resolved_cells=len(selected), planned_cells=total,
+                    **outcome_counts(cell['outcome'] for cell in selected))
+
+    row = dict(games=len(native), ladder_wins=counts['wins'], planned_cells=planned, resolved_cells=len(cells),
+               cells_remaining=planned - len(cells), reliability_attempts=len(cells), **counts,
+               win_rate=counts['wins'] / planned if len(cells) == planned and tier != 'smoke' else None,
+               win_seconds=sample([cell['simulated_seconds'] for cell in native if cell['outcome'] == 'won']),
+               calls=sample([cell['model_calls'] for cell in native]),
+               cost_usd=sample([cell['cost_usd'] for cell in native if cell.get('cost_usd') is not None]),
+               matched_yardstick=dict(wins=controls.count('won'), games=len(controls)),
+               maps=map_breakdown(chosen, definitions), rank=None)
+    for difficulty in ('medium', 'hard', 'brutal'):
+        row[difficulty] = record([cell for cell in cells if definitions[cell['cell_id']]['difficulty'] == difficulty],
+                                 sum(cell['difficulty'] == difficulty for cell in tier_cells))
+    return row
+
+
+def ledger_groups(entries, manifest, pin, name):
+    """One board group per tier of the pinned suite, each model row combining that model's runs.
+
+    A ledger is (harness name, harness version, model, effort, seat route). Each tier cell takes
+    its first resolved game from the run covering most of the tier (earliest first among equals),
+    then from the others, provided the run's suite defines the cell identically. Gap-fill runs
+    therefore add new tests to a model without replaying old ones."""
+    current = {cell['id']: cell for cell in manifest['cells']}
+    ledgers = {}
+    for entry in entries:
+        harness = entry['result']['harness']
+        # Pre-release and other-route runs stay their own rows; they never pool with release runs.
+        key = (harness['name'], harness['version'], harness['model_id'], harness['thinking_effort'], harness['seat_route'],
+               entry['result']['run_before_release'])
+        ledgers.setdefault(key, []).append(entry)
+    suite = dict(id=manifest['suite_id'], version=manifest['suite_version'], manifest_sha256=pin['manifest_sha256'])
+    groups = []
+    for tier in manifest['tiers']:
+        tier_cells = [cell for cell in manifest['cells'] if tier in cell['tiers']]
+        wanted = {cell['id']: cell_definition(cell) for cell in tier_cells}
+        rows = []
+        for key, items in ledgers.items():
+            candidates = []
+            for entry in items:
+                definitions = {cell['id']: cell_definition(cell) for cell in entry['manifest']['cells']}
+                usable = [cell for cell in entry['result']['cells']
+                          if cell['cell_id'] in wanted and definitions.get(cell['cell_id']) == wanted[cell['cell_id']]]
+                if usable:
+                    candidates.append((entry, usable))
+            if not candidates:
+                continue
+            candidates.sort(key=lambda pair: (-len(pair[1]), pair[0]['result']['created_at']))
+            chosen = {}
+            for entry, usable in candidates:
+                for cell in usable:
+                    chosen.setdefault(cell['cell_id'], dict(cell=cell, entry=entry,
+                                                            game_version=entry['result']['game']['version']))
+            ordered = [chosen[cell['id']] for cell in tier_cells if cell['id'] in chosen]
+            contributing = [entry for entry, _ in candidates if any(item['entry'] is entry for item in ordered)]
+            latest = max(contributing, key=lambda entry: entry['result']['created_at'])
+            harness = latest['result']['harness']
+            row = aggregate_row(ordered, tier, tier_cells, current)
+            self_reported = any(entry['self_reported'] for entry in contributing)
+            row.update(model=harness['model_id'], effort=harness['thinking_effort'],
+                       name=name(harness['model_id'], harness['thinking_effort']),
+                       billing=harness['configuration'].get('billing', 'unreported'),
+                       suite=suite, tier=tier, game_version=', '.join(sorted({item['game_version'] for item in ordered if item['game_version']})),
+                       harness=dict(harness, url=harness['repository']), self_reported=self_reported,
+                       verification='self_reported' if self_reported else 'run_by_us', run_before_release=key[-1],
+                       run_id='+'.join(entry['result']['run_id'] for entry in contributing),
+                       created_at=latest['result']['created_at'], evidence_url=contributing[0]['evidence'],
+                       runs=[dict(run_id=entry['result']['run_id'], evidence_url=entry['evidence'],
+                                  suite_version=entry['result']['suite']['version'],
+                                  game_version=entry['result']['game']['version'],
+                                  cells=sum(item['entry'] is entry for item in ordered)) for entry in contributing])
+            rows.append(row)
+        if not rows and not manifest['tiers'][tier].get('ranked'):
+            continue
+        # A ranked tier no model has played yet stays on the board: its yardstick shows the gap to fill.
+        for row in rows:
+            if row['run_before_release'] or row['harness']['seat_route'] != manifest['seat_route']:
+                row['win_rate'] = None
+        ranked = sorted((row for row in rows if row['win_rate'] is not None),
+                        key=lambda row: (-row['win_rate'], row['win_seconds']['median'] if row['win_seconds']['median'] is not None else float('inf'), row['name']))
         for index, row in enumerate(ranked, 1):
             previous = ranked[index - 2] if index > 1 else None
             row['rank'] = previous['rank'] if previous and (row['win_rate'], row['win_seconds']['median']) == (previous['win_rate'], previous['win_seconds']['median']) else index
-        group['models'] = [*ranked, *(row for row in group['models'] if row['rank'] is None)]
-    data['public_suite'] = dict(source=pin, manifest=manifest,
-                              reference_controls=load(repo / 'website' / result_url_path(manifest['control_reference']['url']))['controls'],
-                              groups=sorted(groups.values(), key=lambda group: (group['tier'] != 'standard', group['tier'], str(group['game']))))
-    return data
+        reference = [dict(cell=dict(cell_id=cell['id'], outcome=cell['expected_control']['outcome'],
+                                    simulated_seconds=cell['expected_control'].get('simulated_seconds'),
+                                    model_calls=0, cost_usd=None), game_version=None) for cell in tier_cells]
+        yardstick = aggregate_row(reference, tier, tier_cells, current)
+        yardstick.update(model='quantbot', name='QuantBot', effort='none', billing='built_in', suite=suite, tier=tier,
+                         game_version='reference controls', calls=dict(median=0, n=len(tier_cells)),
+                         win_seconds=sample([item['cell']['simulated_seconds'] for item in reference
+                                             if item['cell']['outcome'] == 'won' and item['cell']['simulated_seconds'] is not None]),
+                         harness=dict(name='Native QuantBot', version=manifest['suite_version'], seat_route=manifest['seat_route'],
+                                      url='dune-bench-method.html#how-it-works'),
+                         run_before_release=False, self_reported=False, rank=None,
+                         evidence_url=f"{RESULTS_ORIGIN}/{result_url_path(manifest['control_reference']['url'])}")
+        versions = sorted({version for row in rows for version in row['game_version'].split(', ') if version})
+        groups.append(dict(suite=suite, tier=tier, seat_route=manifest['seat_route'],
+                           game=dict(version=', '.join(versions), source_sha=None),
+                           models=[*ranked, *(row for row in rows if row['rank'] is None)], yardstick=yardstick))
+    return sorted(groups, key=lambda group: (group['tier'] != 'standard', group['tier']))

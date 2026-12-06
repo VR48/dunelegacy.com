@@ -29,8 +29,11 @@
 .bench-table button { padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .bench-table th[aria-sort="ascending"] button::after { content: ' ↑'; }
 .bench-table th[aria-sort="descending"] button::after { content: ' ↓'; }
-.bench-leaderboard th:nth-child(2), .bench-leaderboard td:nth-child(5) { white-space: normal; min-width: 155px; }
-.bench-leaderboard td:nth-child(5) { min-width: 130px; max-width: 170px; font-size: .72rem; }
+.bench-leaderboard > tbody > tr > th:nth-child(2), .bench-leaderboard > tbody > tr > td:nth-child(6) { white-space: normal; min-width: 155px; }
+.bench-leaderboard > tbody > tr > td:nth-child(6) { min-width: 130px; max-width: 170px; font-size: .72rem; }
+.bench-leaderboard tr.bench-maps > td { padding: 0 0 12px 24px; text-align: left; background: #1d1a13; }
+.bench-maps-table { width: auto; min-width: 60%; }
+.bench-maps-table th, .bench-maps-table td { padding: 6px 9px; }
 .bench-leaderboard td:nth-child(3) small { white-space: normal; max-width: 100px; }
 #bench-yardstick { background: #25231d; }
 #bench-yardstick td, #bench-yardstick th { border-top: 2px solid #806b30; }

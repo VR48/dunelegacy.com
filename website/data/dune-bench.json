@@ -1,6 +1,6 @@
 {
   "schema": 6,
-  "generated_at": "2026-12-06T08:52:27+00:00",
+  "generated_at": "2026-12-06T10:07:18+00:00",
   "provisional": true,
   "game_version": "1.0.881dev",
   "date_start": "2026-12-04",
@@ -13107,18 +13107,22 @@
     "source": {
       "schema_version": 1,
       "repository": "https://github.com/dunecity-project/dunecity",
-      "source_sha": "3bf575c41bd9f5d9b2a8c70e9b7f657476b850dd",
+      "source_sha": "48340776e0ee36508148b4c80742e2238b4cb226",
       "suite_id": "dune-bench",
-      "suite_version": "1.0.0",
-      "manifest_sha256": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667",
-      "manifest_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/3bf575c41bd9f5d9b2a8c70e9b7f657476b850dd/benchmarks/dune-bench/1.0.0.json",
-      "protocol_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/3bf575c41bd9f5d9b2a8c70e9b7f657476b850dd/docs/dune-bench/PROTOCOL.md",
-      "agents_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/3bf575c41bd9f5d9b2a8c70e9b7f657476b850dd/docs/dune-bench/AGENTS.md",
-      "agents_sha256": "171c408734ca1a8db3a7c77016bcfac8ba553ea51ff06957eeb8de9d98c4f359",
-      "result_schema_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/3bf575c41bd9f5d9b2a8c70e9b7f657476b850dd/tools/dune-bench/result.schema.json",
-      "result_schema_sha256": "45cd7fa465dbc05a9b1c74dcfce5e330d0d7e2971dc9873fb85d1680bfa148c3",
-      "suite_schema_sha256": "cbce57acb9cbd521c33d180913b475de996fd665a4a80db9f17a11890cfd62e1",
-      "results_inventory_sha256": "521177ac795147b123a9d60e41fbe99f5e90d1e00eefd9bb5981be3293a941aa",
+      "suite_version": "1.1.0",
+      "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791",
+      "suites": {
+        "1.0.0": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667",
+        "1.1.0": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
+      },
+      "manifest_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48340776e0ee36508148b4c80742e2238b4cb226/benchmarks/dune-bench/1.1.0.json",
+      "protocol_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48340776e0ee36508148b4c80742e2238b4cb226/docs/dune-bench/PROTOCOL.md",
+      "agents_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48340776e0ee36508148b4c80742e2238b4cb226/docs/dune-bench/AGENTS.md",
+      "agents_sha256": "8efbc9815123424c044e21f6cbf3838c2c86ca0a0e5b26a4abe50e91633cbef5",
+      "result_schema_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48340776e0ee36508148b4c80742e2238b4cb226/tools/dune-bench/result.schema.json",
+      "result_schema_sha256": "25f753d49d1f51638acd76f3b9eae667ff53b6dca34a8d44167ba1dfe3f29527",
+      "suite_schema_sha256": "ca56340944599aefd121387f91d8d7366b04e8f0dfae96ae91fb7470dd1e78ca",
+      "results_inventory_sha256": "4ba8afcb38edb6bee89975e002a1af9e847fb62b0afcb4036e0a09082f6b9631",
       "historical_results": {
         "website/bench-results/history/20261204/claude-claude-fable-5-2-low-core/result.json": "8aae7308f0dda1c772d7b52443a512baa0bb8b5336aad19b4312ecbf008df116",
         "website/bench-results/history/20261204/claude-claude-haiku-5-5-low-core/result.json": "96c5ecbed6cf0544a2d662182aef5e6f54e5a961cf688a591882f3cdbabf4760",
@@ -13180,8 +13184,8 @@
           ]
         },
         "full": {
-          "description": "All144 cells: generated maps48, harder starts48, four admitted authored families48; Medium/Hard/Brutal, both houses and starts.",
-          "cell_count": 144,
+          "description": "All150 cells: generated maps48, harder starts48, four admitted authored families48 and All against Atreides6; Medium/Hard/Brutal, both houses and starts.",
+          "cell_count": 150,
           "ranked": true,
           "estimated_calls": [
             3000,
@@ -13191,11 +13195,24 @@
             30,
             150
           ]
+        },
+        "all-against-atreides": {
+          "description": "All against Atreides: the bundled 5P 128x128 map, vanilla, the regression gate's game options. The model builds for Atreides (100,000 credits) with QuantBot Brutal commanding its army, against four AI Player Hard houses (Harkonnen, Ordos, Fremen, Sardaukar). The six fixed seeds of the former quantbot_all_against_atreides gate; 50-minute limit, a time limit is a draw.",
+          "cell_count": 6,
+          "ranked": true,
+          "estimated_calls": [
+            150,
+            1800
+          ],
+          "estimated_m4_cost_usd": [
+            1,
+            8
+          ]
         }
       },
       "quantbot": {
-        "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/3bf575c41bd9f5d9b2a8c70e9b7f657476b850dd/benchmarks/dune-bench/1.0.0-controls.json",
-        "index_sha256": "edbe84f1ea989c80dc78198d6275c17862f1336ef7a8c571dcbd7f86e88562c7",
+        "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48340776e0ee36508148b4c80742e2238b4cb226/benchmarks/dune-bench/1.1.0-controls.json",
+        "index_sha256": "21412765fc63b03bc337d2b1bb67f283f16849a7d580c801f84e14fe1fb9df56",
         "tiers": {
           "smoke": {
             "total": 2,
@@ -13216,10 +13233,16 @@
             "time_limits": 0
           },
           "full": {
-            "total": 144,
-            "wins": 70,
+            "total": 150,
+            "wins": 76,
             "losses": 65,
             "time_limits": 9
+          },
+          "all-against-atreides": {
+            "total": 6,
+            "wins": 6,
+            "losses": 0,
+            "time_limits": 0
           }
         }
       }
@@ -13227,9 +13250,9 @@
     "manifest": {
       "schema_version": 1,
       "suite_id": "dune-bench",
-      "suite_version": "1.0.0",
+      "suite_version": "1.1.0",
       "seat_route": "observer",
-      "description": "Observer-only versioned builder-seat benchmark with exact native reference identities in its checksummed control records. Standard is the default ranked breadth tier; core freezes eight legacy game/cadence settings, not the superseded idle-human route. Full covers all144 generated, harder-start and admitted authored cells; smoke2 is unranked. Historical human results remain explicitly pre-release. A newer game build can change outcomes without changing suite cells. Call/cost ranges are broad planning estimates, not measured observer-tier costs or quotas.",
+      "description": "Observer-only versioned builder-seat benchmark with exact native reference identities in its checksummed control records. Standard is the default ranked breadth tier; core freezes eight legacy game/cadence settings, not the superseded idle-human route. Full covers all150 cells: generated, harder-start, admitted authored and All against Atreides; smoke2 is unranked. Historical human results remain explicitly pre-release. A newer game build can change outcomes without changing suite cells. Call/cost ranges are broad planning estimates, not measured observer-tier costs or quotas. 1.1.0 adds the All against Atreides tier (6 cells); every 1.0.0 cell is unchanged, so earlier results fill those cells.",
       "tiers": {
         "smoke": {
           "description": "Two separate one-minute Medium setup checks, one per house; no ranking.",
@@ -13271,8 +13294,8 @@
           ]
         },
         "full": {
-          "description": "All144 cells: generated maps48, harder starts48, four admitted authored families48; Medium/Hard/Brutal, both houses and starts.",
-          "cell_count": 144,
+          "description": "All150 cells: generated maps48, harder starts48, four admitted authored families48 and All against Atreides6; Medium/Hard/Brutal, both houses and starts.",
+          "cell_count": 150,
           "ranked": true,
           "estimated_calls": [
             3000,
@@ -13281,6 +13304,19 @@
           "estimated_m4_cost_usd": [
             30,
             150
+          ]
+        },
+        "all-against-atreides": {
+          "description": "All against Atreides: the bundled 5P 128x128 map, vanilla, the regression gate's game options. The model builds for Atreides (100,000 credits) with QuantBot Brutal commanding its army, against four AI Player Hard houses (Harkonnen, Ordos, Fremen, Sardaukar). The six fixed seeds of the former quantbot_all_against_atreides gate; 50-minute limit, a time limit is a draw.",
+          "cell_count": 6,
+          "ranked": true,
+          "estimated_calls": [
+            150,
+            1800
+          ],
+          "estimated_m4_cost_usd": [
+            1,
+            8
           ]
         }
       },
@@ -18346,13 +18382,451 @@
             "digest": "13304458825964473234",
             "simulated_seconds": 1738.032
           }
+        },
+        {
+          "id": "all-against-atreides-hard-atreides-g1756374161",
+          "tiers": [
+            "all-against-atreides",
+            "full"
+          ],
+          "map": {
+            "source": "data/maps/singleplayer/5P - 128x128 - All against Atreides.ini",
+            "name": "5P - 128x128 - All against Atreides",
+            "sha256": "40179c370eb94cf794d028719e28139a7151737a1af3e18acc93690fa1cf747d"
+          },
+          "mode": "vanilla",
+          "starting_kit": {
+            "base": "authored",
+            "army_selector": 0,
+            "army_budget": 0,
+            "city_selector": 0
+          },
+          "credits": {
+            "harkonnen": 500,
+            "atreides": 100000
+          },
+          "tech": 8,
+          "fog": false,
+          "time_limit_seconds": 3000,
+          "difficulty": "hard",
+          "fighter_difficulty": "brutal",
+          "house": "atreides",
+          "game_seed": 1756374161,
+          "start_slot": 0,
+          "cadence": "cadence-v2",
+          "roster": [
+            {
+              "house": "harkonnen",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "atreides",
+              "team": 2,
+              "controller": "seat"
+            },
+            {
+              "house": "ordos",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "fremen",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "sardaukar",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            }
+          ],
+          "game_options": {
+            "path": "benchmarks/dune-bench/options/all-against-atreides.ini",
+            "sha256": "6c51750ebcbd4dccf6ef2352cc20bf9761df0de8f07c6145fe7930bbd4a23887"
+          },
+          "expected_control": {
+            "reference": "native-0a1e4ab329ea4118bafe05ec8e86ea0a",
+            "outcome": "won",
+            "digest": "13778752619566038559",
+            "simulated_seconds": 1903.44
+          }
+        },
+        {
+          "id": "all-against-atreides-hard-atreides-g906213928",
+          "tiers": [
+            "all-against-atreides",
+            "full"
+          ],
+          "map": {
+            "source": "data/maps/singleplayer/5P - 128x128 - All against Atreides.ini",
+            "name": "5P - 128x128 - All against Atreides",
+            "sha256": "40179c370eb94cf794d028719e28139a7151737a1af3e18acc93690fa1cf747d"
+          },
+          "mode": "vanilla",
+          "starting_kit": {
+            "base": "authored",
+            "army_selector": 0,
+            "army_budget": 0,
+            "city_selector": 0
+          },
+          "credits": {
+            "harkonnen": 500,
+            "atreides": 100000
+          },
+          "tech": 8,
+          "fog": false,
+          "time_limit_seconds": 3000,
+          "difficulty": "hard",
+          "fighter_difficulty": "brutal",
+          "house": "atreides",
+          "game_seed": 906213928,
+          "start_slot": 0,
+          "cadence": "cadence-v2",
+          "roster": [
+            {
+              "house": "harkonnen",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "atreides",
+              "team": 2,
+              "controller": "seat"
+            },
+            {
+              "house": "ordos",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "fremen",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "sardaukar",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            }
+          ],
+          "game_options": {
+            "path": "benchmarks/dune-bench/options/all-against-atreides.ini",
+            "sha256": "6c51750ebcbd4dccf6ef2352cc20bf9761df0de8f07c6145fe7930bbd4a23887"
+          },
+          "expected_control": {
+            "reference": "native-654f068b8bfd435fbb5c21442c2eab47",
+            "outcome": "won",
+            "digest": "3336836409841166469",
+            "simulated_seconds": 2024.256
+          }
+        },
+        {
+          "id": "all-against-atreides-hard-atreides-g41562270",
+          "tiers": [
+            "all-against-atreides",
+            "full"
+          ],
+          "map": {
+            "source": "data/maps/singleplayer/5P - 128x128 - All against Atreides.ini",
+            "name": "5P - 128x128 - All against Atreides",
+            "sha256": "40179c370eb94cf794d028719e28139a7151737a1af3e18acc93690fa1cf747d"
+          },
+          "mode": "vanilla",
+          "starting_kit": {
+            "base": "authored",
+            "army_selector": 0,
+            "army_budget": 0,
+            "city_selector": 0
+          },
+          "credits": {
+            "harkonnen": 500,
+            "atreides": 100000
+          },
+          "tech": 8,
+          "fog": false,
+          "time_limit_seconds": 3000,
+          "difficulty": "hard",
+          "fighter_difficulty": "brutal",
+          "house": "atreides",
+          "game_seed": 41562270,
+          "start_slot": 0,
+          "cadence": "cadence-v2",
+          "roster": [
+            {
+              "house": "harkonnen",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "atreides",
+              "team": 2,
+              "controller": "seat"
+            },
+            {
+              "house": "ordos",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "fremen",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "sardaukar",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            }
+          ],
+          "game_options": {
+            "path": "benchmarks/dune-bench/options/all-against-atreides.ini",
+            "sha256": "6c51750ebcbd4dccf6ef2352cc20bf9761df0de8f07c6145fe7930bbd4a23887"
+          },
+          "expected_control": {
+            "reference": "native-dd1bd43cb62748d6ae3121a7d05663a1",
+            "outcome": "won",
+            "digest": "14000460268695497292",
+            "simulated_seconds": 1922.496
+          }
+        },
+        {
+          "id": "all-against-atreides-hard-atreides-g1841712204",
+          "tiers": [
+            "all-against-atreides",
+            "full"
+          ],
+          "map": {
+            "source": "data/maps/singleplayer/5P - 128x128 - All against Atreides.ini",
+            "name": "5P - 128x128 - All against Atreides",
+            "sha256": "40179c370eb94cf794d028719e28139a7151737a1af3e18acc93690fa1cf747d"
+          },
+          "mode": "vanilla",
+          "starting_kit": {
+            "base": "authored",
+            "army_selector": 0,
+            "army_budget": 0,
+            "city_selector": 0
+          },
+          "credits": {
+            "harkonnen": 500,
+            "atreides": 100000
+          },
+          "tech": 8,
+          "fog": false,
+          "time_limit_seconds": 3000,
+          "difficulty": "hard",
+          "fighter_difficulty": "brutal",
+          "house": "atreides",
+          "game_seed": 1841712204,
+          "start_slot": 0,
+          "cadence": "cadence-v2",
+          "roster": [
+            {
+              "house": "harkonnen",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "atreides",
+              "team": 2,
+              "controller": "seat"
+            },
+            {
+              "house": "ordos",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "fremen",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "sardaukar",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            }
+          ],
+          "game_options": {
+            "path": "benchmarks/dune-bench/options/all-against-atreides.ini",
+            "sha256": "6c51750ebcbd4dccf6ef2352cc20bf9761df0de8f07c6145fe7930bbd4a23887"
+          },
+          "expected_control": {
+            "reference": "native-2430eaa216b94a0c9d09b1dad49ab81c",
+            "outcome": "won",
+            "digest": "5023784647882460616",
+            "simulated_seconds": 2041.76
+          }
+        },
+        {
+          "id": "all-against-atreides-hard-atreides-g1430976924",
+          "tiers": [
+            "all-against-atreides",
+            "full"
+          ],
+          "map": {
+            "source": "data/maps/singleplayer/5P - 128x128 - All against Atreides.ini",
+            "name": "5P - 128x128 - All against Atreides",
+            "sha256": "40179c370eb94cf794d028719e28139a7151737a1af3e18acc93690fa1cf747d"
+          },
+          "mode": "vanilla",
+          "starting_kit": {
+            "base": "authored",
+            "army_selector": 0,
+            "army_budget": 0,
+            "city_selector": 0
+          },
+          "credits": {
+            "harkonnen": 500,
+            "atreides": 100000
+          },
+          "tech": 8,
+          "fog": false,
+          "time_limit_seconds": 3000,
+          "difficulty": "hard",
+          "fighter_difficulty": "brutal",
+          "house": "atreides",
+          "game_seed": 1430976924,
+          "start_slot": 0,
+          "cadence": "cadence-v2",
+          "roster": [
+            {
+              "house": "harkonnen",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "atreides",
+              "team": 2,
+              "controller": "seat"
+            },
+            {
+              "house": "ordos",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "fremen",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "sardaukar",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            }
+          ],
+          "game_options": {
+            "path": "benchmarks/dune-bench/options/all-against-atreides.ini",
+            "sha256": "6c51750ebcbd4dccf6ef2352cc20bf9761df0de8f07c6145fe7930bbd4a23887"
+          },
+          "expected_control": {
+            "reference": "native-07214790ac5a42faa386e763f65485c4",
+            "outcome": "won",
+            "digest": "5269424241917678880",
+            "simulated_seconds": 1965.568
+          }
+        },
+        {
+          "id": "all-against-atreides-hard-atreides-g1804669015",
+          "tiers": [
+            "all-against-atreides",
+            "full"
+          ],
+          "map": {
+            "source": "data/maps/singleplayer/5P - 128x128 - All against Atreides.ini",
+            "name": "5P - 128x128 - All against Atreides",
+            "sha256": "40179c370eb94cf794d028719e28139a7151737a1af3e18acc93690fa1cf747d"
+          },
+          "mode": "vanilla",
+          "starting_kit": {
+            "base": "authored",
+            "army_selector": 0,
+            "army_budget": 0,
+            "city_selector": 0
+          },
+          "credits": {
+            "harkonnen": 500,
+            "atreides": 100000
+          },
+          "tech": 8,
+          "fog": false,
+          "time_limit_seconds": 3000,
+          "difficulty": "hard",
+          "fighter_difficulty": "brutal",
+          "house": "atreides",
+          "game_seed": 1804669015,
+          "start_slot": 0,
+          "cadence": "cadence-v2",
+          "roster": [
+            {
+              "house": "harkonnen",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "atreides",
+              "team": 2,
+              "controller": "seat"
+            },
+            {
+              "house": "ordos",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "fremen",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "sardaukar",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            }
+          ],
+          "game_options": {
+            "path": "benchmarks/dune-bench/options/all-against-atreides.ini",
+            "sha256": "6c51750ebcbd4dccf6ef2352cc20bf9761df0de8f07c6145fe7930bbd4a23887"
+          },
+          "expected_control": {
+            "reference": "native-32a5da34129741d38130554fa390c9f0",
+            "outcome": "won",
+            "digest": "16111890716538735078",
+            "simulated_seconds": 1881.776
+          }
         }
       ],
       "control_reference": {
-        "path": "benchmarks/dune-bench/1.0.0-controls.json",
-        "sha256": "edbe84f1ea989c80dc78198d6275c17862f1336ef7a8c571dcbd7f86e88562c7",
-        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.0.0/index.json",
-        "description": "Compact index of fresh native observer controls recorded from source a3f1003ac81bc9b52c6e95e357b23b36a070dac9. Each cell has outcome, end digest, cycle and the URL/SHA-256 of its complete sanitized public record in the website repository; original native/runtime evidence keeps its own distinct hashes inside each record."
+        "path": "benchmarks/dune-bench/1.1.0-controls.json",
+        "sha256": "21412765fc63b03bc337d2b1bb67f283f16849a7d580c801f84e14fe1fb9df56",
+        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.1.0/index.json",
+        "description": "Compact references to native QuantBot observer controls for suite 1.1.0: 146 unchanged cells carry their 1.0.0 records; 6 new cells were recorded from source 48caf0441444abf9768e2dcca39c63a385bf5fbc (seat-none observer, 0 model calls)."
       },
       "exclusions": [
         {
@@ -19589,413 +20063,83 @@
         "cycle": 108627,
         "sha256": "a400ffcb176ee6cf890ef048130ab3a5c87b1f1d40f2067a05e22467b2355622",
         "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.0.0/records/a-2p-32x128-canyon-brutal-atreides-g43-p1.json"
+      },
+      {
+        "cell_id": "all-against-atreides-hard-atreides-g1756374161",
+        "outcome": "won",
+        "digest": "13778752619566038559",
+        "cycle": 118965,
+        "sha256": "d656d23b0e7a9c0e47f00af09326290d739f4833d1344d55c27aef545a3a6ed1",
+        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.1.0/records/all-against-atreides-hard-atreides-g1756374161.json"
+      },
+      {
+        "cell_id": "all-against-atreides-hard-atreides-g906213928",
+        "outcome": "won",
+        "digest": "3336836409841166469",
+        "cycle": 126516,
+        "sha256": "05041014d76ec70478e1bd1d3cd4eb74e59b2f3c5508e5c95822066be2d8a355",
+        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.1.0/records/all-against-atreides-hard-atreides-g906213928.json"
+      },
+      {
+        "cell_id": "all-against-atreides-hard-atreides-g41562270",
+        "outcome": "won",
+        "digest": "14000460268695497292",
+        "cycle": 120156,
+        "sha256": "5de8d680eb7c70a6ea7e1739751c1c485224a0062004d3770efb6b5dee138f6b",
+        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.1.0/records/all-against-atreides-hard-atreides-g41562270.json"
+      },
+      {
+        "cell_id": "all-against-atreides-hard-atreides-g1841712204",
+        "outcome": "won",
+        "digest": "5023784647882460616",
+        "cycle": 127610,
+        "sha256": "bb87b455624aa81665eda906774f2629151daafeb388dea3fb763afa1fc95ba4",
+        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.1.0/records/all-against-atreides-hard-atreides-g1841712204.json"
+      },
+      {
+        "cell_id": "all-against-atreides-hard-atreides-g1430976924",
+        "outcome": "won",
+        "digest": "5269424241917678880",
+        "cycle": 122848,
+        "sha256": "22bb8b3e25066fc3b73fc4dcf2869e9530aa5b4fefa090788c07818d3fa98b15",
+        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.1.0/records/all-against-atreides-hard-atreides-g1430976924.json"
+      },
+      {
+        "cell_id": "all-against-atreides-hard-atreides-g1804669015",
+        "outcome": "won",
+        "digest": "16111890716538735078",
+        "cycle": 117611,
+        "sha256": "fcc9cda972b1698a2b362c316fb41fddf9bdfa557ed52d8561c1363d7c569488",
+        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.1.0/records/all-against-atreides-hard-atreides-g1804669015.json"
       }
     ],
     "groups": [
       {
         "suite": {
           "id": "dune-bench",
-          "version": "1.0.0",
-          "manifest_sha256": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667"
+          "version": "1.1.0",
+          "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
         },
         "tier": "standard",
-        "game": {
-          "version": "1.0.881dev",
-          "source_sha": null,
-          "binary_sha256": null,
-          "data_sha256": null,
-          "platform": "Mac OS X",
-          "build_description": "Historical instrumented balance probes, including modified working trees and mixed source/observer revisions. Nominal requested build SHAs are retained per game and are not clean-build proof."
-        },
-        "seat_route": "human",
-        "models": [
-          {
-            "model": "claude-sonnet-5-5",
-            "effort": "low",
-            "name": "Claude Sonnet 5.5 (low)",
-            "games": 15,
-            "wins": 14,
-            "ladder_wins": 14,
-            "losses": 1,
-            "draws": 0,
-            "time_limits": 0,
-            "planned_cells": 40,
-            "resolved_cells": 16,
-            "cells_remaining": 24,
-            "reply_failures": 1,
-            "win_rate": null,
-            "reliability_attempts": 16,
-            "win_seconds": {
-              "median": 544.808,
-              "n": 14
-            },
-            "calls": {
-              "median": 16,
-              "n": 15
-            },
-            "cost_usd": {
-              "median": null,
-              "n": 0
-            },
-            "billing": "subscription",
-            "budget": {
-              "model_calls": 298,
-              "cost_usd": null,
-              "wall_seconds": {
-                "n": 0,
-                "minimum": null,
-                "maximum": null,
-                "total": null
-              }
-            },
-            "suite": {
-              "id": "dune-bench",
-              "version": "1.0.0",
-              "manifest_sha256": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667"
-            },
-            "tier": "standard",
-            "game_version": "1.0.881dev",
-            "harness": {
-              "name": "agent-seat-reference",
-              "version": "cadence-v2",
-              "repository": "https://github.com/dunecity-project/dunecity",
-              "engine": "claude",
-              "model_id": "claude-sonnet-5-5",
-              "thinking_effort": "low",
-              "seat_route": "human",
-              "description": "Historical reference builder seat: recorded engine/model/effort, tuned visible-state prompting, management reports and standing plans; QuantBot retains army/harvester control. Per-game loop hashes/configurations are bundled. Core retains schedule5311.",
-              "learns_across_games": false,
-              "human_in_the_loop": false,
-              "configuration_sha256": "5eaf31bcf646217b82563ec53ecc9797bfd0fea8b9ac4a1a0051ea7c295bd398",
-              "configuration": {
-                "seat_route": "human",
-                "billing": "subscription",
-                "billing_provenance": "Original experiment owner: OpenAI/Claude Code subscriptions; direct MiniMax API usage. Recorded token-price estimates are not cash invoices.",
-                "token_price_estimates_usd": {},
-                "cadences": [
-                  "5311",
-                  "cadence-v2"
-                ],
-                "per_game_configuration_sha256": {
-                  "91fe158bfdf84b6880076e2d1d8b8546": "7d32e3cd33cc3b402b2bebdca308bba0d2d1bf2c928b3d9036c556d6b4b309df",
-                  "fb9f6f2c307c48338ad487aed20bf32c": "ec468f6b50a7a270a391469fa192faf8183b1057bb625d99d091f5d73d3bac4c",
-                  "d7ed43e409fb4b95841796179bcdab79": "9c8b9074af4b379f2c362e4da5b1b9e8a4301424c5bf09322170145f91bd08f5",
-                  "6fac9a2619e5460ea2d039abfd948e03": "e101d37aa0f7d46772b2cec44d5f9014daad7673666ae77fc3e31cfd6a623347",
-                  "fa3dc42f346344e1a4678ca5455fdf5b": "459666d814d8c6d06200510f522d0d29f274e16e173c75105de4e618802fd6f7",
-                  "77d82a96f3d14246acf8fb2197e731e9": "3c0a1fe856e8d133447b1ad0c0f7b7ed18c4f928c484263e299c4e758537ec4f",
-                  "952aaf97935c41d3acdeac3c1f7b4e52": "f82675fee1ce45e956e33fd57a635ec212f2b9e957176f11dbec23c636745246",
-                  "4289956464b24e5f8c98f62f6ff202b8": "159f4f52a5a867f6fcf97c8d32edf2cb5deae1e3ead801fcb7c47e048a54d853",
-                  "e6856d3083f847aab9ae89cb11188828": "f8cf959785326ba0e06980bc5c7f0f277ccfd3d4dcbc68f86f6769314db39fe6",
-                  "d4473188bf50407c881afb3a41b5c3da": "65fd07ffaed72d515efab1c14112bc11c7e690b48b43b8e5796c179a1b380e49",
-                  "f163548cefad488b81cede8f8337d372": "15113e54aa467e1a33f7552a932d479224179b7ea7f270d603a2537c7e4ee764",
-                  "85f3d1966f07403781c5be8305a22ca3": "6693ddf86b31b82946e7a64725cf3a966f897c47e021a419c34dc4f4beea7e47",
-                  "d9d1fd6f8a6e4472a90ab16802f6655e": "34205e3dd9924fbe76876eb3723737d1839788a06812389214a887df80300a0a",
-                  "f6398d1c08014a068524689004d4acde": "16501cf46de9d7e632be1e43cc3a44f9af063e5552bd543d6060609e32ccb8d8",
-                  "950f9de518184c9e9ac9a68ea0aa4d81": "2d93f94048160fddc82c07eccb98cff83889aa5396d65bfd62932d1fba9bebea",
-                  "ad12c9d7f3c1437ba486de4c47839e72": "ec7b64f22ea9f43a755e65e04361315597c3b803c686fed1acb5dd8a5869fd0b"
-                },
-                "game_order_basis": "Recorded launch timestamp, then completion timestamp. Censored prefixes without clocks precede timed attempts in stable game-ID order; their actual relative order is unknown.",
-                "prompt": "Recorded tuned builder guidance, management report and standing plans; no cross-game learning or human decisions.",
-                "recorded_runtime_identity": {
-                  "planner_source": "e9da349f76b93908b67fd3d8622804c608f6896b",
-                  "native_probe_source": "7d0abd5d5298bf7b04b169034f8f64235dc5d872",
-                  "native_build_source": "374adbdabc808a1fa57b320556449e3a0cadf166",
-                  "probe_sha256": "bced51a4af5610b3bf68b6fe8fdf6ead68e5d4eb4badf2393f31559585e75b2e",
-                  "data_manifest_sha256": "1bd3ee1a8d27514bc84b4fbe82a49b4447dbf98812555cacdf4aa20eaaf6ad30"
-                }
-              },
-              "game_order": [
-                "91fe158bfdf84b6880076e2d1d8b8546",
-                "fa3dc42f346344e1a4678ca5455fdf5b",
-                "d7ed43e409fb4b95841796179bcdab79",
-                "952aaf97935c41d3acdeac3c1f7b4e52",
-                "fb9f6f2c307c48338ad487aed20bf32c",
-                "77d82a96f3d14246acf8fb2197e731e9",
-                "6fac9a2619e5460ea2d039abfd948e03",
-                "4289956464b24e5f8c98f62f6ff202b8",
-                "e6856d3083f847aab9ae89cb11188828",
-                "d4473188bf50407c881afb3a41b5c3da",
-                "d9d1fd6f8a6e4472a90ab16802f6655e",
-                "f6398d1c08014a068524689004d4acde",
-                "950f9de518184c9e9ac9a68ea0aa4d81",
-                "ad12c9d7f3c1437ba486de4c47839e72",
-                "f163548cefad488b81cede8f8337d372",
-                "85f3d1966f07403781c5be8305a22ca3"
-              ],
-              "url": "https://github.com/dunecity-project/dunecity"
-            },
-            "self_reported": true,
-            "verification": "self_reported",
-            "run_before_release": true,
-            "run_id": "historical-20261204-claude-claude-sonnet-5-5-low-standard",
-            "created_at": "2026-12-04T12:20:54Z",
-            "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/claude-claude-sonnet-5-5-low-standard/result.json",
-            "matched_yardstick": {
-              "wins": 5,
-              "games": 8
-            },
-            "rank": null,
-            "medium": {
-              "games": 0,
-              "wins": 0,
-              "losses": 0,
-              "draws": 0,
-              "time_limits": 0,
-              "resolved_cells": 0,
-              "planned_cells": 0,
-              "reply_failures": 0
-            },
-            "hard": {
-              "games": 8,
-              "wins": 7,
-              "losses": 1,
-              "draws": 0,
-              "time_limits": 0,
-              "resolved_cells": 8,
-              "planned_cells": 20,
-              "reply_failures": 0
-            },
-            "brutal": {
-              "games": 7,
-              "wins": 7,
-              "losses": 0,
-              "draws": 0,
-              "time_limits": 0,
-              "resolved_cells": 8,
-              "planned_cells": 20,
-              "reply_failures": 1
-            }
-          },
-          {
-            "model": "MiniMax-M4",
-            "effort": "low",
-            "name": "MiniMax M4 (low)",
-            "games": 34,
-            "wins": 21,
-            "ladder_wins": 21,
-            "losses": 13,
-            "draws": 0,
-            "time_limits": 0,
-            "planned_cells": 40,
-            "resolved_cells": 34,
-            "cells_remaining": 6,
-            "reply_failures": 0,
-            "win_rate": null,
-            "reliability_attempts": 34,
-            "win_seconds": {
-              "median": 593.952,
-              "n": 21
-            },
-            "calls": {
-              "median": 22.0,
-              "n": 34
-            },
-            "cost_usd": {
-              "median": 0.1647532,
-              "n": 34
-            },
-            "billing": "pay_per_use",
-            "budget": {
-              "model_calls": 801,
-              "cost_usd": 6.2986818,
-              "wall_seconds": {
-                "n": 26,
-                "minimum": 90.752736584,
-                "maximum": 1559.991165583,
-                "total": null
-              }
-            },
-            "suite": {
-              "id": "dune-bench",
-              "version": "1.0.0",
-              "manifest_sha256": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667"
-            },
-            "tier": "standard",
-            "game_version": "1.0.881dev",
-            "harness": {
-              "name": "agent-seat-reference",
-              "version": "cadence-v2",
-              "repository": "https://github.com/dunecity-project/dunecity",
-              "engine": "minimax",
-              "model_id": "MiniMax-M4",
-              "thinking_effort": "low",
-              "seat_route": "human",
-              "description": "Historical reference builder seat: recorded engine/model/effort, tuned visible-state prompting, management reports and standing plans; QuantBot retains army/harvester control. Per-game loop hashes/configurations are bundled. Core retains schedule5311.",
-              "learns_across_games": false,
-              "human_in_the_loop": false,
-              "configuration_sha256": "deea6a443070aac5bb5a78d3b83ec51508bd73eaebf56ed91cc32dede588ec73",
-              "configuration": {
-                "seat_route": "human",
-                "billing": "pay_per_use",
-                "billing_provenance": "Original experiment owner: OpenAI/Claude Code subscriptions; direct MiniMax API usage. Recorded token-price estimates are not cash invoices.",
-                "token_price_estimates_usd": {},
-                "cadences": [
-                  "5311",
-                  "cadence-v2"
-                ],
-                "per_game_configuration_sha256": {
-                  "cc6ebe69bff64a54b018d65c6685033d": "bce75f1c486c6e85e3fc375a237dcf049a9adc6e869de5f24918c5277360def5",
-                  "3d4bc7ea2a41489e9be82a870bf5fa60": "c82959b46cd50c3acb7d8a99a92f1b1f7db1ed9901c5a7c1eba6d5dee84bb7dc",
-                  "41c4fbc0bdd94b5eb93a29555caeb4f2": "f22d1697aee13ff9fcc63093a8b881c29843dbb3a9976a27e99df0d3c4cdff96",
-                  "6268c2af69cf4c6caeb60b555578dbaa": "281bdb71b884d5a7f25310a2ddbf8f0645a92398ba1cd2de9e95a5c8269ed5ae",
-                  "f81cebda902a489ebe0cb034980c27c3": "2c108157b8334d3c66d5bdf21125de8b4b3ff8f7d6b243cf851680dcf694a9c6",
-                  "dfb73dc9710f47cc9d8fc8ab0030c368": "0fa51ea974781fa5a948b5977e3274b4ef8784c4b2d9dfd74f4a70df79a840ce",
-                  "c4b033dca0314da69de807de12d6ae3c": "dfef0f5cad88287c5acb726adc5c3663154b75a9fe8758921194266db02f5ba7",
-                  "9ce08f0ce90c476ea913d50912bc7e8e": "42d04113c6cf31ba2ccf30dde647e17d6db0655f207b4943bf49629280f91034",
-                  "01628c3c850d474e9bac7deb5f2d40a2": "3bad9f78b0eedea090d0165017bf7e4d3e8264afed13cf91613d51f83463735f",
-                  "9b500ae546bf4979a267d538623c1953": "4072589ef82c47ad8388236024e4d2dc07e3fdddceba416837c3c842f4870766",
-                  "422ca6cf53554ec688a039357c3d7fa8": "033d76be1ec224b081427205434222514e6321b8504940b714c3e43090ab1693",
-                  "bcac822dfab64495860ea9d220e1c033": "49ff26f363ff7127261472c839c558f566f50f642dfc6a133d817b9a83578eb4",
-                  "71f6d9f5a73e4db0bd6e1dad24d7ad29": "efdb34c72860e4c01f1c277eec2616d3589598904ef819eae294bc6524a0b934",
-                  "04a78c7c37904dba84df68f7d22aeb7c": "a0d0f7954772cd4c3c32b10700c3d4e4c568b30aea593374f6b2ef6e40e2e4b5",
-                  "560cc87424744b729412f6fa5675dc94": "04db1808ac5354230c0107339f6ec7594e77098470e80d7d4f1c068715dbe061",
-                  "11df6ae1d85d4b2bbcd07431321f006f": "6b46f7a49429bc69317b1f0d195ce31f97378a0d561defd25080264f02312f37",
-                  "94ce7e78fb0b4a1faf092c536c12bd1a": "1bda416ebad79d3d5fb8d4087fa54f6f00028036cb3720e6f083bfddd1f525ca",
-                  "2c7c213c1cb645599c089c094597310a": "be524ddfb278f50e35e8983aa2b94421822d97e02ac4b2233a44f6028e7bf015",
-                  "b27c4b0119b44feaac14e5185759fbc1": "96fd7085df8aa8d07ed6a24b88342af2359c38ecb33b4fa1d94b512e3dd3babd",
-                  "5ef02c7d4a67430b809332ba04920928": "8c827dde004a17f1104d79e44c43424ff5bd3796f779e8b369fdbd3604347f1d",
-                  "fdfb5fb7fb8546f5adf8e0c334f267b1": "d1008887d537df22626d85fe13b4ed0f68b5434abd4d9f4220ed6dd672aa54cd",
-                  "717ed849a3a442d6aec44e4b203693df": "c8d7a0817653e2187c0f321075cf12e75dbf9cd8a6838f8d46bc34e970fa5e7b",
-                  "2214afc52d8a434cb45108d46b1356a6": "6eb7b7574ff161e611dc59a30957be093fde35f9613da9f873cfadcd41205d50",
-                  "5d50523942f94fd9bd8e7335d015d4b4": "ea05e97e346a37162f8cf4ba2cf89b73b86fbdd25fb949abc68fd6a3a4f37573",
-                  "c67a23452f4842c1a061ccdf61f6219c": "cb8375b4b1b2dd7aa8405b1d537420dc1371a25893d9679ff1da63587f58278d",
-                  "e4f556fd646141ab9c7a1337f7f46a2b": "ef67b60d01cff69b463aceb7e739bbe49e229b629ebbc2286078af1f50747bae",
-                  "2a262178feee4b63b743b54618aa8ad0": "f23998d0260f5ec0215c367d0caccb14becf78b4a4796ac92c8bf8a13c53a0b5",
-                  "1ba80933a7a34f9482540b2490daecb9": "16bf544054fb4c98e43dab82c384eca105a685aec5e9681f2a858fa673c6f8ce",
-                  "188402ef3dc148f8993779ed822620d0": "5287b31f28ca481932cc46ff5bb62b59b6ecb4b776179a07a4ce6f2c510c4cba",
-                  "72664028439e499ead9bf16be3893e7d": "d115213b9e9365d6d45682e9fba24a6b6a5ad680bbbb6511cb9cad0f9cfa820b",
-                  "019560be3c784ef49ff4fd41fe7d3f0d": "182aa18081f9c59369fc531e30df80a54f2ab13c2904ef5a064e4aebbb3e657a",
-                  "41d8fb992a7348e8bb4fb62c6b2bf372": "a1f946ba698ea5e9cb13b977038e40189c773ecff0f7320d5d21e03ffd65d846",
-                  "ff05db0dbf9e4ce7acc46a879e805336": "1d64e399e0caa250cd4d289e2e42f6e8d681541bfc62be3b557259649e62d18c",
-                  "2899fc270b9946ba8cb6eabe72db3abb": "1500a9b5b30fb51be51d9fdc81958f9ba7305cb5dd9dca0d601cec77424e7031",
-                  "9b3ef33da45e489ea8551f6945ec367d": "d291fb8a0a9851ddc3e0c3ac2a36a8111db381d119c370b11c8cd10ea6f04b4b"
-                },
-                "game_order_basis": "Recorded launch timestamp, then completion timestamp. Censored prefixes without clocks precede timed attempts in stable game-ID order; their actual relative order is unknown.",
-                "prompt": "Recorded tuned builder guidance, management report and standing plans; no cross-game learning or human decisions.",
-                "recorded_runtime_identity": {
-                  "planner_source": "e9da349f76b93908b67fd3d8622804c608f6896b",
-                  "native_probe_source": "7d0abd5d5298bf7b04b169034f8f64235dc5d872",
-                  "native_build_source": "374adbdabc808a1fa57b320556449e3a0cadf166",
-                  "probe_sha256": "bced51a4af5610b3bf68b6fe8fdf6ead68e5d4eb4badf2393f31559585e75b2e",
-                  "data_manifest_sha256": "1bd3ee1a8d27514bc84b4fbe82a49b4447dbf98812555cacdf4aa20eaaf6ad30"
-                }
-              },
-              "game_order": [
-                "3d4bc7ea2a41489e9be82a870bf5fa60",
-                "6268c2af69cf4c6caeb60b555578dbaa",
-                "41c4fbc0bdd94b5eb93a29555caeb4f2",
-                "dfb73dc9710f47cc9d8fc8ab0030c368",
-                "f81cebda902a489ebe0cb034980c27c3",
-                "c4b033dca0314da69de807de12d6ae3c",
-                "cc6ebe69bff64a54b018d65c6685033d",
-                "9ce08f0ce90c476ea913d50912bc7e8e",
-                "94ce7e78fb0b4a1faf092c536c12bd1a",
-                "2c7c213c1cb645599c089c094597310a",
-                "b27c4b0119b44feaac14e5185759fbc1",
-                "5ef02c7d4a67430b809332ba04920928",
-                "fdfb5fb7fb8546f5adf8e0c334f267b1",
-                "717ed849a3a442d6aec44e4b203693df",
-                "2214afc52d8a434cb45108d46b1356a6",
-                "c67a23452f4842c1a061ccdf61f6219c",
-                "e4f556fd646141ab9c7a1337f7f46a2b",
-                "2a262178feee4b63b743b54618aa8ad0",
-                "188402ef3dc148f8993779ed822620d0",
-                "1ba80933a7a34f9482540b2490daecb9",
-                "72664028439e499ead9bf16be3893e7d",
-                "019560be3c784ef49ff4fd41fe7d3f0d",
-                "41d8fb992a7348e8bb4fb62c6b2bf372",
-                "ff05db0dbf9e4ce7acc46a879e805336",
-                "01628c3c850d474e9bac7deb5f2d40a2",
-                "9b500ae546bf4979a267d538623c1953",
-                "71f6d9f5a73e4db0bd6e1dad24d7ad29",
-                "04a78c7c37904dba84df68f7d22aeb7c",
-                "11df6ae1d85d4b2bbcd07431321f006f",
-                "560cc87424744b729412f6fa5675dc94",
-                "422ca6cf53554ec688a039357c3d7fa8",
-                "bcac822dfab64495860ea9d220e1c033",
-                "2899fc270b9946ba8cb6eabe72db3abb",
-                "9b3ef33da45e489ea8551f6945ec367d",
-                "5d50523942f94fd9bd8e7335d015d4b4"
-              ],
-              "url": "https://github.com/dunecity-project/dunecity"
-            },
-            "self_reported": true,
-            "verification": "self_reported",
-            "run_before_release": true,
-            "run_id": "historical-20261204-minimax-minimax-m4-low-standard",
-            "created_at": "2026-12-04T12:20:54Z",
-            "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/minimax-minimax-m4-low-standard/result.json",
-            "matched_yardstick": {
-              "wins": 5,
-              "games": 8
-            },
-            "rank": null,
-            "medium": {
-              "games": 0,
-              "wins": 0,
-              "losses": 0,
-              "draws": 0,
-              "time_limits": 0,
-              "resolved_cells": 0,
-              "planned_cells": 0,
-              "reply_failures": 0
-            },
-            "hard": {
-              "games": 17,
-              "wins": 11,
-              "losses": 6,
-              "draws": 0,
-              "time_limits": 0,
-              "resolved_cells": 17,
-              "planned_cells": 20,
-              "reply_failures": 0
-            },
-            "brutal": {
-              "games": 17,
-              "wins": 10,
-              "losses": 7,
-              "draws": 0,
-              "time_limits": 0,
-              "resolved_cells": 17,
-              "planned_cells": 20,
-              "reply_failures": 0
-            }
-          }
-        ]
-      },
-      {
-        "suite": {
-          "id": "dune-bench",
-          "version": "1.0.0",
-          "manifest_sha256": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667"
-        },
-        "tier": "standard",
-        "game": {
-          "version": "1.0.884dev",
-          "source_sha": "48caf0441444abf9768e2dcca39c63a385bf5fbc",
-          "binary_sha256": "f77108f4661f899930c86f3175d91c355b22131f79f58173ccaa32eec0c2096b",
-          "data_sha256": "9fb23a5ebc3dc2b0d5eab64b70c9192ac68a3442e6a23879998111cc3c5096b1",
-          "platform": "macOS-26.6.2-arm64-arm-64bit",
-          "build_description": "Detached observer; Ninja Release; direct P2P OFF; sanitizers OFF; Apple clang version 21.0.0 (clang-2100.1.1.101)"
-        },
         "seat_route": "observer",
+        "game": {
+          "version": "1.0.881dev, 1.0.884dev",
+          "source_sha": null
+        },
         "models": [
           {
-            "model": "claude-sonnet-5-5",
-            "effort": "low",
-            "name": "Claude Sonnet 5.5 (low)",
             "games": 40,
-            "wins": 18,
             "ladder_wins": 18,
-            "losses": 22,
-            "draws": 0,
-            "time_limits": 0,
             "planned_cells": 40,
             "resolved_cells": 40,
             "cells_remaining": 0,
+            "reliability_attempts": 40,
+            "wins": 18,
+            "losses": 22,
+            "draws": 0,
+            "time_limits": 0,
             "reply_failures": 0,
             "win_rate": 0.45,
-            "reliability_attempts": 40,
             "win_seconds": {
               "median": 509.91999999999996,
               "n": 18
@@ -20008,21 +20152,203 @@
               "median": null,
               "n": 0
             },
-            "billing": "subscription",
-            "budget": {
-              "model_calls": 987,
-              "cost_usd": null,
-              "wall_seconds": {
-                "n": 40,
-                "minimum": 29.703759915999967,
-                "maximum": 339.619246333,
-                "total": 5080.267915126
-              }
+            "matched_yardstick": {
+              "wins": 20,
+              "games": 40
             },
+            "maps": [
+              {
+                "map": "2P - 128x128 - 1v1 - Sihaya-Chvrches",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 128x128 - 1v1 - Tuono-Orac",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 128x128 Four Quadrants",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 0,
+                  "losses": 2,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 32x128 - Canyon",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 2,
+                  "losses": 0,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 128x128 seed8301",
+                "cells": 4,
+                "wins": 2,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 3,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 24,
+                "wins": 13,
+                "losses": 11,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 12,
+                  "losses": 12,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7302",
+                "cells": 2,
+                "wins": 1,
+                "losses": 1,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 0,
+                  "losses": 2,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed8302",
+                "cells": 2,
+                "wins": 2,
+                "losses": 0,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              }
+            ],
+            "rank": 1,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 0,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 20,
+              "resolved_cells": 20,
+              "planned_cells": 20,
+              "wins": 9,
+              "losses": 11,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "brutal": {
+              "games": 20,
+              "resolved_cells": 20,
+              "planned_cells": 20,
+              "wins": 9,
+              "losses": 11,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "name": "Claude Sonnet 5.5 (low)",
+            "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.0.0",
-              "manifest_sha256": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667"
+              "version": "1.1.0",
+              "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
             },
             "tier": "standard",
             "game_version": "1.0.884dev",
@@ -20106,263 +20432,625 @@
             "run_id": "0e6bd7038cf2490cbe35522d1f609df9",
             "created_at": "2026-12-06T07:46:21.824821Z",
             "evidence_url": "https://dunelegacy.com/bench-results/submissions/0e6bd7038cf2490cbe35522d1f609df9.json",
-            "matched_yardstick": {
-              "wins": 20,
-              "games": 40
+            "runs": [
+              {
+                "run_id": "0e6bd7038cf2490cbe35522d1f609df9",
+                "evidence_url": "https://dunelegacy.com/bench-results/submissions/0e6bd7038cf2490cbe35522d1f609df9.json",
+                "suite_version": "1.0.0",
+                "game_version": "1.0.884dev",
+                "cells": 40
+              }
+            ]
+          },
+          {
+            "games": 15,
+            "ladder_wins": 14,
+            "planned_cells": 40,
+            "resolved_cells": 16,
+            "cells_remaining": 24,
+            "reliability_attempts": 16,
+            "wins": 14,
+            "losses": 1,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 1,
+            "win_rate": null,
+            "win_seconds": {
+              "median": 544.808,
+              "n": 14
             },
-            "rank": 1,
+            "calls": {
+              "median": 16,
+              "n": 15
+            },
+            "cost_usd": {
+              "median": null,
+              "n": 0
+            },
+            "matched_yardstick": {
+              "wins": 5,
+              "games": 8
+            },
+            "maps": [
+              {
+                "map": "Random 128x128 seed8301",
+                "cells": 4,
+                "wins": 3,
+                "losses": 0,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 1,
+                "native": null,
+                "game_versions": [
+                  "1.0.881dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 8,
+                "wins": 8,
+                "losses": 0,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 5,
+                  "losses": 3,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.881dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7302",
+                "cells": 2,
+                "wins": 1,
+                "losses": 1,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": null,
+                "game_versions": [
+                  "1.0.881dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed8302",
+                "cells": 2,
+                "wins": 2,
+                "losses": 0,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": null,
+                "game_versions": [
+                  "1.0.881dev"
+                ]
+              }
+            ],
+            "rank": null,
             "medium": {
               "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 0,
               "wins": 0,
               "losses": 0,
               "draws": 0,
               "time_limits": 0,
-              "resolved_cells": 0,
-              "planned_cells": 0,
               "reply_failures": 0
             },
             "hard": {
-              "games": 20,
-              "wins": 9,
-              "losses": 11,
+              "games": 8,
+              "resolved_cells": 8,
+              "planned_cells": 20,
+              "wins": 7,
+              "losses": 1,
               "draws": 0,
               "time_limits": 0,
-              "resolved_cells": 20,
-              "planned_cells": 20,
               "reply_failures": 0
             },
             "brutal": {
-              "games": 20,
-              "wins": 9,
-              "losses": 11,
+              "games": 7,
+              "resolved_cells": 8,
+              "planned_cells": 20,
+              "wins": 7,
+              "losses": 0,
               "draws": 0,
               "time_limits": 0,
-              "resolved_cells": 20,
-              "planned_cells": 20,
+              "reply_failures": 1
+            },
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "name": "Claude Sonnet 5.5 (low)",
+            "billing": "subscription",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.1.0",
+              "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
+            },
+            "tier": "standard",
+            "game_version": "1.0.881dev",
+            "harness": {
+              "name": "agent-seat-reference",
+              "version": "cadence-v2",
+              "repository": "https://github.com/dunecity-project/dunecity",
+              "engine": "claude",
+              "model_id": "claude-sonnet-5-5",
+              "thinking_effort": "low",
+              "seat_route": "human",
+              "description": "Historical reference builder seat: recorded engine/model/effort, tuned visible-state prompting, management reports and standing plans; QuantBot retains army/harvester control. Per-game loop hashes/configurations are bundled. Core retains schedule5311.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "configuration_sha256": "180dd16953f09a080316140818e6ed3fa58941f6e86ae9e44ab5c647ea6a9d2e",
+              "configuration": {
+                "seat_route": "human",
+                "billing": "subscription",
+                "billing_provenance": "Original experiment owner: OpenAI/Claude Code subscriptions; direct MiniMax API usage. Recorded token-price estimates are not cash invoices.",
+                "token_price_estimates_usd": {},
+                "cadences": [
+                  "5311",
+                  "cadence-v2"
+                ],
+                "per_game_configuration_sha256": {
+                  "91fe158bfdf84b6880076e2d1d8b8546": "7d32e3cd33cc3b402b2bebdca308bba0d2d1bf2c928b3d9036c556d6b4b309df",
+                  "fb9f6f2c307c48338ad487aed20bf32c": "ec468f6b50a7a270a391469fa192faf8183b1057bb625d99d091f5d73d3bac4c",
+                  "d7ed43e409fb4b95841796179bcdab79": "9c8b9074af4b379f2c362e4da5b1b9e8a4301424c5bf09322170145f91bd08f5",
+                  "6fac9a2619e5460ea2d039abfd948e03": "e101d37aa0f7d46772b2cec44d5f9014daad7673666ae77fc3e31cfd6a623347",
+                  "fa3dc42f346344e1a4678ca5455fdf5b": "459666d814d8c6d06200510f522d0d29f274e16e173c75105de4e618802fd6f7",
+                  "77d82a96f3d14246acf8fb2197e731e9": "3c0a1fe856e8d133447b1ad0c0f7b7ed18c4f928c484263e299c4e758537ec4f",
+                  "952aaf97935c41d3acdeac3c1f7b4e52": "f82675fee1ce45e956e33fd57a635ec212f2b9e957176f11dbec23c636745246",
+                  "4289956464b24e5f8c98f62f6ff202b8": "159f4f52a5a867f6fcf97c8d32edf2cb5deae1e3ead801fcb7c47e048a54d853",
+                  "e6856d3083f847aab9ae89cb11188828": "f8cf959785326ba0e06980bc5c7f0f277ccfd3d4dcbc68f86f6769314db39fe6",
+                  "24d6b662231a455a8afb88ae76110b87": "496ee57124d444fd44c8b20537195f38ddba4edacc0a3b849ebe55a3de8a4a5a",
+                  "184436610725467cad1e35296586e3e3": "fb4b7bf7e629ad14bb43de08800ce2147ba7b231d3cc8d78764f3c037ade5f59",
+                  "1a19a6feb8c54ff28bfd5e8d2d7c44ca": "fe263a944da6bec0567aac3d2a48fc46e9eb09823b22e413bf43fe6196be7a24",
+                  "3d7074f32625445abee064c651a2fdde": "737c199fa075fdb3876435d9dbdd9707c91ae8b76064cc7979231611f81beb2a",
+                  "588b5cbc0010411187f865f9c94c4207": "c1a33e6ee38324cb2b73d94489d27e424cd373cfeca5ba5b0c64816c11982b18",
+                  "0c28cbadcff44b63ae292d524f178697": "c07dac17a3932193b46cba1d0a7bd528738c172c1ee955e5f119cdf25fc995b7",
+                  "d4473188bf50407c881afb3a41b5c3da": "65fd07ffaed72d515efab1c14112bc11c7e690b48b43b8e5796c179a1b380e49",
+                  "f163548cefad488b81cede8f8337d372": "15113e54aa467e1a33f7552a932d479224179b7ea7f270d603a2537c7e4ee764",
+                  "8dea5429d723482dac29ef40ede2e0be": "94810ae1b5cb55ce722f72dda9a12af23356b4dba2e3a57feb6e586b295bdd4b",
+                  "96fbbb4b4dda4ed28c1af7584297909b": "862495eb7a75e4e445a3b9baf385f34e3e260c1e2696bd42db33c36458f785a1",
+                  "24d8e8d023fd42a78b9cb5b926b40463": "7a1cab7307f0eebbbd44b303de3d57e9d0a7362121dce2787cf7ddf00c1164ff",
+                  "074d724f395943a499082057a59ef3c1": "13646fdaecc7ae7af8332c6dfcee38d186e25c8a786a6e13c446bc5087de46f6",
+                  "de3866a4ca7e4d1a8ee17627883e6e6f": "ce454222ac68ce5338d78072a4a275668dcf7261c09809f066f907809bf5946d",
+                  "3c6998f571e7432a8d91cc3fd9b45d8b": "4cfa04a314069fa161a69615eda4372af51bbe1e9735d6736ce49eb90065a3d8",
+                  "85f3d1966f07403781c5be8305a22ca3": "6693ddf86b31b82946e7a64725cf3a966f897c47e021a419c34dc4f4beea7e47",
+                  "d9d1fd6f8a6e4472a90ab16802f6655e": "34205e3dd9924fbe76876eb3723737d1839788a06812389214a887df80300a0a",
+                  "c37bd73ca8c14a7e86ea582bd1d10f03": "3c552af60fd6f2a0155fe2dd072eda5110dd5d4989488852c6098099f3e8bd4c",
+                  "74fadab33fc24b70a3abd99e9668cf52": "3aec8c2a0139907d1aa8e52b3c9c80e0dab68f2d8165b97dcf6b9f3190e2d584",
+                  "f6398d1c08014a068524689004d4acde": "16501cf46de9d7e632be1e43cc3a44f9af063e5552bd543d6060609e32ccb8d8",
+                  "085e7d7849c74c5db1ffa0b413b8a38a": "8e7c9eef901fbb21d54da3eba678476075a9a98c219209c16224729c396017b2",
+                  "950f9de518184c9e9ac9a68ea0aa4d81": "2d93f94048160fddc82c07eccb98cff83889aa5396d65bfd62932d1fba9bebea",
+                  "ad12c9d7f3c1437ba486de4c47839e72": "ec7b64f22ea9f43a755e65e04361315597c3b803c686fed1acb5dd8a5869fd0b",
+                  "c213ca3c1e234b8a94cf2d49ff0713aa": "fd4c8d010e7432f3325401a5110852dafd41d33901c9d151e3f80ac6b3e1d75d"
+                },
+                "game_order_basis": "Recorded launch timestamp, then completion timestamp. Censored prefixes without clocks precede timed attempts in stable game-ID order; their actual relative order is unknown.",
+                "prompt": "Recorded tuned builder guidance, management report and standing plans; no cross-game learning or human decisions.",
+                "recorded_runtime_identity": {
+                  "planner_source": "e9da349f76b93908b67fd3d8622804c608f6896b",
+                  "native_probe_source": "7d0abd5d5298bf7b04b169034f8f64235dc5d872",
+                  "native_build_source": "374adbdabc808a1fa57b320556449e3a0cadf166",
+                  "probe_sha256": "bced51a4af5610b3bf68b6fe8fdf6ead68e5d4eb4badf2393f31559585e75b2e",
+                  "data_manifest_sha256": "1bd3ee1a8d27514bc84b4fbe82a49b4447dbf98812555cacdf4aa20eaaf6ad30"
+                }
+              },
+              "game_order": [
+                "91fe158bfdf84b6880076e2d1d8b8546",
+                "fa3dc42f346344e1a4678ca5455fdf5b",
+                "d7ed43e409fb4b95841796179bcdab79",
+                "952aaf97935c41d3acdeac3c1f7b4e52",
+                "fb9f6f2c307c48338ad487aed20bf32c",
+                "77d82a96f3d14246acf8fb2197e731e9",
+                "6fac9a2619e5460ea2d039abfd948e03",
+                "4289956464b24e5f8c98f62f6ff202b8",
+                "e6856d3083f847aab9ae89cb11188828",
+                "24d6b662231a455a8afb88ae76110b87",
+                "184436610725467cad1e35296586e3e3",
+                "1a19a6feb8c54ff28bfd5e8d2d7c44ca",
+                "3d7074f32625445abee064c651a2fdde",
+                "588b5cbc0010411187f865f9c94c4207",
+                "0c28cbadcff44b63ae292d524f178697",
+                "d4473188bf50407c881afb3a41b5c3da",
+                "d9d1fd6f8a6e4472a90ab16802f6655e",
+                "c37bd73ca8c14a7e86ea582bd1d10f03",
+                "74fadab33fc24b70a3abd99e9668cf52",
+                "f6398d1c08014a068524689004d4acde",
+                "085e7d7849c74c5db1ffa0b413b8a38a",
+                "950f9de518184c9e9ac9a68ea0aa4d81",
+                "ad12c9d7f3c1437ba486de4c47839e72",
+                "c213ca3c1e234b8a94cf2d49ff0713aa",
+                "f163548cefad488b81cede8f8337d372",
+                "8dea5429d723482dac29ef40ede2e0be",
+                "96fbbb4b4dda4ed28c1af7584297909b",
+                "24d8e8d023fd42a78b9cb5b926b40463",
+                "074d724f395943a499082057a59ef3c1",
+                "de3866a4ca7e4d1a8ee17627883e6e6f",
+                "3c6998f571e7432a8d91cc3fd9b45d8b",
+                "85f3d1966f07403781c5be8305a22ca3"
+              ],
+              "url": "https://github.com/dunecity-project/dunecity"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": true,
+            "run_id": "historical-20261204-claude-claude-sonnet-5-5-low-full",
+            "created_at": "2026-12-04T12:20:54Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/claude-claude-sonnet-5-5-low-full/result.json",
+            "runs": [
+              {
+                "run_id": "historical-20261204-claude-claude-sonnet-5-5-low-full",
+                "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/claude-claude-sonnet-5-5-low-full/result.json",
+                "suite_version": "1.0.0",
+                "game_version": "1.0.881dev",
+                "cells": 16
+              }
+            ]
+          },
+          {
+            "games": 34,
+            "ladder_wins": 21,
+            "planned_cells": 40,
+            "resolved_cells": 34,
+            "cells_remaining": 6,
+            "reliability_attempts": 34,
+            "wins": 21,
+            "losses": 13,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0,
+            "win_rate": null,
+            "win_seconds": {
+              "median": 593.952,
+              "n": 21
+            },
+            "calls": {
+              "median": 22.0,
+              "n": 34
+            },
+            "cost_usd": {
+              "median": 0.1647532,
+              "n": 34
+            },
+            "matched_yardstick": {
+              "wins": 5,
+              "games": 8
+            },
+            "maps": [
+              {
+                "map": "2P - 32x128 - Canyon",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": null,
+                "game_versions": [
+                  "1.0.881dev"
+                ]
+              },
+              {
+                "map": "Random 128x128 seed8301",
+                "cells": 4,
+                "wins": 2,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": null,
+                "game_versions": [
+                  "1.0.881dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 24,
+                "wins": 15,
+                "losses": 9,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 5,
+                  "losses": 3,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.881dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7302",
+                "cells": 2,
+                "wins": 2,
+                "losses": 0,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": null,
+                "game_versions": [
+                  "1.0.881dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed8302",
+                "cells": 2,
+                "wins": 2,
+                "losses": 0,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": null,
+                "game_versions": [
+                  "1.0.881dev"
+                ]
+              }
+            ],
+            "rank": null,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 0,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
               "reply_failures": 0
-            }
+            },
+            "hard": {
+              "games": 17,
+              "resolved_cells": 17,
+              "planned_cells": 20,
+              "wins": 11,
+              "losses": 6,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "brutal": {
+              "games": 17,
+              "resolved_cells": 17,
+              "planned_cells": 20,
+              "wins": 10,
+              "losses": 7,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "model": "MiniMax-M4",
+            "effort": "low",
+            "name": "MiniMax M4 (low)",
+            "billing": "pay_per_use",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.1.0",
+              "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
+            },
+            "tier": "standard",
+            "game_version": "1.0.881dev",
+            "harness": {
+              "name": "agent-seat-reference",
+              "version": "cadence-v2",
+              "repository": "https://github.com/dunecity-project/dunecity",
+              "engine": "minimax",
+              "model_id": "MiniMax-M4",
+              "thinking_effort": "low",
+              "seat_route": "human",
+              "description": "Historical reference builder seat: recorded engine/model/effort, tuned visible-state prompting, management reports and standing plans; QuantBot retains army/harvester control. Per-game loop hashes/configurations are bundled. Core retains schedule5311.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "configuration_sha256": "6fa6e97fd4ddedcc2997255cc5dda2207297a72ae825ea62e9ad262525715058",
+              "configuration": {
+                "seat_route": "human",
+                "billing": "pay_per_use",
+                "billing_provenance": "Original experiment owner: OpenAI/Claude Code subscriptions; direct MiniMax API usage. Recorded token-price estimates are not cash invoices.",
+                "token_price_estimates_usd": {},
+                "cadences": [
+                  "5311",
+                  "cadence-v2"
+                ],
+                "per_game_configuration_sha256": {
+                  "cc6ebe69bff64a54b018d65c6685033d": "bce75f1c486c6e85e3fc375a237dcf049a9adc6e869de5f24918c5277360def5",
+                  "3d4bc7ea2a41489e9be82a870bf5fa60": "c82959b46cd50c3acb7d8a99a92f1b1f7db1ed9901c5a7c1eba6d5dee84bb7dc",
+                  "41c4fbc0bdd94b5eb93a29555caeb4f2": "f22d1697aee13ff9fcc63093a8b881c29843dbb3a9976a27e99df0d3c4cdff96",
+                  "6268c2af69cf4c6caeb60b555578dbaa": "281bdb71b884d5a7f25310a2ddbf8f0645a92398ba1cd2de9e95a5c8269ed5ae",
+                  "f81cebda902a489ebe0cb034980c27c3": "2c108157b8334d3c66d5bdf21125de8b4b3ff8f7d6b243cf851680dcf694a9c6",
+                  "dfb73dc9710f47cc9d8fc8ab0030c368": "0fa51ea974781fa5a948b5977e3274b4ef8784c4b2d9dfd74f4a70df79a840ce",
+                  "c4b033dca0314da69de807de12d6ae3c": "dfef0f5cad88287c5acb726adc5c3663154b75a9fe8758921194266db02f5ba7",
+                  "9ce08f0ce90c476ea913d50912bc7e8e": "42d04113c6cf31ba2ccf30dde647e17d6db0655f207b4943bf49629280f91034",
+                  "01628c3c850d474e9bac7deb5f2d40a2": "3bad9f78b0eedea090d0165017bf7e4d3e8264afed13cf91613d51f83463735f",
+                  "596954e202b146a7bad541c5fb673483": "2341aed5513dc2a879efaf939b012dbec3269b90faa9e111507de414b5834dc3",
+                  "316cfc55c8814d59ad9c4733502120ef": "8e86e60d639bf9d44e1bf200640fcb5d6aacf65e16889f1412c059e5cd461677",
+                  "8a3b49027eb54b7aa3493d82c3ca8e73": "cf6271ef2634dec587a9abfa95d91d50fd2d0cd3e15560da8ee1ad366c4d0c48",
+                  "e7945850e84f4f868e81723e9359fdaa": "d6871ce97fb8725703363edcf7e9981fbb27a70fff36a385c6e889a32224b449",
+                  "123e4ff85000450396662b827a9e6531": "474c0019588f30414abe8412f8a4d2b3cb8e896c17aa1458a2cc541283eec003",
+                  "c083148e7cdf48c09c8411ae69379244": "4b7dbdad85ae9e417208d30002d8317e50ddfde1ff066e2047ce3ccf94afb8d9",
+                  "9b500ae546bf4979a267d538623c1953": "4072589ef82c47ad8388236024e4d2dc07e3fdddceba416837c3c842f4870766",
+                  "422ca6cf53554ec688a039357c3d7fa8": "033d76be1ec224b081427205434222514e6321b8504940b714c3e43090ab1693",
+                  "ee3e406b6cd6416492dee2ea11ada401": "68061bb151323493580044aafcd9973254b63207795f5fa42a19a8d6650f78f4",
+                  "d8fc5d005a4f442fbadf4bdee68e215c": "849ddaa529ae65811972491260f6e0a64d3a95f39394afffa617199a8e000e36",
+                  "6887577cf9c84e8b99930739016358f5": "d7db4ef4fc5e0b48d99fd255d29290a477d0e295d4cfcc7c9023e6ea74483a7f",
+                  "3b0e58e9a8864b7085d8555f6d849799": "4291afb54fd45207ff87caa22720d7b81248d52e30c08dccd23700d6b7ba4e19",
+                  "b839ce9ffe434a71a93ebec2eb1d556f": "d212c65a5adf7d12fd174f8bd23e9dde3d684c5f7b8e469b4e85867eae6fd782",
+                  "fa8c1099095d4f69b241c37ea583355b": "73addc34e27358a2d21155526d99a825e7b259eb0295a45cdf37de1f7150b1e3",
+                  "bcac822dfab64495860ea9d220e1c033": "49ff26f363ff7127261472c839c558f566f50f642dfc6a133d817b9a83578eb4",
+                  "71f6d9f5a73e4db0bd6e1dad24d7ad29": "efdb34c72860e4c01f1c277eec2616d3589598904ef819eae294bc6524a0b934",
+                  "fabe205c82c744d0ab8e7b343cd8684e": "bbe9a0a151c4f402ddea4e3eb14af4c345ace6bf8f4d4a501e2af792c87a4c07",
+                  "75f6121c599b4d49902114ba234b3d2c": "80bfa0bf8a76bf86a96c75aa0dba4d7d1a1a80071258a5f7987f4559c2e53dda",
+                  "04a78c7c37904dba84df68f7d22aeb7c": "a0d0f7954772cd4c3c32b10700c3d4e4c568b30aea593374f6b2ef6e40e2e4b5",
+                  "15f422b41e394a419c19058e6d7e901a": "51cc21957e9118ebab417c6a7744f9c6b5be3fac3f3dab2664893616d490aaed",
+                  "560cc87424744b729412f6fa5675dc94": "04db1808ac5354230c0107339f6ec7594e77098470e80d7d4f1c068715dbe061",
+                  "11df6ae1d85d4b2bbcd07431321f006f": "6b46f7a49429bc69317b1f0d195ce31f97378a0d561defd25080264f02312f37",
+                  "eba21a2b3a4c4ab0b94e3bcf971c03de": "fd6ea94d828c7c5c04a57e446a04b0c02c3b7fc71509576aaf54ea1518079fcc",
+                  "94ce7e78fb0b4a1faf092c536c12bd1a": "1bda416ebad79d3d5fb8d4087fa54f6f00028036cb3720e6f083bfddd1f525ca",
+                  "eea1067565a44f3d8112b4396f5e850a": "b23eb74981b8528b5761f86826f462e2b950b4390e3e2b9d3e4d74eeb27abe71",
+                  "000701aba5974473b4549693a27b09c9": "b759d7cafd211967e6ce1d176db6bc75eccc03671dbd9f95595060ea1a4d1597",
+                  "2c7c213c1cb645599c089c094597310a": "be524ddfb278f50e35e8983aa2b94421822d97e02ac4b2233a44f6028e7bf015",
+                  "1a27b97c172a4e78a646bc6a95fdc024": "ccb160dd3ba61afbf4b8cda21a704a81d7fe60803b4e813026466b7aaef9a70b",
+                  "b27c4b0119b44feaac14e5185759fbc1": "96fd7085df8aa8d07ed6a24b88342af2359c38ecb33b4fa1d94b512e3dd3babd",
+                  "5ef02c7d4a67430b809332ba04920928": "8c827dde004a17f1104d79e44c43424ff5bd3796f779e8b369fdbd3604347f1d",
+                  "b87812dfa37e472fa6d1df7201253279": "e95ef7243826b22a343ac5e564382600c9e5a8182ed3f229723d5f13c64b3d62",
+                  "fdfb5fb7fb8546f5adf8e0c334f267b1": "d1008887d537df22626d85fe13b4ed0f68b5434abd4d9f4220ed6dd672aa54cd",
+                  "c48ca0143ac34d6d900f23600e8b5e8e": "877533876b6cd0091de830747099656930deec3f7aa7df5f6e18e845065f9002",
+                  "5e4f24bd71c040a8ab6d0bba5a4db24c": "5c0fcd158c71789c41c2a2acbb4e384aa9043f4bda586f4c0fc81ce3332d4fe0",
+                  "717ed849a3a442d6aec44e4b203693df": "c8d7a0817653e2187c0f321075cf12e75dbf9cd8a6838f8d46bc34e970fa5e7b",
+                  "6014e1f8d0f84b00ab0fe96d36007a2b": "5d65da9281d838b4757355265af1110dfe38f43b00a3f6218bc61257d0369a81",
+                  "2214afc52d8a434cb45108d46b1356a6": "6eb7b7574ff161e611dc59a30957be093fde35f9613da9f873cfadcd41205d50",
+                  "5d50523942f94fd9bd8e7335d015d4b4": "ea05e97e346a37162f8cf4ba2cf89b73b86fbdd25fb949abc68fd6a3a4f37573",
+                  "c67a23452f4842c1a061ccdf61f6219c": "cb8375b4b1b2dd7aa8405b1d537420dc1371a25893d9679ff1da63587f58278d",
+                  "3710d4ec5ae0438c85ae3878beb5e152": "e59b40ce8f061f03ef2e909a892f2333e0093473643d376d3796ee65008c624f",
+                  "e4f556fd646141ab9c7a1337f7f46a2b": "ef67b60d01cff69b463aceb7e739bbe49e229b629ebbc2286078af1f50747bae",
+                  "d20b38947e53434db1631fb443da2504": "5b3eb4e23bb5d65c407753dce15e6e5989d1dc5c0a80b0f27a982efe4840f907",
+                  "88c8df82d7864cddb1b59c9faa592191": "7af0b7295aa36f7af7b7c8303f7f4a1de4ea5d6f37ab2d0ffd2f90545285eaa7",
+                  "42a470b2c4b84dfb91f2c62bdba3663b": "57678d630ac7f4e8b654384c2834ffa3631f831d7a544f0a85ea8293046d082c",
+                  "2a262178feee4b63b743b54618aa8ad0": "f23998d0260f5ec0215c367d0caccb14becf78b4a4796ac92c8bf8a13c53a0b5",
+                  "7a200f63f3684720a63e7b09a3d442f8": "1aa02691394405ff782b420a2cc69a41c1f9c29ad0a7781d44b3772efe6dd366",
+                  "1ba80933a7a34f9482540b2490daecb9": "16bf544054fb4c98e43dab82c384eca105a685aec5e9681f2a858fa673c6f8ce",
+                  "188402ef3dc148f8993779ed822620d0": "5287b31f28ca481932cc46ff5bb62b59b6ecb4b776179a07a4ce6f2c510c4cba",
+                  "73a72dd13f5a4dec8e28548b0b3db77d": "dfee94457e5cda925d8cc978e4dc5d3d308171d22d5f3eed6f2c135950207eb8",
+                  "72664028439e499ead9bf16be3893e7d": "d115213b9e9365d6d45682e9fba24a6b6a5ad680bbbb6511cb9cad0f9cfa820b",
+                  "23178fea4c104d26b95405393e3a8abe": "c6e4859e8c863d688af15d2a8201b8d9422ccd7dcbae03ac4d4e241c080f3746",
+                  "f99cc4037113411fa2edcca493e33c65": "b34bc500aa01b5c39da10560db3934cd119d64bcb14f65fe5f55c20e90448ae8",
+                  "019560be3c784ef49ff4fd41fe7d3f0d": "182aa18081f9c59369fc531e30df80a54f2ab13c2904ef5a064e4aebbb3e657a",
+                  "71b8de9ceb5f43d5835c1d36a91aa0f3": "900e7a78cc7e446c55b9ae1ed639ddd146e3a3c0e1d7eaec5d0e2c5a04f00364",
+                  "41d8fb992a7348e8bb4fb62c6b2bf372": "a1f946ba698ea5e9cb13b977038e40189c773ecff0f7320d5d21e03ffd65d846",
+                  "ff05db0dbf9e4ce7acc46a879e805336": "1d64e399e0caa250cd4d289e2e42f6e8d681541bfc62be3b557259649e62d18c",
+                  "8630747d3e624b8eaf2d7a567848fd57": "cd39725377f3d789536fad217a22d1080f58f115176044bd231cba2889d5cd0c",
+                  "7567fbbb1aed4944a44e5ae301ad28c7": "4c8687d84182dbf088b16762d05d30366ecd0b0223b8bac23bf8f9fa457f8d00",
+                  "2899fc270b9946ba8cb6eabe72db3abb": "1500a9b5b30fb51be51d9fdc81958f9ba7305cb5dd9dca0d601cec77424e7031",
+                  "2235ab624f2a438cb89930c00490ce6b": "9423f31d26edf4137b0cada30ee005d25604d62e9373f0b7a0d8c6a3e1f36b31",
+                  "7eb886fe9afd4aa4ab401339f5f2a37d": "0258f919cc96e8ddb448d8a5c6d50694586a62d67e2d19f066d380e3d1228d4c",
+                  "2ee4fb1d3b5146ccaa413a17d12840d3": "6a2a56287d91835f400a683f8134d7921f7179274e1f6192041641eb4d12077b",
+                  "bb43e9fc8c5140ac902427e17d4132e5": "f7f57144c34904699e7bd8d02c0a0a2ed1c7492a2b8a86b0fc3cca41efa77589",
+                  "17d85e01e46f46fcb4b1fabefe10ed63": "cea0ddc7345897c9d1a79a77e0e915cd2b6464bc6452425fb8d9548a0347aff4",
+                  "9b3ef33da45e489ea8551f6945ec367d": "d291fb8a0a9851ddc3e0c3ac2a36a8111db381d119c370b11c8cd10ea6f04b4b"
+                },
+                "game_order_basis": "Recorded launch timestamp, then completion timestamp. Censored prefixes without clocks precede timed attempts in stable game-ID order; their actual relative order is unknown.",
+                "prompt": "Recorded tuned builder guidance, management report and standing plans; no cross-game learning or human decisions.",
+                "recorded_runtime_identity": {
+                  "planner_source": "e9da349f76b93908b67fd3d8622804c608f6896b",
+                  "native_probe_source": "7d0abd5d5298bf7b04b169034f8f64235dc5d872",
+                  "native_build_source": "374adbdabc808a1fa57b320556449e3a0cadf166",
+                  "probe_sha256": "bced51a4af5610b3bf68b6fe8fdf6ead68e5d4eb4badf2393f31559585e75b2e",
+                  "data_manifest_sha256": "1bd3ee1a8d27514bc84b4fbe82a49b4447dbf98812555cacdf4aa20eaaf6ad30"
+                }
+              },
+              "game_order": [
+                "3d4bc7ea2a41489e9be82a870bf5fa60",
+                "6268c2af69cf4c6caeb60b555578dbaa",
+                "41c4fbc0bdd94b5eb93a29555caeb4f2",
+                "dfb73dc9710f47cc9d8fc8ab0030c368",
+                "f81cebda902a489ebe0cb034980c27c3",
+                "c4b033dca0314da69de807de12d6ae3c",
+                "cc6ebe69bff64a54b018d65c6685033d",
+                "9ce08f0ce90c476ea913d50912bc7e8e",
+                "94ce7e78fb0b4a1faf092c536c12bd1a",
+                "eea1067565a44f3d8112b4396f5e850a",
+                "000701aba5974473b4549693a27b09c9",
+                "2c7c213c1cb645599c089c094597310a",
+                "1a27b97c172a4e78a646bc6a95fdc024",
+                "b27c4b0119b44feaac14e5185759fbc1",
+                "5ef02c7d4a67430b809332ba04920928",
+                "b87812dfa37e472fa6d1df7201253279",
+                "fdfb5fb7fb8546f5adf8e0c334f267b1",
+                "c48ca0143ac34d6d900f23600e8b5e8e",
+                "5e4f24bd71c040a8ab6d0bba5a4db24c",
+                "717ed849a3a442d6aec44e4b203693df",
+                "6014e1f8d0f84b00ab0fe96d36007a2b",
+                "2214afc52d8a434cb45108d46b1356a6",
+                "c67a23452f4842c1a061ccdf61f6219c",
+                "3710d4ec5ae0438c85ae3878beb5e152",
+                "e4f556fd646141ab9c7a1337f7f46a2b",
+                "d20b38947e53434db1631fb443da2504",
+                "2a262178feee4b63b743b54618aa8ad0",
+                "88c8df82d7864cddb1b59c9faa592191",
+                "7a200f63f3684720a63e7b09a3d442f8",
+                "188402ef3dc148f8993779ed822620d0",
+                "1ba80933a7a34f9482540b2490daecb9",
+                "73a72dd13f5a4dec8e28548b0b3db77d",
+                "72664028439e499ead9bf16be3893e7d",
+                "23178fea4c104d26b95405393e3a8abe",
+                "f99cc4037113411fa2edcca493e33c65",
+                "019560be3c784ef49ff4fd41fe7d3f0d",
+                "71b8de9ceb5f43d5835c1d36a91aa0f3",
+                "41d8fb992a7348e8bb4fb62c6b2bf372",
+                "ff05db0dbf9e4ce7acc46a879e805336",
+                "8630747d3e624b8eaf2d7a567848fd57",
+                "01628c3c850d474e9bac7deb5f2d40a2",
+                "596954e202b146a7bad541c5fb673483",
+                "316cfc55c8814d59ad9c4733502120ef",
+                "8a3b49027eb54b7aa3493d82c3ca8e73",
+                "e7945850e84f4f868e81723e9359fdaa",
+                "123e4ff85000450396662b827a9e6531",
+                "c083148e7cdf48c09c8411ae69379244",
+                "9b500ae546bf4979a267d538623c1953",
+                "71f6d9f5a73e4db0bd6e1dad24d7ad29",
+                "fabe205c82c744d0ab8e7b343cd8684e",
+                "75f6121c599b4d49902114ba234b3d2c",
+                "04a78c7c37904dba84df68f7d22aeb7c",
+                "15f422b41e394a419c19058e6d7e901a",
+                "11df6ae1d85d4b2bbcd07431321f006f",
+                "560cc87424744b729412f6fa5675dc94",
+                "eba21a2b3a4c4ab0b94e3bcf971c03de",
+                "422ca6cf53554ec688a039357c3d7fa8",
+                "ee3e406b6cd6416492dee2ea11ada401",
+                "d8fc5d005a4f442fbadf4bdee68e215c",
+                "6887577cf9c84e8b99930739016358f5",
+                "3b0e58e9a8864b7085d8555f6d849799",
+                "b839ce9ffe434a71a93ebec2eb1d556f",
+                "fa8c1099095d4f69b241c37ea583355b",
+                "bcac822dfab64495860ea9d220e1c033",
+                "7567fbbb1aed4944a44e5ae301ad28c7",
+                "2899fc270b9946ba8cb6eabe72db3abb",
+                "2235ab624f2a438cb89930c00490ce6b",
+                "7eb886fe9afd4aa4ab401339f5f2a37d",
+                "2ee4fb1d3b5146ccaa413a17d12840d3",
+                "bb43e9fc8c5140ac902427e17d4132e5",
+                "17d85e01e46f46fcb4b1fabefe10ed63",
+                "9b3ef33da45e489ea8551f6945ec367d",
+                "5d50523942f94fd9bd8e7335d015d4b4",
+                "42a470b2c4b84dfb91f2c62bdba3663b"
+              ],
+              "url": "https://github.com/dunecity-project/dunecity"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": true,
+            "run_id": "historical-20261204-minimax-minimax-m4-low-full",
+            "created_at": "2026-12-04T12:20:54Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/minimax-minimax-m4-low-full/result.json",
+            "runs": [
+              {
+                "run_id": "historical-20261204-minimax-minimax-m4-low-full",
+                "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/minimax-minimax-m4-low-full/result.json",
+                "suite_version": "1.0.0",
+                "game_version": "1.0.881dev",
+                "cells": 34
+              }
+            ]
           }
         ],
-        "controls": {
-          "g64-s7301-medium-a0-hard-harkonnen-g42-p0": [
-            "lost",
-            "4181403226211520117",
-            720.816
-          ],
-          "g64-s7301-medium-a0-hard-harkonnen-g42-p1": [
-            "lost",
-            "15464561167680049367",
-            776.224
-          ],
-          "g64-s7301-medium-a0-hard-atreides-g43-p0": [
-            "won",
-            "13638417174019285110",
-            684
-          ],
-          "g64-s7301-medium-a0-hard-atreides-g43-p1": [
-            "won",
-            "9678449975043835861",
-            700.944
-          ],
-          "g64-s7301-medium-a0-brutal-harkonnen-g42-p0": [
-            "lost",
-            "5013110548818073538",
-            821.12
-          ],
-          "g64-s7301-medium-a0-brutal-harkonnen-g42-p1": [
-            "won",
-            "11507937134159645583",
-            757.92
-          ],
-          "g64-s7301-medium-a0-brutal-atreides-g43-p0": [
-            "won",
-            "14419463310631016902",
-            1424.464
-          ],
-          "g64-s7301-medium-a0-brutal-atreides-g43-p1": [
-            "won",
-            "17643618683331416063",
-            1018.512
-          ],
-          "g64-s7302-medium-a0-hard-harkonnen-g42-p0": [
-            "lost",
-            "1644120896122947706",
-            824.528
-          ],
-          "g64-s7302-medium-a0-brutal-atreides-g43-p1": [
-            "lost",
-            "4676389109115556508",
-            1010.576
-          ],
-          "g64-s8302-medium-a0-hard-harkonnen-g42-p0": [
-            "lost",
-            "9682423552504890211",
-            836.368
-          ],
-          "g64-s8302-medium-a0-brutal-atreides-g43-p1": [
-            "won",
-            "3979037418838016643",
-            942.272
-          ],
-          "g128-s8301-medium-a0-hard-harkonnen-g42-p0": [
-            "won",
-            "12582715438047441265",
-            1747.28
-          ],
-          "g128-s8301-medium-a0-hard-atreides-g43-p1": [
-            "won",
-            "10850921898793294538",
-            1330.048
-          ],
-          "g128-s8301-medium-a0-brutal-harkonnen-g42-p1": [
-            "lost",
-            "12014024302927454095",
-            1884.768
-          ],
-          "g128-s8301-medium-a0-brutal-atreides-g43-p0": [
-            "won",
-            "7546850441686483594",
-            1638.768
-          ],
-          "g64-s7301-medium-a3-hard-harkonnen-g42-p0": [
-            "won",
-            "4046244223065415264",
-            304.512
-          ],
-          "g64-s7301-medium-a3-hard-atreides-g43-p1": [
-            "lost",
-            "10884332943733033483",
-            789.216
-          ],
-          "g64-s7301-medium-a3-brutal-harkonnen-g42-p1": [
-            "won",
-            "9665320021521906329",
-            551.408
-          ],
-          "g64-s7301-medium-a3-brutal-atreides-g43-p0": [
-            "lost",
-            "1059790625294442126",
-            683.936
-          ],
-          "g64-s7301-medium-a4-hard-harkonnen-g42-p0": [
-            "won",
-            "5251265719906191684",
-            314.576
-          ],
-          "g64-s7301-medium-a4-hard-atreides-g43-p1": [
-            "lost",
-            "15067192934678142715",
-            321.984
-          ],
-          "g64-s7301-medium-a4-brutal-harkonnen-g42-p1": [
-            "won",
-            "16166096636288129",
-            665.584
-          ],
-          "g64-s7301-medium-a4-brutal-atreides-g43-p0": [
-            "lost",
-            "6940511660050438115",
-            735.44
-          ],
-          "g64-s7301-fortress-a0-hard-harkonnen-g42-p0": [
-            "lost",
-            "8517063939997795225",
-            1413.872
-          ],
-          "g64-s7301-fortress-a0-hard-atreides-g43-p1": [
-            "won",
-            "16247055991596956248",
-            1342.88
-          ],
-          "g64-s7301-fortress-a0-brutal-harkonnen-g42-p1": [
-            "lost",
-            "5231505121486440653",
-            1522.288
-          ],
-          "g64-s7301-fortress-a0-brutal-atreides-g43-p0": [
-            "lost",
-            "3507252737117171583",
-            799.824
-          ],
-          "g64-s7301-fortress-a4-hard-harkonnen-g42-p0": [
-            "won",
-            "14654260990938289009",
-            486.496
-          ],
-          "g64-s7301-fortress-a4-hard-atreides-g43-p1": [
-            "lost",
-            "10616009011739467271",
-            1593.712
-          ],
-          "g64-s7301-fortress-a4-brutal-harkonnen-g42-p1": [
-            "won",
-            "13059265316272021802",
-            1389.024
-          ],
-          "g64-s7301-fortress-a4-brutal-atreides-g43-p0": [
-            "lost",
-            "5289514210664316066",
-            691.168
-          ],
-          "a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0": [
-            "won",
-            "16195491655605300732",
-            1538.08
-          ],
-          "a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0": [
-            "lost",
-            "5983925310143629937",
-            1663.376
-          ],
-          "a-2p-128x128-four-quadrants-hard-atreides-g43-p1": [
-            "lost",
-            "769913791471270850",
-            1686.736
-          ],
-          "a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1": [
-            "lost",
-            "1911302887627200388",
-            2886
-          ],
-          "a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0": [
-            "lost",
-            "5652471247429733856",
-            760.464
-          ],
-          "a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0": [
-            "won",
-            "2193791025116897970",
-            1457.888
-          ],
-          "a-2p-32x128-canyon-hard-harkonnen-g42-p1": [
-            "won",
-            "17424704001200313259",
-            1903.888
-          ],
-          "a-2p-32x128-canyon-brutal-atreides-g43-p1": [
-            "won",
-            "278196439067944278",
-            1827.776
-          ]
-        },
         "yardstick": {
-          "model": "quantbot",
-          "name": "QuantBot",
-          "effort": "none",
           "games": 40,
+          "ladder_wins": 20,
+          "planned_cells": 40,
+          "resolved_cells": 40,
+          "cells_remaining": 0,
+          "reliability_attempts": 40,
           "wins": 20,
           "losses": 20,
           "draws": 0,
           "time_limits": 0,
-          "ladder_wins": 20,
-          "resolved_cells": 40,
-          "planned_cells": 40,
-          "cells_remaining": 0,
           "reply_failures": 0,
-          "reliability_attempts": 40,
           "win_rate": 0.5,
           "win_seconds": {
-            "median": 1174.28,
+            "median": 1116.064,
             "n": 20
           },
           "calls": {
@@ -20373,89 +21061,1080 @@
             "median": null,
             "n": 0
           },
-          "billing": "built_in",
-          "suite": {
-            "id": "dune-bench",
-            "version": "1.0.0",
-            "manifest_sha256": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667"
+          "matched_yardstick": {
+            "wins": 0,
+            "games": 0
           },
-          "tier": "standard",
-          "game_version": "1.0.884dev",
-          "harness": {
-            "name": "Native QuantBot",
-            "version": "1.0.884dev",
-            "seat_route": "observer",
-            "url": "dune-bench-method.html#how-it-works"
-          },
-          "run_before_release": false,
-          "self_reported": true,
+          "maps": [
+            {
+              "map": "2P - 128x128 - 1v1 - Sihaya-Chvrches",
+              "cells": 2,
+              "wins": 1,
+              "losses": 1,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            },
+            {
+              "map": "2P - 128x128 - 1v1 - Tuono-Orac",
+              "cells": 2,
+              "wins": 1,
+              "losses": 1,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            },
+            {
+              "map": "2P - 128x128 Four Quadrants",
+              "cells": 2,
+              "wins": 1,
+              "losses": 1,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            },
+            {
+              "map": "2P - 32x128 - Canyon",
+              "cells": 2,
+              "wins": 1,
+              "losses": 1,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            },
+            {
+              "map": "Random 128x128 seed8301",
+              "cells": 4,
+              "wins": 3,
+              "losses": 1,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            },
+            {
+              "map": "Random 64x64 seed7301",
+              "cells": 24,
+              "wins": 12,
+              "losses": 12,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            },
+            {
+              "map": "Random 64x64 seed7302",
+              "cells": 2,
+              "wins": 0,
+              "losses": 2,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            },
+            {
+              "map": "Random 64x64 seed8302",
+              "cells": 2,
+              "wins": 1,
+              "losses": 1,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            }
+          ],
           "rank": null,
           "medium": {
             "games": 0,
+            "resolved_cells": 0,
+            "planned_cells": 0,
             "wins": 0,
             "losses": 0,
             "draws": 0,
             "time_limits": 0,
-            "resolved_cells": 0,
-            "planned_cells": 0,
             "reply_failures": 0
           },
           "hard": {
             "games": 20,
-            "wins": 10,
-            "losses": 10,
-            "draws": 0,
-            "time_limits": 0,
             "resolved_cells": 20,
             "planned_cells": 20,
+            "wins": 9,
+            "losses": 11,
+            "draws": 0,
+            "time_limits": 0,
             "reply_failures": 0
           },
           "brutal": {
             "games": 20,
-            "wins": 10,
-            "losses": 10,
-            "draws": 0,
-            "time_limits": 0,
             "resolved_cells": 20,
             "planned_cells": 20,
+            "wins": 11,
+            "losses": 9,
+            "draws": 0,
+            "time_limits": 0,
             "reply_failures": 0
           },
-          "evidence_url": "https://dunelegacy.com/bench-results/submissions/0e6bd7038cf2490cbe35522d1f609df9.json"
+          "model": "quantbot",
+          "name": "QuantBot",
+          "effort": "none",
+          "billing": "built_in",
+          "suite": {
+            "id": "dune-bench",
+            "version": "1.1.0",
+            "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
+          },
+          "tier": "standard",
+          "game_version": "reference controls",
+          "harness": {
+            "name": "Native QuantBot",
+            "version": "1.1.0",
+            "seat_route": "observer",
+            "url": "dune-bench-method.html#how-it-works"
+          },
+          "run_before_release": false,
+          "self_reported": false,
+          "evidence_url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.1.0/index.json"
         }
       },
       {
         "suite": {
           "id": "dune-bench",
-          "version": "1.0.0",
-          "manifest_sha256": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667"
+          "version": "1.1.0",
+          "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
         },
-        "tier": "full",
+        "tier": "all-against-atreides",
+        "seat_route": "observer",
         "game": {
-          "version": "1.0.881dev",
-          "source_sha": null,
-          "binary_sha256": null,
-          "data_sha256": null,
-          "platform": "Mac OS X",
-          "build_description": "Historical instrumented balance probes, including modified working trees and mixed source/observer revisions. Nominal requested build SHAs are retained per game and are not clean-build proof."
+          "version": "",
+          "source_sha": null
         },
-        "seat_route": "human",
+        "models": [],
+        "yardstick": {
+          "games": 6,
+          "ladder_wins": 6,
+          "planned_cells": 6,
+          "resolved_cells": 6,
+          "cells_remaining": 0,
+          "reliability_attempts": 6,
+          "wins": 6,
+          "losses": 0,
+          "draws": 0,
+          "time_limits": 0,
+          "reply_failures": 0,
+          "win_rate": 1.0,
+          "win_seconds": {
+            "median": 1944.0320000000002,
+            "n": 6
+          },
+          "calls": {
+            "median": 0,
+            "n": 6
+          },
+          "cost_usd": {
+            "median": null,
+            "n": 0
+          },
+          "matched_yardstick": {
+            "wins": 0,
+            "games": 0
+          },
+          "maps": [
+            {
+              "map": "5P - 128x128 - All against Atreides",
+              "cells": 6,
+              "wins": 6,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            }
+          ],
+          "rank": null,
+          "medium": {
+            "games": 0,
+            "resolved_cells": 0,
+            "planned_cells": 0,
+            "wins": 0,
+            "losses": 0,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0
+          },
+          "hard": {
+            "games": 6,
+            "resolved_cells": 6,
+            "planned_cells": 6,
+            "wins": 6,
+            "losses": 0,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0
+          },
+          "brutal": {
+            "games": 0,
+            "resolved_cells": 0,
+            "planned_cells": 0,
+            "wins": 0,
+            "losses": 0,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0
+          },
+          "model": "quantbot",
+          "name": "QuantBot",
+          "effort": "none",
+          "billing": "built_in",
+          "suite": {
+            "id": "dune-bench",
+            "version": "1.1.0",
+            "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
+          },
+          "tier": "all-against-atreides",
+          "game_version": "reference controls",
+          "harness": {
+            "name": "Native QuantBot",
+            "version": "1.1.0",
+            "seat_route": "observer",
+            "url": "dune-bench-method.html#how-it-works"
+          },
+          "run_before_release": false,
+          "self_reported": false,
+          "evidence_url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.1.0/index.json"
+        }
+      },
+      {
+        "suite": {
+          "id": "dune-bench",
+          "version": "1.1.0",
+          "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
+        },
+        "tier": "core",
+        "seat_route": "observer",
+        "game": {
+          "version": "1.0.881dev, 1.0.884dev",
+          "source_sha": null
+        },
         "models": [
           {
+            "games": 8,
+            "ladder_wins": 8,
+            "planned_cells": 8,
+            "resolved_cells": 8,
+            "cells_remaining": 0,
+            "reliability_attempts": 8,
+            "wins": 8,
+            "losses": 0,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0,
+            "win_rate": 1.0,
+            "win_seconds": {
+              "median": 526.384,
+              "n": 8
+            },
+            "calls": {
+              "median": 28.0,
+              "n": 8
+            },
+            "cost_usd": {
+              "median": null,
+              "n": 0
+            },
+            "matched_yardstick": {
+              "wins": 5,
+              "games": 8
+            },
+            "maps": [
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 8,
+                "wins": 8,
+                "losses": 0,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 5,
+                  "losses": 3,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              }
+            ],
+            "rank": 1,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 0,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 4,
+              "resolved_cells": 4,
+              "planned_cells": 4,
+              "wins": 4,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "brutal": {
+              "games": 4,
+              "resolved_cells": 4,
+              "planned_cells": 4,
+              "wins": 4,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
             "model": "claude-sonnet-5-5",
             "effort": "low",
             "name": "Claude Sonnet 5.5 (low)",
-            "games": 31,
-            "wins": 29,
-            "ladder_wins": 29,
+            "billing": "subscription",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.1.0",
+              "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
+            },
+            "tier": "core",
+            "game_version": "1.0.884dev",
+            "harness": {
+              "name": "agent-seat-reference",
+              "version": "1.0.0",
+              "repository": "https://github.com/dunecity-project/dunecity",
+              "engine": "claude",
+              "model_id": "claude-sonnet-5-5",
+              "thinking_effort": "low",
+              "description": "Shipped reference prompt, visible native state, management report and finite standing plans; no external tools, cross-game memory, coaching or post-game review. Observer route, frozen5311/core or cadence-v2/new cells, with reply-format correctness patch1.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "seat_route": "observer",
+              "configuration": {
+                "engine": "claude",
+                "model": "claude-sonnet-5-5",
+                "effort": "low",
+                "command": null,
+                "schedules": {
+                  "5311": "130ece22547e6052907f04dc611dc097452096888c873a2b0b7f8c81d5f2ad66",
+                  "cadence-v2": "0c393de3da001b284b212e7aa2765802a21db67f73325ac8ab42c1df611d6575"
+                },
+                "seconds": 60,
+                "max_turns": 3000,
+                "strategy": "standing",
+                "observation_detail": 6,
+                "wake_policy": "all",
+                "management_report": true,
+                "describe_match": "new-cells-only",
+                "billing": "subscription"
+              },
+              "configuration_sha256": "cebfa5dac7a4e7c771e2db127ce8687a3e73656fd999868313bf014439c4e8e3",
+              "game_order": [
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-hard-atreides-g43-p0",
+                "g64-s7301-medium-a0-hard-atreides-g43-p1",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p1",
+                "g64-s7302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7302-medium-a0-brutal-atreides-g43-p1",
+                "g64-s8302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s8302-medium-a0-brutal-atreides-g43-p1",
+                "g128-s8301-medium-a0-hard-harkonnen-g42-p0",
+                "g128-s8301-medium-a0-hard-atreides-g43-p1",
+                "g128-s8301-medium-a0-brutal-harkonnen-g42-p1",
+                "g128-s8301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a3-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a3-hard-atreides-g43-p1",
+                "g64-s7301-medium-a3-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a3-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a4-hard-atreides-g43-p1",
+                "g64-s7301-medium-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a4-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a0-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a0-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a4-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a4-brutal-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0",
+                "a-2p-128x128-four-quadrants-hard-atreides-g43-p1",
+                "a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1",
+                "a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0",
+                "a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0",
+                "a-2p-32x128-canyon-hard-harkonnen-g42-p1",
+                "a-2p-32x128-canyon-brutal-atreides-g43-p1"
+              ],
+              "url": "https://github.com/dunecity-project/dunecity"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": false,
+            "run_id": "0e6bd7038cf2490cbe35522d1f609df9",
+            "created_at": "2026-12-06T07:46:21.824821Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/submissions/0e6bd7038cf2490cbe35522d1f609df9.json",
+            "runs": [
+              {
+                "run_id": "0e6bd7038cf2490cbe35522d1f609df9",
+                "evidence_url": "https://dunelegacy.com/bench-results/submissions/0e6bd7038cf2490cbe35522d1f609df9.json",
+                "suite_version": "1.0.0",
+                "game_version": "1.0.884dev",
+                "cells": 8
+              }
+            ]
+          },
+          {
+            "games": 8,
+            "ladder_wins": 8,
+            "planned_cells": 8,
+            "resolved_cells": 8,
+            "cells_remaining": 0,
+            "reliability_attempts": 8,
+            "wins": 8,
+            "losses": 0,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0,
+            "win_rate": null,
+            "win_seconds": {
+              "median": 467.53599999999994,
+              "n": 8
+            },
+            "calls": {
+              "median": 19.0,
+              "n": 8
+            },
+            "cost_usd": {
+              "median": null,
+              "n": 0
+            },
+            "matched_yardstick": {
+              "wins": 5,
+              "games": 8
+            },
+            "maps": [
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 8,
+                "wins": 8,
+                "losses": 0,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 5,
+                  "losses": 3,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.881dev"
+                ]
+              }
+            ],
+            "rank": null,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 0,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 4,
+              "resolved_cells": 4,
+              "planned_cells": 4,
+              "wins": 4,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "brutal": {
+              "games": 4,
+              "resolved_cells": 4,
+              "planned_cells": 4,
+              "wins": 4,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "name": "Claude Sonnet 5.5 (low)",
+            "billing": "subscription",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.1.0",
+              "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
+            },
+            "tier": "core",
+            "game_version": "1.0.881dev",
+            "harness": {
+              "name": "agent-seat-reference",
+              "version": "cadence-v2",
+              "repository": "https://github.com/dunecity-project/dunecity",
+              "engine": "claude",
+              "model_id": "claude-sonnet-5-5",
+              "thinking_effort": "low",
+              "seat_route": "human",
+              "description": "Historical reference builder seat: recorded engine/model/effort, tuned visible-state prompting, management reports and standing plans; QuantBot retains army/harvester control. Per-game loop hashes/configurations are bundled. Core retains schedule5311.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "configuration_sha256": "180dd16953f09a080316140818e6ed3fa58941f6e86ae9e44ab5c647ea6a9d2e",
+              "configuration": {
+                "seat_route": "human",
+                "billing": "subscription",
+                "billing_provenance": "Original experiment owner: OpenAI/Claude Code subscriptions; direct MiniMax API usage. Recorded token-price estimates are not cash invoices.",
+                "token_price_estimates_usd": {},
+                "cadences": [
+                  "5311",
+                  "cadence-v2"
+                ],
+                "per_game_configuration_sha256": {
+                  "91fe158bfdf84b6880076e2d1d8b8546": "7d32e3cd33cc3b402b2bebdca308bba0d2d1bf2c928b3d9036c556d6b4b309df",
+                  "fb9f6f2c307c48338ad487aed20bf32c": "ec468f6b50a7a270a391469fa192faf8183b1057bb625d99d091f5d73d3bac4c",
+                  "d7ed43e409fb4b95841796179bcdab79": "9c8b9074af4b379f2c362e4da5b1b9e8a4301424c5bf09322170145f91bd08f5",
+                  "6fac9a2619e5460ea2d039abfd948e03": "e101d37aa0f7d46772b2cec44d5f9014daad7673666ae77fc3e31cfd6a623347",
+                  "fa3dc42f346344e1a4678ca5455fdf5b": "459666d814d8c6d06200510f522d0d29f274e16e173c75105de4e618802fd6f7",
+                  "77d82a96f3d14246acf8fb2197e731e9": "3c0a1fe856e8d133447b1ad0c0f7b7ed18c4f928c484263e299c4e758537ec4f",
+                  "952aaf97935c41d3acdeac3c1f7b4e52": "f82675fee1ce45e956e33fd57a635ec212f2b9e957176f11dbec23c636745246",
+                  "4289956464b24e5f8c98f62f6ff202b8": "159f4f52a5a867f6fcf97c8d32edf2cb5deae1e3ead801fcb7c47e048a54d853",
+                  "e6856d3083f847aab9ae89cb11188828": "f8cf959785326ba0e06980bc5c7f0f277ccfd3d4dcbc68f86f6769314db39fe6",
+                  "24d6b662231a455a8afb88ae76110b87": "496ee57124d444fd44c8b20537195f38ddba4edacc0a3b849ebe55a3de8a4a5a",
+                  "184436610725467cad1e35296586e3e3": "fb4b7bf7e629ad14bb43de08800ce2147ba7b231d3cc8d78764f3c037ade5f59",
+                  "1a19a6feb8c54ff28bfd5e8d2d7c44ca": "fe263a944da6bec0567aac3d2a48fc46e9eb09823b22e413bf43fe6196be7a24",
+                  "3d7074f32625445abee064c651a2fdde": "737c199fa075fdb3876435d9dbdd9707c91ae8b76064cc7979231611f81beb2a",
+                  "588b5cbc0010411187f865f9c94c4207": "c1a33e6ee38324cb2b73d94489d27e424cd373cfeca5ba5b0c64816c11982b18",
+                  "0c28cbadcff44b63ae292d524f178697": "c07dac17a3932193b46cba1d0a7bd528738c172c1ee955e5f119cdf25fc995b7",
+                  "d4473188bf50407c881afb3a41b5c3da": "65fd07ffaed72d515efab1c14112bc11c7e690b48b43b8e5796c179a1b380e49",
+                  "f163548cefad488b81cede8f8337d372": "15113e54aa467e1a33f7552a932d479224179b7ea7f270d603a2537c7e4ee764",
+                  "8dea5429d723482dac29ef40ede2e0be": "94810ae1b5cb55ce722f72dda9a12af23356b4dba2e3a57feb6e586b295bdd4b",
+                  "96fbbb4b4dda4ed28c1af7584297909b": "862495eb7a75e4e445a3b9baf385f34e3e260c1e2696bd42db33c36458f785a1",
+                  "24d8e8d023fd42a78b9cb5b926b40463": "7a1cab7307f0eebbbd44b303de3d57e9d0a7362121dce2787cf7ddf00c1164ff",
+                  "074d724f395943a499082057a59ef3c1": "13646fdaecc7ae7af8332c6dfcee38d186e25c8a786a6e13c446bc5087de46f6",
+                  "de3866a4ca7e4d1a8ee17627883e6e6f": "ce454222ac68ce5338d78072a4a275668dcf7261c09809f066f907809bf5946d",
+                  "3c6998f571e7432a8d91cc3fd9b45d8b": "4cfa04a314069fa161a69615eda4372af51bbe1e9735d6736ce49eb90065a3d8",
+                  "85f3d1966f07403781c5be8305a22ca3": "6693ddf86b31b82946e7a64725cf3a966f897c47e021a419c34dc4f4beea7e47",
+                  "d9d1fd6f8a6e4472a90ab16802f6655e": "34205e3dd9924fbe76876eb3723737d1839788a06812389214a887df80300a0a",
+                  "c37bd73ca8c14a7e86ea582bd1d10f03": "3c552af60fd6f2a0155fe2dd072eda5110dd5d4989488852c6098099f3e8bd4c",
+                  "74fadab33fc24b70a3abd99e9668cf52": "3aec8c2a0139907d1aa8e52b3c9c80e0dab68f2d8165b97dcf6b9f3190e2d584",
+                  "f6398d1c08014a068524689004d4acde": "16501cf46de9d7e632be1e43cc3a44f9af063e5552bd543d6060609e32ccb8d8",
+                  "085e7d7849c74c5db1ffa0b413b8a38a": "8e7c9eef901fbb21d54da3eba678476075a9a98c219209c16224729c396017b2",
+                  "950f9de518184c9e9ac9a68ea0aa4d81": "2d93f94048160fddc82c07eccb98cff83889aa5396d65bfd62932d1fba9bebea",
+                  "ad12c9d7f3c1437ba486de4c47839e72": "ec7b64f22ea9f43a755e65e04361315597c3b803c686fed1acb5dd8a5869fd0b",
+                  "c213ca3c1e234b8a94cf2d49ff0713aa": "fd4c8d010e7432f3325401a5110852dafd41d33901c9d151e3f80ac6b3e1d75d"
+                },
+                "game_order_basis": "Recorded launch timestamp, then completion timestamp. Censored prefixes without clocks precede timed attempts in stable game-ID order; their actual relative order is unknown.",
+                "prompt": "Recorded tuned builder guidance, management report and standing plans; no cross-game learning or human decisions.",
+                "recorded_runtime_identity": {
+                  "planner_source": "e9da349f76b93908b67fd3d8622804c608f6896b",
+                  "native_probe_source": "7d0abd5d5298bf7b04b169034f8f64235dc5d872",
+                  "native_build_source": "374adbdabc808a1fa57b320556449e3a0cadf166",
+                  "probe_sha256": "bced51a4af5610b3bf68b6fe8fdf6ead68e5d4eb4badf2393f31559585e75b2e",
+                  "data_manifest_sha256": "1bd3ee1a8d27514bc84b4fbe82a49b4447dbf98812555cacdf4aa20eaaf6ad30"
+                }
+              },
+              "game_order": [
+                "91fe158bfdf84b6880076e2d1d8b8546",
+                "fa3dc42f346344e1a4678ca5455fdf5b",
+                "d7ed43e409fb4b95841796179bcdab79",
+                "952aaf97935c41d3acdeac3c1f7b4e52",
+                "fb9f6f2c307c48338ad487aed20bf32c",
+                "77d82a96f3d14246acf8fb2197e731e9",
+                "6fac9a2619e5460ea2d039abfd948e03",
+                "4289956464b24e5f8c98f62f6ff202b8",
+                "e6856d3083f847aab9ae89cb11188828",
+                "24d6b662231a455a8afb88ae76110b87",
+                "184436610725467cad1e35296586e3e3",
+                "1a19a6feb8c54ff28bfd5e8d2d7c44ca",
+                "3d7074f32625445abee064c651a2fdde",
+                "588b5cbc0010411187f865f9c94c4207",
+                "0c28cbadcff44b63ae292d524f178697",
+                "d4473188bf50407c881afb3a41b5c3da",
+                "d9d1fd6f8a6e4472a90ab16802f6655e",
+                "c37bd73ca8c14a7e86ea582bd1d10f03",
+                "74fadab33fc24b70a3abd99e9668cf52",
+                "f6398d1c08014a068524689004d4acde",
+                "085e7d7849c74c5db1ffa0b413b8a38a",
+                "950f9de518184c9e9ac9a68ea0aa4d81",
+                "ad12c9d7f3c1437ba486de4c47839e72",
+                "c213ca3c1e234b8a94cf2d49ff0713aa",
+                "f163548cefad488b81cede8f8337d372",
+                "8dea5429d723482dac29ef40ede2e0be",
+                "96fbbb4b4dda4ed28c1af7584297909b",
+                "24d8e8d023fd42a78b9cb5b926b40463",
+                "074d724f395943a499082057a59ef3c1",
+                "de3866a4ca7e4d1a8ee17627883e6e6f",
+                "3c6998f571e7432a8d91cc3fd9b45d8b",
+                "85f3d1966f07403781c5be8305a22ca3"
+              ],
+              "url": "https://github.com/dunecity-project/dunecity"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": true,
+            "run_id": "historical-20261204-claude-claude-sonnet-5-5-low-full",
+            "created_at": "2026-12-04T12:20:54Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/claude-claude-sonnet-5-5-low-full/result.json",
+            "runs": [
+              {
+                "run_id": "historical-20261204-claude-claude-sonnet-5-5-low-full",
+                "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/claude-claude-sonnet-5-5-low-full/result.json",
+                "suite_version": "1.0.0",
+                "game_version": "1.0.881dev",
+                "cells": 8
+              }
+            ]
+          },
+          {
+            "games": 8,
+            "ladder_wins": 8,
+            "planned_cells": 8,
+            "resolved_cells": 8,
+            "cells_remaining": 0,
+            "reliability_attempts": 8,
+            "wins": 8,
+            "losses": 0,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0,
+            "win_rate": null,
+            "win_seconds": {
+              "median": 585.192,
+              "n": 8
+            },
+            "calls": {
+              "median": 33.5,
+              "n": 8
+            },
+            "cost_usd": {
+              "median": 0.2483303,
+              "n": 8
+            },
+            "matched_yardstick": {
+              "wins": 5,
+              "games": 8
+            },
+            "maps": [
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 8,
+                "wins": 8,
+                "losses": 0,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 5,
+                  "losses": 3,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.881dev"
+                ]
+              }
+            ],
+            "rank": null,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 0,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 4,
+              "resolved_cells": 4,
+              "planned_cells": 4,
+              "wins": 4,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "brutal": {
+              "games": 4,
+              "resolved_cells": 4,
+              "planned_cells": 4,
+              "wins": 4,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "model": "MiniMax-M4",
+            "effort": "low",
+            "name": "MiniMax M4 (low)",
+            "billing": "pay_per_use",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.1.0",
+              "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
+            },
+            "tier": "core",
+            "game_version": "1.0.881dev",
+            "harness": {
+              "name": "agent-seat-reference",
+              "version": "cadence-v2",
+              "repository": "https://github.com/dunecity-project/dunecity",
+              "engine": "minimax",
+              "model_id": "MiniMax-M4",
+              "thinking_effort": "low",
+              "seat_route": "human",
+              "description": "Historical reference builder seat: recorded engine/model/effort, tuned visible-state prompting, management reports and standing plans; QuantBot retains army/harvester control. Per-game loop hashes/configurations are bundled. Core retains schedule5311.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "configuration_sha256": "6fa6e97fd4ddedcc2997255cc5dda2207297a72ae825ea62e9ad262525715058",
+              "configuration": {
+                "seat_route": "human",
+                "billing": "pay_per_use",
+                "billing_provenance": "Original experiment owner: OpenAI/Claude Code subscriptions; direct MiniMax API usage. Recorded token-price estimates are not cash invoices.",
+                "token_price_estimates_usd": {},
+                "cadences": [
+                  "5311",
+                  "cadence-v2"
+                ],
+                "per_game_configuration_sha256": {
+                  "cc6ebe69bff64a54b018d65c6685033d": "bce75f1c486c6e85e3fc375a237dcf049a9adc6e869de5f24918c5277360def5",
+                  "3d4bc7ea2a41489e9be82a870bf5fa60": "c82959b46cd50c3acb7d8a99a92f1b1f7db1ed9901c5a7c1eba6d5dee84bb7dc",
+                  "41c4fbc0bdd94b5eb93a29555caeb4f2": "f22d1697aee13ff9fcc63093a8b881c29843dbb3a9976a27e99df0d3c4cdff96",
+                  "6268c2af69cf4c6caeb60b555578dbaa": "281bdb71b884d5a7f25310a2ddbf8f0645a92398ba1cd2de9e95a5c8269ed5ae",
+                  "f81cebda902a489ebe0cb034980c27c3": "2c108157b8334d3c66d5bdf21125de8b4b3ff8f7d6b243cf851680dcf694a9c6",
+                  "dfb73dc9710f47cc9d8fc8ab0030c368": "0fa51ea974781fa5a948b5977e3274b4ef8784c4b2d9dfd74f4a70df79a840ce",
+                  "c4b033dca0314da69de807de12d6ae3c": "dfef0f5cad88287c5acb726adc5c3663154b75a9fe8758921194266db02f5ba7",
+                  "9ce08f0ce90c476ea913d50912bc7e8e": "42d04113c6cf31ba2ccf30dde647e17d6db0655f207b4943bf49629280f91034",
+                  "01628c3c850d474e9bac7deb5f2d40a2": "3bad9f78b0eedea090d0165017bf7e4d3e8264afed13cf91613d51f83463735f",
+                  "596954e202b146a7bad541c5fb673483": "2341aed5513dc2a879efaf939b012dbec3269b90faa9e111507de414b5834dc3",
+                  "316cfc55c8814d59ad9c4733502120ef": "8e86e60d639bf9d44e1bf200640fcb5d6aacf65e16889f1412c059e5cd461677",
+                  "8a3b49027eb54b7aa3493d82c3ca8e73": "cf6271ef2634dec587a9abfa95d91d50fd2d0cd3e15560da8ee1ad366c4d0c48",
+                  "e7945850e84f4f868e81723e9359fdaa": "d6871ce97fb8725703363edcf7e9981fbb27a70fff36a385c6e889a32224b449",
+                  "123e4ff85000450396662b827a9e6531": "474c0019588f30414abe8412f8a4d2b3cb8e896c17aa1458a2cc541283eec003",
+                  "c083148e7cdf48c09c8411ae69379244": "4b7dbdad85ae9e417208d30002d8317e50ddfde1ff066e2047ce3ccf94afb8d9",
+                  "9b500ae546bf4979a267d538623c1953": "4072589ef82c47ad8388236024e4d2dc07e3fdddceba416837c3c842f4870766",
+                  "422ca6cf53554ec688a039357c3d7fa8": "033d76be1ec224b081427205434222514e6321b8504940b714c3e43090ab1693",
+                  "ee3e406b6cd6416492dee2ea11ada401": "68061bb151323493580044aafcd9973254b63207795f5fa42a19a8d6650f78f4",
+                  "d8fc5d005a4f442fbadf4bdee68e215c": "849ddaa529ae65811972491260f6e0a64d3a95f39394afffa617199a8e000e36",
+                  "6887577cf9c84e8b99930739016358f5": "d7db4ef4fc5e0b48d99fd255d29290a477d0e295d4cfcc7c9023e6ea74483a7f",
+                  "3b0e58e9a8864b7085d8555f6d849799": "4291afb54fd45207ff87caa22720d7b81248d52e30c08dccd23700d6b7ba4e19",
+                  "b839ce9ffe434a71a93ebec2eb1d556f": "d212c65a5adf7d12fd174f8bd23e9dde3d684c5f7b8e469b4e85867eae6fd782",
+                  "fa8c1099095d4f69b241c37ea583355b": "73addc34e27358a2d21155526d99a825e7b259eb0295a45cdf37de1f7150b1e3",
+                  "bcac822dfab64495860ea9d220e1c033": "49ff26f363ff7127261472c839c558f566f50f642dfc6a133d817b9a83578eb4",
+                  "71f6d9f5a73e4db0bd6e1dad24d7ad29": "efdb34c72860e4c01f1c277eec2616d3589598904ef819eae294bc6524a0b934",
+                  "fabe205c82c744d0ab8e7b343cd8684e": "bbe9a0a151c4f402ddea4e3eb14af4c345ace6bf8f4d4a501e2af792c87a4c07",
+                  "75f6121c599b4d49902114ba234b3d2c": "80bfa0bf8a76bf86a96c75aa0dba4d7d1a1a80071258a5f7987f4559c2e53dda",
+                  "04a78c7c37904dba84df68f7d22aeb7c": "a0d0f7954772cd4c3c32b10700c3d4e4c568b30aea593374f6b2ef6e40e2e4b5",
+                  "15f422b41e394a419c19058e6d7e901a": "51cc21957e9118ebab417c6a7744f9c6b5be3fac3f3dab2664893616d490aaed",
+                  "560cc87424744b729412f6fa5675dc94": "04db1808ac5354230c0107339f6ec7594e77098470e80d7d4f1c068715dbe061",
+                  "11df6ae1d85d4b2bbcd07431321f006f": "6b46f7a49429bc69317b1f0d195ce31f97378a0d561defd25080264f02312f37",
+                  "eba21a2b3a4c4ab0b94e3bcf971c03de": "fd6ea94d828c7c5c04a57e446a04b0c02c3b7fc71509576aaf54ea1518079fcc",
+                  "94ce7e78fb0b4a1faf092c536c12bd1a": "1bda416ebad79d3d5fb8d4087fa54f6f00028036cb3720e6f083bfddd1f525ca",
+                  "eea1067565a44f3d8112b4396f5e850a": "b23eb74981b8528b5761f86826f462e2b950b4390e3e2b9d3e4d74eeb27abe71",
+                  "000701aba5974473b4549693a27b09c9": "b759d7cafd211967e6ce1d176db6bc75eccc03671dbd9f95595060ea1a4d1597",
+                  "2c7c213c1cb645599c089c094597310a": "be524ddfb278f50e35e8983aa2b94421822d97e02ac4b2233a44f6028e7bf015",
+                  "1a27b97c172a4e78a646bc6a95fdc024": "ccb160dd3ba61afbf4b8cda21a704a81d7fe60803b4e813026466b7aaef9a70b",
+                  "b27c4b0119b44feaac14e5185759fbc1": "96fd7085df8aa8d07ed6a24b88342af2359c38ecb33b4fa1d94b512e3dd3babd",
+                  "5ef02c7d4a67430b809332ba04920928": "8c827dde004a17f1104d79e44c43424ff5bd3796f779e8b369fdbd3604347f1d",
+                  "b87812dfa37e472fa6d1df7201253279": "e95ef7243826b22a343ac5e564382600c9e5a8182ed3f229723d5f13c64b3d62",
+                  "fdfb5fb7fb8546f5adf8e0c334f267b1": "d1008887d537df22626d85fe13b4ed0f68b5434abd4d9f4220ed6dd672aa54cd",
+                  "c48ca0143ac34d6d900f23600e8b5e8e": "877533876b6cd0091de830747099656930deec3f7aa7df5f6e18e845065f9002",
+                  "5e4f24bd71c040a8ab6d0bba5a4db24c": "5c0fcd158c71789c41c2a2acbb4e384aa9043f4bda586f4c0fc81ce3332d4fe0",
+                  "717ed849a3a442d6aec44e4b203693df": "c8d7a0817653e2187c0f321075cf12e75dbf9cd8a6838f8d46bc34e970fa5e7b",
+                  "6014e1f8d0f84b00ab0fe96d36007a2b": "5d65da9281d838b4757355265af1110dfe38f43b00a3f6218bc61257d0369a81",
+                  "2214afc52d8a434cb45108d46b1356a6": "6eb7b7574ff161e611dc59a30957be093fde35f9613da9f873cfadcd41205d50",
+                  "5d50523942f94fd9bd8e7335d015d4b4": "ea05e97e346a37162f8cf4ba2cf89b73b86fbdd25fb949abc68fd6a3a4f37573",
+                  "c67a23452f4842c1a061ccdf61f6219c": "cb8375b4b1b2dd7aa8405b1d537420dc1371a25893d9679ff1da63587f58278d",
+                  "3710d4ec5ae0438c85ae3878beb5e152": "e59b40ce8f061f03ef2e909a892f2333e0093473643d376d3796ee65008c624f",
+                  "e4f556fd646141ab9c7a1337f7f46a2b": "ef67b60d01cff69b463aceb7e739bbe49e229b629ebbc2286078af1f50747bae",
+                  "d20b38947e53434db1631fb443da2504": "5b3eb4e23bb5d65c407753dce15e6e5989d1dc5c0a80b0f27a982efe4840f907",
+                  "88c8df82d7864cddb1b59c9faa592191": "7af0b7295aa36f7af7b7c8303f7f4a1de4ea5d6f37ab2d0ffd2f90545285eaa7",
+                  "42a470b2c4b84dfb91f2c62bdba3663b": "57678d630ac7f4e8b654384c2834ffa3631f831d7a544f0a85ea8293046d082c",
+                  "2a262178feee4b63b743b54618aa8ad0": "f23998d0260f5ec0215c367d0caccb14becf78b4a4796ac92c8bf8a13c53a0b5",
+                  "7a200f63f3684720a63e7b09a3d442f8": "1aa02691394405ff782b420a2cc69a41c1f9c29ad0a7781d44b3772efe6dd366",
+                  "1ba80933a7a34f9482540b2490daecb9": "16bf544054fb4c98e43dab82c384eca105a685aec5e9681f2a858fa673c6f8ce",
+                  "188402ef3dc148f8993779ed822620d0": "5287b31f28ca481932cc46ff5bb62b59b6ecb4b776179a07a4ce6f2c510c4cba",
+                  "73a72dd13f5a4dec8e28548b0b3db77d": "dfee94457e5cda925d8cc978e4dc5d3d308171d22d5f3eed6f2c135950207eb8",
+                  "72664028439e499ead9bf16be3893e7d": "d115213b9e9365d6d45682e9fba24a6b6a5ad680bbbb6511cb9cad0f9cfa820b",
+                  "23178fea4c104d26b95405393e3a8abe": "c6e4859e8c863d688af15d2a8201b8d9422ccd7dcbae03ac4d4e241c080f3746",
+                  "f99cc4037113411fa2edcca493e33c65": "b34bc500aa01b5c39da10560db3934cd119d64bcb14f65fe5f55c20e90448ae8",
+                  "019560be3c784ef49ff4fd41fe7d3f0d": "182aa18081f9c59369fc531e30df80a54f2ab13c2904ef5a064e4aebbb3e657a",
+                  "71b8de9ceb5f43d5835c1d36a91aa0f3": "900e7a78cc7e446c55b9ae1ed639ddd146e3a3c0e1d7eaec5d0e2c5a04f00364",
+                  "41d8fb992a7348e8bb4fb62c6b2bf372": "a1f946ba698ea5e9cb13b977038e40189c773ecff0f7320d5d21e03ffd65d846",
+                  "ff05db0dbf9e4ce7acc46a879e805336": "1d64e399e0caa250cd4d289e2e42f6e8d681541bfc62be3b557259649e62d18c",
+                  "8630747d3e624b8eaf2d7a567848fd57": "cd39725377f3d789536fad217a22d1080f58f115176044bd231cba2889d5cd0c",
+                  "7567fbbb1aed4944a44e5ae301ad28c7": "4c8687d84182dbf088b16762d05d30366ecd0b0223b8bac23bf8f9fa457f8d00",
+                  "2899fc270b9946ba8cb6eabe72db3abb": "1500a9b5b30fb51be51d9fdc81958f9ba7305cb5dd9dca0d601cec77424e7031",
+                  "2235ab624f2a438cb89930c00490ce6b": "9423f31d26edf4137b0cada30ee005d25604d62e9373f0b7a0d8c6a3e1f36b31",
+                  "7eb886fe9afd4aa4ab401339f5f2a37d": "0258f919cc96e8ddb448d8a5c6d50694586a62d67e2d19f066d380e3d1228d4c",
+                  "2ee4fb1d3b5146ccaa413a17d12840d3": "6a2a56287d91835f400a683f8134d7921f7179274e1f6192041641eb4d12077b",
+                  "bb43e9fc8c5140ac902427e17d4132e5": "f7f57144c34904699e7bd8d02c0a0a2ed1c7492a2b8a86b0fc3cca41efa77589",
+                  "17d85e01e46f46fcb4b1fabefe10ed63": "cea0ddc7345897c9d1a79a77e0e915cd2b6464bc6452425fb8d9548a0347aff4",
+                  "9b3ef33da45e489ea8551f6945ec367d": "d291fb8a0a9851ddc3e0c3ac2a36a8111db381d119c370b11c8cd10ea6f04b4b"
+                },
+                "game_order_basis": "Recorded launch timestamp, then completion timestamp. Censored prefixes without clocks precede timed attempts in stable game-ID order; their actual relative order is unknown.",
+                "prompt": "Recorded tuned builder guidance, management report and standing plans; no cross-game learning or human decisions.",
+                "recorded_runtime_identity": {
+                  "planner_source": "e9da349f76b93908b67fd3d8622804c608f6896b",
+                  "native_probe_source": "7d0abd5d5298bf7b04b169034f8f64235dc5d872",
+                  "native_build_source": "374adbdabc808a1fa57b320556449e3a0cadf166",
+                  "probe_sha256": "bced51a4af5610b3bf68b6fe8fdf6ead68e5d4eb4badf2393f31559585e75b2e",
+                  "data_manifest_sha256": "1bd3ee1a8d27514bc84b4fbe82a49b4447dbf98812555cacdf4aa20eaaf6ad30"
+                }
+              },
+              "game_order": [
+                "3d4bc7ea2a41489e9be82a870bf5fa60",
+                "6268c2af69cf4c6caeb60b555578dbaa",
+                "41c4fbc0bdd94b5eb93a29555caeb4f2",
+                "dfb73dc9710f47cc9d8fc8ab0030c368",
+                "f81cebda902a489ebe0cb034980c27c3",
+                "c4b033dca0314da69de807de12d6ae3c",
+                "cc6ebe69bff64a54b018d65c6685033d",
+                "9ce08f0ce90c476ea913d50912bc7e8e",
+                "94ce7e78fb0b4a1faf092c536c12bd1a",
+                "eea1067565a44f3d8112b4396f5e850a",
+                "000701aba5974473b4549693a27b09c9",
+                "2c7c213c1cb645599c089c094597310a",
+                "1a27b97c172a4e78a646bc6a95fdc024",
+                "b27c4b0119b44feaac14e5185759fbc1",
+                "5ef02c7d4a67430b809332ba04920928",
+                "b87812dfa37e472fa6d1df7201253279",
+                "fdfb5fb7fb8546f5adf8e0c334f267b1",
+                "c48ca0143ac34d6d900f23600e8b5e8e",
+                "5e4f24bd71c040a8ab6d0bba5a4db24c",
+                "717ed849a3a442d6aec44e4b203693df",
+                "6014e1f8d0f84b00ab0fe96d36007a2b",
+                "2214afc52d8a434cb45108d46b1356a6",
+                "c67a23452f4842c1a061ccdf61f6219c",
+                "3710d4ec5ae0438c85ae3878beb5e152",
+                "e4f556fd646141ab9c7a1337f7f46a2b",
+                "d20b38947e53434db1631fb443da2504",
+                "2a262178feee4b63b743b54618aa8ad0",
+                "88c8df82d7864cddb1b59c9faa592191",
+                "7a200f63f3684720a63e7b09a3d442f8",
+                "188402ef3dc148f8993779ed822620d0",
+                "1ba80933a7a34f9482540b2490daecb9",
+                "73a72dd13f5a4dec8e28548b0b3db77d",
+                "72664028439e499ead9bf16be3893e7d",
+                "23178fea4c104d26b95405393e3a8abe",
+                "f99cc4037113411fa2edcca493e33c65",
+                "019560be3c784ef49ff4fd41fe7d3f0d",
+                "71b8de9ceb5f43d5835c1d36a91aa0f3",
+                "41d8fb992a7348e8bb4fb62c6b2bf372",
+                "ff05db0dbf9e4ce7acc46a879e805336",
+                "8630747d3e624b8eaf2d7a567848fd57",
+                "01628c3c850d474e9bac7deb5f2d40a2",
+                "596954e202b146a7bad541c5fb673483",
+                "316cfc55c8814d59ad9c4733502120ef",
+                "8a3b49027eb54b7aa3493d82c3ca8e73",
+                "e7945850e84f4f868e81723e9359fdaa",
+                "123e4ff85000450396662b827a9e6531",
+                "c083148e7cdf48c09c8411ae69379244",
+                "9b500ae546bf4979a267d538623c1953",
+                "71f6d9f5a73e4db0bd6e1dad24d7ad29",
+                "fabe205c82c744d0ab8e7b343cd8684e",
+                "75f6121c599b4d49902114ba234b3d2c",
+                "04a78c7c37904dba84df68f7d22aeb7c",
+                "15f422b41e394a419c19058e6d7e901a",
+                "11df6ae1d85d4b2bbcd07431321f006f",
+                "560cc87424744b729412f6fa5675dc94",
+                "eba21a2b3a4c4ab0b94e3bcf971c03de",
+                "422ca6cf53554ec688a039357c3d7fa8",
+                "ee3e406b6cd6416492dee2ea11ada401",
+                "d8fc5d005a4f442fbadf4bdee68e215c",
+                "6887577cf9c84e8b99930739016358f5",
+                "3b0e58e9a8864b7085d8555f6d849799",
+                "b839ce9ffe434a71a93ebec2eb1d556f",
+                "fa8c1099095d4f69b241c37ea583355b",
+                "bcac822dfab64495860ea9d220e1c033",
+                "7567fbbb1aed4944a44e5ae301ad28c7",
+                "2899fc270b9946ba8cb6eabe72db3abb",
+                "2235ab624f2a438cb89930c00490ce6b",
+                "7eb886fe9afd4aa4ab401339f5f2a37d",
+                "2ee4fb1d3b5146ccaa413a17d12840d3",
+                "bb43e9fc8c5140ac902427e17d4132e5",
+                "17d85e01e46f46fcb4b1fabefe10ed63",
+                "9b3ef33da45e489ea8551f6945ec367d",
+                "5d50523942f94fd9bd8e7335d015d4b4",
+                "42a470b2c4b84dfb91f2c62bdba3663b"
+              ],
+              "url": "https://github.com/dunecity-project/dunecity"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": true,
+            "run_id": "historical-20261204-minimax-minimax-m4-low-full",
+            "created_at": "2026-12-04T12:20:54Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/minimax-minimax-m4-low-full/result.json",
+            "runs": [
+              {
+                "run_id": "historical-20261204-minimax-minimax-m4-low-full",
+                "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/minimax-minimax-m4-low-full/result.json",
+                "suite_version": "1.0.0",
+                "game_version": "1.0.881dev",
+                "cells": 8
+              }
+            ]
+          }
+        ],
+        "yardstick": {
+          "games": 8,
+          "ladder_wins": 5,
+          "planned_cells": 8,
+          "resolved_cells": 8,
+          "cells_remaining": 0,
+          "reliability_attempts": 8,
+          "wins": 5,
+          "losses": 3,
+          "draws": 0,
+          "time_limits": 0,
+          "reply_failures": 0,
+          "win_rate": 0.625,
+          "win_seconds": {
+            "median": 728.768,
+            "n": 5
+          },
+          "calls": {
+            "median": 0,
+            "n": 8
+          },
+          "cost_usd": {
+            "median": null,
+            "n": 0
+          },
+          "matched_yardstick": {
+            "wins": 0,
+            "games": 0
+          },
+          "maps": [
+            {
+              "map": "Random 64x64 seed7301",
+              "cells": 8,
+              "wins": 5,
+              "losses": 3,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            }
+          ],
+          "rank": null,
+          "medium": {
+            "games": 0,
+            "resolved_cells": 0,
+            "planned_cells": 0,
+            "wins": 0,
+            "losses": 0,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0
+          },
+          "hard": {
+            "games": 4,
+            "resolved_cells": 4,
+            "planned_cells": 4,
+            "wins": 2,
             "losses": 2,
             "draws": 0,
             "time_limits": 0,
-            "planned_cells": 144,
+            "reply_failures": 0
+          },
+          "brutal": {
+            "games": 4,
+            "resolved_cells": 4,
+            "planned_cells": 4,
+            "wins": 3,
+            "losses": 1,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0
+          },
+          "model": "quantbot",
+          "name": "QuantBot",
+          "effort": "none",
+          "billing": "built_in",
+          "suite": {
+            "id": "dune-bench",
+            "version": "1.1.0",
+            "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
+          },
+          "tier": "core",
+          "game_version": "reference controls",
+          "harness": {
+            "name": "Native QuantBot",
+            "version": "1.1.0",
+            "seat_route": "observer",
+            "url": "dune-bench-method.html#how-it-works"
+          },
+          "run_before_release": false,
+          "self_reported": false,
+          "evidence_url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.1.0/index.json"
+        }
+      },
+      {
+        "suite": {
+          "id": "dune-bench",
+          "version": "1.1.0",
+          "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
+        },
+        "tier": "full",
+        "seat_route": "observer",
+        "game": {
+          "version": "1.0.881dev, 1.0.884dev",
+          "source_sha": null
+        },
+        "models": [
+          {
+            "games": 31,
+            "ladder_wins": 29,
+            "planned_cells": 150,
             "resolved_cells": 32,
-            "cells_remaining": 112,
+            "cells_remaining": 118,
+            "reliability_attempts": 32,
+            "wins": 29,
+            "losses": 2,
+            "draws": 0,
+            "time_limits": 0,
             "reply_failures": 1,
             "win_rate": null,
-            "reliability_attempts": 32,
             "win_seconds": {
               "median": 604.752,
               "n": 29
@@ -20468,21 +22147,109 @@
               "median": null,
               "n": 0
             },
-            "billing": "subscription",
-            "budget": {
-              "model_calls": 541,
-              "cost_usd": null,
-              "wall_seconds": {
-                "n": 0,
-                "minimum": null,
-                "maximum": null,
-                "total": null
-              }
+            "matched_yardstick": {
+              "wins": 5,
+              "games": 8
             },
+            "maps": [
+              {
+                "map": "Random 128x128 seed8301",
+                "cells": 8,
+                "wins": 7,
+                "losses": 0,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 1,
+                "native": null,
+                "game_versions": [
+                  "1.0.881dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 8,
+                "wins": 8,
+                "losses": 0,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 5,
+                  "losses": 3,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.881dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7302",
+                "cells": 8,
+                "wins": 6,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": null,
+                "game_versions": [
+                  "1.0.881dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed8302",
+                "cells": 8,
+                "wins": 8,
+                "losses": 0,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": null,
+                "game_versions": [
+                  "1.0.881dev"
+                ]
+              }
+            ],
+            "rank": null,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 48,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 16,
+              "resolved_cells": 16,
+              "planned_cells": 54,
+              "wins": 15,
+              "losses": 1,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "brutal": {
+              "games": 15,
+              "resolved_cells": 16,
+              "planned_cells": 48,
+              "wins": 14,
+              "losses": 1,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 1
+            },
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "name": "Claude Sonnet 5.5 (low)",
+            "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.0.0",
-              "manifest_sha256": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667"
+              "version": "1.1.0",
+              "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
             },
             "tier": "full",
             "game_version": "1.0.881dev",
@@ -20593,58 +22360,29 @@
             "run_id": "historical-20261204-claude-claude-sonnet-5-5-low-full",
             "created_at": "2026-12-04T12:20:54Z",
             "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/claude-claude-sonnet-5-5-low-full/result.json",
-            "matched_yardstick": {
-              "wins": 5,
-              "games": 8
-            },
-            "rank": null,
-            "medium": {
-              "games": 0,
-              "wins": 0,
-              "losses": 0,
-              "draws": 0,
-              "time_limits": 0,
-              "resolved_cells": 0,
-              "planned_cells": 48,
-              "reply_failures": 0
-            },
-            "hard": {
-              "games": 16,
-              "wins": 15,
-              "losses": 1,
-              "draws": 0,
-              "time_limits": 0,
-              "resolved_cells": 16,
-              "planned_cells": 48,
-              "reply_failures": 0
-            },
-            "brutal": {
-              "games": 15,
-              "wins": 14,
-              "losses": 1,
-              "draws": 0,
-              "time_limits": 0,
-              "resolved_cells": 16,
-              "planned_cells": 48,
-              "reply_failures": 1
-            }
+            "runs": [
+              {
+                "run_id": "historical-20261204-claude-claude-sonnet-5-5-low-full",
+                "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/claude-claude-sonnet-5-5-low-full/result.json",
+                "suite_version": "1.0.0",
+                "game_version": "1.0.881dev",
+                "cells": 32
+              }
+            ]
           },
           {
-            "model": "MiniMax-M4",
-            "effort": "low",
-            "name": "MiniMax M4 (low)",
             "games": 70,
-            "wins": 42,
             "ladder_wins": 42,
+            "planned_cells": 150,
+            "resolved_cells": 72,
+            "cells_remaining": 78,
+            "reliability_attempts": 72,
+            "wins": 42,
             "losses": 28,
             "draws": 0,
             "time_limits": 0,
-            "planned_cells": 144,
-            "resolved_cells": 72,
-            "cells_remaining": 72,
             "reply_failures": 2,
             "win_rate": null,
-            "reliability_attempts": 72,
             "win_seconds": {
               "median": 581.256,
               "n": 42
@@ -20657,21 +22395,122 @@
               "median": 0.1237323,
               "n": 70
             },
-            "billing": "pay_per_use",
-            "budget": {
-              "model_calls": 1470,
-              "cost_usd": 11.3938005,
-              "wall_seconds": {
-                "n": 64,
-                "minimum": 90.752736584,
-                "maximum": 1559.991165583,
-                "total": null
-              }
+            "matched_yardstick": {
+              "wins": 5,
+              "games": 8
             },
+            "maps": [
+              {
+                "map": "2P - 32x128 - Canyon",
+                "cells": 8,
+                "wins": 0,
+                "losses": 7,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 1,
+                "native": null,
+                "game_versions": [
+                  "1.0.881dev"
+                ]
+              },
+              {
+                "map": "Random 128x128 seed8301",
+                "cells": 8,
+                "wins": 5,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 1,
+                "native": null,
+                "game_versions": [
+                  "1.0.881dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 40,
+                "wins": 21,
+                "losses": 19,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 5,
+                  "losses": 3,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.881dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7302",
+                "cells": 8,
+                "wins": 8,
+                "losses": 0,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": null,
+                "game_versions": [
+                  "1.0.881dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed8302",
+                "cells": 8,
+                "wins": 8,
+                "losses": 0,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": null,
+                "game_versions": [
+                  "1.0.881dev"
+                ]
+              }
+            ],
+            "rank": null,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 48,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 35,
+              "resolved_cells": 36,
+              "planned_cells": 54,
+              "wins": 21,
+              "losses": 14,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 1
+            },
+            "brutal": {
+              "games": 35,
+              "resolved_cells": 36,
+              "planned_cells": 48,
+              "wins": 21,
+              "losses": 14,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 1
+            },
+            "model": "MiniMax-M4",
+            "effort": "low",
+            "name": "MiniMax M4 (low)",
+            "billing": "pay_per_use",
             "suite": {
               "id": "dune-bench",
-              "version": "1.0.0",
-              "manifest_sha256": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667"
+              "version": "1.1.0",
+              "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
             },
             "tier": "full",
             "game_version": "1.0.881dev",
@@ -20866,43 +22705,514 @@
             "run_id": "historical-20261204-minimax-minimax-m4-low-full",
             "created_at": "2026-12-04T12:20:54Z",
             "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/minimax-minimax-m4-low-full/result.json",
-            "matched_yardstick": {
-              "wins": 5,
-              "games": 8
+            "runs": [
+              {
+                "run_id": "historical-20261204-minimax-minimax-m4-low-full",
+                "evidence_url": "https://dunelegacy.com/bench-results/history/20261204/minimax-minimax-m4-low-full/result.json",
+                "suite_version": "1.0.0",
+                "game_version": "1.0.881dev",
+                "cells": 72
+              }
+            ]
+          },
+          {
+            "games": 40,
+            "ladder_wins": 18,
+            "planned_cells": 150,
+            "resolved_cells": 40,
+            "cells_remaining": 110,
+            "reliability_attempts": 40,
+            "wins": 18,
+            "losses": 22,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0,
+            "win_rate": null,
+            "win_seconds": {
+              "median": 509.91999999999996,
+              "n": 18
             },
+            "calls": {
+              "median": 24.5,
+              "n": 40
+            },
+            "cost_usd": {
+              "median": null,
+              "n": 0
+            },
+            "matched_yardstick": {
+              "wins": 20,
+              "games": 40
+            },
+            "maps": [
+              {
+                "map": "2P - 128x128 - 1v1 - Sihaya-Chvrches",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 128x128 - 1v1 - Tuono-Orac",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 128x128 Four Quadrants",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 0,
+                  "losses": 2,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 32x128 - Canyon",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 2,
+                  "losses": 0,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 128x128 seed8301",
+                "cells": 4,
+                "wins": 2,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 3,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 24,
+                "wins": 13,
+                "losses": 11,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 12,
+                  "losses": 12,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7302",
+                "cells": 2,
+                "wins": 1,
+                "losses": 1,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 0,
+                  "losses": 2,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed8302",
+                "cells": 2,
+                "wins": 2,
+                "losses": 0,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              }
+            ],
             "rank": null,
             "medium": {
               "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 48,
               "wins": 0,
               "losses": 0,
               "draws": 0,
               "time_limits": 0,
-              "resolved_cells": 0,
-              "planned_cells": 48,
               "reply_failures": 0
             },
             "hard": {
-              "games": 35,
-              "wins": 21,
-              "losses": 14,
+              "games": 20,
+              "resolved_cells": 20,
+              "planned_cells": 54,
+              "wins": 9,
+              "losses": 11,
               "draws": 0,
               "time_limits": 0,
-              "resolved_cells": 36,
-              "planned_cells": 48,
-              "reply_failures": 1
+              "reply_failures": 0
             },
             "brutal": {
-              "games": 35,
-              "wins": 21,
-              "losses": 14,
+              "games": 20,
+              "resolved_cells": 20,
+              "planned_cells": 48,
+              "wins": 9,
+              "losses": 11,
               "draws": 0,
               "time_limits": 0,
-              "resolved_cells": 36,
-              "planned_cells": 48,
-              "reply_failures": 1
-            }
+              "reply_failures": 0
+            },
+            "model": "claude-sonnet-5-5",
+            "effort": "low",
+            "name": "Claude Sonnet 5.5 (low)",
+            "billing": "subscription",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.1.0",
+              "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
+            },
+            "tier": "full",
+            "game_version": "1.0.884dev",
+            "harness": {
+              "name": "agent-seat-reference",
+              "version": "1.0.0",
+              "repository": "https://github.com/dunecity-project/dunecity",
+              "engine": "claude",
+              "model_id": "claude-sonnet-5-5",
+              "thinking_effort": "low",
+              "description": "Shipped reference prompt, visible native state, management report and finite standing plans; no external tools, cross-game memory, coaching or post-game review. Observer route, frozen5311/core or cadence-v2/new cells, with reply-format correctness patch1.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "seat_route": "observer",
+              "configuration": {
+                "engine": "claude",
+                "model": "claude-sonnet-5-5",
+                "effort": "low",
+                "command": null,
+                "schedules": {
+                  "5311": "130ece22547e6052907f04dc611dc097452096888c873a2b0b7f8c81d5f2ad66",
+                  "cadence-v2": "0c393de3da001b284b212e7aa2765802a21db67f73325ac8ab42c1df611d6575"
+                },
+                "seconds": 60,
+                "max_turns": 3000,
+                "strategy": "standing",
+                "observation_detail": 6,
+                "wake_policy": "all",
+                "management_report": true,
+                "describe_match": "new-cells-only",
+                "billing": "subscription"
+              },
+              "configuration_sha256": "cebfa5dac7a4e7c771e2db127ce8687a3e73656fd999868313bf014439c4e8e3",
+              "game_order": [
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-hard-atreides-g43-p0",
+                "g64-s7301-medium-a0-hard-atreides-g43-p1",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p1",
+                "g64-s7302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7302-medium-a0-brutal-atreides-g43-p1",
+                "g64-s8302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s8302-medium-a0-brutal-atreides-g43-p1",
+                "g128-s8301-medium-a0-hard-harkonnen-g42-p0",
+                "g128-s8301-medium-a0-hard-atreides-g43-p1",
+                "g128-s8301-medium-a0-brutal-harkonnen-g42-p1",
+                "g128-s8301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a3-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a3-hard-atreides-g43-p1",
+                "g64-s7301-medium-a3-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a3-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a4-hard-atreides-g43-p1",
+                "g64-s7301-medium-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a4-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a0-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a0-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a4-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a4-brutal-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0",
+                "a-2p-128x128-four-quadrants-hard-atreides-g43-p1",
+                "a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1",
+                "a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0",
+                "a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0",
+                "a-2p-32x128-canyon-hard-harkonnen-g42-p1",
+                "a-2p-32x128-canyon-brutal-atreides-g43-p1"
+              ],
+              "url": "https://github.com/dunecity-project/dunecity"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": false,
+            "run_id": "0e6bd7038cf2490cbe35522d1f609df9",
+            "created_at": "2026-12-06T07:46:21.824821Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/submissions/0e6bd7038cf2490cbe35522d1f609df9.json",
+            "runs": [
+              {
+                "run_id": "0e6bd7038cf2490cbe35522d1f609df9",
+                "evidence_url": "https://dunelegacy.com/bench-results/submissions/0e6bd7038cf2490cbe35522d1f609df9.json",
+                "suite_version": "1.0.0",
+                "game_version": "1.0.884dev",
+                "cells": 40
+              }
+            ]
           }
-        ]
+        ],
+        "yardstick": {
+          "games": 150,
+          "ladder_wins": 76,
+          "planned_cells": 150,
+          "resolved_cells": 150,
+          "cells_remaining": 0,
+          "reliability_attempts": 150,
+          "wins": 76,
+          "losses": 65,
+          "draws": 0,
+          "time_limits": 9,
+          "reply_failures": 0,
+          "win_rate": 0.5066666666666667,
+          "win_seconds": {
+            "median": 1109.712,
+            "n": 76
+          },
+          "calls": {
+            "median": 0,
+            "n": 150
+          },
+          "cost_usd": {
+            "median": null,
+            "n": 0
+          },
+          "matched_yardstick": {
+            "wins": 0,
+            "games": 0
+          },
+          "maps": [
+            {
+              "map": "2P - 128x128 - 1v1 - Sihaya-Chvrches",
+              "cells": 12,
+              "wins": 7,
+              "losses": 2,
+              "draws": 0,
+              "time_limits": 3,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            },
+            {
+              "map": "2P - 128x128 - 1v1 - Tuono-Orac",
+              "cells": 12,
+              "wins": 5,
+              "losses": 7,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            },
+            {
+              "map": "2P - 128x128 Four Quadrants",
+              "cells": 12,
+              "wins": 5,
+              "losses": 5,
+              "draws": 0,
+              "time_limits": 2,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            },
+            {
+              "map": "2P - 32x128 - Canyon",
+              "cells": 12,
+              "wins": 3,
+              "losses": 6,
+              "draws": 0,
+              "time_limits": 3,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            },
+            {
+              "map": "5P - 128x128 - All against Atreides",
+              "cells": 6,
+              "wins": 6,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            },
+            {
+              "map": "Random 128x128 seed8301",
+              "cells": 12,
+              "wins": 7,
+              "losses": 5,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            },
+            {
+              "map": "Random 64x64 seed7301",
+              "cells": 60,
+              "wins": 30,
+              "losses": 30,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            },
+            {
+              "map": "Random 64x64 seed7302",
+              "cells": 12,
+              "wins": 7,
+              "losses": 5,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            },
+            {
+              "map": "Random 64x64 seed8302",
+              "cells": 12,
+              "wins": 6,
+              "losses": 5,
+              "draws": 0,
+              "time_limits": 1,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            }
+          ],
+          "rank": null,
+          "medium": {
+            "games": 48,
+            "resolved_cells": 48,
+            "planned_cells": 48,
+            "wins": 20,
+            "losses": 20,
+            "draws": 0,
+            "time_limits": 8,
+            "reply_failures": 0
+          },
+          "hard": {
+            "games": 54,
+            "resolved_cells": 54,
+            "planned_cells": 54,
+            "wins": 29,
+            "losses": 24,
+            "draws": 0,
+            "time_limits": 1,
+            "reply_failures": 0
+          },
+          "brutal": {
+            "games": 48,
+            "resolved_cells": 48,
+            "planned_cells": 48,
+            "wins": 27,
+            "losses": 21,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0
+          },
+          "model": "quantbot",
+          "name": "QuantBot",
+          "effort": "none",
+          "billing": "built_in",
+          "suite": {
+            "id": "dune-bench",
+            "version": "1.1.0",
+            "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
+          },
+          "tier": "full",
+          "game_version": "reference controls",
+          "harness": {
+            "name": "Native QuantBot",
+            "version": "1.1.0",
+            "seat_route": "observer",
+            "url": "dune-bench-method.html#how-it-works"
+          },
+          "run_before_release": false,
+          "self_reported": false,
+          "evidence_url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.1.0/index.json"
+        }
       }
     ]
   }

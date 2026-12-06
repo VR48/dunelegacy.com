@@ -21,7 +21,7 @@ class SubmissionTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
         pin = results.load(SITE / 'website/dune-bench/source.json')
         for relative in ['website/dune-bench/source.json', 'website/dune-bench/AGENTS.md',
-                         f'bench-results/suites/{pin["suite_version"]}.json',
+                         *(f'bench-results/suites/{version}.json' for version in pin.get('suites', [pin['suite_version']])),
                          'bench-results/schemas/suite.schema.json', 'bench-results/schemas/result.schema.json',
                          'bench-results/inventory-final.json',
                          f'website/bench-results/controls/dune-bench/{pin["suite_version"]}/index.json']:
@@ -82,16 +82,18 @@ class SubmissionTests(unittest.TestCase):
     def enrich(self):
         return results.enrich(dict(models=[]), self.root, lambda model, effort: f'{model} ({effort})')
 
+    def tier(self, name='core'):
+        return next(group for group in self.enrich()['public_suite']['groups'] if group['tier'] == name)
+
     def test_same_model_different_harnesses_remain_separate_and_self_reported(self):
         self.submit(self.payload())
         self.submit(self.payload('run-b', 'harness-b'))
-        groups = self.enrich()['public_suite']['groups']
-        self.assertEqual(len(groups), 1)
-        rows = groups[0]['models']
+        group = self.tier()
+        rows = group['models']
         self.assertEqual({row['harness']['name'] for row in rows}, {'harness-a', 'harness-b'})
         self.assertTrue(all(row['self_reported'] and row['verification'] == 'self_reported' for row in rows))
         self.assertEqual([row['games'] for row in rows], [len(self.definitions)] * 2)
-        self.assertEqual(groups[0]['yardstick']['games'], len(self.definitions))
+        self.assertEqual(group['yardstick']['games'], len(self.definitions))
 
     def test_incomplete_perfect_record_is_not_ranked(self):
         payload = self.payload()
@@ -101,7 +103,7 @@ class SubmissionTests(unittest.TestCase):
         payload['summary'].update(resolved=1, wins=1, model_calls=1, cost_usd=0.01,
                                   win_rate=None, control_total=1, control_win_rate=None, ranked=False)
         self.submit(payload)
-        row = self.enrich()['public_suite']['groups'][0]['models'][0]
+        row = self.tier()['models'][0]
         self.assertIsNone(row['rank'])
         self.assertIsNone(row['win_rate'])
         self.assertEqual(row['cells_remaining'], len(self.definitions) - 1)
@@ -147,22 +149,92 @@ class SubmissionTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     self.validate(payload)
 
-    def test_different_game_binaries_are_not_pooled(self):
+    def test_a_repeated_run_does_not_replace_counted_cells(self):
         self.submit(self.payload())
         other = self.payload('run-b')
+        other['created_at'] = '2026-12-05T00:00:00Z'
         other['game']['binary_sha256'] = 'e' * 64
+        for cell in other['cells']:
+            cell['outcome'] = cell['attempts'][0]['outcome'] = 'lost'
+        other['summary'].update(wins=0, losses=len(other['cells']), win_rate=0)
         self.submit(other)
-        groups = self.enrich()['public_suite']['groups']
-        self.assertEqual(len(groups), 2)
-        self.assertTrue(all(len(group['models']) == 1 for group in groups))
+        rows = self.tier()['models']
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['wins'], len(self.definitions))
+        self.assertEqual([run['run_id'] for run in rows[0]['runs']], ['run-a'])
 
-    def test_conflicting_native_controls_for_the_same_build_are_rejected(self):
-        self.submit(self.payload())
-        other = self.payload('run-b')
-        other['cells'][0]['control']['digest'] = '456'
-        self.submit(other)
-        with self.assertRaisesRegex(ValueError, 'controls disagree'):
-            self.enrich()
+    def gap_fill(self, payload, run, cells, kept):
+        payload['filled_elsewhere'] = [dict(cell_id=cell['cell_id'], run_id=run, outcome=cell['outcome']) for cell in kept]
+        payload['cells'] = cells
+        payload['harness']['game_order'] = [cell['cell_id'] for cell in cells]
+        payload['summary'].update(resolved=len(cells), total=len(cells), wins=len(cells), model_calls=len(cells),
+                                  cost_usd=results.money(0.01 for _ in cells), win_rate=None,
+                                  control_total=len(cells), control_win_rate=None, ranked=False)
+        return payload
+
+    def test_gap_fill_runs_complete_a_ledger(self):
+        first = self.payload()
+        half = len(first['cells']) // 2
+        first['pending_cells'] = [cell['cell_id'] for cell in first['cells'][half:]]
+        first['cells'] = first['cells'][:half]
+        first['status'] = 'partial'
+        first['summary'].update(resolved=half, wins=half, model_calls=half, cost_usd=results.money(0.01 for _ in range(half)),
+                                win_rate=None, control_total=half, control_win_rate=None, ranked=False)
+        self.submit(first)
+        second = self.payload('run-b')
+        second['created_at'] = '2026-12-05T00:00:00Z'
+        self.gap_fill(second, 'run-a', second['cells'][half:], second['cells'][:half])
+        self.validate(second)
+        self.submit(second)
+        row = self.tier()['models'][0]
+        self.assertEqual(row['resolved_cells'], len(self.definitions))
+        self.assertEqual(row['rank'], 1)
+        self.assertEqual(sorted(run['cells'] for run in row['runs']), sorted([half, len(self.definitions) - half]))
+        self.assertEqual(sum(item['cells'] for item in row['maps']), len(self.definitions))
+
+    def test_an_older_suite_run_and_a_gap_fill_complete_a_newer_tier(self):
+        older = sorted((version for version in self.pin.get('suites', {}) if version != self.pin['suite_version']),
+                       key=results.version_key)
+        if not older:
+            self.skipTest('Only one suite version is pinned')
+        version = older[-1]
+        manifest = results.load(self.root / f'bench-results/suites/{version}.json')
+        definitions = {cell['id']: results.cell_definition(cell) for cell in manifest['cells']}
+        full = [cell for cell in self.manifest['cells'] if 'full' in cell['tiers']]
+        carried = {cell['id'] for cell in full if definitions.get(cell['id']) == results.cell_definition(cell)}
+        new = [cell for cell in full if cell['id'] not in carried]
+        if not new:
+            self.skipTest('The newest suite adds no full-tier cells')
+        self.definitions = [cell for cell in manifest['cells'] if 'full' in cell['tiers']]
+        self.assertEqual({cell['id'] for cell in self.definitions}, carried)
+        first = self.payload()
+        first.update(tier='full', suite=dict(id=manifest['suite_id'], version=version,
+                                             manifest_sha256=self.pin['suites'][version]))
+        self.submit(first)
+        self.definitions = new
+        second = self.payload('run-b')
+        second.update(tier='full', created_at='2026-12-05T00:00:00Z')
+        self.gap_fill(second, 'run-a', second['cells'], first['cells'])
+        self.validate(second)
+        self.submit(second)
+        row = self.tier('full')['models'][0]
+        self.assertEqual(row['resolved_cells'], len(full))
+        self.assertEqual(row['rank'], 1)
+
+    def test_every_ranked_tier_is_on_the_board_before_any_model_plays_it(self):
+        groups = {group['tier']: group for group in self.enrich()['public_suite']['groups']}
+        for tier, definition in self.manifest['tiers'].items():
+            if definition['ranked']:
+                self.assertEqual(groups[tier]['models'], [])
+                self.assertEqual(groups[tier]['yardstick']['planned_cells'], definition['cell_count'])
+            else:
+                self.assertNotIn(tier, groups)
+
+    def test_gap_fill_run_alone_is_not_ranked(self):
+        payload = self.payload()
+        self.gap_fill(payload, 'run-elsewhere', payload['cells'][1:], payload['cells'][:1])
+        self.validate(payload)
+        self.assertFalse(payload['summary']['ranked'])
 
     def test_removed_approved_historical_export_is_not_silently_lost(self):
         path = self.root / 'website/dune-bench/source.json'
@@ -227,7 +299,7 @@ class SubmissionTests(unittest.TestCase):
         payload['harness']['configuration_sha256'] = results.digest(
             json.dumps(configuration, sort_keys=True, separators=(',', ':')).encode())
         self.submit(payload)
-        row = self.enrich()['public_suite']['groups'][0]['models'][0]
+        row = self.tier()['models'][0]
         self.assertTrue(row['self_reported'])
         self.assertEqual(row['games'], len(self.definitions))
 
@@ -239,9 +311,9 @@ class SubmissionTests(unittest.TestCase):
         human['harness']['version'] = '5311'
         human['integrity']['seat_route'] = 'human'
         self.submit(human)
-        groups = self.enrich()['public_suite']['groups']
-        self.assertEqual({group['seat_route'] for group in groups}, {'human', 'observer'})
-        self.assertTrue(all(len(group['models']) == 1 for group in groups))
+        rows = self.tier()['models']
+        self.assertEqual(sorted(row['harness']['seat_route'] for row in rows), ['human', 'observer'])
+        self.assertEqual([row['rank'] for row in rows if row['harness']['seat_route'] == 'human'], [None])
 
     def test_integrity_from_another_seat_route_is_rejected(self):
         payload = self.payload()

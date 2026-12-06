@@ -1,18 +1,22 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/dunecity-project/dunecity",
-  "source_sha": "3bf575c41bd9f5d9b2a8c70e9b7f657476b850dd",
+  "source_sha": "48340776e0ee36508148b4c80742e2238b4cb226",
   "suite_id": "dune-bench",
-  "suite_version": "1.0.0",
-  "manifest_sha256": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667",
-  "manifest_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/3bf575c41bd9f5d9b2a8c70e9b7f657476b850dd/benchmarks/dune-bench/1.0.0.json",
-  "protocol_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/3bf575c41bd9f5d9b2a8c70e9b7f657476b850dd/docs/dune-bench/PROTOCOL.md",
-  "agents_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/3bf575c41bd9f5d9b2a8c70e9b7f657476b850dd/docs/dune-bench/AGENTS.md",
-  "agents_sha256": "171c408734ca1a8db3a7c77016bcfac8ba553ea51ff06957eeb8de9d98c4f359",
-  "result_schema_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/3bf575c41bd9f5d9b2a8c70e9b7f657476b850dd/tools/dune-bench/result.schema.json",
-  "result_schema_sha256": "45cd7fa465dbc05a9b1c74dcfce5e330d0d7e2971dc9873fb85d1680bfa148c3",
-  "suite_schema_sha256": "cbce57acb9cbd521c33d180913b475de996fd665a4a80db9f17a11890cfd62e1",
-  "results_inventory_sha256": "521177ac795147b123a9d60e41fbe99f5e90d1e00eefd9bb5981be3293a941aa",
+  "suite_version": "1.1.0",
+  "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791",
+  "suites": {
+    "1.0.0": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667",
+    "1.1.0": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
+  },
+  "manifest_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48340776e0ee36508148b4c80742e2238b4cb226/benchmarks/dune-bench/1.1.0.json",
+  "protocol_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48340776e0ee36508148b4c80742e2238b4cb226/docs/dune-bench/PROTOCOL.md",
+  "agents_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48340776e0ee36508148b4c80742e2238b4cb226/docs/dune-bench/AGENTS.md",
+  "agents_sha256": "8efbc9815123424c044e21f6cbf3838c2c86ca0a0e5b26a4abe50e91633cbef5",
+  "result_schema_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48340776e0ee36508148b4c80742e2238b4cb226/tools/dune-bench/result.schema.json",
+  "result_schema_sha256": "25f753d49d1f51638acd76f3b9eae667ff53b6dca34a8d44167ba1dfe3f29527",
+  "suite_schema_sha256": "ca56340944599aefd121387f91d8d7366b04e8f0dfae96ae91fb7470dd1e78ca",
+  "results_inventory_sha256": "4ba8afcb38edb6bee89975e002a1af9e847fb62b0afcb4036e0a09082f6b9631",
   "historical_results": {
     "website/bench-results/history/20261204/claude-claude-fable-5-2-low-core/result.json": "8aae7308f0dda1c772d7b52443a512baa0bb8b5336aad19b4312ecbf008df116",
     "website/bench-results/history/20261204/claude-claude-haiku-5-5-low-core/result.json": "96c5ecbed6cf0544a2d662182aef5e6f54e5a961cf688a591882f3cdbabf4760",
@@ -74,8 +78,8 @@
       ]
     },
     "full": {
-      "description": "All144 cells: generated maps48, harder starts48, four admitted authored families48; Medium/Hard/Brutal, both houses and starts.",
-      "cell_count": 144,
+      "description": "All150 cells: generated maps48, harder starts48, four admitted authored families48 and All against Atreides6; Medium/Hard/Brutal, both houses and starts.",
+      "cell_count": 150,
       "ranked": true,
       "estimated_calls": [
         3000,
@@ -85,11 +89,24 @@
         30,
         150
       ]
+    },
+    "all-against-atreides": {
+      "description": "All against Atreides: the bundled 5P 128x128 map, vanilla, the regression gate's game options. The model builds for Atreides (100,000 credits) with QuantBot Brutal commanding its army, against four AI Player Hard houses (Harkonnen, Ordos, Fremen, Sardaukar). The six fixed seeds of the former quantbot_all_against_atreides gate; 50-minute limit, a time limit is a draw.",
+      "cell_count": 6,
+      "ranked": true,
+      "estimated_calls": [
+        150,
+        1800
+      ],
+      "estimated_m4_cost_usd": [
+        1,
+        8
+      ]
     }
   },
   "quantbot": {
-    "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/3bf575c41bd9f5d9b2a8c70e9b7f657476b850dd/benchmarks/dune-bench/1.0.0-controls.json",
-    "index_sha256": "edbe84f1ea989c80dc78198d6275c17862f1336ef7a8c571dcbd7f86e88562c7",
+    "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48340776e0ee36508148b4c80742e2238b4cb226/benchmarks/dune-bench/1.1.0-controls.json",
+    "index_sha256": "21412765fc63b03bc337d2b1bb67f283f16849a7d580c801f84e14fe1fb9df56",
     "tiers": {
       "smoke": {
         "total": 2,
@@ -110,10 +127,16 @@
         "time_limits": 0
       },
       "full": {
-        "total": 144,
-        "wins": 70,
+        "total": 150,
+        "wins": 76,
         "losses": 65,
         "time_limits": 9
+      },
+      "all-against-atreides": {
+        "total": 6,
+        "wins": 6,
+        "losses": 0,
+        "time_limits": 0
       }
     }
   }
