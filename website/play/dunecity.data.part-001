@@ -1,4 +1,32 @@
-r3,Concrete
+D042=Player3,Launcher,256,334,64,Guard
+ID044=Player3,Tank,256,262,64,Area Guard
+ID045=Player3,Troopers,256,208,64,Area Guard
+ID046=Player3,Launcher,256,79,64,Area Guard
+IDCOOPMCV=Player2,MCV,256,2652,64,Guard
+IDCOOP022=Player2,Tank,256,2715,64,Guard
+IDCOOP023=Player2,Quad,256,2651,64,Guard
+IDCOOP024=Player2,Quad,256,2587,64,Guard
+IDCOOP025=Player2,Tank,256,2588,64,Guard
+IDCOOP026=Player2,Infantry,256,2589,64,Guard
+IDCOOP028=Player2,Tank,256,2779,64,Guard
+IDCOOP027=Player2,Troopers,256,2654,64,Guard
+IDCOOP029=Player2,Quad,256,2714,64,Guard
+
+[STRUCTURES]
+GEN912=Player3,Wall
+GEN911=Player3,Wall
+GEN910=Player3,Wall
+GEN848=Player3,Wall
+GEN847=Player3,Concrete
+GEN793=Player3,Concrete
+GEN792=Player3,Concrete
+GEN791=Player3,Concrete
+GEN784=Player3,Wall
+GEN783=Player3,Concrete
+GEN721=Player3,Concrete
+GEN720=Player3,Concrete
+GEN719=Player3,Concrete
+GEN718=Player3,Concrete
 GEN717=Player3,Concrete
 GEN657=Player3,Wall
 GEN656=Player3,Wall
@@ -1110944,7 +1110972,4 @@ Bß§°Î˜rìØERøŠÁÁ”³q9~R‘ÎRv÷f*2m™ŒBO±Üwƒ6Í*ãÌe&ú¡"ŒB°’"/é5"|?¨ókc‹„¡OZ0
 …Ñ®¸ •BWn
 Ò	Bæ{f³Š³ï¥:j˜ÎÆ()]Ÿ4âÝ>Éöõ]~þ7þˆ$·tÚŒÑ\¼ü.•qQ¦òùoóÝóo¸.£Îðè¹pÅV£Á­duUPÊ9}<	V Ë”F3â¿÷EÖ×g–†ÕøÊ‰A&©sC‰Ö‚R;§nU^{ó
 ZWøa‡n#æ…ó×Yîôz´[ÆX—ôFWSRº¤ôZïoTX"ß§°%ÍN“ÙxÆæÖÂB˜iv÷¦4â­í›û)q#fµß ­Ñ>õ•7ù‰=Ìžy™ûï?‰±qìqis—tš’g±ë8ÖÝ@]°ó¬ P‘£ c]±-/i¶ï“yïk€Ê”wñã•Ö„Qˆ®Á…qÜ ²‚½ƒnÞ¸AžgŒÆ:ÍFÌ•·¾ÄSÿþÓt:Mžúg¿ÀÙ'NÛ5Azí.ƒý=°†¹f@žMY]lÑl4Ý”˜GS–úm®\q”n/ðÉ*HÝk(
-˜Í2{MÎžYgcc!/½~ƒ÷=¸Nø4<Éhœø‚ 7vPJ±8×d°?ÃÍÖÖ.Ãý	]§Õ(+í˜=ÒÂ¢ÂÈw™…žDb±Ú¹¤„L')j0œdmY^l±¹=bumžÑ¸àÄáyÃ„¸ác3´qvxüÖ~?üÄ¯ðÍ­üËþÿW“OþröÌÂÈgšh¦³ŒÈW(%‰Â>|š…^‡–oð,tVøú·œÈVù>ÍF š½öÝôÒ{£‡«Ðíÿ¥d•A	Ëx’a´¡ªJv·w¸½»Ï'?þ·ùÊ·. «œçÏ½ÎÖ/süÐ
-Ï<ÿ*oþàº3YÚ=f“„åå%·W/
-t9Ey
-#Cò4e’ÜÜ#<É±£Ëµ½A*º-Çâ©´¥ÙjW°±±„ð}*m9yl!\äd–zpþå«ßXáÖ­q$ñ¥a{ä4·Ö–ç8vl‰V§Ç$qZÏS”¥j•«Þ¹ì_Ôh¤p16Æâ8ª;‰‚B;Qçúú7nÈg)Û•fy¾M#TôÚ·2‡'<lUÑmô±ÉŽè`©øÔúïYN’e.¡$ôQž£±Lr>ûÅç\™[yžBÖšC—ZfÈg^\óî5*¶tÍ#\Q¤Óh±:×à3Ï¾Îp4BkÃ‡h1JÞwê¯¼;¤hžþú‹üµÿ÷5bFÃ	/¿u…V;F} ‡7I_wüQà3)ßÇS¡kæÄ!kË=’¬@ÛÀ)zqÝ¶~'¤GNV-\a§ù¤¥ ¸¢OÜl0™%D¥ó(ŽÆ%ë‡{ÛTvJ’¬äôÑ6Ûû9§î«ë5Å,<„ðÑE5Âéòë$+=„Õ`Ò‡­[S6o˜k…´ZíVLV¶wF®zj-•çsh¹ÉõÍJº›z–IR(Ÿ¸áóÉÿö5ŠAÂ“ÿîËäYA^æüô™}zmA©%O¿:e`–°Ö2ØÛeŸF«E€aVhÆã	Fm4´Ìwb.KåÒJñhþ?È¡?<"fùèÇ‹rÀx”sl}‘#«sYlcuÎr?æ­KÛì!ÃqBi%2áOŸ{…ÉxÂOå¹?}ƒëw9¦È©e)XdO°Û)³$åõ9F™appÀt:e<IMRÒ,GkÍp2áàà€Ž,3ßo
+˜Í2{MÎžYgcc!/½~ƒ÷=¸Nø4<Éhœø‚ 7vPJ
