@@ -7,7 +7,7 @@ WEB_ROOT="${WEB_ROOT:-/var/www/html}"
 : "${DEPLOY_REVISION:?Set the exact full website source SHA; retries must reuse it}"
 DEPLOY_CHANNEL="${DEPLOY_CHANNEL:-site}"
 [[ "$DEPLOY_REVISION" =~ ^[0-9a-f]{40}$ ]] || { echo 'Expected a full website SHA' >&2; exit 1; }
-[[ "$DEPLOY_CHANNEL" = site || "$DEPLOY_CHANNEL" = staging ]] || { echo 'Expected site or staging channel' >&2; exit 1; }
+[[ "$DEPLOY_CHANNEL" = site || "$DEPLOY_CHANNEL" = staging || "$DEPLOY_CHANNEL" = preview ]] || { echo 'Expected site, staging or preview channel' >&2; exit 1; }
 LAST_DEPLOYED="$HOME/dunelegacy-last-deployed-${DEPLOY_CHANNEL}"
 STAGING_ROOT="$(mktemp -d)"
 trap 'rm -rf "$STAGING_ROOT"' EXIT
@@ -41,6 +41,23 @@ if [[ "$DEPLOY_CHANNEL" = staging ]]; then
     python3 "$STAGING_ROOT/deploy/install-staging-artifact.py" install-service \
         --source "$STAGING_ROOT/p2p-staging" --repository "$STAGING_ROOT" --group www-data
     CHANNELS=(play-staging)
+elif [[ "$DEPLOY_CHANNEL" = preview ]]; then
+    PREVIEW_NAME="$(git -C "$REPOSITORY_ROOT" show "$DEPLOY_REVISION:deploy/release-preview.json" \
+        | python3 -c 'import json,sys; print(json.load(sys.stdin)["path"])')"
+    [[ "$PREVIEW_NAME" =~ ^play-test-[a-z0-9-]+$ ]] || { echo 'Invalid isolated preview path' >&2; exit 1; }
+    git -C "$REPOSITORY_ROOT" archive "$DEPLOY_REVISION" deploy website/.htaccess \
+        "website/$PREVIEW_NAME" p2p-preview | tar -x -C "$STAGING_ROOT"
+    python3 "$STAGING_ROOT/deploy/install-release-preview.py" \
+        --repository "$STAGING_ROOT" --website "$STAGING_ROOT/website" --validate-only
+    python3 "$STAGING_ROOT/deploy/play_parts.py" "$STAGING_ROOT/website/$PREVIEW_NAME" --keep-parts
+    if [[ -e "$WEB_ROOT/$PREVIEW_NAME" ]]; then
+        diff -qr --exclude='*.part-*' "$STAGING_ROOT/website/$PREVIEW_NAME" "$WEB_ROOT/$PREVIEW_NAME" || {
+            echo 'Refusing to overwrite an immutable browser preview' >&2; exit 1;
+        }
+    fi
+    python3 "$STAGING_ROOT/deploy/install-release-preview.py" \
+        --repository "$STAGING_ROOT" --website "$STAGING_ROOT/website" --group www-data
+    CHANNELS=()
 else
     git -C "$REPOSITORY_ROOT" archive "$DEPLOY_REVISION" website metaserver p2p-service deploy \
         | tar -x -C "$STAGING_ROOT"
@@ -53,6 +70,7 @@ else
 fi
 PUBLIC_ROOT="$STAGING_ROOT/website"
 if [[ "$DEPLOY_CHANNEL" = site ]]; then
+    python3 "$STAGING_ROOT/deploy/publish-browser.py" --repository "$STAGING_ROOT" --verify-delivery
     python3 - "$PUBLIC_ROOT/play/build.json" "$WEB_ROOT/play/build.json" <<'PY'
 import json, pathlib, sys
 desired = json.loads(pathlib.Path(sys.argv[1]).read_text())
@@ -85,6 +103,13 @@ if [[ "$DEPLOY_CHANNEL" = staging ]]; then
     install -d -m 0755 "$WEB_ROOT/play-staging"
     rsync "${WEB_SYNC_ARGS[@]}" "$PUBLIC_ROOT/play-staging/" "$WEB_ROOT/play-staging/"
     PERMISSION_ROOT="$WEB_ROOT/play-staging"
+elif [[ "$DEPLOY_CHANNEL" = preview ]]; then
+    # A preview must never synchronize the root, production services or /play-staging.
+    if [[ ! -e "$WEB_ROOT/$PREVIEW_NAME" ]]; then
+        install -d -m 0755 "$WEB_ROOT/$PREVIEW_NAME"
+        rsync "${WEB_SYNC_ARGS[@]}" "$PUBLIC_ROOT/$PREVIEW_NAME/" "$WEB_ROOT/$PREVIEW_NAME/"
+    fi
+    PERMISSION_ROOT="$WEB_ROOT/$PREVIEW_NAME"
 else
     python3 "$STAGING_ROOT/deploy/install-p2p-service.py" \
         --source "$STAGING_ROOT/p2p-service" --group www-data

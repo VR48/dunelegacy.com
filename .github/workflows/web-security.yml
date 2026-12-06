@@ -41,6 +41,7 @@ jobs:
           python3 deploy/test-web-sync.py
           python3 deploy/test-play-transfer.py
           python3 deploy/test-p2p-install.py
+          python3 deploy/test-browser-publication.py
           python3 deploy/test-release-preview.py
           php -l deploy/p2p-preview-entry.php
           if [ -f deploy/release-preview.json ]; then
@@ -51,7 +52,7 @@ jobs:
         with:
           node-version: '22'
       - name: Test compressed download progress
-        run: node --test deploy/test-loading-progress.mjs
+        run: node --test deploy/test-loading-progress.mjs deploy/test-precompressed.mjs deploy/test-browser-gameplay.mjs
       - name: Test matchmaking and relay compatibility
         run: |
           npm ci --prefix matchmaking-service --ignore-scripts

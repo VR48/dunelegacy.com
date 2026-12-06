@@ -18,9 +18,9 @@ on:
         type: string
         default: ''
       channel:
-        description: 'Auto detects staging-only pushes; site also deploys services and stable website.'
+        description: 'Auto isolates staging or preview-only pushes; site deploys services and the frozen stable website.'
         type: choice
-        options: [auto, site, staging]
+        options: [auto, site, staging, preview]
         default: auto
 
 permissions:
@@ -75,6 +75,17 @@ jobs:
               if [ "$CHANGED" = deploy/staging-browser.json ]; then
                 DEPLOY_CHANNEL=staging
               fi
+              if [ "$DEPLOY_CHANNEL" = site ] && [ -n "$CHANGED" ] && [ -f deploy/release-preview.json ]; then
+                PREVIEW_PATH=$(python3 -c 'import json; print(json.load(open("deploy/release-preview.json"))["path"])')
+                PREVIEW_ONLY=true
+                while IFS= read -r path; do
+                  case "$path" in
+                    deploy/release-preview.json|p2p-preview/*|website/"$PREVIEW_PATH"/*) ;;
+                    *) PREVIEW_ONLY=false ;;
+                  esac
+                done <<< "$CHANGED"
+                if [ "$PREVIEW_ONLY" = true ]; then DEPLOY_CHANNEL=preview; fi
+              fi
             fi
           fi
           DEPLOY_SHA="$REQUEST_SHA"
@@ -108,6 +119,10 @@ jobs:
               record['stagingRequest'] = request
               with open(os.environ['GITHUB_ENV'], 'a') as stream:
                   stream.write('STAGING_BROWSER_SHA=' + request['browserArchiveSha256'] + '\n')
+          elif record['channel'] == 'preview':
+              preview = json.loads(Path('deploy/release-preview.json').read_text())
+              record['browsers'][preview['path']] = json.loads((Path('website') / preview['path'] / 'build.json').read_text())
+              record['previewRequest'] = preview
           else:
               record['browsers']['play'] = json.loads(Path('website/play/build.json').read_text())
           (Path(os.environ['RUNNER_TEMP']) / 'deployment-inputs.json').write_text(json.dumps(record, indent=2) + '\n')
@@ -149,6 +164,10 @@ jobs:
           python3 deploy/test-web-sync.py
           python3 deploy/test-play-transfer.py
           python3 deploy/test-play-parts.py
+          python3 deploy/test-browser-publication.py
+          if [ "$DEPLOY_CHANNEL" = site ]; then
+            python3 deploy/publish-browser.py --repository . --verify-delivery
+          fi
 
       - name: Validate metaserver PHP
         if: env.DEPLOY_CHANNEL != 'staging'
@@ -184,35 +203,48 @@ jobs:
         with:
           node-version: '22'
       - name: Test compressed download progress
-        run: node --test deploy/test-loading-progress.mjs
+        run: node --test deploy/test-loading-progress.mjs deploy/test-precompressed.mjs deploy/test-browser-gameplay.mjs
       - name: Join selected browser channels
         run: |
-          if [ "$DEPLOY_CHANNEL" != staging ]; then python3 deploy/play_parts.py website/play --keep-parts; fi
+          if [ "$DEPLOY_CHANNEL" = site ]; then python3 deploy/play_parts.py website/play --keep-parts; fi
       - name: Validate the isolated staging delivery contract
         if: env.DEPLOY_CHANNEL == 'staging'
         run: |
           python3 deploy/test-staging-artifact.py
           php -l deploy/p2p-staging-entry.php
       - name: Restore stable compressed browser files
-        if: env.DEPLOY_CHANNEL != 'staging'
+        if: env.DEPLOY_CHANNEL == 'site'
         id: play-transfer-cache
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/play-transfer/play
-          key: play-brotli-v2-${{ runner.os }}-${{ hashFiles('website/play/build.json', 'deploy/prepare-play-transfer.mjs') }}
+          key: play-brotli-v3-${{ runner.os }}-${{ hashFiles('website/play/build.json', 'deploy/stable-browser.json', 'deploy/prepare-play-transfer.mjs', 'deploy/publish-browser.py') }}
       - name: Restore staging compressed browser files
         if: env.DEPLOY_CHANNEL == 'staging'
         id: staging-transfer-cache
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/play-transfer/play-staging
-          key: play-staging-brotli-v3-${{ runner.os }}-${{ env.STAGING_BROWSER_SHA }}-${{ hashFiles('deploy/prepare-play-transfer.mjs') }}
-      - name: Compress stable browser files only when their bytes change
-        if: env.DEPLOY_CHANNEL != 'staging' && steps.play-transfer-cache.outputs.cache-hit != 'true'
-        run: node deploy/prepare-play-transfer.mjs website/play "$RUNNER_TEMP/play-transfer/play"
-      - name: Compress staging browser files in an independent cache
-        if: env.DEPLOY_CHANNEL == 'staging' && steps.staging-transfer-cache.outputs.cache-hit != 'true'
-        run: node deploy/prepare-play-transfer.mjs "$STAGING_PLAY_ROOT" "$RUNNER_TEMP/play-transfer/play-staging"
+          key: play-staging-brotli-v4-${{ runner.os }}-${{ env.STAGING_BROWSER_SHA }}-${{ hashFiles('deploy/prepare-play-transfer.mjs') }}
+      - name: Verify and reuse producer Brotli files, with legacy compression fallback
+        if: env.DEPLOY_CHANNEL == 'site'
+        env:
+          CACHE_HIT: ${{ steps.play-transfer-cache.outputs.cache-hit }}
+        run: |
+          CANDIDATE="$RUNNER_TEMP/play-transfer/play"
+          if [ "$CACHE_HIT" != true ]; then
+            CANDIDATE="$RUNNER_TEMP/producer-precompressed"
+            python3 deploy/publish-browser.py --repository . --fetch-precompressed "$CANDIDATE"
+          fi
+          node deploy/prepare-play-transfer.mjs website/play "$RUNNER_TEMP/play-transfer/play" "$CANDIDATE"
+      - name: Verify isolated staging encodings on every delivery
+        if: env.DEPLOY_CHANNEL == 'staging'
+        env:
+          CACHE_HIT: ${{ steps.staging-transfer-cache.outputs.cache-hit }}
+        run: |
+          CANDIDATE="$STAGING_PLAY_ROOT"
+          if [ "$CACHE_HIT" = true ]; then CANDIDATE="$RUNNER_TEMP/play-transfer/play-staging"; fi
+          node deploy/prepare-play-transfer.mjs "$STAGING_PLAY_ROOT" "$RUNNER_TEMP/play-transfer/play-staging" "$CANDIDATE"
       - name: Preserve compressed staging bytes before attempting deployment
         if: env.DEPLOY_CHANNEL == 'staging' && steps.staging-transfer-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
@@ -220,7 +252,7 @@ jobs:
           path: ${{ runner.temp }}/play-transfer/play-staging
           key: ${{ steps.staging-transfer-cache.outputs.cache-primary-key }}
       - name: Test matchmaking service
-        if: env.DEPLOY_CHANNEL != 'staging'
+        if: env.DEPLOY_CHANNEL == 'site'
         run: |
           npm ci --prefix matchmaking-service --ignore-scripts
           npm test --prefix matchmaking-service
@@ -264,8 +296,8 @@ jobs:
           if ssh "${SSH_ARGS[@]}" dunelegacy-deploy@"$DROPLET_IP" true 2>/dev/null; then
             exit 0
           fi
-          if [ "$DEPLOY_CHANNEL" = staging ]; then
-            echo '::error::Staging requires the existing restricted deploy account; no production bootstrap.'
+          if [ "$DEPLOY_CHANNEL" != site ]; then
+            echo '::error::Isolated delivery requires the existing restricted deploy account; no production bootstrap.'
             exit 1
           fi
 
@@ -296,6 +328,8 @@ jobs:
           mkdir -p "$HOME/play-transfer-$DEPLOY_SHA-$DEPLOY_RUN_ID-$DEPLOY_RUN_ATTEMPT"
           PREPARE_TRANSFER
           } | ssh "${SSH_ARGS[@]}" dunelegacy-deploy@"$DROPLET_IP" bash -se
+          # Preview delivery has no stable/staging transfer directory.
+          mkdir -p "$RUNNER_TEMP/play-transfer"
           scp -r "${SSH_ARGS[@]}" "$RUNNER_TEMP/play-transfer/." \
             "dunelegacy-deploy@$DROPLET_IP:play-transfer-$DEPLOY_SHA-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/"
           {
@@ -310,19 +344,20 @@ jobs:
           DEPLOY_FROZEN
           } | ssh "${SSH_ARGS[@]}" dunelegacy-deploy@"$DROPLET_IP" bash -se
 
-          if [ "$DEPLOY_CHANNEL" != staging ] && [ -n "$FEEDBACK_GITHUB_TOKEN" ]; then
+          if [ "$DEPLOY_CHANNEL" = site ] && [ -n "$FEEDBACK_GITHUB_TOKEN" ]; then
             printf '%s' "$FEEDBACK_GITHUB_TOKEN" \
               | ssh "${SSH_ARGS[@]}" dunelegacy-deploy@"$DROPLET_IP" \
                   'umask 027; token_file=$(mktemp /var/www/data/.feedback-token.XXXXXX); cat > "$token_file"; chmod 0640 "$token_file"; mv -f "$token_file" /var/www/data/feedback_github_token.txt'
           fi
 
-          if [ "$DEPLOY_CHANNEL" != staging ] && [ -n "$DISCORD_WEBHOOK_URL" ]; then
+          if [ "$DEPLOY_CHANNEL" = site ] && [ -n "$DISCORD_WEBHOOK_URL" ]; then
             printf '%s' "$DISCORD_WEBHOOK_URL" \
               | ssh "${SSH_ARGS[@]}" dunelegacy-deploy@"$DROPLET_IP" \
                   'umask 027; cat > /var/www/data/discord_webhook.txt'
           fi
 
       - name: Verify production security headers
+        if: env.DEPLOY_CHANNEL != 'preview'
         run: |
           set -euo pipefail
           # Exercises the Apache storage backend without creating an issue.
@@ -394,6 +429,8 @@ jobs:
             ${{ runner.temp }}/staging-preparation.json
             ${{ runner.temp }}/play-transfer/staging-inputs/publication-inputs.json
             ${{ runner.temp }}/play-transfer/staging-inputs/release.json
+            deploy/stable-browser.json
+            deploy/stable-gameplay.json
           if-no-files-found: warn
           retention-days: 90
       - name: Remove deployment credential
