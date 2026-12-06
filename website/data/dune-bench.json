@@ -1,6 +1,6 @@
 {
   "schema": 6,
-  "generated_at": "2026-12-06T08:14:39+00:00",
+  "generated_at": "2026-12-06T08:52:27+00:00",
   "provisional": true,
   "game_version": "1.0.881dev",
   "date_start": "2026-12-04",
@@ -13107,15 +13107,15 @@
     "source": {
       "schema_version": 1,
       "repository": "https://github.com/dunecity-project/dunecity",
-      "source_sha": "48caf0441444abf9768e2dcca39c63a385bf5fbc",
+      "source_sha": "3bf575c41bd9f5d9b2a8c70e9b7f657476b850dd",
       "suite_id": "dune-bench",
       "suite_version": "1.0.0",
       "manifest_sha256": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667",
-      "manifest_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48caf0441444abf9768e2dcca39c63a385bf5fbc/benchmarks/dune-bench/1.0.0.json",
-      "protocol_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48caf0441444abf9768e2dcca39c63a385bf5fbc/docs/dune-bench/PROTOCOL.md",
-      "agents_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48caf0441444abf9768e2dcca39c63a385bf5fbc/docs/dune-bench/AGENTS.md",
+      "manifest_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/3bf575c41bd9f5d9b2a8c70e9b7f657476b850dd/benchmarks/dune-bench/1.0.0.json",
+      "protocol_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/3bf575c41bd9f5d9b2a8c70e9b7f657476b850dd/docs/dune-bench/PROTOCOL.md",
+      "agents_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/3bf575c41bd9f5d9b2a8c70e9b7f657476b850dd/docs/dune-bench/AGENTS.md",
       "agents_sha256": "171c408734ca1a8db3a7c77016bcfac8ba553ea51ff06957eeb8de9d98c4f359",
-      "result_schema_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48caf0441444abf9768e2dcca39c63a385bf5fbc/tools/dune-bench/result.schema.json",
+      "result_schema_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/3bf575c41bd9f5d9b2a8c70e9b7f657476b850dd/tools/dune-bench/result.schema.json",
       "result_schema_sha256": "45cd7fa465dbc05a9b1c74dcfce5e330d0d7e2971dc9873fb85d1680bfa148c3",
       "suite_schema_sha256": "cbce57acb9cbd521c33d180913b475de996fd665a4a80db9f17a11890cfd62e1",
       "results_inventory_sha256": "521177ac795147b123a9d60e41fbe99f5e90d1e00eefd9bb5981be3293a941aa",
@@ -13194,7 +13194,7 @@
         }
       },
       "quantbot": {
-        "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48caf0441444abf9768e2dcca39c63a385bf5fbc/benchmarks/dune-bench/1.0.0-controls.json",
+        "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/3bf575c41bd9f5d9b2a8c70e9b7f657476b850dd/benchmarks/dune-bench/1.0.0-controls.json",
         "index_sha256": "edbe84f1ea989c80dc78198d6275c17862f1336ef7a8c571dcbd7f86e88562c7",
         "tiers": {
           "smoke": {
@@ -19616,6 +19616,9 @@
             "games": 15,
             "wins": 14,
             "ladder_wins": 14,
+            "losses": 1,
+            "draws": 0,
+            "time_limits": 0,
             "planned_cells": 40,
             "resolved_cells": 16,
             "cells_remaining": 24,
@@ -19735,6 +19738,9 @@
             "medium": {
               "games": 0,
               "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
               "resolved_cells": 0,
               "planned_cells": 0,
               "reply_failures": 0
@@ -19742,6 +19748,9 @@
             "hard": {
               "games": 8,
               "wins": 7,
+              "losses": 1,
+              "draws": 0,
+              "time_limits": 0,
               "resolved_cells": 8,
               "planned_cells": 20,
               "reply_failures": 0
@@ -19749,6 +19758,9 @@
             "brutal": {
               "games": 7,
               "wins": 7,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
               "resolved_cells": 8,
               "planned_cells": 20,
               "reply_failures": 1
@@ -19761,6 +19773,9 @@
             "games": 34,
             "wins": 21,
             "ladder_wins": 21,
+            "losses": 13,
+            "draws": 0,
+            "time_limits": 0,
             "planned_cells": 40,
             "resolved_cells": 34,
             "cells_remaining": 6,
@@ -19918,6 +19933,9 @@
             "medium": {
               "games": 0,
               "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
               "resolved_cells": 0,
               "planned_cells": 0,
               "reply_failures": 0
@@ -19925,6 +19943,9 @@
             "hard": {
               "games": 17,
               "wins": 11,
+              "losses": 6,
+              "draws": 0,
+              "time_limits": 0,
               "resolved_cells": 17,
               "planned_cells": 20,
               "reply_failures": 0
@@ -19932,6 +19953,9 @@
             "brutal": {
               "games": 17,
               "wins": 10,
+              "losses": 7,
+              "draws": 0,
+              "time_limits": 0,
               "resolved_cells": 17,
               "planned_cells": 20,
               "reply_failures": 0
@@ -19963,6 +19987,9 @@
             "games": 40,
             "wins": 18,
             "ladder_wins": 18,
+            "losses": 22,
+            "draws": 0,
+            "time_limits": 0,
             "planned_cells": 40,
             "resolved_cells": 40,
             "cells_remaining": 0,
@@ -20087,6 +20114,9 @@
             "medium": {
               "games": 0,
               "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
               "resolved_cells": 0,
               "planned_cells": 0,
               "reply_failures": 0
@@ -20094,6 +20124,9 @@
             "hard": {
               "games": 20,
               "wins": 9,
+              "losses": 11,
+              "draws": 0,
+              "time_limits": 0,
               "resolved_cells": 20,
               "planned_cells": 20,
               "reply_failures": 0
@@ -20101,6 +20134,9 @@
             "brutal": {
               "games": 20,
               "wins": 9,
+              "losses": 11,
+              "draws": 0,
+              "time_limits": 0,
               "resolved_cells": 20,
               "planned_cells": 20,
               "reply_failures": 0
@@ -20315,6 +20351,9 @@
           "effort": "none",
           "games": 40,
           "wins": 20,
+          "losses": 20,
+          "draws": 0,
+          "time_limits": 0,
           "ladder_wins": 20,
           "resolved_cells": 40,
           "planned_cells": 40,
@@ -20354,6 +20393,9 @@
           "medium": {
             "games": 0,
             "wins": 0,
+            "losses": 0,
+            "draws": 0,
+            "time_limits": 0,
             "resolved_cells": 0,
             "planned_cells": 0,
             "reply_failures": 0
@@ -20361,6 +20403,9 @@
           "hard": {
             "games": 20,
             "wins": 10,
+            "losses": 10,
+            "draws": 0,
+            "time_limits": 0,
             "resolved_cells": 20,
             "planned_cells": 20,
             "reply_failures": 0
@@ -20368,6 +20413,9 @@
           "brutal": {
             "games": 20,
             "wins": 10,
+            "losses": 10,
+            "draws": 0,
+            "time_limits": 0,
             "resolved_cells": 20,
             "planned_cells": 20,
             "reply_failures": 0
@@ -20399,6 +20447,9 @@
             "games": 31,
             "wins": 29,
             "ladder_wins": 29,
+            "losses": 2,
+            "draws": 0,
+            "time_limits": 0,
             "planned_cells": 144,
             "resolved_cells": 32,
             "cells_remaining": 112,
@@ -20550,6 +20601,9 @@
             "medium": {
               "games": 0,
               "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
               "resolved_cells": 0,
               "planned_cells": 48,
               "reply_failures": 0
@@ -20557,6 +20611,9 @@
             "hard": {
               "games": 16,
               "wins": 15,
+              "losses": 1,
+              "draws": 0,
+              "time_limits": 0,
               "resolved_cells": 16,
               "planned_cells": 48,
               "reply_failures": 0
@@ -20564,6 +20621,9 @@
             "brutal": {
               "games": 15,
               "wins": 14,
+              "losses": 1,
+              "draws": 0,
+              "time_limits": 0,
               "resolved_cells": 16,
               "planned_cells": 48,
               "reply_failures": 1
@@ -20576,6 +20636,9 @@
             "games": 70,
             "wins": 42,
             "ladder_wins": 42,
+            "losses": 28,
+            "draws": 0,
+            "time_limits": 0,
             "planned_cells": 144,
             "resolved_cells": 72,
             "cells_remaining": 72,
@@ -20811,6 +20874,9 @@
             "medium": {
               "games": 0,
               "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
               "resolved_cells": 0,
               "planned_cells": 48,
               "reply_failures": 0
@@ -20818,6 +20884,9 @@
             "hard": {
               "games": 35,
               "wins": 21,
+              "losses": 14,
+              "draws": 0,
+              "time_limits": 0,
               "resolved_cells": 36,
               "planned_cells": 48,
               "reply_failures": 1
@@ -20825,6 +20894,9 @@
             "brutal": {
               "games": 35,
               "wins": 21,
+              "losses": 14,
+              "draws": 0,
+              "time_limits": 0,
               "resolved_cells": 36,
               "planned_cells": 48,
               "reply_failures": 1

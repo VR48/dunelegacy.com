@@ -328,12 +328,15 @@ def result_row(result, manifest, name, evidence_url, *, first_party=False):
     def record(selected, total):
         completed = [cell for cell in selected if cell['outcome'] != 'reply_failure']
         return dict(games=len(completed), wins=sum(cell['outcome'] == 'won' for cell in selected),
+                    losses=sum(cell['outcome'] == 'lost' for cell in selected), draws=0,
+                    time_limits=sum(cell['outcome'] == 'time_limit' for cell in selected),
                     resolved_cells=len(selected), planned_cells=total,
                     reply_failures=sum(cell['outcome'] == 'reply_failure' for cell in selected))
 
     row = dict(model=harness['model_id'], effort=harness['thinking_effort'],
                name=name(harness['model_id'], harness['thinking_effort']),
                games=len(native), wins=result['summary']['wins'], ladder_wins=result['summary']['wins'],
+               losses=result['summary']['losses'], draws=0, time_limits=result['summary']['time_limits'],
                planned_cells=len(expected), resolved_cells=len(cells), cells_remaining=len(result['pending_cells']),
                reply_failures=result['summary']['reply_failures'], win_rate=result['summary']['win_rate'],
                reliability_attempts=len(cells),
@@ -365,6 +368,8 @@ def yardstick_row(result, manifest, *, first_party):
     count = len(controls)
     wins = sum(control['outcome'] == 'won' for _, control in controls)
     row = dict(model='quantbot', name='QuantBot', effort='none', games=count, wins=wins,
+               losses=sum(control['outcome'] == 'lost' for _, control in controls), draws=0,
+               time_limits=sum(control['outcome'] == 'time_limit' for _, control in controls),
                ladder_wins=wins, resolved_cells=count, planned_cells=count, cells_remaining=0,
                reply_failures=0, reliability_attempts=count, win_rate=wins / count,
                win_seconds=sample([control['simulated_seconds'] for _, control in controls
@@ -378,6 +383,8 @@ def yardstick_row(result, manifest, *, first_party):
     for difficulty in ('medium', 'hard', 'brutal'):
         selected = [control for definition, control in controls if definition['difficulty'] == difficulty]
         row[difficulty] = dict(games=len(selected), wins=sum(control['outcome'] == 'won' for control in selected),
+                               losses=sum(control['outcome'] == 'lost' for control in selected), draws=0,
+                               time_limits=sum(control['outcome'] == 'time_limit' for control in selected),
                                resolved_cells=len(selected), planned_cells=len(selected), reply_failures=0)
     return row
 

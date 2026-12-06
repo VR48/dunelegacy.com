@@ -40,6 +40,10 @@ class StaticHTMLTests(unittest.TestCase):
         self.assertNotIn('script', visible.tags)
         self.assertEqual(''.join(visible.content), report)
 
+    def test_time_limits_show_as_draws(self):
+        self.assertEqual(html.wld(dict(wins=3, losses=4, time_limits=1)), '3 / 4 / 1')
+        self.assertEqual(html.wld(dict(wins=3, losses=4, draws=1, time_limits=2)), '3 / 4 / 3')
+
     def test_nested_content_and_visibility_update_together(self):
         source = '<div id="example" hidden><div><pre id="report"></pre></div></div>'
         rendered = html.rewrite(source, {'report': html.text('Build here: <12, 18>')}, {'example': True})
