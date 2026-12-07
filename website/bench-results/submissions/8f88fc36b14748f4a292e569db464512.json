@@ -1,0 +1,661 @@
+{
+  "schema_version": 1,
+  "run_id": "8f88fc36b14748f4a292e569db464512",
+  "created_at": "2026-12-06T14:38:05.427744Z",
+  "suite": {
+    "id": "dune-bench",
+    "version": "1.1.0",
+    "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
+  },
+  "tier": "all-against-atreides",
+  "game": {
+    "version": "1.0.884dev",
+    "source_sha": "48340776e0ee36508148b4c80742e2238b4cb226",
+    "binary_sha256": "a8a9d200925536d57d39e3563c70f011a4d34ddf54c11a7dd6a9989560dc40ff",
+    "data_sha256": "587538a49b37f1eedbac15ec77920905d40e95f8a0d763ee3ddbc54bce573f0b",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "build_description": "Detached observer; Ninja Release; direct P2P OFF; sanitizers OFF; Apple clang version 21.0.0 (clang-2100.1.1.101)"
+  },
+  "harness": {
+    "name": "agent-seat-reference",
+    "version": "1.0.0",
+    "repository": "https://github.com/dunecity-project/dunecity",
+    "engine": "omp",
+    "model_id": "openai-codex/gpt-6.1-sol",
+    "thinking_effort": "low",
+    "description": "Shipped reference prompt, visible native state, management report and finite standing plans; no external tools, cross-game memory, coaching or post-game review. Observer route, frozen5311/core or cadence-v2/new cells, with reply-format correctness patch1.",
+    "learns_across_games": false,
+    "human_in_the_loop": false,
+    "seat_route": "observer",
+    "configuration": {
+      "engine": "omp",
+      "model": "openai-codex/gpt-6.1-sol",
+      "effort": "low",
+      "command": null,
+      "schedules": {
+        "cadence-v2": "ec9ed9fb97a71eff2b0ac1684b484252d344baba53a201f685c3a33f8e3097ed"
+      },
+      "seconds": 60,
+      "max_turns": 3000,
+      "strategy": "standing",
+      "observation_detail": 6,
+      "wake_policy": "all",
+      "management_report": true,
+      "describe_match": "new-cells-only",
+      "billing": "subscription"
+    },
+    "configuration_sha256": "adc88d8160a6eebcadb19d3fc811bb85072fa685b0f886264afe51711884a7d4",
+    "game_order": [
+      "all-against-atreides-hard-atreides-g1756374161",
+      "all-against-atreides-hard-atreides-g906213928",
+      "all-against-atreides-hard-atreides-g41562270",
+      "all-against-atreides-hard-atreides-g1841712204",
+      "all-against-atreides-hard-atreides-g1430976924",
+      "all-against-atreides-hard-atreides-g1804669015"
+    ]
+  },
+  "status": "completed",
+  "run_before_release": false,
+  "self_reported": true,
+  "integrity": {
+    "evidence": [
+      {
+        "path": "integrity/attempt-v75gh8nw/game/control.json",
+        "sha256": "b3281e8a403a7c1937e1a2106918679267accdf9c5c1862f05f9867b3c7daf8e"
+      },
+      {
+        "path": "integrity/attempt-v75gh8nw/game/ordinary/run.log",
+        "sha256": "503063d256af47b45a3c00081fc60c50499a9674be32f54acfca9bb40eee8e4b"
+      },
+      {
+        "path": "integrity/attempt-v75gh8nw/game/none/game/run.log",
+        "sha256": "38ab196a2bd5fda1c15c6ce5afdd76d992ed9e0c7d1f223bfe2ee644c6128ea8"
+      }
+    ],
+    "expected_digest": null,
+    "fixture": "observer-vanilla-64-7301-symmetric-medium-hard-atreides-seed43-60s-v1",
+    "limitations": "One detached-observer fixture at cycles0/1875/3750, not all states. Both arms use the same private native probe and data; ordinary native runs without agent-seat transport or any AGENT_SEAT environment. Digests are not attestation.",
+    "match": true,
+    "ordinary_native_digest": "6bea0ec7c5529f3a",
+    "seat_none_digest": "6bea0ec7c5529f3a",
+    "seat_route": "observer",
+    "verified": true
+  },
+  "cells": [
+    {
+      "cell_id": "all-against-atreides-hard-atreides-g1756374161",
+      "outcome": "lost",
+      "simulated_seconds": 1288.288,
+      "wall_seconds": 2053.305120042,
+      "model_calls": 67,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 1903.44,
+        "digest": "13778752619566038559",
+        "cache_key": "74803d37ae53242fc604d3a60946a2015fa2f1970d67e1e39a497751fd2ed84e",
+        "evidence": [
+          {
+            "path": "controls/all-against-atreides-hard-atreides-g1756374161.json",
+            "sha256": "7156a5de51e9671cbebcddf265f6504670f87278c3018256577aeaf853f552ed"
+          }
+        ],
+        "reference": "native-0a1e4ab329ea4118bafe05ec8e86ea0a"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-06T14:47:09.288522Z",
+          "wall_seconds": 2053.305120042,
+          "model_calls": 67,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1756374161/attempt-0001/score.json",
+              "sha256": "ddea6da1548fcf43dc3edb9a71dc453963864c0952aaff768d36111933095efd"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1756374161/attempt-0001/model-turns.jsonl",
+              "sha256": "622de7adf1e595fd16ba1c13b6a2cd089f079e6cf61955c23ef98dc117afbcde"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1756374161/attempt-0001/report.md",
+              "sha256": "7a5b5f4055c63a26ac464479a86cd678ab6403963eb7d8646fd2d9ef02153df9"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1756374161/attempt-0001/notes.json",
+              "sha256": "9638213db95699b15c9ebff04b1fa752c7c10394ec30329e4c4b51aebf868263"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1756374161/attempt-0001/command.json",
+              "sha256": "2660354847599d8459e3400a1ca65ccfabc1b49e281a9ad53ed035f783b8b616"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1756374161/attempt-0001/process.json",
+              "sha256": "a939dd727c8512280fd97205111735f1297cc4b81dc0d57deb9b540de548eb83"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1756374161/attempt-0001/score.json",
+          "sha256": "ddea6da1548fcf43dc3edb9a71dc453963864c0952aaff768d36111933095efd"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1756374161/attempt-0001/model-turns.jsonl",
+          "sha256": "622de7adf1e595fd16ba1c13b6a2cd089f079e6cf61955c23ef98dc117afbcde"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1756374161/attempt-0001/report.md",
+          "sha256": "7a5b5f4055c63a26ac464479a86cd678ab6403963eb7d8646fd2d9ef02153df9"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1756374161/attempt-0001/notes.json",
+          "sha256": "9638213db95699b15c9ebff04b1fa752c7c10394ec30329e4c4b51aebf868263"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1756374161/attempt-0001/command.json",
+          "sha256": "2660354847599d8459e3400a1ca65ccfabc1b49e281a9ad53ed035f783b8b616"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1756374161/attempt-0001/process.json",
+          "sha256": "a939dd727c8512280fd97205111735f1297cc4b81dc0d57deb9b540de548eb83"
+        }
+      ],
+      "reported_model_ids": [
+        "gpt-6.1-sol"
+      ],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "all-against-atreides-hard-atreides-g906213928",
+      "outcome": "lost",
+      "simulated_seconds": 1475.776,
+      "wall_seconds": 2343.9543252080002,
+      "model_calls": 84,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 2024.256,
+        "digest": "3336836409841166469",
+        "cache_key": "2011dd5e4bcecf29fbd8c9909e7d0a3332ad0f34f6976824ebffe9b87b07961c",
+        "evidence": [
+          {
+            "path": "controls/all-against-atreides-hard-atreides-g906213928.json",
+            "sha256": "d96a1a2ec2bcfa961fbd9f36846979cd5cafb624957001fe2e5181e15b8c27b2"
+          }
+        ],
+        "reference": "native-654f068b8bfd435fbb5c21442c2eab47"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-06T14:45:46.727113Z",
+          "wall_seconds": 2343.9543252080002,
+          "model_calls": 84,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g906213928/attempt-0001/score.json",
+              "sha256": "a2ea9d7035cbdbc4dd26dacdbd13ce20fbdf591df6d9aeb916fb9bcd8f503562"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g906213928/attempt-0001/model-turns.jsonl",
+              "sha256": "21e3e8374e9e3abcf49f6559757da9b17e857645519c30619d4dc61af5cfbd2a"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g906213928/attempt-0001/report.md",
+              "sha256": "ca994bad9e24626076ccd89580009a6178db618694d770b09676379df14ec2d8"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g906213928/attempt-0001/notes.json",
+              "sha256": "fd28b8ddee6091da5eb714af033ad507fad31142ca2b81e6dbfc88de7fd89df7"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g906213928/attempt-0001/command.json",
+              "sha256": "34cf6185e0d968bacc2c427608415e3dbc64a7bea0dbb5e4ee9b6e2942d55024"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g906213928/attempt-0001/process.json",
+              "sha256": "0775761a7530053d87fa88cb133416b44e4da0b863f8e40418ccfcfb3bf67831"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g906213928/attempt-0001/score.json",
+          "sha256": "a2ea9d7035cbdbc4dd26dacdbd13ce20fbdf591df6d9aeb916fb9bcd8f503562"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g906213928/attempt-0001/model-turns.jsonl",
+          "sha256": "21e3e8374e9e3abcf49f6559757da9b17e857645519c30619d4dc61af5cfbd2a"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g906213928/attempt-0001/report.md",
+          "sha256": "ca994bad9e24626076ccd89580009a6178db618694d770b09676379df14ec2d8"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g906213928/attempt-0001/notes.json",
+          "sha256": "fd28b8ddee6091da5eb714af033ad507fad31142ca2b81e6dbfc88de7fd89df7"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g906213928/attempt-0001/command.json",
+          "sha256": "34cf6185e0d968bacc2c427608415e3dbc64a7bea0dbb5e4ee9b6e2942d55024"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g906213928/attempt-0001/process.json",
+          "sha256": "0775761a7530053d87fa88cb133416b44e4da0b863f8e40418ccfcfb3bf67831"
+        }
+      ],
+      "reported_model_ids": [
+        "gpt-6.1-sol"
+      ],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "all-against-atreides-hard-atreides-g41562270",
+      "outcome": "lost",
+      "simulated_seconds": 1511.968,
+      "wall_seconds": 2312.3664171670002,
+      "model_calls": 84,
+      "reply_failures": 1,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 1922.496,
+        "digest": "14000460268695497292",
+        "cache_key": "bc543c6d154beaf06cbee5e554a97198273616d3f960eaadc778c7602e301d23",
+        "evidence": [
+          {
+            "path": "controls/all-against-atreides-hard-atreides-g41562270.json",
+            "sha256": "36bd9e3a622d924bda812b028e608522954d5a50fc5784f818d67fd4c5562c30"
+          }
+        ],
+        "reference": "native-dd1bd43cb62748d6ae3121a7d05663a1"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-06T14:48:32.682834Z",
+          "wall_seconds": 2312.3664171670002,
+          "model_calls": 84,
+          "reply_failures": 1,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g41562270/attempt-0001/score.json",
+              "sha256": "e9a16b0f3413043052f5b0536f7df0cd520aa94ba8d8c8dad85acfa1052b79f0"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g41562270/attempt-0001/model-turns.jsonl",
+              "sha256": "4b72d8178151b374fa83ee943385f2318c485aae917475be84c11dbebd1337da"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g41562270/attempt-0001/report.md",
+              "sha256": "5c9b50dacc25b866a0fded7e4bfc14009df1d3d014f1f1ec10efc8899c556fa9"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g41562270/attempt-0001/notes.json",
+              "sha256": "e83bec33e3ad8e13ddf2dbe9238ef7a2cd621f22f9a1209830102b147e90ed7d"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g41562270/attempt-0001/command.json",
+              "sha256": "0f530ed8c0760fe74cf5635fb470613ed5fd003e841085ccae028eac342c5202"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g41562270/attempt-0001/process.json",
+              "sha256": "34ec8cdb7ee276c6c0c9d5a4318147018d0118c705f47c2b296ace7c512d117b"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g41562270/attempt-0001/score.json",
+          "sha256": "e9a16b0f3413043052f5b0536f7df0cd520aa94ba8d8c8dad85acfa1052b79f0"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g41562270/attempt-0001/model-turns.jsonl",
+          "sha256": "4b72d8178151b374fa83ee943385f2318c485aae917475be84c11dbebd1337da"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g41562270/attempt-0001/report.md",
+          "sha256": "5c9b50dacc25b866a0fded7e4bfc14009df1d3d014f1f1ec10efc8899c556fa9"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g41562270/attempt-0001/notes.json",
+          "sha256": "e83bec33e3ad8e13ddf2dbe9238ef7a2cd621f22f9a1209830102b147e90ed7d"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g41562270/attempt-0001/command.json",
+          "sha256": "0f530ed8c0760fe74cf5635fb470613ed5fd003e841085ccae028eac342c5202"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g41562270/attempt-0001/process.json",
+          "sha256": "34ec8cdb7ee276c6c0c9d5a4318147018d0118c705f47c2b296ace7c512d117b"
+        }
+      ],
+      "reported_model_ids": [
+        "gpt-6.1-sol"
+      ],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "all-against-atreides-hard-atreides-g1841712204",
+      "outcome": "lost",
+      "simulated_seconds": 1154.448,
+      "wall_seconds": 2352.616598708,
+      "model_calls": 78,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 2041.76,
+        "digest": "5023784647882460616",
+        "cache_key": "ef373190d141e3ec34a0c214213951b5bfa6b0c5c095ce197bc2af85c6d8e2ac",
+        "evidence": [
+          {
+            "path": "controls/all-against-atreides-hard-atreides-g1841712204.json",
+            "sha256": "cac0f571c9adc94111828624da3a977549df9c5e42ee8f43a63d75e97a44ff2b"
+          }
+        ],
+        "reference": "native-2430eaa216b94a0c9d09b1dad49ab81c"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-06T15:27:40.229508Z",
+          "wall_seconds": 2352.616598708,
+          "model_calls": 78,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1841712204/attempt-0001/score.json",
+              "sha256": "a60a3a8e3a13154afd43c8e844fb51c3ef2b8a96a7f866091208154e596c26fd"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1841712204/attempt-0001/model-turns.jsonl",
+              "sha256": "897ca5d776d40b4a2e28f0430275b4fe39268d7b653d058188153a57b18aa987"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1841712204/attempt-0001/report.md",
+              "sha256": "4b15b161eb64e2b07e8077c092a3f58ab4839469f165a118b32fb7f1756793f4"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1841712204/attempt-0001/notes.json",
+              "sha256": "27ca46175b630e2fc5c8ee82e097b83707cea769fa7978062641338333f3bc9b"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1841712204/attempt-0001/command.json",
+              "sha256": "c34bd6c71bcef25c2360252f53d525372cc6016f829ea035ec41d52d471bfbe0"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1841712204/attempt-0001/process.json",
+              "sha256": "18b87b6c192ce3af4153dfb1cbca6160de1d04e7070b48e22fe435cd017e8760"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1841712204/attempt-0001/score.json",
+          "sha256": "a60a3a8e3a13154afd43c8e844fb51c3ef2b8a96a7f866091208154e596c26fd"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1841712204/attempt-0001/model-turns.jsonl",
+          "sha256": "897ca5d776d40b4a2e28f0430275b4fe39268d7b653d058188153a57b18aa987"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1841712204/attempt-0001/report.md",
+          "sha256": "4b15b161eb64e2b07e8077c092a3f58ab4839469f165a118b32fb7f1756793f4"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1841712204/attempt-0001/notes.json",
+          "sha256": "27ca46175b630e2fc5c8ee82e097b83707cea769fa7978062641338333f3bc9b"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1841712204/attempt-0001/command.json",
+          "sha256": "c34bd6c71bcef25c2360252f53d525372cc6016f829ea035ec41d52d471bfbe0"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1841712204/attempt-0001/process.json",
+          "sha256": "18b87b6c192ce3af4153dfb1cbca6160de1d04e7070b48e22fe435cd017e8760"
+        }
+      ],
+      "reported_model_ids": [
+        "gpt-6.1-sol"
+      ],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "all-against-atreides-hard-atreides-g1430976924",
+      "outcome": "lost",
+      "simulated_seconds": 1758.656,
+      "wall_seconds": 2368.694541209,
+      "model_calls": 76,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 1965.568,
+        "digest": "5269424241917678880",
+        "cache_key": "be15d0a25a555fb65a86b3c6106a5ff5603cc2e97e3336c506846ffaf5ba34b7",
+        "evidence": [
+          {
+            "path": "controls/all-against-atreides-hard-atreides-g1430976924.json",
+            "sha256": "f998c73b59285a8de843633a9b1af212744fd252d707ec7c5241ed96e3092550"
+          }
+        ],
+        "reference": "native-07214790ac5a42faa386e763f65485c4"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-06T15:28:48.455463Z",
+          "wall_seconds": 2368.694541209,
+          "model_calls": 76,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1430976924/attempt-0001/score.json",
+              "sha256": "ae5ebaaace529ed5fafaf352ba77872fa5a2fe4157afaffb9c25596b8cc4126e"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1430976924/attempt-0001/model-turns.jsonl",
+              "sha256": "f16615ce5702e0b8a583c63ee6a24501762dfee6795dc9cbf7c358b5861245fc"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1430976924/attempt-0001/report.md",
+              "sha256": "76dbd8257f684d0a997bcddbe6978548dc9c0d7663a1915d74341c0b0049605f"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1430976924/attempt-0001/notes.json",
+              "sha256": "680d3d6c2e39778df996ce1fa84c48ca6d6dbea78cbdad3663044868fbb4d0e2"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1430976924/attempt-0001/command.json",
+              "sha256": "a4c627b525e59ed5729b8ab740c920714e60ca9b6b6f5dfbd8dedd93ca30acae"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1430976924/attempt-0001/process.json",
+              "sha256": "ab490ed6ba5d11c51d07233c5c22b0a88d62f6936b8ef80b9bfa82408ae6d449"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1430976924/attempt-0001/score.json",
+          "sha256": "ae5ebaaace529ed5fafaf352ba77872fa5a2fe4157afaffb9c25596b8cc4126e"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1430976924/attempt-0001/model-turns.jsonl",
+          "sha256": "f16615ce5702e0b8a583c63ee6a24501762dfee6795dc9cbf7c358b5861245fc"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1430976924/attempt-0001/report.md",
+          "sha256": "76dbd8257f684d0a997bcddbe6978548dc9c0d7663a1915d74341c0b0049605f"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1430976924/attempt-0001/notes.json",
+          "sha256": "680d3d6c2e39778df996ce1fa84c48ca6d6dbea78cbdad3663044868fbb4d0e2"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1430976924/attempt-0001/command.json",
+          "sha256": "a4c627b525e59ed5729b8ab740c920714e60ca9b6b6f5dfbd8dedd93ca30acae"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1430976924/attempt-0001/process.json",
+          "sha256": "ab490ed6ba5d11c51d07233c5c22b0a88d62f6936b8ef80b9bfa82408ae6d449"
+        }
+      ],
+      "reported_model_ids": [
+        "gpt-6.1-sol"
+      ],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "all-against-atreides-hard-atreides-g1804669015",
+      "outcome": "lost",
+      "simulated_seconds": 1456.832,
+      "wall_seconds": 2280.4363727090004,
+      "model_calls": 81,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 1881.776,
+        "digest": "16111890716538735078",
+        "cache_key": "5e5aefb04fd4aed8da0454e504193cb8aadf39ec808e9d6b4efbb24b99680d08",
+        "evidence": [
+          {
+            "path": "controls/all-against-atreides-hard-atreides-g1804669015.json",
+            "sha256": "00b5b3139480fbbbdee1bf00df3cd70e13616da6d29cf9b4ae5da64d26e098fd"
+          }
+        ],
+        "reference": "native-32a5da34129741d38130554fa390c9f0"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-06T15:32:55.512601Z",
+          "wall_seconds": 2280.4363727090004,
+          "model_calls": 81,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1804669015/attempt-0001/score.json",
+              "sha256": "e46c57410ccf9cd0b5bf00a8257f8b3807c5bb413eae90664e41e7045045ef7d"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1804669015/attempt-0001/model-turns.jsonl",
+              "sha256": "615e62ace2559d2972a0dde339037ae485e2f187ea90e036547731726ed2e7de"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1804669015/attempt-0001/report.md",
+              "sha256": "d18f6ebcc8497cda423da3f50a4cfba35dcafe1957e4bda3c6d9d751262f4ae6"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1804669015/attempt-0001/notes.json",
+              "sha256": "319747e8e6228f700aaa6f5a609ca45db93577374b157a590118b35962bdb3f3"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1804669015/attempt-0001/command.json",
+              "sha256": "d6b4e9812149ccf9168f0ed49b5e56f683f5f2a09d25751f4bcf4f852e1401fa"
+            },
+            {
+              "path": "cells/all-against-atreides-hard-atreides-g1804669015/attempt-0001/process.json",
+              "sha256": "c164047f98aa8199f04c9e8c060d149616148f5b7651aa57bd852ab5572c397c"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1804669015/attempt-0001/score.json",
+          "sha256": "e46c57410ccf9cd0b5bf00a8257f8b3807c5bb413eae90664e41e7045045ef7d"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1804669015/attempt-0001/model-turns.jsonl",
+          "sha256": "615e62ace2559d2972a0dde339037ae485e2f187ea90e036547731726ed2e7de"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1804669015/attempt-0001/report.md",
+          "sha256": "d18f6ebcc8497cda423da3f50a4cfba35dcafe1957e4bda3c6d9d751262f4ae6"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1804669015/attempt-0001/notes.json",
+          "sha256": "319747e8e6228f700aaa6f5a609ca45db93577374b157a590118b35962bdb3f3"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1804669015/attempt-0001/command.json",
+          "sha256": "d6b4e9812149ccf9168f0ed49b5e56f683f5f2a09d25751f4bcf4f852e1401fa"
+        },
+        {
+          "path": "cells/all-against-atreides-hard-atreides-g1804669015/attempt-0001/process.json",
+          "sha256": "c164047f98aa8199f04c9e8c060d149616148f5b7651aa57bd852ab5572c397c"
+        }
+      ],
+      "reported_model_ids": [
+        "gpt-6.1-sol"
+      ],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    }
+  ],
+  "pending_cells": [],
+  "pending_attempts": [],
+  "summary": {
+    "resolved": 6,
+    "total": 6,
+    "wins": 0,
+    "losses": 6,
+    "time_limits": 0,
+    "reply_failures": 0,
+    "infrastructure_attempts": 0,
+    "model_calls": 470,
+    "cost_usd": null,
+    "win_rate": 0.0,
+    "control_wins": 6,
+    "control_total": 6,
+    "control_win_rate": 1.0,
+    "ranked": true
+  },
+  "notes": [
+    "Self-reported; digests establish matched execution, not remote attestation.",
+    "First resolved attempt scores; infrastructure cut-offs are retained and replayed.",
+    "Historical controls are context only; this run uses exact current binary/data controls."
+  ]
+}
