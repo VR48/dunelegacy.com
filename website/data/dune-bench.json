@@ -1,6 +1,6 @@
 {
   "schema": 6,
-  "generated_at": "2026-12-07T10:05:59+00:00",
+  "generated_at": "2026-12-07T22:21:14+00:00",
   "provisional": true,
   "game_version": "1.0.881dev",
   "date_start": "2026-12-04",
@@ -21012,6 +21012,954 @@
           },
           {
             "games": 40,
+            "ladder_wins": 17,
+            "planned_cells": 40,
+            "resolved_cells": 40,
+            "cells_remaining": 0,
+            "reliability_attempts": 40,
+            "wins": 17,
+            "losses": 23,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0,
+            "win_rate": 0.425,
+            "win_seconds": {
+              "median": 816.784,
+              "n": 17
+            },
+            "calls": {
+              "median": 32.5,
+              "n": 40
+            },
+            "cost_usd": {
+              "median": null,
+              "n": 0
+            },
+            "matched_yardstick": {
+              "wins": 20,
+              "games": 40
+            },
+            "maps": [
+              {
+                "map": "2P - 128x128 - 1v1 - Sihaya-Chvrches",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 128x128 - 1v1 - Tuono-Orac",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 128x128 Four Quadrants",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 0,
+                  "losses": 2,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 32x128 - Canyon",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 2,
+                  "losses": 0,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 128x128 seed8301",
+                "cells": 4,
+                "wins": 3,
+                "losses": 1,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 3,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 24,
+                "wins": 13,
+                "losses": 11,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 12,
+                  "losses": 12,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7302",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 0,
+                  "losses": 2,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed8302",
+                "cells": 2,
+                "wins": 1,
+                "losses": 1,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              }
+            ],
+            "rank": 4,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 0,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 20,
+              "resolved_cells": 20,
+              "planned_cells": 20,
+              "wins": 10,
+              "losses": 10,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "brutal": {
+              "games": 20,
+              "resolved_cells": 20,
+              "planned_cells": 20,
+              "wins": 7,
+              "losses": 13,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "model": "gemini-4-neon",
+            "effort": "low",
+            "name": "Gemini 4 Neon (low)",
+            "billing": "unreported",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.3.0",
+              "manifest_sha256": "c4fa7aeff5a58febc4cf27aa58ec89c58eee37e32acebcd8143938d8ff02871a"
+            },
+            "tier": "standard",
+            "game_version": "1.0.884dev",
+            "harness": {
+              "name": "hermes-agent-oneshot",
+              "version": "1.0.0",
+              "repository": "https://github.com/ggtothemax/agent-skills",
+              "description": "Hermes Agent one-shot per decision with the shipped reference prompt and the supplied turn state. One model turn, so no tool calls; no rules, memory, skills, playbook or post-game review.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "seat_route": "observer",
+              "engine": "command",
+              "model_id": "gemini-4-neon",
+              "thinking_effort": "low",
+              "configuration": {
+                "engine": "command",
+                "model": "gemini-4-neon",
+                "effort": "low",
+                "command": "hermes-dune-bench",
+                "schedules": {
+                  "5311": "fd1cccecb557b307632cc004e665bf87c6302fa102560fccd52ed64aaf4302e5",
+                  "cadence-v2": "ec9ed9fb97a71eff2b0ac1684b484252d344baba53a201f685c3a33f8e3097ed"
+                },
+                "seconds": 60,
+                "max_turns": 3000,
+                "strategy": "standing",
+                "observation_detail": 6,
+                "wake_policy": "all",
+                "management_report": true,
+                "describe_match": "new-cells-only",
+                "billing": "unreported",
+                "external": {}
+              },
+              "configuration_sha256": "b7bae8a00d852e700d952cb624cac0070aa1cd7cc80cefc9b3b7e4a73d810e80",
+              "game_order": [
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-hard-atreides-g43-p0",
+                "g64-s7301-medium-a0-hard-atreides-g43-p1",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p1",
+                "g64-s7302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7302-medium-a0-brutal-atreides-g43-p1",
+                "g64-s8302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s8302-medium-a0-brutal-atreides-g43-p1",
+                "g128-s8301-medium-a0-hard-harkonnen-g42-p0",
+                "g128-s8301-medium-a0-hard-atreides-g43-p1",
+                "g128-s8301-medium-a0-brutal-harkonnen-g42-p1",
+                "g128-s8301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a3-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a3-hard-atreides-g43-p1",
+                "g64-s7301-medium-a3-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a3-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a4-hard-atreides-g43-p1",
+                "g64-s7301-medium-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a4-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a0-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a0-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a4-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a4-brutal-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0",
+                "a-2p-128x128-four-quadrants-hard-atreides-g43-p1",
+                "a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1",
+                "a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0",
+                "a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0",
+                "a-2p-32x128-canyon-hard-harkonnen-g42-p1",
+                "a-2p-32x128-canyon-brutal-atreides-g43-p1"
+              ],
+              "url": "https://github.com/ggtothemax/agent-skills"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": false,
+            "run_id": "fa414e18867c4079bcbdf53e4d73fd36",
+            "created_at": "2026-12-07T02:53:52.626300Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/submissions/fa414e18867c4079bcbdf53e4d73fd36.json",
+            "runs": [
+              {
+                "run_id": "fa414e18867c4079bcbdf53e4d73fd36",
+                "evidence_url": "https://dunelegacy.com/bench-results/submissions/fa414e18867c4079bcbdf53e4d73fd36.json",
+                "suite_version": "1.1.0",
+                "game_version": "1.0.884dev",
+                "cells": 40
+              }
+            ]
+          },
+          {
+            "games": 40,
+            "ladder_wins": 16,
+            "planned_cells": 40,
+            "resolved_cells": 40,
+            "cells_remaining": 0,
+            "reliability_attempts": 40,
+            "wins": 16,
+            "losses": 24,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0,
+            "win_rate": 0.4,
+            "win_seconds": {
+              "median": 665.376,
+              "n": 16
+            },
+            "calls": {
+              "median": 37.0,
+              "n": 40
+            },
+            "cost_usd": {
+              "median": null,
+              "n": 0
+            },
+            "matched_yardstick": {
+              "wins": 20,
+              "games": 40
+            },
+            "maps": [
+              {
+                "map": "2P - 128x128 - 1v1 - Sihaya-Chvrches",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 128x128 - 1v1 - Tuono-Orac",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 128x128 Four Quadrants",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 0,
+                  "losses": 2,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 32x128 - Canyon",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 2,
+                  "losses": 0,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 128x128 seed8301",
+                "cells": 4,
+                "wins": 2,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 3,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 24,
+                "wins": 11,
+                "losses": 13,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 12,
+                  "losses": 12,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7302",
+                "cells": 2,
+                "wins": 2,
+                "losses": 0,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 0,
+                  "losses": 2,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed8302",
+                "cells": 2,
+                "wins": 1,
+                "losses": 1,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              }
+            ],
+            "rank": 5,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 0,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 20,
+              "resolved_cells": 20,
+              "planned_cells": 20,
+              "wins": 8,
+              "losses": 12,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "brutal": {
+              "games": 20,
+              "resolved_cells": 20,
+              "planned_cells": 20,
+              "wins": 8,
+              "losses": 12,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "model": "gpt-6.1-terra",
+            "effort": "low",
+            "name": "GPT-6.1 Terra (low)",
+            "billing": "subscription",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.3.0",
+              "manifest_sha256": "c4fa7aeff5a58febc4cf27aa58ec89c58eee37e32acebcd8143938d8ff02871a"
+            },
+            "tier": "standard",
+            "game_version": "1.0.884dev",
+            "harness": {
+              "name": "hermes-agent-oneshot",
+              "version": "1.0.0",
+              "repository": "https://github.com/ggtothemax/agent-skills",
+              "description": "Hermes Agent one-shot per decision with the shipped reference prompt and the supplied turn state. One model turn, so no tool calls; no rules, memory, skills, playbook or post-game review.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "seat_route": "observer",
+              "engine": "command",
+              "model_id": "gpt-6.1-terra",
+              "thinking_effort": "low",
+              "configuration": {
+                "engine": "command",
+                "model": "gpt-6.1-terra",
+                "effort": "low",
+                "command": "hermes-dune-bench",
+                "schedules": {
+                  "5311": "fd1cccecb557b307632cc004e665bf87c6302fa102560fccd52ed64aaf4302e5",
+                  "cadence-v2": "ec9ed9fb97a71eff2b0ac1684b484252d344baba53a201f685c3a33f8e3097ed"
+                },
+                "seconds": 60,
+                "max_turns": 3000,
+                "strategy": "standing",
+                "observation_detail": 6,
+                "wake_policy": "all",
+                "management_report": true,
+                "describe_match": "new-cells-only",
+                "billing": "subscription",
+                "external": {}
+              },
+              "configuration_sha256": "a93c157c1edf8c98143b4f3480e3efa054c7dfe8941a8b497797f205a149e6f5",
+              "game_order": [
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-hard-atreides-g43-p0",
+                "g64-s7301-medium-a0-hard-atreides-g43-p1",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p1",
+                "g64-s7302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7302-medium-a0-brutal-atreides-g43-p1",
+                "g64-s8302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s8302-medium-a0-brutal-atreides-g43-p1",
+                "g128-s8301-medium-a0-hard-harkonnen-g42-p0",
+                "g128-s8301-medium-a0-hard-atreides-g43-p1",
+                "g128-s8301-medium-a0-brutal-harkonnen-g42-p1",
+                "g128-s8301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a3-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a3-hard-atreides-g43-p1",
+                "g64-s7301-medium-a3-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a3-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a4-hard-atreides-g43-p1",
+                "g64-s7301-medium-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a4-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a0-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a0-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a4-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a4-brutal-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0",
+                "a-2p-128x128-four-quadrants-hard-atreides-g43-p1",
+                "a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1",
+                "a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0",
+                "a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0",
+                "a-2p-32x128-canyon-hard-harkonnen-g42-p1",
+                "a-2p-32x128-canyon-brutal-atreides-g43-p1"
+              ],
+              "url": "https://github.com/ggtothemax/agent-skills"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": false,
+            "run_id": "eb4df21738ad45fea4a06e697a3891c2",
+            "created_at": "2026-12-07T04:10:56.498480Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/submissions/eb4df21738ad45fea4a06e697a3891c2.json",
+            "runs": [
+              {
+                "run_id": "eb4df21738ad45fea4a06e697a3891c2",
+                "evidence_url": "https://dunelegacy.com/bench-results/submissions/eb4df21738ad45fea4a06e697a3891c2.json",
+                "suite_version": "1.1.0",
+                "game_version": "1.0.884dev",
+                "cells": 40
+              }
+            ]
+          },
+          {
+            "games": 40,
+            "ladder_wins": 15,
+            "planned_cells": 40,
+            "resolved_cells": 40,
+            "cells_remaining": 0,
+            "reliability_attempts": 40,
+            "wins": 15,
+            "losses": 25,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0,
+            "win_rate": 0.375,
+            "win_seconds": {
+              "median": 738.912,
+              "n": 15
+            },
+            "calls": {
+              "median": 47.0,
+              "n": 40
+            },
+            "cost_usd": {
+              "median": null,
+              "n": 0
+            },
+            "matched_yardstick": {
+              "wins": 20,
+              "games": 40
+            },
+            "maps": [
+              {
+                "map": "2P - 128x128 - 1v1 - Sihaya-Chvrches",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 128x128 - 1v1 - Tuono-Orac",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 128x128 Four Quadrants",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 0,
+                  "losses": 2,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 32x128 - Canyon",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 2,
+                  "losses": 0,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 128x128 seed8301",
+                "cells": 4,
+                "wins": 1,
+                "losses": 3,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 3,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 24,
+                "wins": 13,
+                "losses": 11,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 12,
+                  "losses": 12,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7302",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 0,
+                  "losses": 2,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed8302",
+                "cells": 2,
+                "wins": 1,
+                "losses": 1,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              }
+            ],
+            "rank": 6,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 0,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 20,
+              "resolved_cells": 20,
+              "planned_cells": 20,
+              "wins": 9,
+              "losses": 11,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "brutal": {
+              "games": 20,
+              "resolved_cells": 20,
+              "planned_cells": 20,
+              "wins": 6,
+              "losses": 14,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "model": "gpt-6.2-sol",
+            "effort": "low",
+            "name": "GPT-6.2 Sol (low)",
+            "billing": "subscription",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.3.0",
+              "manifest_sha256": "c4fa7aeff5a58febc4cf27aa58ec89c58eee37e32acebcd8143938d8ff02871a"
+            },
+            "tier": "standard",
+            "game_version": "1.0.884dev",
+            "harness": {
+              "name": "hermes-agent-oneshot",
+              "version": "1.0.0",
+              "repository": "https://github.com/ggtothemax/agent-skills",
+              "description": "Hermes Agent one-shot per decision with the shipped reference prompt and the supplied turn state. One model turn, so no tool calls; no rules, memory, skills, playbook or post-game review.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "seat_route": "observer",
+              "engine": "command",
+              "model_id": "gpt-6.2-sol",
+              "thinking_effort": "low",
+              "configuration": {
+                "engine": "command",
+                "model": "gpt-6.2-sol",
+                "effort": "low",
+                "command": "hermes-dune-bench",
+                "schedules": {
+                  "5311": "fd1cccecb557b307632cc004e665bf87c6302fa102560fccd52ed64aaf4302e5",
+                  "cadence-v2": "ec9ed9fb97a71eff2b0ac1684b484252d344baba53a201f685c3a33f8e3097ed"
+                },
+                "seconds": 60,
+                "max_turns": 3000,
+                "strategy": "standing",
+                "observation_detail": 6,
+                "wake_policy": "all",
+                "management_report": true,
+                "describe_match": "new-cells-only",
+                "billing": "subscription",
+                "external": {}
+              },
+              "configuration_sha256": "53dd1abe3a6864c7fe4cb99421ef6ac22fc12101ee82fc7ce1ebd8658272cd74",
+              "game_order": [
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-hard-atreides-g43-p0",
+                "g64-s7301-medium-a0-hard-atreides-g43-p1",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p1",
+                "g64-s7302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7302-medium-a0-brutal-atreides-g43-p1",
+                "g64-s8302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s8302-medium-a0-brutal-atreides-g43-p1",
+                "g128-s8301-medium-a0-hard-harkonnen-g42-p0",
+                "g128-s8301-medium-a0-hard-atreides-g43-p1",
+                "g128-s8301-medium-a0-brutal-harkonnen-g42-p1",
+                "g128-s8301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a3-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a3-hard-atreides-g43-p1",
+                "g64-s7301-medium-a3-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a3-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a4-hard-atreides-g43-p1",
+                "g64-s7301-medium-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a4-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a0-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a0-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a4-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a4-brutal-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0",
+                "a-2p-128x128-four-quadrants-hard-atreides-g43-p1",
+                "a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1",
+                "a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0",
+                "a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0",
+                "a-2p-32x128-canyon-hard-harkonnen-g42-p1",
+                "a-2p-32x128-canyon-brutal-atreides-g43-p1"
+              ],
+              "url": "https://github.com/ggtothemax/agent-skills"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": false,
+            "run_id": "838ded7e93014cebb624d569d328e592",
+            "created_at": "2026-12-07T02:53:49.620041Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/submissions/838ded7e93014cebb624d569d328e592.json",
+            "runs": [
+              {
+                "run_id": "838ded7e93014cebb624d569d328e592",
+                "evidence_url": "https://dunelegacy.com/bench-results/submissions/838ded7e93014cebb624d569d328e592.json",
+                "suite_version": "1.1.0",
+                "game_version": "1.0.884dev",
+                "cells": 40
+              }
+            ]
+          },
+          {
+            "games": 40,
             "ladder_wins": 14,
             "planned_cells": 40,
             "resolved_cells": 40,
@@ -21193,7 +22141,7 @@
                 ]
               }
             ],
-            "rank": 4,
+            "rank": 7,
             "medium": {
               "games": 0,
               "resolved_cells": 0,
@@ -21509,7 +22457,7 @@
                 ]
               }
             ],
-            "rank": 5,
+            "rank": 8,
             "medium": {
               "games": 0,
               "resolved_cells": 0,
@@ -23137,6 +24085,372 @@
           },
           {
             "games": 8,
+            "ladder_wins": 7,
+            "planned_cells": 8,
+            "resolved_cells": 8,
+            "cells_remaining": 0,
+            "reliability_attempts": 8,
+            "wins": 7,
+            "losses": 1,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0,
+            "win_rate": 0.875,
+            "win_seconds": {
+              "median": 555.136,
+              "n": 7
+            },
+            "calls": {
+              "median": 53.0,
+              "n": 8
+            },
+            "cost_usd": {
+              "median": null,
+              "n": 0
+            },
+            "matched_yardstick": {
+              "wins": 5,
+              "games": 8
+            },
+            "maps": [
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 8,
+                "wins": 7,
+                "losses": 1,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 5,
+                  "losses": 3,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              }
+            ],
+            "rank": 3,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 0,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 4,
+              "resolved_cells": 4,
+              "planned_cells": 4,
+              "wins": 4,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "brutal": {
+              "games": 4,
+              "resolved_cells": 4,
+              "planned_cells": 4,
+              "wins": 3,
+              "losses": 1,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "model": "gpt-6.1-terra",
+            "effort": "low",
+            "name": "GPT-6.1 Terra (low)",
+            "billing": "subscription",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.3.0",
+              "manifest_sha256": "c4fa7aeff5a58febc4cf27aa58ec89c58eee37e32acebcd8143938d8ff02871a"
+            },
+            "tier": "core",
+            "game_version": "1.0.884dev",
+            "harness": {
+              "name": "hermes-agent-oneshot",
+              "version": "1.0.0",
+              "repository": "https://github.com/ggtothemax/agent-skills",
+              "description": "Hermes Agent one-shot per decision with the shipped reference prompt and the supplied turn state. One model turn, so no tool calls; no rules, memory, skills, playbook or post-game review.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "seat_route": "observer",
+              "engine": "command",
+              "model_id": "gpt-6.1-terra",
+              "thinking_effort": "low",
+              "configuration": {
+                "engine": "command",
+                "model": "gpt-6.1-terra",
+                "effort": "low",
+                "command": "hermes-dune-bench",
+                "schedules": {
+                  "5311": "fd1cccecb557b307632cc004e665bf87c6302fa102560fccd52ed64aaf4302e5",
+                  "cadence-v2": "ec9ed9fb97a71eff2b0ac1684b484252d344baba53a201f685c3a33f8e3097ed"
+                },
+                "seconds": 60,
+                "max_turns": 3000,
+                "strategy": "standing",
+                "observation_detail": 6,
+                "wake_policy": "all",
+                "management_report": true,
+                "describe_match": "new-cells-only",
+                "billing": "subscription",
+                "external": {}
+              },
+              "configuration_sha256": "a93c157c1edf8c98143b4f3480e3efa054c7dfe8941a8b497797f205a149e6f5",
+              "game_order": [
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-hard-atreides-g43-p0",
+                "g64-s7301-medium-a0-hard-atreides-g43-p1",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p1",
+                "g64-s7302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7302-medium-a0-brutal-atreides-g43-p1",
+                "g64-s8302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s8302-medium-a0-brutal-atreides-g43-p1",
+                "g128-s8301-medium-a0-hard-harkonnen-g42-p0",
+                "g128-s8301-medium-a0-hard-atreides-g43-p1",
+                "g128-s8301-medium-a0-brutal-harkonnen-g42-p1",
+                "g128-s8301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a3-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a3-hard-atreides-g43-p1",
+                "g64-s7301-medium-a3-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a3-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a4-hard-atreides-g43-p1",
+                "g64-s7301-medium-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a4-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a0-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a0-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a4-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a4-brutal-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0",
+                "a-2p-128x128-four-quadrants-hard-atreides-g43-p1",
+                "a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1",
+                "a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0",
+                "a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0",
+                "a-2p-32x128-canyon-hard-harkonnen-g42-p1",
+                "a-2p-32x128-canyon-brutal-atreides-g43-p1"
+              ],
+              "url": "https://github.com/ggtothemax/agent-skills"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": false,
+            "run_id": "eb4df21738ad45fea4a06e697a3891c2",
+            "created_at": "2026-12-07T04:10:56.498480Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/submissions/eb4df21738ad45fea4a06e697a3891c2.json",
+            "runs": [
+              {
+                "run_id": "eb4df21738ad45fea4a06e697a3891c2",
+                "evidence_url": "https://dunelegacy.com/bench-results/submissions/eb4df21738ad45fea4a06e697a3891c2.json",
+                "suite_version": "1.1.0",
+                "game_version": "1.0.884dev",
+                "cells": 8
+              }
+            ]
+          },
+          {
+            "games": 8,
+            "ladder_wins": 7,
+            "planned_cells": 8,
+            "resolved_cells": 8,
+            "cells_remaining": 0,
+            "reliability_attempts": 8,
+            "wins": 7,
+            "losses": 1,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0,
+            "win_rate": 0.875,
+            "win_seconds": {
+              "median": 720.272,
+              "n": 7
+            },
+            "calls": {
+              "median": 42.0,
+              "n": 8
+            },
+            "cost_usd": {
+              "median": null,
+              "n": 0
+            },
+            "matched_yardstick": {
+              "wins": 5,
+              "games": 8
+            },
+            "maps": [
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 8,
+                "wins": 7,
+                "losses": 1,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 5,
+                  "losses": 3,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              }
+            ],
+            "rank": 4,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 0,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 4,
+              "resolved_cells": 4,
+              "planned_cells": 4,
+              "wins": 4,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "brutal": {
+              "games": 4,
+              "resolved_cells": 4,
+              "planned_cells": 4,
+              "wins": 3,
+              "losses": 1,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "model": "gemini-4-neon",
+            "effort": "low",
+            "name": "Gemini 4 Neon (low)",
+            "billing": "unreported",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.3.0",
+              "manifest_sha256": "c4fa7aeff5a58febc4cf27aa58ec89c58eee37e32acebcd8143938d8ff02871a"
+            },
+            "tier": "core",
+            "game_version": "1.0.884dev",
+            "harness": {
+              "name": "hermes-agent-oneshot",
+              "version": "1.0.0",
+              "repository": "https://github.com/ggtothemax/agent-skills",
+              "description": "Hermes Agent one-shot per decision with the shipped reference prompt and the supplied turn state. One model turn, so no tool calls; no rules, memory, skills, playbook or post-game review.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "seat_route": "observer",
+              "engine": "command",
+              "model_id": "gemini-4-neon",
+              "thinking_effort": "low",
+              "configuration": {
+                "engine": "command",
+                "model": "gemini-4-neon",
+                "effort": "low",
+                "command": "hermes-dune-bench",
+                "schedules": {
+                  "5311": "fd1cccecb557b307632cc004e665bf87c6302fa102560fccd52ed64aaf4302e5",
+                  "cadence-v2": "ec9ed9fb97a71eff2b0ac1684b484252d344baba53a201f685c3a33f8e3097ed"
+                },
+                "seconds": 60,
+                "max_turns": 3000,
+                "strategy": "standing",
+                "observation_detail": 6,
+                "wake_policy": "all",
+                "management_report": true,
+                "describe_match": "new-cells-only",
+                "billing": "unreported",
+                "external": {}
+              },
+              "configuration_sha256": "b7bae8a00d852e700d952cb624cac0070aa1cd7cc80cefc9b3b7e4a73d810e80",
+              "game_order": [
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-hard-atreides-g43-p0",
+                "g64-s7301-medium-a0-hard-atreides-g43-p1",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p1",
+                "g64-s7302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7302-medium-a0-brutal-atreides-g43-p1",
+                "g64-s8302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s8302-medium-a0-brutal-atreides-g43-p1",
+                "g128-s8301-medium-a0-hard-harkonnen-g42-p0",
+                "g128-s8301-medium-a0-hard-atreides-g43-p1",
+                "g128-s8301-medium-a0-brutal-harkonnen-g42-p1",
+                "g128-s8301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a3-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a3-hard-atreides-g43-p1",
+                "g64-s7301-medium-a3-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a3-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a4-hard-atreides-g43-p1",
+                "g64-s7301-medium-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a4-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a0-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a0-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a4-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a4-brutal-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0",
+                "a-2p-128x128-four-quadrants-hard-atreides-g43-p1",
+                "a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1",
+                "a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0",
+                "a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0",
+                "a-2p-32x128-canyon-hard-harkonnen-g42-p1",
+                "a-2p-32x128-canyon-brutal-atreides-g43-p1"
+              ],
+              "url": "https://github.com/ggtothemax/agent-skills"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": false,
+            "run_id": "fa414e18867c4079bcbdf53e4d73fd36",
+            "created_at": "2026-12-07T02:53:52.626300Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/submissions/fa414e18867c4079bcbdf53e4d73fd36.json",
+            "runs": [
+              {
+                "run_id": "fa414e18867c4079bcbdf53e4d73fd36",
+                "evidence_url": "https://dunelegacy.com/bench-results/submissions/fa414e18867c4079bcbdf53e4d73fd36.json",
+                "suite_version": "1.1.0",
+                "game_version": "1.0.884dev",
+                "cells": 8
+              }
+            ]
+          },
+          {
+            "games": 8,
             "ladder_wins": 6,
             "planned_cells": 8,
             "resolved_cells": 8,
@@ -23185,7 +24499,7 @@
                 ]
               }
             ],
-            "rank": 3,
+            "rank": 5,
             "medium": {
               "games": 0,
               "resolved_cells": 0,
@@ -23367,7 +24681,7 @@
                 ]
               }
             ],
-            "rank": 4,
+            "rank": 6,
             "medium": {
               "games": 0,
               "resolved_cells": 0,
@@ -23514,6 +24828,189 @@
             "reply_failures": 0,
             "win_rate": 0.625,
             "win_seconds": {
+              "median": 716.704,
+              "n": 5
+            },
+            "calls": {
+              "median": 117.0,
+              "n": 8
+            },
+            "cost_usd": {
+              "median": null,
+              "n": 0
+            },
+            "matched_yardstick": {
+              "wins": 5,
+              "games": 8
+            },
+            "maps": [
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 8,
+                "wins": 5,
+                "losses": 3,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 5,
+                  "losses": 3,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              }
+            ],
+            "rank": 7,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 0,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 4,
+              "resolved_cells": 4,
+              "planned_cells": 4,
+              "wins": 2,
+              "losses": 2,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "brutal": {
+              "games": 4,
+              "resolved_cells": 4,
+              "planned_cells": 4,
+              "wins": 3,
+              "losses": 1,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "model": "gpt-6.2-sol",
+            "effort": "low",
+            "name": "GPT-6.2 Sol (low)",
+            "billing": "subscription",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.3.0",
+              "manifest_sha256": "c4fa7aeff5a58febc4cf27aa58ec89c58eee37e32acebcd8143938d8ff02871a"
+            },
+            "tier": "core",
+            "game_version": "1.0.884dev",
+            "harness": {
+              "name": "hermes-agent-oneshot",
+              "version": "1.0.0",
+              "repository": "https://github.com/ggtothemax/agent-skills",
+              "description": "Hermes Agent one-shot per decision with the shipped reference prompt and the supplied turn state. One model turn, so no tool calls; no rules, memory, skills, playbook or post-game review.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "seat_route": "observer",
+              "engine": "command",
+              "model_id": "gpt-6.2-sol",
+              "thinking_effort": "low",
+              "configuration": {
+                "engine": "command",
+                "model": "gpt-6.2-sol",
+                "effort": "low",
+                "command": "hermes-dune-bench",
+                "schedules": {
+                  "5311": "fd1cccecb557b307632cc004e665bf87c6302fa102560fccd52ed64aaf4302e5",
+                  "cadence-v2": "ec9ed9fb97a71eff2b0ac1684b484252d344baba53a201f685c3a33f8e3097ed"
+                },
+                "seconds": 60,
+                "max_turns": 3000,
+                "strategy": "standing",
+                "observation_detail": 6,
+                "wake_policy": "all",
+                "management_report": true,
+                "describe_match": "new-cells-only",
+                "billing": "subscription",
+                "external": {}
+              },
+              "configuration_sha256": "53dd1abe3a6864c7fe4cb99421ef6ac22fc12101ee82fc7ce1ebd8658272cd74",
+              "game_order": [
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-hard-atreides-g43-p0",
+                "g64-s7301-medium-a0-hard-atreides-g43-p1",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p1",
+                "g64-s7302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7302-medium-a0-brutal-atreides-g43-p1",
+                "g64-s8302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s8302-medium-a0-brutal-atreides-g43-p1",
+                "g128-s8301-medium-a0-hard-harkonnen-g42-p0",
+                "g128-s8301-medium-a0-hard-atreides-g43-p1",
+                "g128-s8301-medium-a0-brutal-harkonnen-g42-p1",
+                "g128-s8301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a3-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a3-hard-atreides-g43-p1",
+                "g64-s7301-medium-a3-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a3-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a4-hard-atreides-g43-p1",
+                "g64-s7301-medium-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a4-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a0-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a0-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a4-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a4-brutal-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0",
+                "a-2p-128x128-four-quadrants-hard-atreides-g43-p1",
+                "a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1",
+                "a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0",
+                "a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0",
+                "a-2p-32x128-canyon-hard-harkonnen-g42-p1",
+                "a-2p-32x128-canyon-brutal-atreides-g43-p1"
+              ],
+              "url": "https://github.com/ggtothemax/agent-skills"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": false,
+            "run_id": "838ded7e93014cebb624d569d328e592",
+            "created_at": "2026-12-07T02:53:49.620041Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/submissions/838ded7e93014cebb624d569d328e592.json",
+            "runs": [
+              {
+                "run_id": "838ded7e93014cebb624d569d328e592",
+                "evidence_url": "https://dunelegacy.com/bench-results/submissions/838ded7e93014cebb624d569d328e592.json",
+                "suite_version": "1.1.0",
+                "game_version": "1.0.884dev",
+                "cells": 8
+              }
+            ]
+          },
+          {
+            "games": 8,
+            "ladder_wins": 5,
+            "planned_cells": 8,
+            "resolved_cells": 8,
+            "cells_remaining": 0,
+            "reliability_attempts": 8,
+            "wins": 5,
+            "losses": 3,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0,
+            "win_rate": 0.625,
+            "win_seconds": {
               "median": 775.152,
               "n": 5
             },
@@ -23550,7 +25047,7 @@
                 ]
               }
             ],
-            "rank": 5,
+            "rank": 8,
             "medium": {
               "games": 0,
               "resolved_cells": 0,
@@ -26150,6 +27647,638 @@
           },
           {
             "games": 40,
+            "ladder_wins": 15,
+            "planned_cells": 144,
+            "resolved_cells": 40,
+            "cells_remaining": 104,
+            "reliability_attempts": 40,
+            "wins": 15,
+            "losses": 25,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0,
+            "win_rate": null,
+            "win_seconds": {
+              "median": 738.912,
+              "n": 15
+            },
+            "calls": {
+              "median": 47.0,
+              "n": 40
+            },
+            "cost_usd": {
+              "median": null,
+              "n": 0
+            },
+            "matched_yardstick": {
+              "wins": 20,
+              "games": 40
+            },
+            "maps": [
+              {
+                "map": "2P - 128x128 - 1v1 - Sihaya-Chvrches",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 128x128 - 1v1 - Tuono-Orac",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 128x128 Four Quadrants",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 0,
+                  "losses": 2,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 32x128 - Canyon",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 2,
+                  "losses": 0,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 128x128 seed8301",
+                "cells": 4,
+                "wins": 1,
+                "losses": 3,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 3,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 24,
+                "wins": 13,
+                "losses": 11,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 12,
+                  "losses": 12,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7302",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 0,
+                  "losses": 2,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed8302",
+                "cells": 2,
+                "wins": 1,
+                "losses": 1,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              }
+            ],
+            "rank": null,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 48,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 20,
+              "resolved_cells": 20,
+              "planned_cells": 48,
+              "wins": 9,
+              "losses": 11,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "brutal": {
+              "games": 20,
+              "resolved_cells": 20,
+              "planned_cells": 48,
+              "wins": 6,
+              "losses": 14,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "model": "gpt-6.2-sol",
+            "effort": "low",
+            "name": "GPT-6.2 Sol (low)",
+            "billing": "subscription",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.3.0",
+              "manifest_sha256": "c4fa7aeff5a58febc4cf27aa58ec89c58eee37e32acebcd8143938d8ff02871a"
+            },
+            "tier": "full",
+            "game_version": "1.0.884dev",
+            "harness": {
+              "name": "hermes-agent-oneshot",
+              "version": "1.0.0",
+              "repository": "https://github.com/ggtothemax/agent-skills",
+              "description": "Hermes Agent one-shot per decision with the shipped reference prompt and the supplied turn state. One model turn, so no tool calls; no rules, memory, skills, playbook or post-game review.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "seat_route": "observer",
+              "engine": "command",
+              "model_id": "gpt-6.2-sol",
+              "thinking_effort": "low",
+              "configuration": {
+                "engine": "command",
+                "model": "gpt-6.2-sol",
+                "effort": "low",
+                "command": "hermes-dune-bench",
+                "schedules": {
+                  "5311": "fd1cccecb557b307632cc004e665bf87c6302fa102560fccd52ed64aaf4302e5",
+                  "cadence-v2": "ec9ed9fb97a71eff2b0ac1684b484252d344baba53a201f685c3a33f8e3097ed"
+                },
+                "seconds": 60,
+                "max_turns": 3000,
+                "strategy": "standing",
+                "observation_detail": 6,
+                "wake_policy": "all",
+                "management_report": true,
+                "describe_match": "new-cells-only",
+                "billing": "subscription",
+                "external": {}
+              },
+              "configuration_sha256": "53dd1abe3a6864c7fe4cb99421ef6ac22fc12101ee82fc7ce1ebd8658272cd74",
+              "game_order": [
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-hard-atreides-g43-p0",
+                "g64-s7301-medium-a0-hard-atreides-g43-p1",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p1",
+                "g64-s7302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7302-medium-a0-brutal-atreides-g43-p1",
+                "g64-s8302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s8302-medium-a0-brutal-atreides-g43-p1",
+                "g128-s8301-medium-a0-hard-harkonnen-g42-p0",
+                "g128-s8301-medium-a0-hard-atreides-g43-p1",
+                "g128-s8301-medium-a0-brutal-harkonnen-g42-p1",
+                "g128-s8301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a3-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a3-hard-atreides-g43-p1",
+                "g64-s7301-medium-a3-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a3-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a4-hard-atreides-g43-p1",
+                "g64-s7301-medium-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a4-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a0-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a0-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a4-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a4-brutal-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0",
+                "a-2p-128x128-four-quadrants-hard-atreides-g43-p1",
+                "a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1",
+                "a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0",
+                "a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0",
+                "a-2p-32x128-canyon-hard-harkonnen-g42-p1",
+                "a-2p-32x128-canyon-brutal-atreides-g43-p1"
+              ],
+              "url": "https://github.com/ggtothemax/agent-skills"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": false,
+            "run_id": "838ded7e93014cebb624d569d328e592",
+            "created_at": "2026-12-07T02:53:49.620041Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/submissions/838ded7e93014cebb624d569d328e592.json",
+            "runs": [
+              {
+                "run_id": "838ded7e93014cebb624d569d328e592",
+                "evidence_url": "https://dunelegacy.com/bench-results/submissions/838ded7e93014cebb624d569d328e592.json",
+                "suite_version": "1.1.0",
+                "game_version": "1.0.884dev",
+                "cells": 40
+              }
+            ]
+          },
+          {
+            "games": 40,
+            "ladder_wins": 16,
+            "planned_cells": 144,
+            "resolved_cells": 40,
+            "cells_remaining": 104,
+            "reliability_attempts": 40,
+            "wins": 16,
+            "losses": 24,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0,
+            "win_rate": null,
+            "win_seconds": {
+              "median": 665.376,
+              "n": 16
+            },
+            "calls": {
+              "median": 37.0,
+              "n": 40
+            },
+            "cost_usd": {
+              "median": null,
+              "n": 0
+            },
+            "matched_yardstick": {
+              "wins": 20,
+              "games": 40
+            },
+            "maps": [
+              {
+                "map": "2P - 128x128 - 1v1 - Sihaya-Chvrches",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 128x128 - 1v1 - Tuono-Orac",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 128x128 Four Quadrants",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 0,
+                  "losses": 2,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 32x128 - Canyon",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 2,
+                  "losses": 0,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 128x128 seed8301",
+                "cells": 4,
+                "wins": 2,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 3,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 24,
+                "wins": 11,
+                "losses": 13,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 12,
+                  "losses": 12,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7302",
+                "cells": 2,
+                "wins": 2,
+                "losses": 0,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 0,
+                  "losses": 2,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed8302",
+                "cells": 2,
+                "wins": 1,
+                "losses": 1,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              }
+            ],
+            "rank": null,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 48,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 20,
+              "resolved_cells": 20,
+              "planned_cells": 48,
+              "wins": 8,
+              "losses": 12,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "brutal": {
+              "games": 20,
+              "resolved_cells": 20,
+              "planned_cells": 48,
+              "wins": 8,
+              "losses": 12,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "model": "gpt-6.1-terra",
+            "effort": "low",
+            "name": "GPT-6.1 Terra (low)",
+            "billing": "subscription",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.3.0",
+              "manifest_sha256": "c4fa7aeff5a58febc4cf27aa58ec89c58eee37e32acebcd8143938d8ff02871a"
+            },
+            "tier": "full",
+            "game_version": "1.0.884dev",
+            "harness": {
+              "name": "hermes-agent-oneshot",
+              "version": "1.0.0",
+              "repository": "https://github.com/ggtothemax/agent-skills",
+              "description": "Hermes Agent one-shot per decision with the shipped reference prompt and the supplied turn state. One model turn, so no tool calls; no rules, memory, skills, playbook or post-game review.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "seat_route": "observer",
+              "engine": "command",
+              "model_id": "gpt-6.1-terra",
+              "thinking_effort": "low",
+              "configuration": {
+                "engine": "command",
+                "model": "gpt-6.1-terra",
+                "effort": "low",
+                "command": "hermes-dune-bench",
+                "schedules": {
+                  "5311": "fd1cccecb557b307632cc004e665bf87c6302fa102560fccd52ed64aaf4302e5",
+                  "cadence-v2": "ec9ed9fb97a71eff2b0ac1684b484252d344baba53a201f685c3a33f8e3097ed"
+                },
+                "seconds": 60,
+                "max_turns": 3000,
+                "strategy": "standing",
+                "observation_detail": 6,
+                "wake_policy": "all",
+                "management_report": true,
+                "describe_match": "new-cells-only",
+                "billing": "subscription",
+                "external": {}
+              },
+              "configuration_sha256": "a93c157c1edf8c98143b4f3480e3efa054c7dfe8941a8b497797f205a149e6f5",
+              "game_order": [
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-hard-atreides-g43-p0",
+                "g64-s7301-medium-a0-hard-atreides-g43-p1",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p1",
+                "g64-s7302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7302-medium-a0-brutal-atreides-g43-p1",
+                "g64-s8302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s8302-medium-a0-brutal-atreides-g43-p1",
+                "g128-s8301-medium-a0-hard-harkonnen-g42-p0",
+                "g128-s8301-medium-a0-hard-atreides-g43-p1",
+                "g128-s8301-medium-a0-brutal-harkonnen-g42-p1",
+                "g128-s8301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a3-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a3-hard-atreides-g43-p1",
+                "g64-s7301-medium-a3-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a3-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a4-hard-atreides-g43-p1",
+                "g64-s7301-medium-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a4-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a0-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a0-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a4-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a4-brutal-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0",
+                "a-2p-128x128-four-quadrants-hard-atreides-g43-p1",
+                "a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1",
+                "a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0",
+                "a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0",
+                "a-2p-32x128-canyon-hard-harkonnen-g42-p1",
+                "a-2p-32x128-canyon-brutal-atreides-g43-p1"
+              ],
+              "url": "https://github.com/ggtothemax/agent-skills"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": false,
+            "run_id": "eb4df21738ad45fea4a06e697a3891c2",
+            "created_at": "2026-12-07T04:10:56.498480Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/submissions/eb4df21738ad45fea4a06e697a3891c2.json",
+            "runs": [
+              {
+                "run_id": "eb4df21738ad45fea4a06e697a3891c2",
+                "evidence_url": "https://dunelegacy.com/bench-results/submissions/eb4df21738ad45fea4a06e697a3891c2.json",
+                "suite_version": "1.1.0",
+                "game_version": "1.0.884dev",
+                "cells": 40
+              }
+            ]
+          },
+          {
+            "games": 40,
             "ladder_wins": 13,
             "planned_cells": 144,
             "resolved_cells": 40,
@@ -26458,6 +28587,322 @@
                 "run_id": "f6ab454c14754466af2e39c2f779e7b7",
                 "evidence_url": "https://dunelegacy.com/bench-results/submissions/f6ab454c14754466af2e39c2f779e7b7.json",
                 "suite_version": "1.0.0",
+                "game_version": "1.0.884dev",
+                "cells": 40
+              }
+            ]
+          },
+          {
+            "games": 40,
+            "ladder_wins": 17,
+            "planned_cells": 144,
+            "resolved_cells": 40,
+            "cells_remaining": 104,
+            "reliability_attempts": 40,
+            "wins": 17,
+            "losses": 23,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0,
+            "win_rate": null,
+            "win_seconds": {
+              "median": 816.784,
+              "n": 17
+            },
+            "calls": {
+              "median": 32.5,
+              "n": 40
+            },
+            "cost_usd": {
+              "median": null,
+              "n": 0
+            },
+            "matched_yardstick": {
+              "wins": 20,
+              "games": 40
+            },
+            "maps": [
+              {
+                "map": "2P - 128x128 - 1v1 - Sihaya-Chvrches",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 128x128 - 1v1 - Tuono-Orac",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 128x128 Four Quadrants",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 0,
+                  "losses": 2,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 32x128 - Canyon",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 2,
+                  "losses": 0,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 128x128 seed8301",
+                "cells": 4,
+                "wins": 3,
+                "losses": 1,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 3,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 24,
+                "wins": 13,
+                "losses": 11,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 12,
+                  "losses": 12,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7302",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 0,
+                  "losses": 2,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed8302",
+                "cells": 2,
+                "wins": 1,
+                "losses": 1,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              }
+            ],
+            "rank": null,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 48,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 20,
+              "resolved_cells": 20,
+              "planned_cells": 48,
+              "wins": 10,
+              "losses": 10,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "brutal": {
+              "games": 20,
+              "resolved_cells": 20,
+              "planned_cells": 48,
+              "wins": 7,
+              "losses": 13,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "model": "gemini-4-neon",
+            "effort": "low",
+            "name": "Gemini 4 Neon (low)",
+            "billing": "unreported",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.3.0",
+              "manifest_sha256": "c4fa7aeff5a58febc4cf27aa58ec89c58eee37e32acebcd8143938d8ff02871a"
+            },
+            "tier": "full",
+            "game_version": "1.0.884dev",
+            "harness": {
+              "name": "hermes-agent-oneshot",
+              "version": "1.0.0",
+              "repository": "https://github.com/ggtothemax/agent-skills",
+              "description": "Hermes Agent one-shot per decision with the shipped reference prompt and the supplied turn state. One model turn, so no tool calls; no rules, memory, skills, playbook or post-game review.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "seat_route": "observer",
+              "engine": "command",
+              "model_id": "gemini-4-neon",
+              "thinking_effort": "low",
+              "configuration": {
+                "engine": "command",
+                "model": "gemini-4-neon",
+                "effort": "low",
+                "command": "hermes-dune-bench",
+                "schedules": {
+                  "5311": "fd1cccecb557b307632cc004e665bf87c6302fa102560fccd52ed64aaf4302e5",
+                  "cadence-v2": "ec9ed9fb97a71eff2b0ac1684b484252d344baba53a201f685c3a33f8e3097ed"
+                },
+                "seconds": 60,
+                "max_turns": 3000,
+                "strategy": "standing",
+                "observation_detail": 6,
+                "wake_policy": "all",
+                "management_report": true,
+                "describe_match": "new-cells-only",
+                "billing": "unreported",
+                "external": {}
+              },
+              "configuration_sha256": "b7bae8a00d852e700d952cb624cac0070aa1cd7cc80cefc9b3b7e4a73d810e80",
+              "game_order": [
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-hard-atreides-g43-p0",
+                "g64-s7301-medium-a0-hard-atreides-g43-p1",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a0-brutal-atreides-g43-p1",
+                "g64-s7302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7302-medium-a0-brutal-atreides-g43-p1",
+                "g64-s8302-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s8302-medium-a0-brutal-atreides-g43-p1",
+                "g128-s8301-medium-a0-hard-harkonnen-g42-p0",
+                "g128-s8301-medium-a0-hard-atreides-g43-p1",
+                "g128-s8301-medium-a0-brutal-harkonnen-g42-p1",
+                "g128-s8301-medium-a0-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a3-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a3-hard-atreides-g43-p1",
+                "g64-s7301-medium-a3-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a3-brutal-atreides-g43-p0",
+                "g64-s7301-medium-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a4-hard-atreides-g43-p1",
+                "g64-s7301-medium-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-medium-a4-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a0-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a0-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a0-brutal-atreides-g43-p0",
+                "g64-s7301-fortress-a4-hard-harkonnen-g42-p0",
+                "g64-s7301-fortress-a4-hard-atreides-g43-p1",
+                "g64-s7301-fortress-a4-brutal-harkonnen-g42-p1",
+                "g64-s7301-fortress-a4-brutal-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0",
+                "a-2p-128x128-four-quadrants-hard-atreides-g43-p1",
+                "a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1",
+                "a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0",
+                "a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0",
+                "a-2p-32x128-canyon-hard-harkonnen-g42-p1",
+                "a-2p-32x128-canyon-brutal-atreides-g43-p1"
+              ],
+              "url": "https://github.com/ggtothemax/agent-skills"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": false,
+            "run_id": "fa414e18867c4079bcbdf53e4d73fd36",
+            "created_at": "2026-12-07T02:53:52.626300Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/submissions/fa414e18867c4079bcbdf53e4d73fd36.json",
+            "runs": [
+              {
+                "run_id": "fa414e18867c4079bcbdf53e4d73fd36",
+                "evidence_url": "https://dunelegacy.com/bench-results/submissions/fa414e18867c4079bcbdf53e4d73fd36.json",
+                "suite_version": "1.1.0",
                 "game_version": "1.0.884dev",
                 "cells": 40
               }
