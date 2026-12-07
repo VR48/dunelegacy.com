@@ -1,23 +1,24 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/dunecity-project/dunecity",
-  "source_sha": "238332fc264f95cf5b353ee968c2ea14a0e36fc0",
+  "source_sha": "91afbe5b4023e58c724c7f1882b9408726029e24",
   "suite_id": "dune-bench",
-  "suite_version": "1.2.0",
-  "manifest_sha256": "38157fe8f79f813607a1405398266124069cf186cd22043f6deeeee6506e9277",
+  "suite_version": "1.3.0",
+  "manifest_sha256": "c4fa7aeff5a58febc4cf27aa58ec89c58eee37e32acebcd8143938d8ff02871a",
   "suites": {
     "1.0.0": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667",
     "1.1.0": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791",
-    "1.2.0": "38157fe8f79f813607a1405398266124069cf186cd22043f6deeeee6506e9277"
+    "1.2.0": "38157fe8f79f813607a1405398266124069cf186cd22043f6deeeee6506e9277",
+    "1.3.0": "c4fa7aeff5a58febc4cf27aa58ec89c58eee37e32acebcd8143938d8ff02871a"
   },
-  "manifest_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/238332fc264f95cf5b353ee968c2ea14a0e36fc0/benchmarks/dune-bench/1.2.0.json",
-  "protocol_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/238332fc264f95cf5b353ee968c2ea14a0e36fc0/docs/dune-bench/PROTOCOL.md",
-  "agents_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/238332fc264f95cf5b353ee968c2ea14a0e36fc0/docs/dune-bench/AGENTS.md",
+  "manifest_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/91afbe5b4023e58c724c7f1882b9408726029e24/benchmarks/dune-bench/1.3.0.json",
+  "protocol_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/91afbe5b4023e58c724c7f1882b9408726029e24/docs/dune-bench/PROTOCOL.md",
+  "agents_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/91afbe5b4023e58c724c7f1882b9408726029e24/docs/dune-bench/AGENTS.md",
   "agents_sha256": "8efbc9815123424c044e21f6cbf3838c2c86ca0a0e5b26a4abe50e91633cbef5",
-  "result_schema_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/238332fc264f95cf5b353ee968c2ea14a0e36fc0/tools/dune-bench/result.schema.json",
+  "result_schema_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/91afbe5b4023e58c724c7f1882b9408726029e24/tools/dune-bench/result.schema.json",
   "result_schema_sha256": "bd7b031150e9aec8434bf96efd6573a083cf80dbecf7b8bb8050f902c5bc64cc",
   "suite_schema_sha256": "198e9b36fbacf2132d9327606c09d3b73cd080c37fbbfa30d7972a26ea29a1f4",
-  "results_inventory_sha256": "5dd567d21a87f6ad45cacc5abb85f663930323c1784043fece728be9e221ba45",
+  "results_inventory_sha256": "9ffbd75c78e75d377ae0b8104bb4bbc7342fec67041936bbe9006d7b118312b3",
   "historical_results": {
     "website/bench-results/history/20261204/claude-claude-fable-5-2-low-core/result.json": "8aae7308f0dda1c772d7b52443a512baa0bb8b5336aad19b4312ecbf008df116",
     "website/bench-results/history/20261204/claude-claude-haiku-5-5-low-core/result.json": "96c5ecbed6cf0544a2d662182aef5e6f54e5a961cf688a591882f3cdbabf4760",
@@ -92,25 +93,25 @@
       ]
     },
     "all-against-atreides": {
-      "description": "All against Atreides (3-round adaptive, 90-minute draw limit): the bundled 5P 128x128 custom map, vanilla, frozen game options. Atreides (100,000 credits, tech 8) with QuantBot Brutal commanding its army vs four AI Player Hard houses (Harkonnen, Ordos, Fremen, Sardaukar). Plays up to 3 sequential rounds on the same map; between rounds the model diagnoses its loss/draw and updates its own strategy memory. Stops early on first win (earlier round = better score); otherwise graded by longest survival time up to the 90-minute draw. Native benchmark: QuantBot Brutal wins 1-shot in ~32 minutes.",
-      "cell_count": 3,
+      "description": "All against Atreides (5-round adaptive, 90-minute draw limit): the bundled 5P 128x128 custom map, vanilla, frozen game options. Atreides (100,000 credits, tech 8) with QuantBot Brutal commanding its army vs four AI Player Hard houses (Harkonnen, Ordos, Fremen, Sardaukar). Plays up to 5 sequential rounds on the same map; between rounds the model inspects its own prior-round game logs and updates its strategy memory. Stops early on first win (earlier round = better score); otherwise graded by longest survival time up to the 90-minute draw. Native benchmark: QuantBot Brutal wins 1-shot in ~32 minutes.",
+      "cell_count": 5,
       "ranked": true,
       "scoring": "survival_series",
       "adaptive_rounds": true,
       "stop_on_win": true,
       "estimated_calls": [
         60,
-        600
+        1000
       ],
       "estimated_m4_cost_usd": [
         0.5,
-        4
+        7
       ]
     }
   },
   "quantbot": {
-    "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/238332fc264f95cf5b353ee968c2ea14a0e36fc0/benchmarks/dune-bench/1.2.0-controls.json",
-    "index_sha256": "71b6ea27a513022af1f8ed742683a597349b48dcc4c80aced87f313e62c8c27a",
+    "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/91afbe5b4023e58c724c7f1882b9408726029e24/benchmarks/dune-bench/1.3.0-controls.json",
+    "index_sha256": "ca964282bbb4e1483be046d95a90ae12c2c6284f7b1159257fc152dea2701ee7",
     "tiers": {
       "smoke": {
         "total": 2,
@@ -137,8 +138,8 @@
         "time_limits": 9
       },
       "all-against-atreides": {
-        "total": 3,
-        "wins": 3,
+        "total": 5,
+        "wins": 5,
         "losses": 0,
         "time_limits": 0
       }
