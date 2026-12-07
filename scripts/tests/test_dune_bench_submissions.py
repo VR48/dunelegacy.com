@@ -382,5 +382,48 @@ class MoneyTests(unittest.TestCase):
         self.assertIsNone(results.summary([self.cell(0.1), self.cell(None)], [], 2, 'core')['cost_usd'])
 
 
+class SurvivalSeriesTests(unittest.TestCase):
+    def test_survival_ranking_orders_earlier_win_then_draw_then_longest_loss(self):
+        keys = [
+            results.survival_rank_key('won', 1, 2100),
+            results.survival_rank_key('won', 2, 1800),
+            results.survival_rank_key('won', 2, 2400),
+            results.survival_rank_key('won', 3, 2000),
+            results.survival_rank_key('time_limit', 3, 5400),
+            results.survival_rank_key('lost', 3, 3200),
+            results.survival_rank_key('lost', 1, 1200),
+            results.survival_rank_key('reply_failure', 1, 5000),
+        ]
+        self.assertEqual(keys, sorted(keys, reverse=True))
+
+    def test_early_stop_on_win_and_reflection_accounting(self):
+        tier_def = dict(scoring='survival_series', adaptive_rounds=True, stop_on_win=True, ranked=True)
+        tier_cells = [
+            dict(id='aaa-r1', series_id='aaa', round=1, total_rounds=3, time_limit_seconds=5400),
+            dict(id='aaa-r2', series_id='aaa', round=2, total_rounds=3, time_limit_seconds=5400),
+            dict(id='aaa-r3', series_id='aaa', round=3, total_rounds=3, time_limit_seconds=5400),
+        ]
+        cells = [
+            dict(cell_id='aaa-r1', outcome='lost', simulated_seconds=1200,
+                 control=dict(outcome='won', simulated_seconds=1900),
+                 attempts=[dict(classification='resolved', model_calls=50, cost_usd=0.4)],
+                 reflection=dict(status='completed', diagnosis='Ran out of money', memory_sha256='0' * 64,
+                                 model_calls=1, reply_failures=0, cost_usd=0.05, evidence=[])),
+            dict(cell_id='aaa-r2', outcome='won', simulated_seconds=2600,
+                 control=dict(outcome='won', simulated_seconds=1900),
+                 attempts=[dict(classification='resolved', model_calls=70, cost_usd=0.6)]),
+        ]
+        skipped = [dict(cell_id='aaa-r3', series_id='aaa', round=3, won_round=2, won_cell_id='aaa-r2')]
+        s = results.summary(cells, [], 3, 'all-against-atreides',
+                            tier_definition=tier_def, tier_cells=tier_cells, skipped_after_win=skipped)
+        self.assertTrue(s['ranked'])
+        self.assertEqual(s['model_calls'], 121)
+        self.assertEqual(s['cost_usd'], 1.05)
+        self.assertEqual(s['survival']['best_outcome'], 'won')
+        self.assertEqual(s['survival']['won_round'], 2)
+        self.assertEqual(s['survival']['best_simulated_seconds'], 2600)
+        self.assertEqual([r['outcome'] for r in s['survival']['rounds']], ['lost', 'won', 'skipped_after_win'])
+
+
 if __name__ == '__main__':
     unittest.main()

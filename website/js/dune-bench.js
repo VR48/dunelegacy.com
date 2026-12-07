@@ -59,6 +59,33 @@
         row.append(holder);
         return row;
     }
+    function survivalScore(model) {
+        const s = model.survival;
+        const deadline = time(s.deadline_seconds);
+        let main = 'Pending';
+        if (s.best_outcome === 'won') main = `Win R${s.won_round} (${time(s.best_simulated_seconds)})`;
+        else if (s.best_outcome === 'time_limit') main = `Draw ${deadline} (R${s.best_round})`;
+        else if (s.best_outcome === 'lost') main = `Lost ${time(s.best_simulated_seconds)} / ${deadline}`;
+        else if (s.best_outcome === 'reply_failure') main = 'Reply failed';
+        if (model.model === 'quantbot') return [main, '1-shot benchmark'];
+        const detail = s.rounds.map(r => {
+            if (r.outcome === 'skipped_after_win') return `R${r.round} skip`;
+            if (r.outcome === 'pending') return `R${r.round} …`;
+            if (r.outcome === 'won') return `R${r.round} Win ${time(r.simulated_seconds)}`;
+            if (r.outcome === 'time_limit') return `R${r.round} Draw`;
+            if (r.outcome === 'reply_failure') return `R${r.round} fail`;
+            return `R${r.round} ${time(r.simulated_seconds)}`;
+        }).join(' → ');
+        return [main, detail];
+    }
+    function survivalSortValue(model) {
+        const s = model.survival;
+        if (!s || !s.best_outcome) return null;
+        if (s.best_outcome === 'won') return 3e9 - (s.won_round || 99) * 1e6 - (s.best_simulated_seconds || 0);
+        if (s.best_outcome === 'time_limit') return 2e9 + (s.best_simulated_seconds || 0);
+        if (s.best_outcome === 'lost') return 1e9 + (s.best_simulated_seconds || 0);
+        return 0;
+    }
     function leaderRow(model) {
         const row = document.createElement('tr');
         add(row, model.rank === null || model.rank === undefined ? '' : String(model.rank));
@@ -87,7 +114,12 @@
             detail.append(toggle);
             name.append(detail);
         }
-        add(row, `${model.ladder_wins}/${model.planned_cells} (${number(model.win_rate * 100)}%)`, `${model.games} games${model.reply_failures ? `; ${model.reply_failures} reply failures` : ''}`);
+        if (model.survival) {
+            const [main, detail] = survivalScore(model);
+            add(row, main, detail);
+        } else {
+            add(row, `${model.ladder_wins}/${model.planned_cells} (${number(model.win_rate * 100)}%)`, `${model.games} games${model.reply_failures ? `; ${model.reply_failures} reply failures` : ''}`);
+        }
         add(row, wld(model), `${model.games} games`);
         add(row, model.effort);
         harness(row, model);
@@ -108,7 +140,8 @@
     function sorting(state) {
         const getters = {
             rank: model => model.rank, model: model => modelName(model), effort: model => model.effort,
-            harness: model => `${model.harness.name} ${model.harness.version}`, score: model => model.win_rate,
+            harness: model => `${model.harness.name} ${model.harness.version}`,
+            score: model => model.survival ? survivalSortValue(model) : model.win_rate,
             draws: model => model.games ? draws(model) / model.games : null,
             hard: model => model.hard.wins / model.hard.resolved_cells,
             brutal: model => model.brutal.wins / model.brutal.resolved_cells,

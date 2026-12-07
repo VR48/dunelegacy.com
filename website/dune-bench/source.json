@@ -1,22 +1,23 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/dunecity-project/dunecity",
-  "source_sha": "48340776e0ee36508148b4c80742e2238b4cb226",
+  "source_sha": "5a73f1b3c92b1e1bbe1b64c34ce7bbba29125ed3",
   "suite_id": "dune-bench",
-  "suite_version": "1.1.0",
-  "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791",
+  "suite_version": "1.2.0",
+  "manifest_sha256": "38157fe8f79f813607a1405398266124069cf186cd22043f6deeeee6506e9277",
   "suites": {
     "1.0.0": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667",
-    "1.1.0": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
+    "1.1.0": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791",
+    "1.2.0": "38157fe8f79f813607a1405398266124069cf186cd22043f6deeeee6506e9277"
   },
-  "manifest_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48340776e0ee36508148b4c80742e2238b4cb226/benchmarks/dune-bench/1.1.0.json",
-  "protocol_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48340776e0ee36508148b4c80742e2238b4cb226/docs/dune-bench/PROTOCOL.md",
-  "agents_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48340776e0ee36508148b4c80742e2238b4cb226/docs/dune-bench/AGENTS.md",
+  "manifest_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/5a73f1b3c92b1e1bbe1b64c34ce7bbba29125ed3/benchmarks/dune-bench/1.2.0.json",
+  "protocol_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/5a73f1b3c92b1e1bbe1b64c34ce7bbba29125ed3/docs/dune-bench/PROTOCOL.md",
+  "agents_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/5a73f1b3c92b1e1bbe1b64c34ce7bbba29125ed3/docs/dune-bench/AGENTS.md",
   "agents_sha256": "8efbc9815123424c044e21f6cbf3838c2c86ca0a0e5b26a4abe50e91633cbef5",
-  "result_schema_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48340776e0ee36508148b4c80742e2238b4cb226/tools/dune-bench/result.schema.json",
-  "result_schema_sha256": "25f753d49d1f51638acd76f3b9eae667ff53b6dca34a8d44167ba1dfe3f29527",
-  "suite_schema_sha256": "ca56340944599aefd121387f91d8d7366b04e8f0dfae96ae91fb7470dd1e78ca",
-  "results_inventory_sha256": "4ba8afcb38edb6bee89975e002a1af9e847fb62b0afcb4036e0a09082f6b9631",
+  "result_schema_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/5a73f1b3c92b1e1bbe1b64c34ce7bbba29125ed3/tools/dune-bench/result.schema.json",
+  "result_schema_sha256": "bd7b031150e9aec8434bf96efd6573a083cf80dbecf7b8bb8050f902c5bc64cc",
+  "suite_schema_sha256": "198e9b36fbacf2132d9327606c09d3b73cd080c37fbbfa30d7972a26ea29a1f4",
+  "results_inventory_sha256": "5dd567d21a87f6ad45cacc5abb85f663930323c1784043fece728be9e221ba45",
   "historical_results": {
     "website/bench-results/history/20261204/claude-claude-fable-5-2-low-core/result.json": "8aae7308f0dda1c772d7b52443a512baa0bb8b5336aad19b4312ecbf008df116",
     "website/bench-results/history/20261204/claude-claude-haiku-5-5-low-core/result.json": "96c5ecbed6cf0544a2d662182aef5e6f54e5a961cf688a591882f3cdbabf4760",
@@ -78,8 +79,8 @@
       ]
     },
     "full": {
-      "description": "All150 cells: generated maps48, harder starts48, four admitted authored families48 and All against Atreides6; Medium/Hard/Brutal, both houses and starts.",
-      "cell_count": 150,
+      "description": "All144 cells: generated maps48, harder starts48, four admitted authored families48; Medium/Hard/Brutal, both houses and starts.",
+      "cell_count": 144,
       "ranked": true,
       "estimated_calls": [
         3000,
@@ -91,22 +92,25 @@
       ]
     },
     "all-against-atreides": {
-      "description": "All against Atreides: the bundled 5P 128x128 map, vanilla, the regression gate's game options. The model builds for Atreides (100,000 credits) with QuantBot Brutal commanding its army, against four AI Player Hard houses (Harkonnen, Ordos, Fremen, Sardaukar). The six fixed seeds of the former quantbot_all_against_atreides gate; 50-minute limit, a time limit is a draw.",
-      "cell_count": 6,
+      "description": "All against Atreides (3-round adaptive, 90-minute draw limit): the bundled 5P 128x128 custom map, vanilla, frozen game options. Atreides (100,000 credits, tech 8) with QuantBot Brutal commanding its army vs four AI Player Hard houses (Harkonnen, Ordos, Fremen, Sardaukar). Plays up to 3 sequential rounds on the same map; between rounds the model diagnoses its loss/draw and updates its own strategy memory. Stops early on first win (earlier round = better score); otherwise graded by longest survival time up to the 90-minute draw. Native benchmark: QuantBot Brutal wins 1-shot in ~32 minutes.",
+      "cell_count": 3,
       "ranked": true,
+      "scoring": "survival_series",
+      "adaptive_rounds": true,
+      "stop_on_win": true,
       "estimated_calls": [
-        150,
-        1800
+        60,
+        600
       ],
       "estimated_m4_cost_usd": [
-        1,
-        8
+        0.5,
+        4
       ]
     }
   },
   "quantbot": {
-    "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/48340776e0ee36508148b4c80742e2238b4cb226/benchmarks/dune-bench/1.1.0-controls.json",
-    "index_sha256": "21412765fc63b03bc337d2b1bb67f283f16849a7d580c801f84e14fe1fb9df56",
+    "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/5a73f1b3c92b1e1bbe1b64c34ce7bbba29125ed3/benchmarks/dune-bench/1.2.0-controls.json",
+    "index_sha256": "71b6ea27a513022af1f8ed742683a597349b48dcc4c80aced87f313e62c8c27a",
     "tiers": {
       "smoke": {
         "total": 2,
@@ -127,14 +131,14 @@
         "time_limits": 0
       },
       "full": {
-        "total": 150,
-        "wins": 76,
+        "total": 144,
+        "wins": 70,
         "losses": 65,
         "time_limits": 9
       },
       "all-against-atreides": {
-        "total": 6,
-        "wins": 6,
+        "total": 3,
+        "wins": 3,
         "losses": 0,
         "time_limits": 0
       }

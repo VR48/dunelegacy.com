@@ -219,14 +219,54 @@ def harness_cell(model):
     return cell(link(f'{harness["name"]} {harness["version"]}', url), markup=True)
 
 
+def survival_score(model):
+    s = model['survival']
+    best = s['best_outcome']
+    deadline = clock(s['deadline_seconds'])
+    if best == 'won':
+        main = f"Win R{s['won_round']} ({clock(s['best_simulated_seconds'])})"
+    elif best == 'time_limit':
+        main = f"Draw {deadline} (R{s['best_round']})"
+    elif best == 'lost':
+        main = f"Lost {clock(s['best_simulated_seconds'])} / {deadline}"
+    elif best == 'reply_failure':
+        main = 'Reply failed'
+    else:
+        main = 'Pending'
+    if model.get('model') == 'quantbot':
+        detail = '1-shot benchmark'
+    else:
+        parts = []
+        for r in s['rounds']:
+            if r['outcome'] == 'skipped_after_win':
+                parts.append(f"R{r['round']} skip")
+            elif r['outcome'] == 'pending':
+                parts.append(f"R{r['round']} …")
+            elif r['outcome'] == 'won':
+                parts.append(f"R{r['round']} Win {clock(r['simulated_seconds'])}")
+            elif r['outcome'] == 'time_limit':
+                parts.append(f"R{r['round']} Draw")
+            elif r['outcome'] == 'reply_failure':
+                parts.append(f"R{r['round']} fail")
+            else:
+                parts.append(f"R{r['round']} {clock(r['simulated_seconds'])}")
+        detail = ' → '.join(parts)
+    return main, detail
+
+
 def leader_cells(model):
     name = text(model_name(model))
     if model.get('evidence_url'):
         name += '<small>' + link('Self-reported' if model['self_reported'] else 'Run by us', model['evidence_url']) + '</small>'
     if model.get('maps'):
         name += '<small><button type="button" class="bench-maps-toggle" aria-expanded="false">Maps</button></small>'
+    if model.get('survival'):
+        score_main, score_detail = survival_score(model)
+        score_cell = cell(score_main, score_detail)
+    else:
+        score_cell = cell(f'{model["ladder_wins"]}/{model["planned_cells"]} ({number(model["win_rate"] * 100)}%)', f'{model["games"]} games' + (f'; {model["reply_failures"]} reply failures' if model['reply_failures'] else ''))
     cells = [cell(model.get('rank') or ''), cell(name, heading=True, markup=True),
-             cell(f'{model["ladder_wins"]}/{model["planned_cells"]} ({number(model["win_rate"] * 100)}%)', f'{model["games"]} games' + (f'; {model["reply_failures"]} reply failures' if model['reply_failures'] else '')),
+             score_cell,
              cell(wld(model), f'{model["games"]} games'),
              cell(model['effort']), harness_cell(model)]
     for difficulty in ('hard', 'brutal'):
