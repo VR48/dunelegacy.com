@@ -1,0 +1,3993 @@
+{
+  "schema_version": 1,
+  "run_id": "4e486a55760a4f628d92badf0fdffc2e",
+  "created_at": "2026-12-07T04:11:02.512892Z",
+  "suite": {
+    "id": "dune-bench",
+    "version": "1.1.0",
+    "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
+  },
+  "tier": "standard",
+  "game": {
+    "version": "1.0.884dev",
+    "source_sha": "48340776e0ee36508148b4c80742e2238b4cb226",
+    "binary_sha256": "a3a6423e44f89f4ef475b60e0dbf978e6095dbe0b6b47e6ff7ac0de9106422da",
+    "data_sha256": "b7bd644192b418fdef907bdba36615402774791f7d419ca7fbf1873bc2e9197d",
+    "platform": "Linux-7.0.0-1018-aws-aarch64-with-glibc2.39",
+    "build_description": "Detached observer; Ninja Release; direct P2P OFF; sanitizers OFF; aarch64-linux-gnu-g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "harness": {
+    "name": "hermes-agent-oneshot",
+    "version": "1.0.0",
+    "repository": "https://github.com/ggtothemax/agent-skills",
+    "description": "Hermes Agent one-shot per decision with the shipped reference prompt and the supplied turn state. One model turn, so no tool calls; no rules, memory, skills, playbook or post-game review.",
+    "learns_across_games": false,
+    "human_in_the_loop": false,
+    "seat_route": "observer",
+    "engine": "command",
+    "model_id": "gemini-3.8-flash",
+    "thinking_effort": "low",
+    "configuration": {
+      "engine": "command",
+      "model": "gemini-3.8-flash",
+      "effort": "low",
+      "command": "hermes-dune-bench",
+      "schedules": {
+        "5311": "fd1cccecb557b307632cc004e665bf87c6302fa102560fccd52ed64aaf4302e5",
+        "cadence-v2": "ec9ed9fb97a71eff2b0ac1684b484252d344baba53a201f685c3a33f8e3097ed"
+      },
+      "seconds": 60,
+      "max_turns": 3000,
+      "strategy": "standing",
+      "observation_detail": 6,
+      "wake_policy": "all",
+      "management_report": true,
+      "describe_match": "new-cells-only",
+      "billing": "unreported",
+      "external": {}
+    },
+    "configuration_sha256": "1489440172bcc2d63d72062d69a77480aa33d09bc7bd536dfa146a0016aa7d57",
+    "game_order": [
+      "g64-s7301-medium-a0-hard-harkonnen-g42-p0",
+      "g64-s7301-medium-a0-hard-harkonnen-g42-p1",
+      "g64-s7301-medium-a0-hard-atreides-g43-p0",
+      "g64-s7301-medium-a0-hard-atreides-g43-p1",
+      "g64-s7301-medium-a0-brutal-harkonnen-g42-p0",
+      "g64-s7301-medium-a0-brutal-harkonnen-g42-p1",
+      "g64-s7301-medium-a0-brutal-atreides-g43-p0",
+      "g64-s7301-medium-a0-brutal-atreides-g43-p1",
+      "g64-s7302-medium-a0-hard-harkonnen-g42-p0",
+      "g64-s7302-medium-a0-brutal-atreides-g43-p1",
+      "g64-s8302-medium-a0-hard-harkonnen-g42-p0",
+      "g64-s8302-medium-a0-brutal-atreides-g43-p1",
+      "g128-s8301-medium-a0-hard-harkonnen-g42-p0",
+      "g128-s8301-medium-a0-hard-atreides-g43-p1",
+      "g128-s8301-medium-a0-brutal-harkonnen-g42-p1",
+      "g128-s8301-medium-a0-brutal-atreides-g43-p0",
+      "g64-s7301-medium-a3-hard-harkonnen-g42-p0",
+      "g64-s7301-medium-a3-hard-atreides-g43-p1",
+      "g64-s7301-medium-a3-brutal-harkonnen-g42-p1",
+      "g64-s7301-medium-a3-brutal-atreides-g43-p0",
+      "g64-s7301-medium-a4-hard-harkonnen-g42-p0",
+      "g64-s7301-medium-a4-hard-atreides-g43-p1",
+      "g64-s7301-medium-a4-brutal-harkonnen-g42-p1",
+      "g64-s7301-medium-a4-brutal-atreides-g43-p0",
+      "g64-s7301-fortress-a0-hard-harkonnen-g42-p0",
+      "g64-s7301-fortress-a0-hard-atreides-g43-p1",
+      "g64-s7301-fortress-a0-brutal-harkonnen-g42-p1",
+      "g64-s7301-fortress-a0-brutal-atreides-g43-p0",
+      "g64-s7301-fortress-a4-hard-harkonnen-g42-p0",
+      "g64-s7301-fortress-a4-hard-atreides-g43-p1",
+      "g64-s7301-fortress-a4-brutal-harkonnen-g42-p1",
+      "g64-s7301-fortress-a4-brutal-atreides-g43-p0",
+      "a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0",
+      "a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0",
+      "a-2p-128x128-four-quadrants-hard-atreides-g43-p1",
+      "a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1",
+      "a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0",
+      "a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0",
+      "a-2p-32x128-canyon-hard-harkonnen-g42-p1",
+      "a-2p-32x128-canyon-brutal-atreides-g43-p1"
+    ]
+  },
+  "status": "completed",
+  "run_before_release": false,
+  "self_reported": true,
+  "integrity": {
+    "evidence": [
+      {
+        "path": "integrity/attempt-b1rojzs0/game/control.json",
+        "sha256": "5635437db86c59e65431d6f139a42aa6c632165fd43d5a7037ce092970f503aa"
+      },
+      {
+        "path": "integrity/attempt-b1rojzs0/game/ordinary/run.log",
+        "sha256": "d6cba323d757e4b2dbeace5e02dced1189b1b083e9966f90dc69702b1f4ea3cd"
+      },
+      {
+        "path": "integrity/attempt-b1rojzs0/game/none/game/run.log",
+        "sha256": "ebdaedc6a5fb40b6192ad51c468a206417853e6c5575830e0b41e8383e0ba3b2"
+      }
+    ],
+    "expected_digest": null,
+    "fixture": "observer-vanilla-64-7301-symmetric-medium-hard-atreides-seed43-60s-v1",
+    "limitations": "One detached-observer fixture at cycles0/1875/3750, not all states. Both arms use the same private native probe and data; ordinary native runs without agent-seat transport or any AGENT_SEAT environment. Digests are not attestation.",
+    "match": true,
+    "ordinary_native_digest": "6bea0ec7c5529f3a",
+    "seat_none_digest": "6bea0ec7c5529f3a",
+    "seat_route": "observer",
+    "verified": true
+  },
+  "cells": [
+    {
+      "cell_id": "g64-s7301-medium-a0-hard-harkonnen-g42-p0",
+      "outcome": "lost",
+      "simulated_seconds": 979.952,
+      "wall_seconds": 7262.9900539340015,
+      "model_calls": 131,
+      "reply_failures": 1,
+      "cost_usd": null,
+      "control": {
+        "outcome": "lost",
+        "simulated_seconds": 720.816,
+        "digest": "4181403226211520117",
+        "cache_key": "fd5c73a7a050e168b9b5b19b550b0ee0a93d17ecc562d960345f05dc751e7e9a",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-medium-a0-hard-harkonnen-g42-p0.json",
+            "sha256": "cc6c7c41cda7583edb3bc1e797b9e47c204c7749f2d8ea43d4297e286908b9ab"
+          }
+        ],
+        "reference": "native-1cefc594a78d40638ec259d9e4d4a028"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "infrastructure_failure",
+          "outcome": null,
+          "started_at": "2026-12-07T04:11:08.924843Z",
+          "wall_seconds": null,
+          "model_calls": 19,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": "Agent/hook exited 1; see cells/g64-s7301-medium-a0-hard-harkonnen-g42-p0/attempt-0001/turn-41.agent.stderr",
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p0/attempt-0001/score.json",
+              "sha256": "53184efef82fea81cd17e465063cc59fbcb0da5a94ea6e59706367ea9773c0dc"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p0/attempt-0001/failure.json",
+              "sha256": "1dc4fd168800cef9ea2689ce08bd85ea06a412a5884682ffaeb887c407ca3fda"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p0/attempt-0001/model-turns.jsonl",
+              "sha256": "26b03c812873a07af1676df5012d431abe88d0ed8a5ecacb27823f4c6491859a"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p0/attempt-0001/report.md",
+              "sha256": "ed4e40baaa53af87694bf016813df3691981cfdd92e9007a27b04c5250643fc1"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p0/attempt-0001/notes.json",
+              "sha256": "42fe79190296822c62f2dad3a8356971c75827e67f49fcf26509eea4e34363ac"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p0/attempt-0001/command.json",
+              "sha256": "b20311895adad4a2645b7f9fb7f5e3d97a867a0055e500d052eebf3e9896a568"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-07T19:42:59.477078Z",
+          "wall_seconds": 7262.9900539340015,
+          "model_calls": 131,
+          "reply_failures": 1,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p0/attempt-0002/score.json",
+              "sha256": "229b71093fadf8caa745f8ae7c802149b5b5b32ae1c3bed7f467467ce67809a4"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p0/attempt-0002/model-turns.jsonl",
+              "sha256": "d8218ed9e15df5c4444b255755a3ea32efc0dfeeffee73669ebe845c756528ba"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p0/attempt-0002/report.md",
+              "sha256": "439bbcaa3867a4b01d820017df840ddf756b28fd1d016cb2cc687d00bed9aecb"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p0/attempt-0002/notes.json",
+              "sha256": "f9d446af184f456eadf3dc1f6f520315906d7133f0daef3f512e7f18489f0efa"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p0/attempt-0002/command.json",
+              "sha256": "fdb841e7a430d3d802bc533a90c155e7d43c8a457fda97d0cb847b2fb837ee3a"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p0/attempt-0002/process.json",
+              "sha256": "afb93412f6377d477dc811a2ee9c0baf6296f590360686e96bf348eb0be5edd8"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p0/attempt-0002/score.json",
+          "sha256": "229b71093fadf8caa745f8ae7c802149b5b5b32ae1c3bed7f467467ce67809a4"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p0/attempt-0002/model-turns.jsonl",
+          "sha256": "d8218ed9e15df5c4444b255755a3ea32efc0dfeeffee73669ebe845c756528ba"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p0/attempt-0002/report.md",
+          "sha256": "439bbcaa3867a4b01d820017df840ddf756b28fd1d016cb2cc687d00bed9aecb"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p0/attempt-0002/notes.json",
+          "sha256": "f9d446af184f456eadf3dc1f6f520315906d7133f0daef3f512e7f18489f0efa"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p0/attempt-0002/command.json",
+          "sha256": "fdb841e7a430d3d802bc533a90c155e7d43c8a457fda97d0cb847b2fb837ee3a"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p0/attempt-0002/process.json",
+          "sha256": "afb93412f6377d477dc811a2ee9c0baf6296f590360686e96bf348eb0be5edd8"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "5311+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-medium-a0-hard-harkonnen-g42-p1",
+      "outcome": "won",
+      "simulated_seconds": 529.04,
+      "wall_seconds": 1053.936179874996,
+      "model_calls": 19,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "lost",
+        "simulated_seconds": 776.224,
+        "digest": "15464561167680049367",
+        "cache_key": "af3dda6ed247cc588f7012567784f1b4ef8ce3e8904d541149f4579f396b363a",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-medium-a0-hard-harkonnen-g42-p1.json",
+            "sha256": "a82667095c98cab05c21333f9bb92cbf3ef3a94f7f743c14efca3702d64b9686"
+          }
+        ],
+        "reference": "native-7c355dd8add54cb2ab8439fd2e223075"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "infrastructure_failure",
+          "outcome": null,
+          "started_at": "2026-12-07T04:11:08.918201Z",
+          "wall_seconds": null,
+          "model_calls": 17,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": "Agent/hook exited 1; see cells/g64-s7301-medium-a0-hard-harkonnen-g42-p1/attempt-0001/turn-40.agent.stderr",
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p1/attempt-0001/score.json",
+              "sha256": "06b610abe0f1c674267d2d4f0a0282795487e58d681f6b2c6ec3a4fa20c7565e"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p1/attempt-0001/failure.json",
+              "sha256": "98500855aafcb125ec0abaee4dbc0aa063206d836220d34a29e52ace62a55eb0"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p1/attempt-0001/model-turns.jsonl",
+              "sha256": "7e7c95809ea1f6e10eb6f5dcf2d4bc326ef1acf229aa85b73a8c9cd5c63fc343"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p1/attempt-0001/report.md",
+              "sha256": "33b80afb7e88ff6c522ceabcb9160981084daa5904985c139a03bfd42555303e"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p1/attempt-0001/notes.json",
+              "sha256": "92971dad723514116567198cdf8ecc6ddb5a26c457554d72c0e98e7d4734b330"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p1/attempt-0001/command.json",
+              "sha256": "db282ebb51ce81e46f658922829efb5f9a40577959a7ef97d2411c691f1d5b51"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T19:42:59.477509Z",
+          "wall_seconds": 1053.936179874996,
+          "model_calls": 19,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p1/attempt-0002/score.json",
+              "sha256": "f6de02629dcc09c85153e9107a393cd039a3ea00f47a4268171fda306d499431"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p1/attempt-0002/model-turns.jsonl",
+              "sha256": "640304ab267453c098f11547f280e5d21718f84b774e5e41542919933524c641"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p1/attempt-0002/report.md",
+              "sha256": "808940a2b548e868f6369224775254d20b5b1ca00866d089137fae998e145aa0"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p1/attempt-0002/notes.json",
+              "sha256": "1f9d5a8d3eccf674fe7a08dd27f9d5e6b5f8e80080ad6d1932ff6d082fe55570"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p1/attempt-0002/command.json",
+              "sha256": "88e7844834c97a43d7a723bba043c004e1459126453885cf5b4bc3db64bef3f0"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p1/attempt-0002/process.json",
+              "sha256": "e4ba84b689b4f5ec6981ae8d9a2847b866aa7da4c67fddeec4c4476d4a7a9956"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p1/attempt-0002/score.json",
+          "sha256": "f6de02629dcc09c85153e9107a393cd039a3ea00f47a4268171fda306d499431"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p1/attempt-0002/model-turns.jsonl",
+          "sha256": "640304ab267453c098f11547f280e5d21718f84b774e5e41542919933524c641"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p1/attempt-0002/report.md",
+          "sha256": "808940a2b548e868f6369224775254d20b5b1ca00866d089137fae998e145aa0"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p1/attempt-0002/notes.json",
+          "sha256": "1f9d5a8d3eccf674fe7a08dd27f9d5e6b5f8e80080ad6d1932ff6d082fe55570"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p1/attempt-0002/command.json",
+          "sha256": "88e7844834c97a43d7a723bba043c004e1459126453885cf5b4bc3db64bef3f0"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-harkonnen-g42-p1/attempt-0002/process.json",
+          "sha256": "e4ba84b689b4f5ec6981ae8d9a2847b866aa7da4c67fddeec4c4476d4a7a9956"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "5311+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-medium-a0-hard-atreides-g43-p0",
+      "outcome": "won",
+      "simulated_seconds": 593.056,
+      "wall_seconds": 1271.762538228999,
+      "model_calls": 22,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 684,
+        "digest": "13638417174019285110",
+        "cache_key": "12d7be1769997cd425d3beb6eaec09881ad11caa46f3f2094d22a59e840f6ad5",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-medium-a0-hard-atreides-g43-p0.json",
+            "sha256": "604fa37f1f2b401316dfc560ae6528f80b8b7623fb4b996cdf0081a97efb860a"
+          }
+        ],
+        "reference": "native-50df3e242b534f129c9b8dc728d77009"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "infrastructure_failure",
+          "outcome": null,
+          "started_at": "2026-12-07T04:11:08.921930Z",
+          "wall_seconds": null,
+          "model_calls": 19,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": "Agent/hook exited 1; see cells/g64-s7301-medium-a0-hard-atreides-g43-p0/attempt-0001/turn-41.agent.stderr",
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p0/attempt-0001/score.json",
+              "sha256": "cdbd3b1f8061dedc8cca6228959a0e0cc0a81666f6efa5d463db067b3019dcf2"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p0/attempt-0001/failure.json",
+              "sha256": "4f1c96589d1e1de3b3281ca433359dad499e66d2880b34be9677be0b9c7e5ec0"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p0/attempt-0001/model-turns.jsonl",
+              "sha256": "470259f64629fb9d269ecffeff1ce592b8b8b1e5b37a7a0ad8169eb5f1dfd856"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p0/attempt-0001/report.md",
+              "sha256": "c159eefd3c80a426130ff6f6f41e446c12806f6d5bc3eb9ed7b9a34252bcfe92"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p0/attempt-0001/notes.json",
+              "sha256": "a16a4674073d8131dbfdfcffe17aae528526366007f32019dd5706d045b453bf"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p0/attempt-0001/command.json",
+              "sha256": "75ee7c6e23a4401ff468d34ca2d5acb846261bb62ec89cc31e5b47715eb354ee"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T19:42:59.477300Z",
+          "wall_seconds": 1271.762538228999,
+          "model_calls": 22,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p0/attempt-0002/score.json",
+              "sha256": "f01a08e80d7f47f5452ea0630700a32f269a3641de34d663337505eb044269f8"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p0/attempt-0002/model-turns.jsonl",
+              "sha256": "efdb2c0308dd58bfdf243089b105ce459d9f0351e2f60f191c2a44679de50263"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p0/attempt-0002/report.md",
+              "sha256": "fbb1fe943e1f7cd340c19966501215478d825e0091b1f11574722eeffc61d593"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p0/attempt-0002/notes.json",
+              "sha256": "330a7834178627186a01d0caad7b80e92b6dd4f85868dc8fc70f5ef5dec4712a"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p0/attempt-0002/command.json",
+              "sha256": "9b2e90ed877fa57640bd0a025728b65ad490d4c65c78099e4d258cf9dc8d4c5c"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p0/attempt-0002/process.json",
+              "sha256": "4ee81737312c357939f212f82edd261f8273406e2b4f7ab923dd9f2f247ebb13"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p0/attempt-0002/score.json",
+          "sha256": "f01a08e80d7f47f5452ea0630700a32f269a3641de34d663337505eb044269f8"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p0/attempt-0002/model-turns.jsonl",
+          "sha256": "efdb2c0308dd58bfdf243089b105ce459d9f0351e2f60f191c2a44679de50263"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p0/attempt-0002/report.md",
+          "sha256": "fbb1fe943e1f7cd340c19966501215478d825e0091b1f11574722eeffc61d593"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p0/attempt-0002/notes.json",
+          "sha256": "330a7834178627186a01d0caad7b80e92b6dd4f85868dc8fc70f5ef5dec4712a"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p0/attempt-0002/command.json",
+          "sha256": "9b2e90ed877fa57640bd0a025728b65ad490d4c65c78099e4d258cf9dc8d4c5c"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p0/attempt-0002/process.json",
+          "sha256": "4ee81737312c357939f212f82edd261f8273406e2b4f7ab923dd9f2f247ebb13"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "5311+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-medium-a0-hard-atreides-g43-p1",
+      "outcome": "won",
+      "simulated_seconds": 534.768,
+      "wall_seconds": 1308.5173167679968,
+      "model_calls": 23,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 700.944,
+        "digest": "9678449975043835861",
+        "cache_key": "5c988d209738254001364f240bf2d003881d41e08487b2e8a48f8c51d6affd33",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-medium-a0-hard-atreides-g43-p1.json",
+            "sha256": "0b965c4b3184bfab70b0ec46e59044a932db720c3356a3bb81c831b733a360b2"
+          }
+        ],
+        "reference": "native-906bbf50f7c346b5945da8d243ac6a41"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "infrastructure_failure",
+          "outcome": null,
+          "started_at": "2026-12-07T04:11:08.924868Z",
+          "wall_seconds": null,
+          "model_calls": 19,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": "Agent/hook exited 1; see cells/g64-s7301-medium-a0-hard-atreides-g43-p1/attempt-0001/turn-47.agent.stderr",
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p1/attempt-0001/score.json",
+              "sha256": "b48143e57145fd8cbf0a0f6c3b4c663e1e6e67a6ae2ec50c4f86dc286484b190"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p1/attempt-0001/failure.json",
+              "sha256": "5f36b0065367aac23d34babcafad80e648483d27e436822ff1748d6ca1171a82"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p1/attempt-0001/model-turns.jsonl",
+              "sha256": "edb3444733682a997cbb4f8d3fc349999c3c989011f291d8691adf1aaf0ef640"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p1/attempt-0001/report.md",
+              "sha256": "dee5daf807256fe3294714344675d35c4c98c27e37abca4d84f56bfa1007223c"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p1/attempt-0001/notes.json",
+              "sha256": "752315a8f38813349fe32d0b5836a7d4a4c6cb6d2a2185d892b2f985332969f3"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p1/attempt-0001/command.json",
+              "sha256": "9e468f8d83c2f9ca3416403773f30a4a9528f2e6fe99f46fd76544b509410e55"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T19:42:59.484720Z",
+          "wall_seconds": 1308.5173167679968,
+          "model_calls": 23,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p1/attempt-0002/score.json",
+              "sha256": "5c1d7f47353b4c5bdea28369dfd61c24b98d334f06f62ed5f45ec439d121f9f8"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p1/attempt-0002/model-turns.jsonl",
+              "sha256": "aa274d8274b3a5a9273348cb6044fcc1453c0f153745c7a2a27202f825538a38"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p1/attempt-0002/report.md",
+              "sha256": "649992891ce4a29630ef8d72e9c06fc181c8e468a22807fef451301ba8cd1090"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p1/attempt-0002/notes.json",
+              "sha256": "127bc961d499e2eedfac8f4135aaa811785279b69ceb63d838b54b9e6be84d08"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p1/attempt-0002/command.json",
+              "sha256": "59e9d1f91c0f6d55e3a2ce3db87220881ceb91b6ea0fff1423878e2c0eee03c9"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p1/attempt-0002/process.json",
+              "sha256": "f019d7f403c7e2d708a9f794fc9fb82c33e577aa676996584746ee5e987d9ba2"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p1/attempt-0002/score.json",
+          "sha256": "5c1d7f47353b4c5bdea28369dfd61c24b98d334f06f62ed5f45ec439d121f9f8"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p1/attempt-0002/model-turns.jsonl",
+          "sha256": "aa274d8274b3a5a9273348cb6044fcc1453c0f153745c7a2a27202f825538a38"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p1/attempt-0002/report.md",
+          "sha256": "649992891ce4a29630ef8d72e9c06fc181c8e468a22807fef451301ba8cd1090"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p1/attempt-0002/notes.json",
+          "sha256": "127bc961d499e2eedfac8f4135aaa811785279b69ceb63d838b54b9e6be84d08"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p1/attempt-0002/command.json",
+          "sha256": "59e9d1f91c0f6d55e3a2ce3db87220881ceb91b6ea0fff1423878e2c0eee03c9"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-hard-atreides-g43-p1/attempt-0002/process.json",
+          "sha256": "f019d7f403c7e2d708a9f794fc9fb82c33e577aa676996584746ee5e987d9ba2"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "5311+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-medium-a0-brutal-harkonnen-g42-p0",
+      "outcome": "won",
+      "simulated_seconds": 683.52,
+      "wall_seconds": 2001.779659628999,
+      "model_calls": 34,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "lost",
+        "simulated_seconds": 821.12,
+        "digest": "5013110548818073538",
+        "cache_key": "fe6ecce6d70835df174624cf4439884ab4d15a4e29897a92b4f86aa9c34cf6d8",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-medium-a0-brutal-harkonnen-g42-p0.json",
+            "sha256": "251780207bd5be7a8fb1b5be9ace4e1c1e0b603ea5364c6b654d2275ccde2562"
+          }
+        ],
+        "reference": "native-83475209332541d2be20f983d9bbb315"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "infrastructure_failure",
+          "outcome": null,
+          "started_at": "2026-12-07T19:41:23.350850Z",
+          "wall_seconds": 0.004704184000729583,
+          "model_calls": 0,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": "Interrupted execution",
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p0/attempt-0001/command.json",
+              "sha256": "5943164236f4a5fd37903b678f57f16b3f02cd5ab570a96574929f9cd60d2f6c"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p0/attempt-0001/process.json",
+              "sha256": "be1b4a80d4dfe6f11b1be9556256a87b82a83fd5743241ae8cec922c5669c7c9"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T20:00:33.451433Z",
+          "wall_seconds": 2001.779659628999,
+          "model_calls": 34,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p0/attempt-0002/score.json",
+              "sha256": "c3135e9248f76edbffcfe729fd6d4b325ffd748d4b5e9f7de04b25172091e67a"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p0/attempt-0002/model-turns.jsonl",
+              "sha256": "5fbda5b94762c48ab68f3a228537e4961409bacd6d33dff0c8c0b9ed193381f1"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p0/attempt-0002/report.md",
+              "sha256": "ba9e3e2d10fe5f3858a5ac3b024a03b804c15cd7faf38e312261dc4ecdaa1828"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p0/attempt-0002/notes.json",
+              "sha256": "9dd30e4297ffa094e8811f06c5cbae580a4bd64623fe05f482569727666e9ef8"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p0/attempt-0002/command.json",
+              "sha256": "1e6065a9279f1f125284f071d0ae931aa27e6fe8797c764b393efe371fbcb812"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p0/attempt-0002/process.json",
+              "sha256": "7c5f698c1871815c410664a94cbcb2c3074dae6aaa06e42da3406bd8963f4dbf"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p0/attempt-0002/score.json",
+          "sha256": "c3135e9248f76edbffcfe729fd6d4b325ffd748d4b5e9f7de04b25172091e67a"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p0/attempt-0002/model-turns.jsonl",
+          "sha256": "5fbda5b94762c48ab68f3a228537e4961409bacd6d33dff0c8c0b9ed193381f1"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p0/attempt-0002/report.md",
+          "sha256": "ba9e3e2d10fe5f3858a5ac3b024a03b804c15cd7faf38e312261dc4ecdaa1828"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p0/attempt-0002/notes.json",
+          "sha256": "9dd30e4297ffa094e8811f06c5cbae580a4bd64623fe05f482569727666e9ef8"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p0/attempt-0002/command.json",
+          "sha256": "1e6065a9279f1f125284f071d0ae931aa27e6fe8797c764b393efe371fbcb812"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p0/attempt-0002/process.json",
+          "sha256": "7c5f698c1871815c410664a94cbcb2c3074dae6aaa06e42da3406bd8963f4dbf"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "5311+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-medium-a0-brutal-harkonnen-g42-p1",
+      "outcome": "won",
+      "simulated_seconds": 632.304,
+      "wall_seconds": 1365.3317902890049,
+      "model_calls": 24,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 757.92,
+        "digest": "11507937134159645583",
+        "cache_key": "ab0d95e92723c36c6cae39f68c66d9204876143d98d57ac21b9104c7f63de434",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-medium-a0-brutal-harkonnen-g42-p1.json",
+            "sha256": "40ef86900ca1c462706b5780ecef3aedeffc1c080d0d4f7fc93feed1f3316180"
+          }
+        ],
+        "reference": "native-a38d86e9752648c99d2827d995e6ddf1"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T20:04:11.275911Z",
+          "wall_seconds": 1365.3317902890049,
+          "model_calls": 24,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/score.json",
+              "sha256": "85e0f0f43f1103a67c0e4f033be2f345ad218d61c2c4368a149644a01ff00ac4"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/model-turns.jsonl",
+              "sha256": "8552e7c5c743280716661fdd7861dd209329b37cd2dbda5dff458b824298364c"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/report.md",
+              "sha256": "55d48deceb171100fb71410a29ba3ed1b1e038a3c45fab9714660190360467e4"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/notes.json",
+              "sha256": "1cdca9fcd399aae0a3e0829522b258b60842598d482c7d76731767bebaada06c"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/command.json",
+              "sha256": "d67cbefe25bbfffd24a7f6aad29becec38c49411586e42ca13c27a335317d652"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/process.json",
+              "sha256": "c59c4878428ab96c5945fdc92b3167bff83fa0efc9bedde569e9e5763b0fee6a"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/score.json",
+          "sha256": "85e0f0f43f1103a67c0e4f033be2f345ad218d61c2c4368a149644a01ff00ac4"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/model-turns.jsonl",
+          "sha256": "8552e7c5c743280716661fdd7861dd209329b37cd2dbda5dff458b824298364c"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/report.md",
+          "sha256": "55d48deceb171100fb71410a29ba3ed1b1e038a3c45fab9714660190360467e4"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/notes.json",
+          "sha256": "1cdca9fcd399aae0a3e0829522b258b60842598d482c7d76731767bebaada06c"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/command.json",
+          "sha256": "d67cbefe25bbfffd24a7f6aad29becec38c49411586e42ca13c27a335317d652"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/process.json",
+          "sha256": "c59c4878428ab96c5945fdc92b3167bff83fa0efc9bedde569e9e5763b0fee6a"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "5311+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-medium-a0-brutal-atreides-g43-p0",
+      "outcome": "won",
+      "simulated_seconds": 855.424,
+      "wall_seconds": 3132.739969146998,
+      "model_calls": 56,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 1424.464,
+        "digest": "14419463310631016902",
+        "cache_key": "53b393229326dd58102c4cfc7db103e6d43e3b0c5626c1beabdbf0a26aed8333",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-medium-a0-brutal-atreides-g43-p0.json",
+            "sha256": "1a1ff80586484ca4830b4f75251de1f29f6dce369b48d6cccd03fbe1207859d4"
+          }
+        ],
+        "reference": "native-d3a255dcb0874bb5b510f916b206d6f1"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T20:04:48.038504Z",
+          "wall_seconds": 3132.739969146998,
+          "model_calls": 56,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p0/attempt-0001/score.json",
+              "sha256": "2a600be7b21f95e89e08bc5fabf8890ce0395fbe0ea633afcaa0e7e6e2316d1f"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p0/attempt-0001/model-turns.jsonl",
+              "sha256": "49ceebcc99067b1fdb0db007adcd544c587077105b799d525c238e09888ef386"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p0/attempt-0001/report.md",
+              "sha256": "80f738e3d1beeb45329e42f2933ed7c7855e00e13eee9b4480ef7d34046196e3"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p0/attempt-0001/notes.json",
+              "sha256": "dca6db9e1c73a4e42f494eca65524702c07fdaed495d1eaed63301c867ff3cac"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p0/attempt-0001/command.json",
+              "sha256": "939b0cb27ed098d6bb0df85e05e69d77a19415cf554cf53c43a2956227b53c5b"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p0/attempt-0001/process.json",
+              "sha256": "6e72269a11cf3e89bc5e24c6f082455d6c7da8ba5556d28dc00c7fbd31da4cb1"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p0/attempt-0001/score.json",
+          "sha256": "2a600be7b21f95e89e08bc5fabf8890ce0395fbe0ea633afcaa0e7e6e2316d1f"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p0/attempt-0001/model-turns.jsonl",
+          "sha256": "49ceebcc99067b1fdb0db007adcd544c587077105b799d525c238e09888ef386"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p0/attempt-0001/report.md",
+          "sha256": "80f738e3d1beeb45329e42f2933ed7c7855e00e13eee9b4480ef7d34046196e3"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p0/attempt-0001/notes.json",
+          "sha256": "dca6db9e1c73a4e42f494eca65524702c07fdaed495d1eaed63301c867ff3cac"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p0/attempt-0001/command.json",
+          "sha256": "939b0cb27ed098d6bb0df85e05e69d77a19415cf554cf53c43a2956227b53c5b"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p0/attempt-0001/process.json",
+          "sha256": "6e72269a11cf3e89bc5e24c6f082455d6c7da8ba5556d28dc00c7fbd31da4cb1"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "5311+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-medium-a0-brutal-atreides-g43-p1",
+      "outcome": "won",
+      "simulated_seconds": 840.16,
+      "wall_seconds": 3461.182421826001,
+      "model_calls": 61,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 1018.512,
+        "digest": "17643618683331416063",
+        "cache_key": "4bd7502cdb1d2335c0fba2c3955334bdae4e60c494d7d80bd502d3736d299e86",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-medium-a0-brutal-atreides-g43-p1.json",
+            "sha256": "c64e113c3f60532984bc7c6e3d6c6008f4a6de2fe0cd47701628d01ffe75b5da"
+          }
+        ],
+        "reference": "native-ec8db93d4fec42f0830c225f5aacabac"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T20:26:56.640028Z",
+          "wall_seconds": 3461.182421826001,
+          "model_calls": 61,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p1/attempt-0001/score.json",
+              "sha256": "f7a6c392c49b41627bed3c1677f04ec0db6b3b851aeab1a07dc04888a9ac88c9"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p1/attempt-0001/model-turns.jsonl",
+              "sha256": "79765bf960fd8feb9a0102e19be5ed2bf83213ada5a418bc30b328fb32e1c002"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p1/attempt-0001/report.md",
+              "sha256": "1722a2a24a9b38e1a0445281dbe88607a5ba0f2e79a497e80f0939a248bb87de"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p1/attempt-0001/notes.json",
+              "sha256": "901ed2ececf00699dd0746632117c50f67e4163939e73ea440bdbca3d9569f96"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p1/attempt-0001/command.json",
+              "sha256": "05576c0bfb2a1fb3105f574b19956b5ba1d5247b2194aae7cbac32d87ba2ab1a"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p1/attempt-0001/process.json",
+              "sha256": "28608615b62a12622c1bbdac5e588e87d36111f3747a2efe5faa744ab8ccd7b5"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p1/attempt-0001/score.json",
+          "sha256": "f7a6c392c49b41627bed3c1677f04ec0db6b3b851aeab1a07dc04888a9ac88c9"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p1/attempt-0001/model-turns.jsonl",
+          "sha256": "79765bf960fd8feb9a0102e19be5ed2bf83213ada5a418bc30b328fb32e1c002"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p1/attempt-0001/report.md",
+          "sha256": "1722a2a24a9b38e1a0445281dbe88607a5ba0f2e79a497e80f0939a248bb87de"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p1/attempt-0001/notes.json",
+          "sha256": "901ed2ececf00699dd0746632117c50f67e4163939e73ea440bdbca3d9569f96"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p1/attempt-0001/command.json",
+          "sha256": "05576c0bfb2a1fb3105f574b19956b5ba1d5247b2194aae7cbac32d87ba2ab1a"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a0-brutal-atreides-g43-p1/attempt-0001/process.json",
+          "sha256": "28608615b62a12622c1bbdac5e588e87d36111f3747a2efe5faa744ab8ccd7b5"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "5311+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7302-medium-a0-hard-harkonnen-g42-p0",
+      "outcome": "won",
+      "simulated_seconds": 551.168,
+      "wall_seconds": 542.7798797720025,
+      "model_calls": 10,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "lost",
+        "simulated_seconds": 824.528,
+        "digest": "1644120896122947706",
+        "cache_key": "6dc65e63634d6cce60e7b7e1102616bf8172ff4788589b505e8ecc59bfea4360",
+        "evidence": [
+          {
+            "path": "controls/g64-s7302-medium-a0-hard-harkonnen-g42-p0.json",
+            "sha256": "8d26415240a49de528d5a1bb57c471bd676cc40af9294687a2328cd074c66cec"
+          }
+        ],
+        "reference": "native-26e4187a528b4c54b690f7934bb83d57"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T20:33:55.259625Z",
+          "wall_seconds": 542.7798797720025,
+          "model_calls": 10,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/score.json",
+              "sha256": "bb0e24af9a4519e8b5191a73ef3f44709e0367d7d8834410b158da244a9f7ea3"
+            },
+            {
+              "path": "cells/g64-s7302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/model-turns.jsonl",
+              "sha256": "ab763308fc4e762b785d9ace0d4d4ddc784d198322c82f892cfad5426e8503bc"
+            },
+            {
+              "path": "cells/g64-s7302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/report.md",
+              "sha256": "d171a2537398bc212484e06d0e90ec25aadf910ce8ff9c8450986b3988fea465"
+            },
+            {
+              "path": "cells/g64-s7302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/notes.json",
+              "sha256": "9951b48f4531ffead761ec8f124ac30d161d26d0fdd4ced5d3d888805bfa93c7"
+            },
+            {
+              "path": "cells/g64-s7302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/command.json",
+              "sha256": "8a64b0d46ee5d4a1971c44e63cfcd23d2d9eff36f412c4a6ae5671aa711fb484"
+            },
+            {
+              "path": "cells/g64-s7302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/process.json",
+              "sha256": "d68d4f2d1c6a622dfaea3210656f6109c9bfc0c012d6e7e35034ca5de5d2c980"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/score.json",
+          "sha256": "bb0e24af9a4519e8b5191a73ef3f44709e0367d7d8834410b158da244a9f7ea3"
+        },
+        {
+          "path": "cells/g64-s7302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/model-turns.jsonl",
+          "sha256": "ab763308fc4e762b785d9ace0d4d4ddc784d198322c82f892cfad5426e8503bc"
+        },
+        {
+          "path": "cells/g64-s7302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/report.md",
+          "sha256": "d171a2537398bc212484e06d0e90ec25aadf910ce8ff9c8450986b3988fea465"
+        },
+        {
+          "path": "cells/g64-s7302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/notes.json",
+          "sha256": "9951b48f4531ffead761ec8f124ac30d161d26d0fdd4ced5d3d888805bfa93c7"
+        },
+        {
+          "path": "cells/g64-s7302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/command.json",
+          "sha256": "8a64b0d46ee5d4a1971c44e63cfcd23d2d9eff36f412c4a6ae5671aa711fb484"
+        },
+        {
+          "path": "cells/g64-s7302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/process.json",
+          "sha256": "d68d4f2d1c6a622dfaea3210656f6109c9bfc0c012d6e7e35034ca5de5d2c980"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7302-medium-a0-brutal-atreides-g43-p1",
+      "outcome": "lost",
+      "simulated_seconds": 1003.632,
+      "wall_seconds": 2015.3076429939974,
+      "model_calls": 34,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "lost",
+        "simulated_seconds": 1010.576,
+        "digest": "4676389109115556508",
+        "cache_key": "8c091ec3266cff2924099cb97eb26f26ae3c958a18cf6d8f1c0d558a396e87c2",
+        "evidence": [
+          {
+            "path": "controls/g64-s7302-medium-a0-brutal-atreides-g43-p1.json",
+            "sha256": "5b6d37be668f1c9ed402c82ab0fcaf7868d369d5362f4cbacb192cfa250905b3"
+          }
+        ],
+        "reference": "native-50b419867ca34282853bd5fb70ecf6d0"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-07T20:42:58.074039Z",
+          "wall_seconds": 2015.3076429939974,
+          "model_calls": 34,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7302-medium-a0-brutal-atreides-g43-p1/attempt-0001/score.json",
+              "sha256": "762878146796e4f2589c365f1365bdc7722987330eb608bd53f344aaac8882ea"
+            },
+            {
+              "path": "cells/g64-s7302-medium-a0-brutal-atreides-g43-p1/attempt-0001/model-turns.jsonl",
+              "sha256": "245aff8b670f8179ce0ab5c260d9c238575b49bcc361a5965965f3e2337387bb"
+            },
+            {
+              "path": "cells/g64-s7302-medium-a0-brutal-atreides-g43-p1/attempt-0001/report.md",
+              "sha256": "333645b9a831eca88a7cc77562bd623eeecca763a330f1e4e66b61a3aec08f4e"
+            },
+            {
+              "path": "cells/g64-s7302-medium-a0-brutal-atreides-g43-p1/attempt-0001/notes.json",
+              "sha256": "29e04ed4714983392d0e7382c0b52dc872144adfa0aca73327e43a8991b1762f"
+            },
+            {
+              "path": "cells/g64-s7302-medium-a0-brutal-atreides-g43-p1/attempt-0001/command.json",
+              "sha256": "7c25b66fe6c99e9b73398eeb27e9891570d37f1dde0422ded5ff3b5f02e055d7"
+            },
+            {
+              "path": "cells/g64-s7302-medium-a0-brutal-atreides-g43-p1/attempt-0001/process.json",
+              "sha256": "d3a5e378468bf55d0e06cfbbe248ac5ac57a2a40dbf5b32291afe2c7a8b6f38f"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7302-medium-a0-brutal-atreides-g43-p1/attempt-0001/score.json",
+          "sha256": "762878146796e4f2589c365f1365bdc7722987330eb608bd53f344aaac8882ea"
+        },
+        {
+          "path": "cells/g64-s7302-medium-a0-brutal-atreides-g43-p1/attempt-0001/model-turns.jsonl",
+          "sha256": "245aff8b670f8179ce0ab5c260d9c238575b49bcc361a5965965f3e2337387bb"
+        },
+        {
+          "path": "cells/g64-s7302-medium-a0-brutal-atreides-g43-p1/attempt-0001/report.md",
+          "sha256": "333645b9a831eca88a7cc77562bd623eeecca763a330f1e4e66b61a3aec08f4e"
+        },
+        {
+          "path": "cells/g64-s7302-medium-a0-brutal-atreides-g43-p1/attempt-0001/notes.json",
+          "sha256": "29e04ed4714983392d0e7382c0b52dc872144adfa0aca73327e43a8991b1762f"
+        },
+        {
+          "path": "cells/g64-s7302-medium-a0-brutal-atreides-g43-p1/attempt-0001/command.json",
+          "sha256": "7c25b66fe6c99e9b73398eeb27e9891570d37f1dde0422ded5ff3b5f02e055d7"
+        },
+        {
+          "path": "cells/g64-s7302-medium-a0-brutal-atreides-g43-p1/attempt-0001/process.json",
+          "sha256": "d3a5e378468bf55d0e06cfbbe248ac5ac57a2a40dbf5b32291afe2c7a8b6f38f"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s8302-medium-a0-hard-harkonnen-g42-p0",
+      "outcome": "won",
+      "simulated_seconds": 539.632,
+      "wall_seconds": 633.790614341,
+      "model_calls": 9,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "lost",
+        "simulated_seconds": 836.368,
+        "digest": "9682423552504890211",
+        "cache_key": "5a547a0c9c2feea88732a0041340c9542250e621d81d5808e9a841f6e9b4e023",
+        "evidence": [
+          {
+            "path": "controls/g64-s8302-medium-a0-hard-harkonnen-g42-p0.json",
+            "sha256": "769c96c6e18bdca29118438b98cf03a36dd9cf1806c76711d1da0b7d247972ff"
+          }
+        ],
+        "reference": "native-b675a59ad5fa42a89842b9924a01cfe2"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T20:57:00.810781Z",
+          "wall_seconds": 633.790614341,
+          "model_calls": 9,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s8302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/score.json",
+              "sha256": "fbc08283e3b223de217e629939ac58c701019cb5a7ffea81be4f375db07bb64a"
+            },
+            {
+              "path": "cells/g64-s8302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/model-turns.jsonl",
+              "sha256": "d76589fd36ca8f1f08f7353a1cbf17d477259e83aef2c9fd238f7ccb66a8ce57"
+            },
+            {
+              "path": "cells/g64-s8302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/report.md",
+              "sha256": "3960de699a47dbb4c2e2d2b0d48f94a5c4ee8fff472e417832e0dd7cc3244d13"
+            },
+            {
+              "path": "cells/g64-s8302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/notes.json",
+              "sha256": "7190471ccbf0e026d1da52b9d9b920dde196f235d09215aa03854d635d142206"
+            },
+            {
+              "path": "cells/g64-s8302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/command.json",
+              "sha256": "7dbf93bfa241e08cd17117102fa8bebac3fdc7da9932f84881c41a307e51c691"
+            },
+            {
+              "path": "cells/g64-s8302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/process.json",
+              "sha256": "74e295613b92b58842b385a12765858d1421cec2e581ed6ed25e084ee53f70cb"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s8302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/score.json",
+          "sha256": "fbc08283e3b223de217e629939ac58c701019cb5a7ffea81be4f375db07bb64a"
+        },
+        {
+          "path": "cells/g64-s8302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/model-turns.jsonl",
+          "sha256": "d76589fd36ca8f1f08f7353a1cbf17d477259e83aef2c9fd238f7ccb66a8ce57"
+        },
+        {
+          "path": "cells/g64-s8302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/report.md",
+          "sha256": "3960de699a47dbb4c2e2d2b0d48f94a5c4ee8fff472e417832e0dd7cc3244d13"
+        },
+        {
+          "path": "cells/g64-s8302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/notes.json",
+          "sha256": "7190471ccbf0e026d1da52b9d9b920dde196f235d09215aa03854d635d142206"
+        },
+        {
+          "path": "cells/g64-s8302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/command.json",
+          "sha256": "7dbf93bfa241e08cd17117102fa8bebac3fdc7da9932f84881c41a307e51c691"
+        },
+        {
+          "path": "cells/g64-s8302-medium-a0-hard-harkonnen-g42-p0/attempt-0001/process.json",
+          "sha256": "74e295613b92b58842b385a12765858d1421cec2e581ed6ed25e084ee53f70cb"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s8302-medium-a0-brutal-atreides-g43-p1",
+      "outcome": "won",
+      "simulated_seconds": 1402.912,
+      "wall_seconds": 1319.9735172309956,
+      "model_calls": 24,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 942.272,
+        "digest": "3979037418838016643",
+        "cache_key": "de4d6f9ace48e82e35015f53a23b942b3a3f836eb0cfdb5eb3eac9476dc48ff9",
+        "evidence": [
+          {
+            "path": "controls/g64-s8302-medium-a0-brutal-atreides-g43-p1.json",
+            "sha256": "6554c7616328e0a237a6c7250c8c55b22b56fa09f745bf0f8d10a1b4b9036a1f"
+          }
+        ],
+        "reference": "native-27709e63159645258521ab4f91240293"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T21:07:34.635557Z",
+          "wall_seconds": 1319.9735172309956,
+          "model_calls": 24,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s8302-medium-a0-brutal-atreides-g43-p1/attempt-0001/score.json",
+              "sha256": "58c7560946cd1159b65c09e4beeaec3d5128e534ba44528fc38e0faaf89559bc"
+            },
+            {
+              "path": "cells/g64-s8302-medium-a0-brutal-atreides-g43-p1/attempt-0001/model-turns.jsonl",
+              "sha256": "ad0db9beb8de220cde7a010f562a3efef2957d9f6a3423b608be8360fc063d69"
+            },
+            {
+              "path": "cells/g64-s8302-medium-a0-brutal-atreides-g43-p1/attempt-0001/report.md",
+              "sha256": "941c293f8a7b15f38f6ad3cfb7aa34be650b8b0ae01bf0997f792549cd31fd07"
+            },
+            {
+              "path": "cells/g64-s8302-medium-a0-brutal-atreides-g43-p1/attempt-0001/notes.json",
+              "sha256": "833c62790ab6b00e7ce5ba4313aa4916f9d8ed627940d647fb2991b9bd107cf3"
+            },
+            {
+              "path": "cells/g64-s8302-medium-a0-brutal-atreides-g43-p1/attempt-0001/command.json",
+              "sha256": "9cef739f061d9e4fbb19005346ed002e44f5204f26d7cf29923fa5b00d141830"
+            },
+            {
+              "path": "cells/g64-s8302-medium-a0-brutal-atreides-g43-p1/attempt-0001/process.json",
+              "sha256": "cbfa35d2e578a33130d89bb8d56a4eaec42fd2e711c3b51045884aeea41f48c6"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s8302-medium-a0-brutal-atreides-g43-p1/attempt-0001/score.json",
+          "sha256": "58c7560946cd1159b65c09e4beeaec3d5128e534ba44528fc38e0faaf89559bc"
+        },
+        {
+          "path": "cells/g64-s8302-medium-a0-brutal-atreides-g43-p1/attempt-0001/model-turns.jsonl",
+          "sha256": "ad0db9beb8de220cde7a010f562a3efef2957d9f6a3423b608be8360fc063d69"
+        },
+        {
+          "path": "cells/g64-s8302-medium-a0-brutal-atreides-g43-p1/attempt-0001/report.md",
+          "sha256": "941c293f8a7b15f38f6ad3cfb7aa34be650b8b0ae01bf0997f792549cd31fd07"
+        },
+        {
+          "path": "cells/g64-s8302-medium-a0-brutal-atreides-g43-p1/attempt-0001/notes.json",
+          "sha256": "833c62790ab6b00e7ce5ba4313aa4916f9d8ed627940d647fb2991b9bd107cf3"
+        },
+        {
+          "path": "cells/g64-s8302-medium-a0-brutal-atreides-g43-p1/attempt-0001/command.json",
+          "sha256": "9cef739f061d9e4fbb19005346ed002e44f5204f26d7cf29923fa5b00d141830"
+        },
+        {
+          "path": "cells/g64-s8302-medium-a0-brutal-atreides-g43-p1/attempt-0001/process.json",
+          "sha256": "cbfa35d2e578a33130d89bb8d56a4eaec42fd2e711c3b51045884aeea41f48c6"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g128-s8301-medium-a0-hard-harkonnen-g42-p0",
+      "outcome": "won",
+      "simulated_seconds": 1166,
+      "wall_seconds": 1063.6918255350029,
+      "model_calls": 20,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 1747.28,
+        "digest": "12582715438047441265",
+        "cache_key": "77913d4d018ec14289ffbd2f941a1be453fc869e6670e22d762c85324ed42c1d",
+        "evidence": [
+          {
+            "path": "controls/g128-s8301-medium-a0-hard-harkonnen-g42-p0.json",
+            "sha256": "a77ceca9e8943772a9e64721ef63276ea73942d83669327cf0f3dff932f8e6e8"
+          }
+        ],
+        "reference": "native-951ec5495d404e759ee49aa9292e6ee6"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T21:16:33.420069Z",
+          "wall_seconds": 1063.6918255350029,
+          "model_calls": 20,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g128-s8301-medium-a0-hard-harkonnen-g42-p0/attempt-0001/score.json",
+              "sha256": "8ff7dadc30cc4d8682b46e6ebe16bdbe05c21db064b4a734925e2165325a10cb"
+            },
+            {
+              "path": "cells/g128-s8301-medium-a0-hard-harkonnen-g42-p0/attempt-0001/model-turns.jsonl",
+              "sha256": "ce726ca9f669c1d3a286d991c6f853b793639c221c62e0e94b88bc728bb4606f"
+            },
+            {
+              "path": "cells/g128-s8301-medium-a0-hard-harkonnen-g42-p0/attempt-0001/report.md",
+              "sha256": "96a92a58a2e4e301f366262d73dd8f578e7c454eeb5415188e348ede18402bc6"
+            },
+            {
+              "path": "cells/g128-s8301-medium-a0-hard-harkonnen-g42-p0/attempt-0001/notes.json",
+              "sha256": "f45635bb8318a0d9b5dbcd353f1b239e3bf857a30d3d50c61ba70cc270af79db"
+            },
+            {
+              "path": "cells/g128-s8301-medium-a0-hard-harkonnen-g42-p0/attempt-0001/command.json",
+              "sha256": "7a61b1a60aa996f56889f9709fba98c90e2a9eebd1688de8bf023bcc104768e0"
+            },
+            {
+              "path": "cells/g128-s8301-medium-a0-hard-harkonnen-g42-p0/attempt-0001/process.json",
+              "sha256": "2a7dfd9edaa8122a3d96cde0efba85a02aa15138f75dab191c48f4752e5e0032"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g128-s8301-medium-a0-hard-harkonnen-g42-p0/attempt-0001/score.json",
+          "sha256": "8ff7dadc30cc4d8682b46e6ebe16bdbe05c21db064b4a734925e2165325a10cb"
+        },
+        {
+          "path": "cells/g128-s8301-medium-a0-hard-harkonnen-g42-p0/attempt-0001/model-turns.jsonl",
+          "sha256": "ce726ca9f669c1d3a286d991c6f853b793639c221c62e0e94b88bc728bb4606f"
+        },
+        {
+          "path": "cells/g128-s8301-medium-a0-hard-harkonnen-g42-p0/attempt-0001/report.md",
+          "sha256": "96a92a58a2e4e301f366262d73dd8f578e7c454eeb5415188e348ede18402bc6"
+        },
+        {
+          "path": "cells/g128-s8301-medium-a0-hard-harkonnen-g42-p0/attempt-0001/notes.json",
+          "sha256": "f45635bb8318a0d9b5dbcd353f1b239e3bf857a30d3d50c61ba70cc270af79db"
+        },
+        {
+          "path": "cells/g128-s8301-medium-a0-hard-harkonnen-g42-p0/attempt-0001/command.json",
+          "sha256": "7a61b1a60aa996f56889f9709fba98c90e2a9eebd1688de8bf023bcc104768e0"
+        },
+        {
+          "path": "cells/g128-s8301-medium-a0-hard-harkonnen-g42-p0/attempt-0001/process.json",
+          "sha256": "2a7dfd9edaa8122a3d96cde0efba85a02aa15138f75dab191c48f4752e5e0032"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g128-s8301-medium-a0-hard-atreides-g43-p1",
+      "outcome": "won",
+      "simulated_seconds": 574.608,
+      "wall_seconds": 605.2353969069954,
+      "model_calls": 11,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 1330.048,
+        "digest": "10850921898793294538",
+        "cache_key": "230ba5ccf4a803d8d6a3e750e095a241cb83cb1fad069f1622e1f823d628b7f1",
+        "evidence": [
+          {
+            "path": "controls/g128-s8301-medium-a0-hard-atreides-g43-p1.json",
+            "sha256": "b303de57cd412f1bd9e22be34f2485dd0ee6fb2ae5bdddd2dd09b72c7fd9efb4"
+          }
+        ],
+        "reference": "native-acf198b4e4ba46009f258a4f51577abc"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T21:24:37.858282Z",
+          "wall_seconds": 605.2353969069954,
+          "model_calls": 11,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g128-s8301-medium-a0-hard-atreides-g43-p1/attempt-0001/score.json",
+              "sha256": "dc42fdf596b9bb5b3064acf2adc6f4757c1a57b0ae5edb8ef37214b790a053f9"
+            },
+            {
+              "path": "cells/g128-s8301-medium-a0-hard-atreides-g43-p1/attempt-0001/model-turns.jsonl",
+              "sha256": "2407fb00f2caae6d2627a6112667f91f3f15b57f43a7a2bbba5c580d0f40ff72"
+            },
+            {
+              "path": "cells/g128-s8301-medium-a0-hard-atreides-g43-p1/attempt-0001/report.md",
+              "sha256": "1a579b254e2c18a7dfb2d2f2d552ed48cd7808f8b1c8813ed090174ded91ab11"
+            },
+            {
+              "path": "cells/g128-s8301-medium-a0-hard-atreides-g43-p1/attempt-0001/notes.json",
+              "sha256": "cd852ffaedd8e9e58a49a9a560d3ac9836f3aff59cb390bcee380dc6130b32cb"
+            },
+            {
+              "path": "cells/g128-s8301-medium-a0-hard-atreides-g43-p1/attempt-0001/command.json",
+              "sha256": "0681e776ca82444aba625d730e1ee156f3cd0a4b7df38995edf626453c7e9a75"
+            },
+            {
+              "path": "cells/g128-s8301-medium-a0-hard-atreides-g43-p1/attempt-0001/process.json",
+              "sha256": "52d407c1a1d92cc88331593aeb46830c2e053978991a2bd06810aadcc7597f2f"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g128-s8301-medium-a0-hard-atreides-g43-p1/attempt-0001/score.json",
+          "sha256": "dc42fdf596b9bb5b3064acf2adc6f4757c1a57b0ae5edb8ef37214b790a053f9"
+        },
+        {
+          "path": "cells/g128-s8301-medium-a0-hard-atreides-g43-p1/attempt-0001/model-turns.jsonl",
+          "sha256": "2407fb00f2caae6d2627a6112667f91f3f15b57f43a7a2bbba5c580d0f40ff72"
+        },
+        {
+          "path": "cells/g128-s8301-medium-a0-hard-atreides-g43-p1/attempt-0001/report.md",
+          "sha256": "1a579b254e2c18a7dfb2d2f2d552ed48cd7808f8b1c8813ed090174ded91ab11"
+        },
+        {
+          "path": "cells/g128-s8301-medium-a0-hard-atreides-g43-p1/attempt-0001/notes.json",
+          "sha256": "cd852ffaedd8e9e58a49a9a560d3ac9836f3aff59cb390bcee380dc6130b32cb"
+        },
+        {
+          "path": "cells/g128-s8301-medium-a0-hard-atreides-g43-p1/attempt-0001/command.json",
+          "sha256": "0681e776ca82444aba625d730e1ee156f3cd0a4b7df38995edf626453c7e9a75"
+        },
+        {
+          "path": "cells/g128-s8301-medium-a0-hard-atreides-g43-p1/attempt-0001/process.json",
+          "sha256": "52d407c1a1d92cc88331593aeb46830c2e053978991a2bd06810aadcc7597f2f"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g128-s8301-medium-a0-brutal-harkonnen-g42-p1",
+      "outcome": "lost",
+      "simulated_seconds": 1651.792,
+      "wall_seconds": 2082.562587952001,
+      "model_calls": 41,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "lost",
+        "simulated_seconds": 1884.768,
+        "digest": "12014024302927454095",
+        "cache_key": "773907bc15cbaa6634e563794f56dac035f6167e067424c6c6cf3fca333062ac",
+        "evidence": [
+          {
+            "path": "controls/g128-s8301-medium-a0-brutal-harkonnen-g42-p1.json",
+            "sha256": "b1029c8eb05fbb2b89ed8ca6c54a084b9042e730378b98cbd509316bbc3f68cf"
+          }
+        ],
+        "reference": "native-a35564aaef634abd83717f72a75cebf8"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-07T21:29:34.647384Z",
+          "wall_seconds": 2082.562587952001,
+          "model_calls": 41,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g128-s8301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/score.json",
+              "sha256": "ec4ac04e80fcac1eb197f86c9ee611ff2c391b13097b80cfaabe5053fa52ffcc"
+            },
+            {
+              "path": "cells/g128-s8301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/model-turns.jsonl",
+              "sha256": "a21b3c1f95e7ff96fbb68de0bc5040549fcdd8f60991d781417d0bd0dd7b2542"
+            },
+            {
+              "path": "cells/g128-s8301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/report.md",
+              "sha256": "0694474591101bac6383845862604a1adb88d15440d721e2111bad345a1f1622"
+            },
+            {
+              "path": "cells/g128-s8301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/notes.json",
+              "sha256": "6f1d1412e8325135abf8ca780ce5c02222b4b59a275c50132044f648a1111b5e"
+            },
+            {
+              "path": "cells/g128-s8301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/command.json",
+              "sha256": "43ffc42fd895282d76d82eb2c64245d293630ff2a3a5dd91de87993bf3a4f882"
+            },
+            {
+              "path": "cells/g128-s8301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/process.json",
+              "sha256": "736912180cf3825377251ca049c1c3f3fb49e243be124f8d962ae84b71dfdbae"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g128-s8301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/score.json",
+          "sha256": "ec4ac04e80fcac1eb197f86c9ee611ff2c391b13097b80cfaabe5053fa52ffcc"
+        },
+        {
+          "path": "cells/g128-s8301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/model-turns.jsonl",
+          "sha256": "a21b3c1f95e7ff96fbb68de0bc5040549fcdd8f60991d781417d0bd0dd7b2542"
+        },
+        {
+          "path": "cells/g128-s8301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/report.md",
+          "sha256": "0694474591101bac6383845862604a1adb88d15440d721e2111bad345a1f1622"
+        },
+        {
+          "path": "cells/g128-s8301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/notes.json",
+          "sha256": "6f1d1412e8325135abf8ca780ce5c02222b4b59a275c50132044f648a1111b5e"
+        },
+        {
+          "path": "cells/g128-s8301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/command.json",
+          "sha256": "43ffc42fd895282d76d82eb2c64245d293630ff2a3a5dd91de87993bf3a4f882"
+        },
+        {
+          "path": "cells/g128-s8301-medium-a0-brutal-harkonnen-g42-p1/attempt-0001/process.json",
+          "sha256": "736912180cf3825377251ca049c1c3f3fb49e243be124f8d962ae84b71dfdbae"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g128-s8301-medium-a0-brutal-atreides-g43-p0",
+      "outcome": "lost",
+      "simulated_seconds": 1901.232,
+      "wall_seconds": 1968.4018957939988,
+      "model_calls": 39,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 1638.768,
+        "digest": "7546850441686483594",
+        "cache_key": "e456fe71457ae6b797abb806ef9484a157abb7a4f2c82f91c328a30854ab6839",
+        "evidence": [
+          {
+            "path": "controls/g128-s8301-medium-a0-brutal-atreides-g43-p0.json",
+            "sha256": "4206f8baf046d0efcadf512e4692afecd46932de04cb48b7e8c9934f13d2d7b0"
+          }
+        ],
+        "reference": "native-05d31035f000417094b09af62a74d4a5"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-07T21:34:17.148373Z",
+          "wall_seconds": 1968.4018957939988,
+          "model_calls": 39,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g128-s8301-medium-a0-brutal-atreides-g43-p0/attempt-0001/score.json",
+              "sha256": "836d8e23e03ce5e0f748a0bb8beef9dc215f1c05a373751552d108d1167f3324"
+            },
+            {
+              "path": "cells/g128-s8301-medium-a0-brutal-atreides-g43-p0/attempt-0001/model-turns.jsonl",
+              "sha256": "47cebb21c8a9a4c066f80372b183e3afbeda9daecf1402f7c30ddfa2310be6d0"
+            },
+            {
+              "path": "cells/g128-s8301-medium-a0-brutal-atreides-g43-p0/attempt-0001/report.md",
+              "sha256": "3e88971bfe90dbefb505dfe0fbdae088309507eff8ff69f83ba817e9e8b2143e"
+            },
+            {
+              "path": "cells/g128-s8301-medium-a0-brutal-atreides-g43-p0/attempt-0001/notes.json",
+              "sha256": "249212798f19d3c9e9e6bd495f2c81ec6eae7fb42add5a5e1c8f06b4348f729a"
+            },
+            {
+              "path": "cells/g128-s8301-medium-a0-brutal-atreides-g43-p0/attempt-0001/command.json",
+              "sha256": "a5aca9790dcfdcabc585c7f07134f0c4b2521bbe3437571cd06d3fa39f9447eb"
+            },
+            {
+              "path": "cells/g128-s8301-medium-a0-brutal-atreides-g43-p0/attempt-0001/process.json",
+              "sha256": "be4f33f0b4ba6fddbcc2aa01e6c935871c233dfbd8f076bb9f4c8435f65c3372"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g128-s8301-medium-a0-brutal-atreides-g43-p0/attempt-0001/score.json",
+          "sha256": "836d8e23e03ce5e0f748a0bb8beef9dc215f1c05a373751552d108d1167f3324"
+        },
+        {
+          "path": "cells/g128-s8301-medium-a0-brutal-atreides-g43-p0/attempt-0001/model-turns.jsonl",
+          "sha256": "47cebb21c8a9a4c066f80372b183e3afbeda9daecf1402f7c30ddfa2310be6d0"
+        },
+        {
+          "path": "cells/g128-s8301-medium-a0-brutal-atreides-g43-p0/attempt-0001/report.md",
+          "sha256": "3e88971bfe90dbefb505dfe0fbdae088309507eff8ff69f83ba817e9e8b2143e"
+        },
+        {
+          "path": "cells/g128-s8301-medium-a0-brutal-atreides-g43-p0/attempt-0001/notes.json",
+          "sha256": "249212798f19d3c9e9e6bd495f2c81ec6eae7fb42add5a5e1c8f06b4348f729a"
+        },
+        {
+          "path": "cells/g128-s8301-medium-a0-brutal-atreides-g43-p0/attempt-0001/command.json",
+          "sha256": "a5aca9790dcfdcabc585c7f07134f0c4b2521bbe3437571cd06d3fa39f9447eb"
+        },
+        {
+          "path": "cells/g128-s8301-medium-a0-brutal-atreides-g43-p0/attempt-0001/process.json",
+          "sha256": "be4f33f0b4ba6fddbcc2aa01e6c935871c233dfbd8f076bb9f4c8435f65c3372"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-medium-a3-hard-harkonnen-g42-p0",
+      "outcome": "won",
+      "simulated_seconds": 305.216,
+      "wall_seconds": 291.19941621999897,
+      "model_calls": 6,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 304.512,
+        "digest": "4046244223065415264",
+        "cache_key": "153ae97ec35eb851d690551b4117852287959fd8bb79b439e98a532f435f8e42",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-medium-a3-hard-harkonnen-g42-p0.json",
+            "sha256": "e68dc179e37306d023584415784f7cd848cd2b52c972ce17a0104af806499ecf"
+          }
+        ],
+        "reference": "native-c5338f56452845edb742a6a444c3a40d"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T21:34:43.124293Z",
+          "wall_seconds": 291.19941621999897,
+          "model_calls": 6,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a3-hard-harkonnen-g42-p0/attempt-0001/score.json",
+              "sha256": "1ce9eea82ae05b241807439cbd1503dacc61130d9a326acfa03e1f9c59a32c85"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a3-hard-harkonnen-g42-p0/attempt-0001/model-turns.jsonl",
+              "sha256": "41ce2fc5c6dfb005e33f19dbc82f70404403696e493ff9df009b085bfe8f1290"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a3-hard-harkonnen-g42-p0/attempt-0001/report.md",
+              "sha256": "d3a98fb39edb8c8a4c839a03d9992092d9a1bb47bc23af2525d770df06ce85af"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a3-hard-harkonnen-g42-p0/attempt-0001/notes.json",
+              "sha256": "8d06aed5a45af819072967440c10b8c55cb9fcb7393c4147bf8ce9227ba28b2d"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a3-hard-harkonnen-g42-p0/attempt-0001/command.json",
+              "sha256": "c209d9e20a4408317792641714cef713bfb3e4e6bbcc8c4743b8a5793b49c511"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a3-hard-harkonnen-g42-p0/attempt-0001/process.json",
+              "sha256": "0457b30e3268c050d8e5e17d7cd85fc0a8e0c2eb5cf695fd37713dc644eaf6db"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-medium-a3-hard-harkonnen-g42-p0/attempt-0001/score.json",
+          "sha256": "1ce9eea82ae05b241807439cbd1503dacc61130d9a326acfa03e1f9c59a32c85"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a3-hard-harkonnen-g42-p0/attempt-0001/model-turns.jsonl",
+          "sha256": "41ce2fc5c6dfb005e33f19dbc82f70404403696e493ff9df009b085bfe8f1290"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a3-hard-harkonnen-g42-p0/attempt-0001/report.md",
+          "sha256": "d3a98fb39edb8c8a4c839a03d9992092d9a1bb47bc23af2525d770df06ce85af"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a3-hard-harkonnen-g42-p0/attempt-0001/notes.json",
+          "sha256": "8d06aed5a45af819072967440c10b8c55cb9fcb7393c4147bf8ce9227ba28b2d"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a3-hard-harkonnen-g42-p0/attempt-0001/command.json",
+          "sha256": "c209d9e20a4408317792641714cef713bfb3e4e6bbcc8c4743b8a5793b49c511"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a3-hard-harkonnen-g42-p0/attempt-0001/process.json",
+          "sha256": "0457b30e3268c050d8e5e17d7cd85fc0a8e0c2eb5cf695fd37713dc644eaf6db"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-medium-a3-hard-atreides-g43-p1",
+      "outcome": "lost",
+      "simulated_seconds": 341.584,
+      "wall_seconds": 681.4470459400036,
+      "model_calls": 14,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "lost",
+        "simulated_seconds": 789.216,
+        "digest": "10884332943733033483",
+        "cache_key": "1d1a15443b3f0ed1d4823652df868b5fcde99981671953d5b255ec19e9955393",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-medium-a3-hard-atreides-g43-p1.json",
+            "sha256": "e3d436b59a8220359ac13b63f871d6e3ce006d69084cd568c25c335cc7984086"
+          }
+        ],
+        "reference": "native-ea5d71f987fa48f8b895539fe6a9e8de"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-07T21:39:34.355033Z",
+          "wall_seconds": 681.4470459400036,
+          "model_calls": 14,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a3-hard-atreides-g43-p1/attempt-0001/score.json",
+              "sha256": "d70b0ab5c82a1ba0d5218cf0925b370c1cf06418bcc75d89a3062730539fea2e"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a3-hard-atreides-g43-p1/attempt-0001/model-turns.jsonl",
+              "sha256": "6417718c57ab15c0f9945ddedd2b79d7c79c09ac8cb7c57167895a2548b3c715"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a3-hard-atreides-g43-p1/attempt-0001/report.md",
+              "sha256": "921a77f2a72e4ac2fbae9cc308e3bc5d9f275a151380d5a6eb097a3aa4e27151"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a3-hard-atreides-g43-p1/attempt-0001/notes.json",
+              "sha256": "17320ca48cbbfa44813cc9f852a88c8bbc4704a9b438734e2408c2faeb934177"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a3-hard-atreides-g43-p1/attempt-0001/command.json",
+              "sha256": "2ab21ce747fe365bacc822b6576b775f628ad61aa4ab36f6058a8c015d83c2d7"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a3-hard-atreides-g43-p1/attempt-0001/process.json",
+              "sha256": "a3adb43483287b045ab8962515ce10e828aa42a7edb2670fd91271fc94f395e3"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-medium-a3-hard-atreides-g43-p1/attempt-0001/score.json",
+          "sha256": "d70b0ab5c82a1ba0d5218cf0925b370c1cf06418bcc75d89a3062730539fea2e"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a3-hard-atreides-g43-p1/attempt-0001/model-turns.jsonl",
+          "sha256": "6417718c57ab15c0f9945ddedd2b79d7c79c09ac8cb7c57167895a2548b3c715"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a3-hard-atreides-g43-p1/attempt-0001/report.md",
+          "sha256": "921a77f2a72e4ac2fbae9cc308e3bc5d9f275a151380d5a6eb097a3aa4e27151"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a3-hard-atreides-g43-p1/attempt-0001/notes.json",
+          "sha256": "17320ca48cbbfa44813cc9f852a88c8bbc4704a9b438734e2408c2faeb934177"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a3-hard-atreides-g43-p1/attempt-0001/command.json",
+          "sha256": "2ab21ce747fe365bacc822b6576b775f628ad61aa4ab36f6058a8c015d83c2d7"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a3-hard-atreides-g43-p1/attempt-0001/process.json",
+          "sha256": "a3adb43483287b045ab8962515ce10e828aa42a7edb2670fd91271fc94f395e3"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-medium-a3-brutal-harkonnen-g42-p1",
+      "outcome": "won",
+      "simulated_seconds": 618.864,
+      "wall_seconds": 586.0870880049988,
+      "model_calls": 12,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 551.408,
+        "digest": "9665320021521906329",
+        "cache_key": "bd8a8e1a743ef207968613486560c5164fdae691cd5bdf65480c83e0eb865d35",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-medium-a3-brutal-harkonnen-g42-p1.json",
+            "sha256": "174b85fa8dc78253a42b24730008cafb87844487cd219c82523120a71a8b3698"
+          }
+        ],
+        "reference": "native-6e29b1248def4be9873df08af2796864"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T21:44:02.508654Z",
+          "wall_seconds": 586.0870880049988,
+          "model_calls": 12,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a3-brutal-harkonnen-g42-p1/attempt-0001/score.json",
+              "sha256": "d88258cc0ae83aa2b286016440c1903d90e693af15a9af61ec39fbbcf3d847aa"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a3-brutal-harkonnen-g42-p1/attempt-0001/model-turns.jsonl",
+              "sha256": "27703199fa2b47b99770f3503268e7e9e48272c5f340201a08f9704ebea3ce98"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a3-brutal-harkonnen-g42-p1/attempt-0001/report.md",
+              "sha256": "fc80eaae25ec3837665c57c87f575c901e3dc22c55d3fb86d55018d7c67e19f8"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a3-brutal-harkonnen-g42-p1/attempt-0001/notes.json",
+              "sha256": "d481a13f1858eea5ff91f1a0203674085d7dd13f7b1c7eb82df90f612c614306"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a3-brutal-harkonnen-g42-p1/attempt-0001/command.json",
+              "sha256": "1bf24d02e310058b9d5f4510df3e5b56a48602b48e33a5b5f345b99c5c145a27"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a3-brutal-harkonnen-g42-p1/attempt-0001/process.json",
+              "sha256": "87e4bad3cab789773dbe366f66279ef795ad6d0589d1c05adc7b8c3cbf93baea"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-medium-a3-brutal-harkonnen-g42-p1/attempt-0001/score.json",
+          "sha256": "d88258cc0ae83aa2b286016440c1903d90e693af15a9af61ec39fbbcf3d847aa"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a3-brutal-harkonnen-g42-p1/attempt-0001/model-turns.jsonl",
+          "sha256": "27703199fa2b47b99770f3503268e7e9e48272c5f340201a08f9704ebea3ce98"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a3-brutal-harkonnen-g42-p1/attempt-0001/report.md",
+          "sha256": "fc80eaae25ec3837665c57c87f575c901e3dc22c55d3fb86d55018d7c67e19f8"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a3-brutal-harkonnen-g42-p1/attempt-0001/notes.json",
+          "sha256": "d481a13f1858eea5ff91f1a0203674085d7dd13f7b1c7eb82df90f612c614306"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a3-brutal-harkonnen-g42-p1/attempt-0001/command.json",
+          "sha256": "1bf24d02e310058b9d5f4510df3e5b56a48602b48e33a5b5f345b99c5c145a27"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a3-brutal-harkonnen-g42-p1/attempt-0001/process.json",
+          "sha256": "87e4bad3cab789773dbe366f66279ef795ad6d0589d1c05adc7b8c3cbf93baea"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-medium-a3-brutal-atreides-g43-p0",
+      "outcome": "won",
+      "simulated_seconds": 385.232,
+      "wall_seconds": 328.40303049299837,
+      "model_calls": 7,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "lost",
+        "simulated_seconds": 683.936,
+        "digest": "1059790625294442126",
+        "cache_key": "db2d7371f889cf171e8edaeccbf38e1cc4701961d9bc6d9896af3a22fe7345aa",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-medium-a3-brutal-atreides-g43-p0.json",
+            "sha256": "0eb3468d60416c40e196188f7e7853d2698e2e67fda4c51fac592c547a42005c"
+          }
+        ],
+        "reference": "native-c4d782cd6bea4668a4e5d3d0018848b8"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T21:50:55.837052Z",
+          "wall_seconds": 328.40303049299837,
+          "model_calls": 7,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a3-brutal-atreides-g43-p0/attempt-0001/score.json",
+              "sha256": "a8e162e01b0941e2952f2ceff3c60d46f13db9cab55bd4e0b5aa0e03f8332a82"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a3-brutal-atreides-g43-p0/attempt-0001/model-turns.jsonl",
+              "sha256": "0255f7106e29034f9b6ea3dd395e24e1dcc20eae2764c51c7684b8e2b058398a"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a3-brutal-atreides-g43-p0/attempt-0001/report.md",
+              "sha256": "dbd111ccc489a305a531fe3b076177e0da1fa64e06ad7df04ee993e894af5d5d"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a3-brutal-atreides-g43-p0/attempt-0001/notes.json",
+              "sha256": "6eec9faee142b57e2e5b1f78e075b7235a2b3feaa09de442ab1209b35c4dc51a"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a3-brutal-atreides-g43-p0/attempt-0001/command.json",
+              "sha256": "aa4ab47443ac5b77f456aef4e8c0fae55a32032d664314d2b6f1512f13863058"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a3-brutal-atreides-g43-p0/attempt-0001/process.json",
+              "sha256": "ec7ef00af323ccf8b9717df1b22cc8b8860d4b5200822bebef4dfb737ed609f7"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-medium-a3-brutal-atreides-g43-p0/attempt-0001/score.json",
+          "sha256": "a8e162e01b0941e2952f2ceff3c60d46f13db9cab55bd4e0b5aa0e03f8332a82"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a3-brutal-atreides-g43-p0/attempt-0001/model-turns.jsonl",
+          "sha256": "0255f7106e29034f9b6ea3dd395e24e1dcc20eae2764c51c7684b8e2b058398a"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a3-brutal-atreides-g43-p0/attempt-0001/report.md",
+          "sha256": "dbd111ccc489a305a531fe3b076177e0da1fa64e06ad7df04ee993e894af5d5d"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a3-brutal-atreides-g43-p0/attempt-0001/notes.json",
+          "sha256": "6eec9faee142b57e2e5b1f78e075b7235a2b3feaa09de442ab1209b35c4dc51a"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a3-brutal-atreides-g43-p0/attempt-0001/command.json",
+          "sha256": "aa4ab47443ac5b77f456aef4e8c0fae55a32032d664314d2b6f1512f13863058"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a3-brutal-atreides-g43-p0/attempt-0001/process.json",
+          "sha256": "ec7ef00af323ccf8b9717df1b22cc8b8860d4b5200822bebef4dfb737ed609f7"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-medium-a4-hard-harkonnen-g42-p0",
+      "outcome": "won",
+      "simulated_seconds": 303.776,
+      "wall_seconds": 296.75036578599975,
+      "model_calls": 6,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 314.576,
+        "digest": "5251265719906191684",
+        "cache_key": "4620ff442f65d52d2a67f31adcdec004ea427e8b8a4031a75bf2809310549d19",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-medium-a4-hard-harkonnen-g42-p0.json",
+            "sha256": "0840bbe90b35a60dce807826cb95a7517feba687186e89d73110ccf89e48765c"
+          }
+        ],
+        "reference": "native-25bb9ee5bf014de3827e69a788d88ae4"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T21:53:48.628910Z",
+          "wall_seconds": 296.75036578599975,
+          "model_calls": 6,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a4-hard-harkonnen-g42-p0/attempt-0001/score.json",
+              "sha256": "333139b6253661f1aa128488c7c7827dd21c9a66ce807b04b8c2154f8f3428a1"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a4-hard-harkonnen-g42-p0/attempt-0001/model-turns.jsonl",
+              "sha256": "fcfc0f1d840c8dab122dd2aacf642295ded68fa44ec4de66f5b885f3d1cdaf6d"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a4-hard-harkonnen-g42-p0/attempt-0001/report.md",
+              "sha256": "a627ad6818c3c0d2674f2212017056364911e3fbdb0e03f5e1bf0404b450d8d1"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a4-hard-harkonnen-g42-p0/attempt-0001/notes.json",
+              "sha256": "4f0f5ded2a32eadb1198390af3dea7dd4416fe0e230cbeb03381142c31e34f67"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a4-hard-harkonnen-g42-p0/attempt-0001/command.json",
+              "sha256": "d2ae333d7a612e9ffb8c58ab3c510d6c8e23fa7f503c6e95a60306fbf2d784a9"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a4-hard-harkonnen-g42-p0/attempt-0001/process.json",
+              "sha256": "b69cf1f7dd80bc0f8c5ca1a30fa6237f15a699195fbbb97b8c599463b01c5086"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-medium-a4-hard-harkonnen-g42-p0/attempt-0001/score.json",
+          "sha256": "333139b6253661f1aa128488c7c7827dd21c9a66ce807b04b8c2154f8f3428a1"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a4-hard-harkonnen-g42-p0/attempt-0001/model-turns.jsonl",
+          "sha256": "fcfc0f1d840c8dab122dd2aacf642295ded68fa44ec4de66f5b885f3d1cdaf6d"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a4-hard-harkonnen-g42-p0/attempt-0001/report.md",
+          "sha256": "a627ad6818c3c0d2674f2212017056364911e3fbdb0e03f5e1bf0404b450d8d1"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a4-hard-harkonnen-g42-p0/attempt-0001/notes.json",
+          "sha256": "4f0f5ded2a32eadb1198390af3dea7dd4416fe0e230cbeb03381142c31e34f67"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a4-hard-harkonnen-g42-p0/attempt-0001/command.json",
+          "sha256": "d2ae333d7a612e9ffb8c58ab3c510d6c8e23fa7f503c6e95a60306fbf2d784a9"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a4-hard-harkonnen-g42-p0/attempt-0001/process.json",
+          "sha256": "b69cf1f7dd80bc0f8c5ca1a30fa6237f15a699195fbbb97b8c599463b01c5086"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-medium-a4-hard-atreides-g43-p1",
+      "outcome": "lost",
+      "simulated_seconds": 344.064,
+      "wall_seconds": 672.0462922590013,
+      "model_calls": 12,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "lost",
+        "simulated_seconds": 321.984,
+        "digest": "15067192934678142715",
+        "cache_key": "61a0bcd3f42eb13e140604ec0ebd1c2028354464b58ea749abaf993effec7b51",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-medium-a4-hard-atreides-g43-p1.json",
+            "sha256": "6d115e2fa8ce5f91ce09997d733dc56542f2dace884a644c4052afc7206b137b"
+          }
+        ],
+        "reference": "native-b66bce59daeb40d5acf662d5a56fd610"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-07T21:56:24.279667Z",
+          "wall_seconds": 672.0462922590013,
+          "model_calls": 12,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a4-hard-atreides-g43-p1/attempt-0001/score.json",
+              "sha256": "2681b9043b0bf6665fcbfdba9c407e9f481c22ecffae4762141dbedf00e3128d"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a4-hard-atreides-g43-p1/attempt-0001/model-turns.jsonl",
+              "sha256": "a3cb8d7793eece476cf7041b6b7008a89776fa08339cdfd2945eb27ccb3deef9"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a4-hard-atreides-g43-p1/attempt-0001/report.md",
+              "sha256": "ee8eecc94d474b797cb69520a579e6b9d6eaf3247fe7fb5a4d8724cd388158e5"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a4-hard-atreides-g43-p1/attempt-0001/notes.json",
+              "sha256": "e9fd6e35f5c055e4e1d08d4c8d6be3774568252ecdc389d8e9a99e7119878a82"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a4-hard-atreides-g43-p1/attempt-0001/command.json",
+              "sha256": "dab6ce4191bd0fdff8050dad1bfb455244ec9909232d806bf5135a9e111e9dc3"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a4-hard-atreides-g43-p1/attempt-0001/process.json",
+              "sha256": "7a1213a9120acaffcf0d0ef6b1a581ce6cbb11820403b0a15c274d60c081bb2b"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-medium-a4-hard-atreides-g43-p1/attempt-0001/score.json",
+          "sha256": "2681b9043b0bf6665fcbfdba9c407e9f481c22ecffae4762141dbedf00e3128d"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a4-hard-atreides-g43-p1/attempt-0001/model-turns.jsonl",
+          "sha256": "a3cb8d7793eece476cf7041b6b7008a89776fa08339cdfd2945eb27ccb3deef9"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a4-hard-atreides-g43-p1/attempt-0001/report.md",
+          "sha256": "ee8eecc94d474b797cb69520a579e6b9d6eaf3247fe7fb5a4d8724cd388158e5"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a4-hard-atreides-g43-p1/attempt-0001/notes.json",
+          "sha256": "e9fd6e35f5c055e4e1d08d4c8d6be3774568252ecdc389d8e9a99e7119878a82"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a4-hard-atreides-g43-p1/attempt-0001/command.json",
+          "sha256": "dab6ce4191bd0fdff8050dad1bfb455244ec9909232d806bf5135a9e111e9dc3"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a4-hard-atreides-g43-p1/attempt-0001/process.json",
+          "sha256": "7a1213a9120acaffcf0d0ef6b1a581ce6cbb11820403b0a15c274d60c081bb2b"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-medium-a4-brutal-harkonnen-g42-p1",
+      "outcome": "won",
+      "simulated_seconds": 269.904,
+      "wall_seconds": 301.7508346579998,
+      "model_calls": 5,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 665.584,
+        "digest": "16166096636288129",
+        "cache_key": "c934a6ac475fdcf2adf822518758605ded77257a1cf927e0dc9899e5c1d79498",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-medium-a4-brutal-harkonnen-g42-p1.json",
+            "sha256": "1cdb394609cc1382848c5fd1d6f1e3d1f05785137a65754b5506dc6755648104"
+          }
+        ],
+        "reference": "native-c1bdeccd392d42749588269a5419dd3c"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T21:58:45.415039Z",
+          "wall_seconds": 301.7508346579998,
+          "model_calls": 5,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a4-brutal-harkonnen-g42-p1/attempt-0001/score.json",
+              "sha256": "13ee0f32f53a639549c86582099fe6a2a67a47a459da502a55893561518aa962"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a4-brutal-harkonnen-g42-p1/attempt-0001/model-turns.jsonl",
+              "sha256": "d3b11151174b2b5c16a8721ae55c09f02f9813a6b817378cae58ca6456396b22"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a4-brutal-harkonnen-g42-p1/attempt-0001/report.md",
+              "sha256": "9a1b307583e4927a6de70aa6cd5380693da3f1e89433f87810c4caf6e7050120"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a4-brutal-harkonnen-g42-p1/attempt-0001/notes.json",
+              "sha256": "a6d96dcbbbc4722becfd8ed4b47459f388868c240daa9c64ee8ed0e9f3fc67da"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a4-brutal-harkonnen-g42-p1/attempt-0001/command.json",
+              "sha256": "31e127aa0a449ff0cfa46603ae644201295f8d28398b4233c3f076237cd29b7b"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a4-brutal-harkonnen-g42-p1/attempt-0001/process.json",
+              "sha256": "6eed785bed187ce4e7565bc4576f7efe38b4f97d1ce3f7207cce3d875ce01a3f"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-medium-a4-brutal-harkonnen-g42-p1/attempt-0001/score.json",
+          "sha256": "13ee0f32f53a639549c86582099fe6a2a67a47a459da502a55893561518aa962"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a4-brutal-harkonnen-g42-p1/attempt-0001/model-turns.jsonl",
+          "sha256": "d3b11151174b2b5c16a8721ae55c09f02f9813a6b817378cae58ca6456396b22"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a4-brutal-harkonnen-g42-p1/attempt-0001/report.md",
+          "sha256": "9a1b307583e4927a6de70aa6cd5380693da3f1e89433f87810c4caf6e7050120"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a4-brutal-harkonnen-g42-p1/attempt-0001/notes.json",
+          "sha256": "a6d96dcbbbc4722becfd8ed4b47459f388868c240daa9c64ee8ed0e9f3fc67da"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a4-brutal-harkonnen-g42-p1/attempt-0001/command.json",
+          "sha256": "31e127aa0a449ff0cfa46603ae644201295f8d28398b4233c3f076237cd29b7b"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a4-brutal-harkonnen-g42-p1/attempt-0001/process.json",
+          "sha256": "6eed785bed187ce4e7565bc4576f7efe38b4f97d1ce3f7207cce3d875ce01a3f"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-medium-a4-brutal-atreides-g43-p0",
+      "outcome": "lost",
+      "simulated_seconds": 306.144,
+      "wall_seconds": 422.0814346710031,
+      "model_calls": 11,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "lost",
+        "simulated_seconds": 735.44,
+        "digest": "6940511660050438115",
+        "cache_key": "07c858a458345c6a2d80d7aca455412b63602b93d337d1102154104f3d0de78e",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-medium-a4-brutal-atreides-g43-p0.json",
+            "sha256": "b6b1736dfab66783759ecac3b58e10492ef7faf3783a25c574dff9a829c3e160"
+          }
+        ],
+        "reference": "native-a8e9dfccb5394171a766bfd092a86803"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-07T22:03:47.200926Z",
+          "wall_seconds": 422.0814346710031,
+          "model_calls": 11,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-medium-a4-brutal-atreides-g43-p0/attempt-0001/score.json",
+              "sha256": "da72a2f5199c85a0340f63aee35ad5539a91970fb351824a9ac07a8df4349a59"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a4-brutal-atreides-g43-p0/attempt-0001/model-turns.jsonl",
+              "sha256": "27e48dd2109db761f6cc3a108f1ee058c3cccbb69ca8ec5304d8d37648850069"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a4-brutal-atreides-g43-p0/attempt-0001/report.md",
+              "sha256": "98326cca8fe159dea6029dbc1fb2ce5ca5aa38cec5c12d073e158e5427ae2737"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a4-brutal-atreides-g43-p0/attempt-0001/notes.json",
+              "sha256": "f10ae7359263ca3bc66a592ee653b2c5f2e6f01451bf416486ed87a78fb313a1"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a4-brutal-atreides-g43-p0/attempt-0001/command.json",
+              "sha256": "a929aa56591134352d9d2250cff7cc0df1447eb75e654f148eb2fe02cea14e10"
+            },
+            {
+              "path": "cells/g64-s7301-medium-a4-brutal-atreides-g43-p0/attempt-0001/process.json",
+              "sha256": "5661d55732d9704892d381c0687f21f498091bb8bce2b7e9885b70a92b23d2d3"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-medium-a4-brutal-atreides-g43-p0/attempt-0001/score.json",
+          "sha256": "da72a2f5199c85a0340f63aee35ad5539a91970fb351824a9ac07a8df4349a59"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a4-brutal-atreides-g43-p0/attempt-0001/model-turns.jsonl",
+          "sha256": "27e48dd2109db761f6cc3a108f1ee058c3cccbb69ca8ec5304d8d37648850069"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a4-brutal-atreides-g43-p0/attempt-0001/report.md",
+          "sha256": "98326cca8fe159dea6029dbc1fb2ce5ca5aa38cec5c12d073e158e5427ae2737"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a4-brutal-atreides-g43-p0/attempt-0001/notes.json",
+          "sha256": "f10ae7359263ca3bc66a592ee653b2c5f2e6f01451bf416486ed87a78fb313a1"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a4-brutal-atreides-g43-p0/attempt-0001/command.json",
+          "sha256": "a929aa56591134352d9d2250cff7cc0df1447eb75e654f148eb2fe02cea14e10"
+        },
+        {
+          "path": "cells/g64-s7301-medium-a4-brutal-atreides-g43-p0/attempt-0001/process.json",
+          "sha256": "5661d55732d9704892d381c0687f21f498091bb8bce2b7e9885b70a92b23d2d3"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-fortress-a0-hard-harkonnen-g42-p0",
+      "outcome": "lost",
+      "simulated_seconds": 858.032,
+      "wall_seconds": 1270.5740896179996,
+      "model_calls": 31,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "lost",
+        "simulated_seconds": 1413.872,
+        "digest": "8517063939997795225",
+        "cache_key": "52e484a628d61f2b586fb9f5faca433b593ea86167af359b3a6a902d48a60ad2",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-fortress-a0-hard-harkonnen-g42-p0.json",
+            "sha256": "a9745b3bf71964d6b926e4f9246f6ad825b20d33d7059167cea14aace249ed2d"
+          }
+        ],
+        "reference": "native-26a993e6cbcc4472916688ba5d702d49"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-07T22:04:17.248590Z",
+          "wall_seconds": 1270.5740896179996,
+          "model_calls": 31,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-fortress-a0-hard-harkonnen-g42-p0/attempt-0001/score.json",
+              "sha256": "d42f46f609e30e151842913b75185b9d6a74a0ad06fc8c6b37a45230c49a6cd0"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a0-hard-harkonnen-g42-p0/attempt-0001/model-turns.jsonl",
+              "sha256": "58d1d573204565f510422b281a3818e9bea3280ea39f4ec4ac0d2a66c1bea333"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a0-hard-harkonnen-g42-p0/attempt-0001/report.md",
+              "sha256": "a4f4bd0fccd4d760e9f94a91857b8870bd33ac8b637724e33c1730f84e0ec3ee"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a0-hard-harkonnen-g42-p0/attempt-0001/notes.json",
+              "sha256": "288bdf652b775c795e41f9b008cceb787ed260119c02afa71513e452401add62"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a0-hard-harkonnen-g42-p0/attempt-0001/command.json",
+              "sha256": "a6bb5d8a1301f34b2bbbcb6fca49a35eac2fdda7e7fb2650362b1ce20f9c7964"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a0-hard-harkonnen-g42-p0/attempt-0001/process.json",
+              "sha256": "fce0a9d24b5e578519846a37e84ded74a2a5b81d1933fc46d581262a08932ac7"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-fortress-a0-hard-harkonnen-g42-p0/attempt-0001/score.json",
+          "sha256": "d42f46f609e30e151842913b75185b9d6a74a0ad06fc8c6b37a45230c49a6cd0"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a0-hard-harkonnen-g42-p0/attempt-0001/model-turns.jsonl",
+          "sha256": "58d1d573204565f510422b281a3818e9bea3280ea39f4ec4ac0d2a66c1bea333"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a0-hard-harkonnen-g42-p0/attempt-0001/report.md",
+          "sha256": "a4f4bd0fccd4d760e9f94a91857b8870bd33ac8b637724e33c1730f84e0ec3ee"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a0-hard-harkonnen-g42-p0/attempt-0001/notes.json",
+          "sha256": "288bdf652b775c795e41f9b008cceb787ed260119c02afa71513e452401add62"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a0-hard-harkonnen-g42-p0/attempt-0001/command.json",
+          "sha256": "a6bb5d8a1301f34b2bbbcb6fca49a35eac2fdda7e7fb2650362b1ce20f9c7964"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a0-hard-harkonnen-g42-p0/attempt-0001/process.json",
+          "sha256": "fce0a9d24b5e578519846a37e84ded74a2a5b81d1933fc46d581262a08932ac7"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-fortress-a0-hard-atreides-g43-p1",
+      "outcome": "won",
+      "simulated_seconds": 814.576,
+      "wall_seconds": 557.7304675940031,
+      "model_calls": 14,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 1342.88,
+        "digest": "16247055991596956248",
+        "cache_key": "bcafdf36d5b9a88ae1cbf46750c63df5dee8cdd9cabb85034221f67ce22222b7",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-fortress-a0-hard-atreides-g43-p1.json",
+            "sha256": "dee9194dfe79b908fdfb578ba484de69797c5107b67032685eed339b6321e085"
+          }
+        ],
+        "reference": "native-89ee940f2ae14bcb8742bcca8ba5471b"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T22:07:05.592524Z",
+          "wall_seconds": 557.7304675940031,
+          "model_calls": 14,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-fortress-a0-hard-atreides-g43-p1/attempt-0001/score.json",
+              "sha256": "f9713708cc77d43fc10daeb463452ea8da246da6e9b11a61a3da2714eedf5d43"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a0-hard-atreides-g43-p1/attempt-0001/model-turns.jsonl",
+              "sha256": "f8fc2b40f5adc70b07d6141a5aeccc94fd5060633ac70fd8de0abd43b54f3741"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a0-hard-atreides-g43-p1/attempt-0001/report.md",
+              "sha256": "fb09b4862b138aeddc16608f3ccf15cfbcc35d1473058200faea092aa26ff468"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a0-hard-atreides-g43-p1/attempt-0001/notes.json",
+              "sha256": "c2eea97dcf6c022000f05e6b1fe5d115fabd61e411802cd45aab8ea990cdf2ec"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a0-hard-atreides-g43-p1/attempt-0001/command.json",
+              "sha256": "76a5795d4a659e6bf6b44d9f2f5e4664145eb3ed819b096a8f0da1899008dc38"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a0-hard-atreides-g43-p1/attempt-0001/process.json",
+              "sha256": "7432707460e65eacde08c723a768f74a77faf0ba5890be4a726c472074bd481e"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-fortress-a0-hard-atreides-g43-p1/attempt-0001/score.json",
+          "sha256": "f9713708cc77d43fc10daeb463452ea8da246da6e9b11a61a3da2714eedf5d43"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a0-hard-atreides-g43-p1/attempt-0001/model-turns.jsonl",
+          "sha256": "f8fc2b40f5adc70b07d6141a5aeccc94fd5060633ac70fd8de0abd43b54f3741"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a0-hard-atreides-g43-p1/attempt-0001/report.md",
+          "sha256": "fb09b4862b138aeddc16608f3ccf15cfbcc35d1473058200faea092aa26ff468"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a0-hard-atreides-g43-p1/attempt-0001/notes.json",
+          "sha256": "c2eea97dcf6c022000f05e6b1fe5d115fabd61e411802cd45aab8ea990cdf2ec"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a0-hard-atreides-g43-p1/attempt-0001/command.json",
+          "sha256": "76a5795d4a659e6bf6b44d9f2f5e4664145eb3ed819b096a8f0da1899008dc38"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a0-hard-atreides-g43-p1/attempt-0001/process.json",
+          "sha256": "7432707460e65eacde08c723a768f74a77faf0ba5890be4a726c472074bd481e"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-fortress-a0-brutal-harkonnen-g42-p1",
+      "outcome": "won",
+      "simulated_seconds": 736.32,
+      "wall_seconds": 506.8761350019995,
+      "model_calls": 13,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "lost",
+        "simulated_seconds": 1522.288,
+        "digest": "5231505121486440653",
+        "cache_key": "4a436960b1134a69beb9c1a886d0e96bfe076d1f00b80cf3d0960a6164783989",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-fortress-a0-brutal-harkonnen-g42-p1.json",
+            "sha256": "0d850fba3863254d7625924addb5e0a7f68b6dc8646a239aa28180f921edd937"
+          }
+        ],
+        "reference": "native-6e07e1b2f32f4e39ae58ff39615cd370"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T22:07:36.367958Z",
+          "wall_seconds": 506.8761350019995,
+          "model_calls": 13,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-fortress-a0-brutal-harkonnen-g42-p1/attempt-0001/score.json",
+              "sha256": "f2a37cb2eed850f69a61e1e6506bfb78b4b23b923bcfa65a5bae6165aca56186"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a0-brutal-harkonnen-g42-p1/attempt-0001/model-turns.jsonl",
+              "sha256": "8641bae75a996bb5afb7bb8390dec828d03758a8347af08f6e43db24dd9dbeed"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a0-brutal-harkonnen-g42-p1/attempt-0001/report.md",
+              "sha256": "b19e713d213f25ea674dff43757742f46a8ef506767f28d409c6ac2d74bdc164"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a0-brutal-harkonnen-g42-p1/attempt-0001/notes.json",
+              "sha256": "73fdf6d1019987d68dfab0686fffb60da4841a4e382908bb069f59fbcdb975e7"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a0-brutal-harkonnen-g42-p1/attempt-0001/command.json",
+              "sha256": "b78c4032585a9fb364e56c9bbd66c6b8ab1d4d520caf3ef8eb49f97f37099ff1"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a0-brutal-harkonnen-g42-p1/attempt-0001/process.json",
+              "sha256": "008868c0d5caa602eaae0c65049423f090bdf9a22cda65c34e21507c9df0f4fd"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-fortress-a0-brutal-harkonnen-g42-p1/attempt-0001/score.json",
+          "sha256": "f2a37cb2eed850f69a61e1e6506bfb78b4b23b923bcfa65a5bae6165aca56186"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a0-brutal-harkonnen-g42-p1/attempt-0001/model-turns.jsonl",
+          "sha256": "8641bae75a996bb5afb7bb8390dec828d03758a8347af08f6e43db24dd9dbeed"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a0-brutal-harkonnen-g42-p1/attempt-0001/report.md",
+          "sha256": "b19e713d213f25ea674dff43757742f46a8ef506767f28d409c6ac2d74bdc164"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a0-brutal-harkonnen-g42-p1/attempt-0001/notes.json",
+          "sha256": "73fdf6d1019987d68dfab0686fffb60da4841a4e382908bb069f59fbcdb975e7"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a0-brutal-harkonnen-g42-p1/attempt-0001/command.json",
+          "sha256": "b78c4032585a9fb364e56c9bbd66c6b8ab1d4d520caf3ef8eb49f97f37099ff1"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a0-brutal-harkonnen-g42-p1/attempt-0001/process.json",
+          "sha256": "008868c0d5caa602eaae0c65049423f090bdf9a22cda65c34e21507c9df0f4fd"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-fortress-a0-brutal-atreides-g43-p0",
+      "outcome": "won",
+      "simulated_seconds": 948.096,
+      "wall_seconds": 697.8965945939999,
+      "model_calls": 17,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "lost",
+        "simulated_seconds": 799.824,
+        "digest": "3507252737117171583",
+        "cache_key": "b860a586892535efdacbe4055542525ee59aa6bef765dce69187b21d9153e103",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-fortress-a0-brutal-atreides-g43-p0.json",
+            "sha256": "9300559cbd4c2607e9d9fd260ccd7a83720165da1ba0084d30d02df53ca24aae"
+          }
+        ],
+        "reference": "native-c603eeb1956f45688e907b001199da1e"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T22:10:49.319952Z",
+          "wall_seconds": 697.8965945939999,
+          "model_calls": 17,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-fortress-a0-brutal-atreides-g43-p0/attempt-0001/score.json",
+              "sha256": "d51cf9193b6fe82e5bb83fe3b29ebd68f8bd569c7990ffae43993eb7e473f91c"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a0-brutal-atreides-g43-p0/attempt-0001/model-turns.jsonl",
+              "sha256": "a446f7c30d411f3ae8ec294e166a307e6400a95d55864edad70b77e990a6d2e1"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a0-brutal-atreides-g43-p0/attempt-0001/report.md",
+              "sha256": "dc8809843886c7a25432992ce713e2c88b49dd85fa5e098e063342465aaf79b2"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a0-brutal-atreides-g43-p0/attempt-0001/notes.json",
+              "sha256": "e2aceb3493c08ed98b4c628a5416f8c1c52797e089b33193e679dbe486ef0313"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a0-brutal-atreides-g43-p0/attempt-0001/command.json",
+              "sha256": "427bc111aee665d026a64ee92b8f4429af891457f29777c33e392598e870c92c"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a0-brutal-atreides-g43-p0/attempt-0001/process.json",
+              "sha256": "1565e0a7e5b4af9af14d32f0a03d240a3577aae96977dd8e752396a078eab421"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-fortress-a0-brutal-atreides-g43-p0/attempt-0001/score.json",
+          "sha256": "d51cf9193b6fe82e5bb83fe3b29ebd68f8bd569c7990ffae43993eb7e473f91c"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a0-brutal-atreides-g43-p0/attempt-0001/model-turns.jsonl",
+          "sha256": "a446f7c30d411f3ae8ec294e166a307e6400a95d55864edad70b77e990a6d2e1"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a0-brutal-atreides-g43-p0/attempt-0001/report.md",
+          "sha256": "dc8809843886c7a25432992ce713e2c88b49dd85fa5e098e063342465aaf79b2"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a0-brutal-atreides-g43-p0/attempt-0001/notes.json",
+          "sha256": "e2aceb3493c08ed98b4c628a5416f8c1c52797e089b33193e679dbe486ef0313"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a0-brutal-atreides-g43-p0/attempt-0001/command.json",
+          "sha256": "427bc111aee665d026a64ee92b8f4429af891457f29777c33e392598e870c92c"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a0-brutal-atreides-g43-p0/attempt-0001/process.json",
+          "sha256": "1565e0a7e5b4af9af14d32f0a03d240a3577aae96977dd8e752396a078eab421"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-fortress-a4-hard-harkonnen-g42-p0",
+      "outcome": "won",
+      "simulated_seconds": 857.968,
+      "wall_seconds": null,
+      "model_calls": 15,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 486.496,
+        "digest": "14654260990938289009",
+        "cache_key": "1bb9978de805032fe7b03bfa632d6e39a762de0a031a8b615292b2db788f4923",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-fortress-a4-hard-harkonnen-g42-p0.json",
+            "sha256": "66bf25e1062cc82f08763a9056b0341b4a6459b5950968d86cf49f1294cea0bf"
+          }
+        ],
+        "reference": "native-31c115908f5b4eaa8ada146ec290d81c"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T22:16:03.282028Z",
+          "wall_seconds": null,
+          "model_calls": 15,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-fortress-a4-hard-harkonnen-g42-p0/attempt-0001/score.json",
+              "sha256": "1835f47a125353c3e4cf8e5824e86620872432760a67f5e454ef7cabeb890607"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-hard-harkonnen-g42-p0/attempt-0001/model-turns.jsonl",
+              "sha256": "1f154169ee892adad096425e1053fcc637a8ac5a4e147d443692c84b5c7642b7"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-hard-harkonnen-g42-p0/attempt-0001/report.md",
+              "sha256": "9f9b66ef4c042983dda0efaf35348adebcec65b98d5158e7efa87704c387d8cf"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-hard-harkonnen-g42-p0/attempt-0001/notes.json",
+              "sha256": "788fb12f4efc6e4f4a5fadf4d01fdfbef175cae080baa4719c4c2e2f73df247a"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-hard-harkonnen-g42-p0/attempt-0001/command.json",
+              "sha256": "44b9c96647a4af67bb0fa9ffa44f57974393a2fe98848d87f9fc36e3acd181bc"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-fortress-a4-hard-harkonnen-g42-p0/attempt-0001/score.json",
+          "sha256": "1835f47a125353c3e4cf8e5824e86620872432760a67f5e454ef7cabeb890607"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a4-hard-harkonnen-g42-p0/attempt-0001/model-turns.jsonl",
+          "sha256": "1f154169ee892adad096425e1053fcc637a8ac5a4e147d443692c84b5c7642b7"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a4-hard-harkonnen-g42-p0/attempt-0001/report.md",
+          "sha256": "9f9b66ef4c042983dda0efaf35348adebcec65b98d5158e7efa87704c387d8cf"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a4-hard-harkonnen-g42-p0/attempt-0001/notes.json",
+          "sha256": "788fb12f4efc6e4f4a5fadf4d01fdfbef175cae080baa4719c4c2e2f73df247a"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a4-hard-harkonnen-g42-p0/attempt-0001/command.json",
+          "sha256": "44b9c96647a4af67bb0fa9ffa44f57974393a2fe98848d87f9fc36e3acd181bc"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-fortress-a4-hard-atreides-g43-p1",
+      "outcome": "won",
+      "simulated_seconds": 1260.528,
+      "wall_seconds": 961.02594675,
+      "model_calls": 22,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "lost",
+        "simulated_seconds": 1593.712,
+        "digest": "10616009011739467271",
+        "cache_key": "075b5867ca570cdb992e2aa80281b0665491f914a0c799772e3f7752efef635c",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-fortress-a4-hard-atreides-g43-p1.json",
+            "sha256": "c5ec2884651cbfff7094ad29b9876e40588fc0cbc3d23df611c81abf61b980b3"
+          }
+        ],
+        "reference": "native-99a222c7365d4bddb5a4109ae213ac5c"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "infrastructure_failure",
+          "outcome": null,
+          "started_at": "2026-12-07T22:16:23.368439Z",
+          "wall_seconds": null,
+          "model_calls": 14,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": "Interrupted execution",
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-fortress-a4-hard-atreides-g43-p1/attempt-0001/model-turns.jsonl",
+              "sha256": "967ce5fce5e1d28404ae892ca30930e6ee104127aa985926c1979c096198136e"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-hard-atreides-g43-p1/attempt-0001/report.md",
+              "sha256": "beb7ad181f770f568fccb761ee63ceed09b54059027d9d3869408239a328b4aa"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-hard-atreides-g43-p1/attempt-0001/notes.json",
+              "sha256": "b57f1d0522bfbb036bdab06805c6a5ea4477452bc3d58922969f14db2b0c6b56"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-hard-atreides-g43-p1/attempt-0001/command.json",
+              "sha256": "4881fea3607029aebc8849a43c10e18f3eb71eb0f6ebeb545fc557535b78ae22"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "classification": "resolved",
+          "outcome": "won",
+          "started_at": "2026-12-07T22:29:12.103734Z",
+          "wall_seconds": 961.02594675,
+          "model_calls": 22,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-fortress-a4-hard-atreides-g43-p1/attempt-0002/score.json",
+              "sha256": "89d59916906e101cd84c0dd1a73f0a6a468225291ce17c0998fd1761cb012a67"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-hard-atreides-g43-p1/attempt-0002/model-turns.jsonl",
+              "sha256": "8fdaf60a2a0b7171c082beb28018332394f1f7876c60b264c06ae42aad36a4c4"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-hard-atreides-g43-p1/attempt-0002/report.md",
+              "sha256": "ac5465345ece428796f730a17d93225fe93e0d8b8de7986899a5e37e48cf4659"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-hard-atreides-g43-p1/attempt-0002/notes.json",
+              "sha256": "a8ce555045b4a0d68a6e50e9c5b4e2e8dd5ce84fc43ef78293ab09956ff2c3e0"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-hard-atreides-g43-p1/attempt-0002/command.json",
+              "sha256": "3f766f700f4a31ad189d7db2be433c0865d3ef9897624e79923c35ecb3633793"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-hard-atreides-g43-p1/attempt-0002/process.json",
+              "sha256": "c13ec4c320addfeaea39c3af149decfca92cc8ab296c88673e783351e9e7c504"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-fortress-a4-hard-atreides-g43-p1/attempt-0002/score.json",
+          "sha256": "89d59916906e101cd84c0dd1a73f0a6a468225291ce17c0998fd1761cb012a67"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a4-hard-atreides-g43-p1/attempt-0002/model-turns.jsonl",
+          "sha256": "8fdaf60a2a0b7171c082beb28018332394f1f7876c60b264c06ae42aad36a4c4"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a4-hard-atreides-g43-p1/attempt-0002/report.md",
+          "sha256": "ac5465345ece428796f730a17d93225fe93e0d8b8de7986899a5e37e48cf4659"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a4-hard-atreides-g43-p1/attempt-0002/notes.json",
+          "sha256": "a8ce555045b4a0d68a6e50e9c5b4e2e8dd5ce84fc43ef78293ab09956ff2c3e0"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a4-hard-atreides-g43-p1/attempt-0002/command.json",
+          "sha256": "3f766f700f4a31ad189d7db2be433c0865d3ef9897624e79923c35ecb3633793"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a4-hard-atreides-g43-p1/attempt-0002/process.json",
+          "sha256": "c13ec4c320addfeaea39c3af149decfca92cc8ab296c88673e783351e9e7c504"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-fortress-a4-brutal-harkonnen-g42-p1",
+      "outcome": "lost",
+      "simulated_seconds": 845.52,
+      "wall_seconds": 1104.9399996499997,
+      "model_calls": 26,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 1389.024,
+        "digest": "13059265316272021802",
+        "cache_key": "6db8eedbea0545d7c98c40a9eb4c406d4347219537f686111c330aefb171fe54",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-fortress-a4-brutal-harkonnen-g42-p1.json",
+            "sha256": "daf2c4e3d4c67e5610d653de40845e3f2bb9ef5971abd2f01fb09517ddccf633"
+          }
+        ],
+        "reference": "native-7cf99fbc1b8c44128db447bc770c7254"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "infrastructure_failure",
+          "outcome": null,
+          "started_at": "2026-12-07T22:22:27.257581Z",
+          "wall_seconds": null,
+          "model_calls": 6,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": "Interrupted execution",
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-fortress-a4-brutal-harkonnen-g42-p1/attempt-0001/model-turns.jsonl",
+              "sha256": "70649590225536886786af54ec1288113be4ef9f9f0b80964ffcd210d497f55c"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-brutal-harkonnen-g42-p1/attempt-0001/report.md",
+              "sha256": "c629c238bd36bbf7d8df7f97d6a36942716ef3c52a43f43d03290f979b66f73b"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-brutal-harkonnen-g42-p1/attempt-0001/notes.json",
+              "sha256": "8ad56f3c70f663081d94a8cc5487a6f9e815fcdd0008852bd23fce943740b4f4"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-brutal-harkonnen-g42-p1/attempt-0001/command.json",
+              "sha256": "0e1111e061407c80a10d5f663b45c27314ee7294c0ff760722704e7fcda7f1ce"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-07T22:29:12.124498Z",
+          "wall_seconds": 1104.9399996499997,
+          "model_calls": 26,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-fortress-a4-brutal-harkonnen-g42-p1/attempt-0002/score.json",
+              "sha256": "10c3bcc9959537eebd9e67f50349d78cd9464ee28ac981846737183c288ebbdb"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-brutal-harkonnen-g42-p1/attempt-0002/model-turns.jsonl",
+              "sha256": "4c80ffd104cf88f294c6a72c9e34cf8ab83b888eb63fa4ea926e11233f889f9a"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-brutal-harkonnen-g42-p1/attempt-0002/report.md",
+              "sha256": "2cc4bf3fc9e31731d9d2e24e74c314c7a34cd582e4f4446caec7855a8e010661"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-brutal-harkonnen-g42-p1/attempt-0002/notes.json",
+              "sha256": "60cbc6a6511f7429f15f244319aced875b2cc4887b206c2ae8277d41c6a0b056"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-brutal-harkonnen-g42-p1/attempt-0002/command.json",
+              "sha256": "a8f374f372a74b69fec813683b2755e29c84234fe111c4151bde139f6891e9c9"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-brutal-harkonnen-g42-p1/attempt-0002/process.json",
+              "sha256": "ee3507bebf0864d21c196cd70602bcb9f2498db0cd4f10f4ddb5105204083ebc"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-fortress-a4-brutal-harkonnen-g42-p1/attempt-0002/score.json",
+          "sha256": "10c3bcc9959537eebd9e67f50349d78cd9464ee28ac981846737183c288ebbdb"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a4-brutal-harkonnen-g42-p1/attempt-0002/model-turns.jsonl",
+          "sha256": "4c80ffd104cf88f294c6a72c9e34cf8ab83b888eb63fa4ea926e11233f889f9a"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a4-brutal-harkonnen-g42-p1/attempt-0002/report.md",
+          "sha256": "2cc4bf3fc9e31731d9d2e24e74c314c7a34cd582e4f4446caec7855a8e010661"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a4-brutal-harkonnen-g42-p1/attempt-0002/notes.json",
+          "sha256": "60cbc6a6511f7429f15f244319aced875b2cc4887b206c2ae8277d41c6a0b056"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a4-brutal-harkonnen-g42-p1/attempt-0002/command.json",
+          "sha256": "a8f374f372a74b69fec813683b2755e29c84234fe111c4151bde139f6891e9c9"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a4-brutal-harkonnen-g42-p1/attempt-0002/process.json",
+          "sha256": "ee3507bebf0864d21c196cd70602bcb9f2498db0cd4f10f4ddb5105204083ebc"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "g64-s7301-fortress-a4-brutal-atreides-g43-p0",
+      "outcome": "lost",
+      "simulated_seconds": 720.768,
+      "wall_seconds": 1403.6281267980012,
+      "model_calls": 33,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "lost",
+        "simulated_seconds": 691.168,
+        "digest": "5289514210664316066",
+        "cache_key": "64dfb2d836b3de35e95ccb22a6664ea9776cb8c0351fdfc945ebe09d5a6289c8",
+        "evidence": [
+          {
+            "path": "controls/g64-s7301-fortress-a4-brutal-atreides-g43-p0.json",
+            "sha256": "d354484d9d0869061a86267356fdff96a04688d02c303c0da9654a288bdcc9f2"
+          }
+        ],
+        "reference": "native-3b25a74c72f74b2e810fa075e86a2eae"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "infrastructure_failure",
+          "outcome": null,
+          "started_at": "2026-12-07T22:25:27.864433Z",
+          "wall_seconds": null,
+          "model_calls": 2,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": "Interrupted execution",
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-fortress-a4-brutal-atreides-g43-p0/attempt-0001/model-turns.jsonl",
+              "sha256": "903a9470eced1ae0abcf933a17a09058a398d8daca349163471ca0c45205312b"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-brutal-atreides-g43-p0/attempt-0001/report.md",
+              "sha256": "8b2bf4cad1709083428c97232957b9c2cf5242fd23bdaeb2a1f3b0d93df2f299"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-brutal-atreides-g43-p0/attempt-0001/notes.json",
+              "sha256": "653672407b2c2742a2cfa6d2490ac20f61b95c677412921f073a85a8d7e99768"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-brutal-atreides-g43-p0/attempt-0001/command.json",
+              "sha256": "00df79054da69f15b3f68001e3c60f95b31b239ac88f39d6fa5604d2d11ab3bc"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-07T22:29:12.121844Z",
+          "wall_seconds": 1403.6281267980012,
+          "model_calls": 33,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/g64-s7301-fortress-a4-brutal-atreides-g43-p0/attempt-0002/score.json",
+              "sha256": "b8f98551393cbaffac5815e698f3a4830444f0effb907b9f891bada2ab617c0d"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-brutal-atreides-g43-p0/attempt-0002/model-turns.jsonl",
+              "sha256": "b68872715a12fd903803109e60a13236adae4d418c63f9439b6bad12a7fee7d0"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-brutal-atreides-g43-p0/attempt-0002/report.md",
+              "sha256": "ea2bafffb27497b3951f81d962c2a74b49cb552e0d26d1acd3d91619fdc9b899"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-brutal-atreides-g43-p0/attempt-0002/notes.json",
+              "sha256": "ea1af36c9668ecf4c44a21c4227b0090984fc96f577371a0619780990349dd59"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-brutal-atreides-g43-p0/attempt-0002/command.json",
+              "sha256": "a8e08433cd991809b25da6193d7e0af047af6b8f68923fd9fbd842f4c6f935f4"
+            },
+            {
+              "path": "cells/g64-s7301-fortress-a4-brutal-atreides-g43-p0/attempt-0002/process.json",
+              "sha256": "7f625f51bfaaf52176a4ff43c778222f869a3e7a87494427d6b21ee6147c5315"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/g64-s7301-fortress-a4-brutal-atreides-g43-p0/attempt-0002/score.json",
+          "sha256": "b8f98551393cbaffac5815e698f3a4830444f0effb907b9f891bada2ab617c0d"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a4-brutal-atreides-g43-p0/attempt-0002/model-turns.jsonl",
+          "sha256": "b68872715a12fd903803109e60a13236adae4d418c63f9439b6bad12a7fee7d0"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a4-brutal-atreides-g43-p0/attempt-0002/report.md",
+          "sha256": "ea2bafffb27497b3951f81d962c2a74b49cb552e0d26d1acd3d91619fdc9b899"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a4-brutal-atreides-g43-p0/attempt-0002/notes.json",
+          "sha256": "ea1af36c9668ecf4c44a21c4227b0090984fc96f577371a0619780990349dd59"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a4-brutal-atreides-g43-p0/attempt-0002/command.json",
+          "sha256": "a8e08433cd991809b25da6193d7e0af047af6b8f68923fd9fbd842f4c6f935f4"
+        },
+        {
+          "path": "cells/g64-s7301-fortress-a4-brutal-atreides-g43-p0/attempt-0002/process.json",
+          "sha256": "7f625f51bfaaf52176a4ff43c778222f869a3e7a87494427d6b21ee6147c5315"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0",
+      "outcome": "lost",
+      "simulated_seconds": 1003.328,
+      "wall_seconds": 1028.381905301001,
+      "model_calls": 27,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 1538.08,
+        "digest": "16195491655605300732",
+        "cache_key": "f5551b264691a3c38d2176680ccb5d8306c44c010f905898987afb90393c2927",
+        "evidence": [
+          {
+            "path": "controls/a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0.json",
+            "sha256": "051e9dab0a30481875df02f06f9574d883e1eeca997aaf9bbab253b5f39685d6"
+          }
+        ],
+        "reference": "native-b6faa83155fd41a990a85d656ace3ddd"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-07T22:28:42.128640Z",
+          "wall_seconds": 1028.381905301001,
+          "model_calls": 27,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0/attempt-0001/score.json",
+              "sha256": "5b6d92701e588f84f358bfae8b3e72ca5f6eea834e5b5a5063a83c93090f42e6"
+            },
+            {
+              "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0/attempt-0001/model-turns.jsonl",
+              "sha256": "23696ccf7da59c779bc9cb3efaafabdaced3bb8d9b28e14444f5f7281fda2441"
+            },
+            {
+              "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0/attempt-0001/report.md",
+              "sha256": "20a6c305d0b122d481997819cf91a5544698ab9bd3d84bdb581167b68ac8982c"
+            },
+            {
+              "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0/attempt-0001/notes.json",
+              "sha256": "f41b47a6cc44f83962c4deb8af91be5853fcaa7ea4c6b3b9b70ce7cf57130a1a"
+            },
+            {
+              "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0/attempt-0001/command.json",
+              "sha256": "10939cf2ebd570cd6e36610063ffdeece7baad95c90658ec98e2b855c7e430b3"
+            },
+            {
+              "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0/attempt-0001/process.json",
+              "sha256": "304c848b7e9de4990313e20cdcf47f70e2f8b5525094a7a1577548fa819c3f62"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0/attempt-0001/score.json",
+          "sha256": "5b6d92701e588f84f358bfae8b3e72ca5f6eea834e5b5a5063a83c93090f42e6"
+        },
+        {
+          "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0/attempt-0001/model-turns.jsonl",
+          "sha256": "23696ccf7da59c779bc9cb3efaafabdaced3bb8d9b28e14444f5f7281fda2441"
+        },
+        {
+          "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0/attempt-0001/report.md",
+          "sha256": "20a6c305d0b122d481997819cf91a5544698ab9bd3d84bdb581167b68ac8982c"
+        },
+        {
+          "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0/attempt-0001/notes.json",
+          "sha256": "f41b47a6cc44f83962c4deb8af91be5853fcaa7ea4c6b3b9b70ce7cf57130a1a"
+        },
+        {
+          "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0/attempt-0001/command.json",
+          "sha256": "10939cf2ebd570cd6e36610063ffdeece7baad95c90658ec98e2b855c7e430b3"
+        },
+        {
+          "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0/attempt-0001/process.json",
+          "sha256": "304c848b7e9de4990313e20cdcf47f70e2f8b5525094a7a1577548fa819c3f62"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0",
+      "outcome": "lost",
+      "simulated_seconds": 942.72,
+      "wall_seconds": 988.58657141,
+      "model_calls": 23,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "lost",
+        "simulated_seconds": 1663.376,
+        "digest": "5983925310143629937",
+        "cache_key": "57e71a1f10f559b3ed6364b4cab3cb957c77802cd21f70591173c205ee161bdd",
+        "evidence": [
+          {
+            "path": "controls/a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0.json",
+            "sha256": "3f1d8e3cb1511bf7b741443f349389196298006b2ad89b6bb7e0bed2f2f4ceea"
+          }
+        ],
+        "reference": "native-f06c5733cf2e488cb92c55e0036e7ee7"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-07T22:45:13.177524Z",
+          "wall_seconds": 988.58657141,
+          "model_calls": 23,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0/attempt-0001/score.json",
+              "sha256": "d2e9eeb6be4036397acd69d9e472216e322dfb063bb41606d39cd397c2d75203"
+            },
+            {
+              "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0/attempt-0001/model-turns.jsonl",
+              "sha256": "4993cff9c1f579791f01da0f83af92bc35f58c750af905c72350e3fe9f2600e3"
+            },
+            {
+              "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0/attempt-0001/report.md",
+              "sha256": "24e2998c450248b651301dd6a75442cc00fb711b06cbca8493543947eede15fd"
+            },
+            {
+              "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0/attempt-0001/notes.json",
+              "sha256": "ebfdae1ee2d894dab763a73552323073d4d44cd102fc6c2396b6971c655f10e9"
+            },
+            {
+              "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0/attempt-0001/command.json",
+              "sha256": "aa37e9152649f2457ef98c181e0e0431c1b545ac081b53e63adf26fc0634c87b"
+            },
+            {
+              "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0/attempt-0001/process.json",
+              "sha256": "bef8b97344651f2f96e51696001cf3cbc170ae8cc0ab85b57fdf177800022aa7"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0/attempt-0001/score.json",
+          "sha256": "d2e9eeb6be4036397acd69d9e472216e322dfb063bb41606d39cd397c2d75203"
+        },
+        {
+          "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0/attempt-0001/model-turns.jsonl",
+          "sha256": "4993cff9c1f579791f01da0f83af92bc35f58c750af905c72350e3fe9f2600e3"
+        },
+        {
+          "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0/attempt-0001/report.md",
+          "sha256": "24e2998c450248b651301dd6a75442cc00fb711b06cbca8493543947eede15fd"
+        },
+        {
+          "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0/attempt-0001/notes.json",
+          "sha256": "ebfdae1ee2d894dab763a73552323073d4d44cd102fc6c2396b6971c655f10e9"
+        },
+        {
+          "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0/attempt-0001/command.json",
+          "sha256": "aa37e9152649f2457ef98c181e0e0431c1b545ac081b53e63adf26fc0634c87b"
+        },
+        {
+          "path": "cells/a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0/attempt-0001/process.json",
+          "sha256": "bef8b97344651f2f96e51696001cf3cbc170ae8cc0ab85b57fdf177800022aa7"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "a-2p-128x128-four-quadrants-hard-atreides-g43-p1",
+      "outcome": "lost",
+      "simulated_seconds": 949.232,
+      "wall_seconds": 1217.5626712859957,
+      "model_calls": 28,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "lost",
+        "simulated_seconds": 1686.736,
+        "digest": "769913791471270850",
+        "cache_key": "4654865f6d68bea8f9103a4b24d1528174fdc2d5fea84cc79c259841fd2474ef",
+        "evidence": [
+          {
+            "path": "controls/a-2p-128x128-four-quadrants-hard-atreides-g43-p1.json",
+            "sha256": "939b34c76896abd09feb1ac30d7be97a1c579fcee2263aae86ea50b00f6ae329"
+          }
+        ],
+        "reference": "native-b41636f607ed42ceba92708e08359b47"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-07T22:45:50.573448Z",
+          "wall_seconds": 1217.5626712859957,
+          "model_calls": 28,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/a-2p-128x128-four-quadrants-hard-atreides-g43-p1/attempt-0001/score.json",
+              "sha256": "24473f09a8ed1544ffd14b6c24e9782c9d2f31342e5cbd5374edc2681d337bf6"
+            },
+            {
+              "path": "cells/a-2p-128x128-four-quadrants-hard-atreides-g43-p1/attempt-0001/model-turns.jsonl",
+              "sha256": "631cfa14709c352a28c755bbfeaf8b480587feb3b12800561d0d818aa6c4a2af"
+            },
+            {
+              "path": "cells/a-2p-128x128-four-quadrants-hard-atreides-g43-p1/attempt-0001/report.md",
+              "sha256": "eaaa20eaeeb78beb484f83b416a682a562f2f81a90b3ca32c7646f58f2a3274a"
+            },
+            {
+              "path": "cells/a-2p-128x128-four-quadrants-hard-atreides-g43-p1/attempt-0001/notes.json",
+              "sha256": "9d15a5f70f8f0b019ba9d491c48bc4265e0638c33ffbaac025479587e6041e10"
+            },
+            {
+              "path": "cells/a-2p-128x128-four-quadrants-hard-atreides-g43-p1/attempt-0001/command.json",
+              "sha256": "d14b55241c1fd3f6ad6c51ba865e150eabd10d690b1ad92adf9b739e25152536"
+            },
+            {
+              "path": "cells/a-2p-128x128-four-quadrants-hard-atreides-g43-p1/attempt-0001/process.json",
+              "sha256": "82956f27083e98c06c77cfab78fbedd081b1a13f0b42b076b3741b6430ec5211"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/a-2p-128x128-four-quadrants-hard-atreides-g43-p1/attempt-0001/score.json",
+          "sha256": "24473f09a8ed1544ffd14b6c24e9782c9d2f31342e5cbd5374edc2681d337bf6"
+        },
+        {
+          "path": "cells/a-2p-128x128-four-quadrants-hard-atreides-g43-p1/attempt-0001/model-turns.jsonl",
+          "sha256": "631cfa14709c352a28c755bbfeaf8b480587feb3b12800561d0d818aa6c4a2af"
+        },
+        {
+          "path": "cells/a-2p-128x128-four-quadrants-hard-atreides-g43-p1/attempt-0001/report.md",
+          "sha256": "eaaa20eaeeb78beb484f83b416a682a562f2f81a90b3ca32c7646f58f2a3274a"
+        },
+        {
+          "path": "cells/a-2p-128x128-four-quadrants-hard-atreides-g43-p1/attempt-0001/notes.json",
+          "sha256": "9d15a5f70f8f0b019ba9d491c48bc4265e0638c33ffbaac025479587e6041e10"
+        },
+        {
+          "path": "cells/a-2p-128x128-four-quadrants-hard-atreides-g43-p1/attempt-0001/command.json",
+          "sha256": "d14b55241c1fd3f6ad6c51ba865e150eabd10d690b1ad92adf9b739e25152536"
+        },
+        {
+          "path": "cells/a-2p-128x128-four-quadrants-hard-atreides-g43-p1/attempt-0001/process.json",
+          "sha256": "82956f27083e98c06c77cfab78fbedd081b1a13f0b42b076b3741b6430ec5211"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1",
+      "outcome": "lost",
+      "simulated_seconds": 1018.768,
+      "wall_seconds": 1194.9572369550006,
+      "model_calls": 28,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "lost",
+        "simulated_seconds": 2886,
+        "digest": "1911302887627200388",
+        "cache_key": "7ec45a00599fc87a8c0c43b157a7db2d42996445ba6f1f95478798810adbeb3a",
+        "evidence": [
+          {
+            "path": "controls/a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1.json",
+            "sha256": "f920ce19c6d516d8d1a098bdf6ace50149c8b49e224d303575ccd0fe5750ce07"
+          }
+        ],
+        "reference": "native-4c6d24b934c240cb97e2d6d915802aba"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-07T22:47:37.150235Z",
+          "wall_seconds": 1194.9572369550006,
+          "model_calls": 28,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1/attempt-0001/score.json",
+              "sha256": "58ba5786cb6e5d5fd443a809c253c72da8e326dbd46eeffbd14fdeb22b617403"
+            },
+            {
+              "path": "cells/a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1/attempt-0001/model-turns.jsonl",
+              "sha256": "747085523c8c4455a9b09d9262432b06a358eb58dbc37f2b19be393aa41de3f0"
+            },
+            {
+              "path": "cells/a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1/attempt-0001/report.md",
+              "sha256": "e630fd56835109501e80068b3e903e964dda2d121728d5176241db1a1872e0ec"
+            },
+            {
+              "path": "cells/a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1/attempt-0001/notes.json",
+              "sha256": "03a6a447dbab57cfbf59895f8d562b4b196733dbf63577643c20cc2e506f6cf8"
+            },
+            {
+              "path": "cells/a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1/attempt-0001/command.json",
+              "sha256": "43b5299c9f31d0573ce76e4c0a55981877c3ed49fd3922c2899597a66d129549"
+            },
+            {
+              "path": "cells/a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1/attempt-0001/process.json",
+              "sha256": "9926d52c345ff7b89cbb7b87713bdc86b879874e729d62837f3501af17cf1129"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1/attempt-0001/score.json",
+          "sha256": "58ba5786cb6e5d5fd443a809c253c72da8e326dbd46eeffbd14fdeb22b617403"
+        },
+        {
+          "path": "cells/a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1/attempt-0001/model-turns.jsonl",
+          "sha256": "747085523c8c4455a9b09d9262432b06a358eb58dbc37f2b19be393aa41de3f0"
+        },
+        {
+          "path": "cells/a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1/attempt-0001/report.md",
+          "sha256": "e630fd56835109501e80068b3e903e964dda2d121728d5176241db1a1872e0ec"
+        },
+        {
+          "path": "cells/a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1/attempt-0001/notes.json",
+          "sha256": "03a6a447dbab57cfbf59895f8d562b4b196733dbf63577643c20cc2e506f6cf8"
+        },
+        {
+          "path": "cells/a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1/attempt-0001/command.json",
+          "sha256": "43b5299c9f31d0573ce76e4c0a55981877c3ed49fd3922c2899597a66d129549"
+        },
+        {
+          "path": "cells/a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1/attempt-0001/process.json",
+          "sha256": "9926d52c345ff7b89cbb7b87713bdc86b879874e729d62837f3501af17cf1129"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0",
+      "outcome": "lost",
+      "simulated_seconds": 964.88,
+      "wall_seconds": 1129.3983124309962,
+      "model_calls": 27,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "lost",
+        "simulated_seconds": 760.464,
+        "digest": "5652471247429733856",
+        "cache_key": "05522280082e0efea20c4026b10c5d02e84eb23f72833a7034c76c105ff07ecc",
+        "evidence": [
+          {
+            "path": "controls/a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0.json",
+            "sha256": "480ad8fc966c7e19920b51e79667954b3a9f6bc034b30b40161f605cc97f286a"
+          }
+        ],
+        "reference": "native-7727861ac35e4da593c6747d51ae4b89"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-07T22:52:35.792326Z",
+          "wall_seconds": 1129.3983124309962,
+          "model_calls": 27,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0/attempt-0001/score.json",
+              "sha256": "b198c83f478369934665af981cbf0a4055c810d8b9567b48d4028a23a3c22496"
+            },
+            {
+              "path": "cells/a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0/attempt-0001/model-turns.jsonl",
+              "sha256": "51dadaf7a3ebe496f346fb4fd71b0438c981542dc9f3076de59b82bf8b246866"
+            },
+            {
+              "path": "cells/a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0/attempt-0001/report.md",
+              "sha256": "2e7d248e1b4b9b2a623acb8380de3fd47d3dffbc91148bb36c7d60f93e2390d1"
+            },
+            {
+              "path": "cells/a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0/attempt-0001/notes.json",
+              "sha256": "dbd14ec44be5bedfbab798b69bb54eb4071f0116252b44154cb221d048cf0768"
+            },
+            {
+              "path": "cells/a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0/attempt-0001/command.json",
+              "sha256": "68167e4c990cd51f35ea00d7b003164b9b3a2e2435328fb5f3a358d8a3b97840"
+            },
+            {
+              "path": "cells/a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0/attempt-0001/process.json",
+              "sha256": "866750b17d43b32b8f712709dd3533bbda65838e8c14ce320a6fbb16b1992010"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0/attempt-0001/score.json",
+          "sha256": "b198c83f478369934665af981cbf0a4055c810d8b9567b48d4028a23a3c22496"
+        },
+        {
+          "path": "cells/a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0/attempt-0001/model-turns.jsonl",
+          "sha256": "51dadaf7a3ebe496f346fb4fd71b0438c981542dc9f3076de59b82bf8b246866"
+        },
+        {
+          "path": "cells/a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0/attempt-0001/report.md",
+          "sha256": "2e7d248e1b4b9b2a623acb8380de3fd47d3dffbc91148bb36c7d60f93e2390d1"
+        },
+        {
+          "path": "cells/a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0/attempt-0001/notes.json",
+          "sha256": "dbd14ec44be5bedfbab798b69bb54eb4071f0116252b44154cb221d048cf0768"
+        },
+        {
+          "path": "cells/a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0/attempt-0001/command.json",
+          "sha256": "68167e4c990cd51f35ea00d7b003164b9b3a2e2435328fb5f3a358d8a3b97840"
+        },
+        {
+          "path": "cells/a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0/attempt-0001/process.json",
+          "sha256": "866750b17d43b32b8f712709dd3533bbda65838e8c14ce320a6fbb16b1992010"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0",
+      "outcome": "lost",
+      "simulated_seconds": 718.608,
+      "wall_seconds": 941.4299337179982,
+      "model_calls": 24,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 1457.888,
+        "digest": "2193791025116897970",
+        "cache_key": "a9b317f9dfbb5acad1d7092d2419c77228ea9d84c6d44ebe23d851dc1be869ef",
+        "evidence": [
+          {
+            "path": "controls/a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0.json",
+            "sha256": "05afe0a34798bbb547d287e03bab3d9cb01c684768fea946f6c13e82d7cd3dce"
+          }
+        ],
+        "reference": "native-49f3b235bc64451e86c86f0f951bd5ff"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-07T23:01:41.825603Z",
+          "wall_seconds": 941.4299337179982,
+          "model_calls": 24,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0/attempt-0001/score.json",
+              "sha256": "d88399ddd6521549e31a66afc4503b8e0f1c49acc6ca405cd27c6ebce854add4"
+            },
+            {
+              "path": "cells/a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0/attempt-0001/model-turns.jsonl",
+              "sha256": "6dbc12a02404b8cfb25d643b7acd165ee1f83e5b82498cb6783b7ec45f6163c4"
+            },
+            {
+              "path": "cells/a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0/attempt-0001/report.md",
+              "sha256": "9bcffec43c839470a7dfadd4b7fd7363d72d3e023039826c502f2ee529bfa770"
+            },
+            {
+              "path": "cells/a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0/attempt-0001/notes.json",
+              "sha256": "b701c1ed1091674178ac04a34f3e341aae60ba07b73ad922e677965605c6c0c8"
+            },
+            {
+              "path": "cells/a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0/attempt-0001/command.json",
+              "sha256": "3f0c48dacf43bb7467bb809135c30ee40f942c3dbf9931ece5fddf89daa4498d"
+            },
+            {
+              "path": "cells/a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0/attempt-0001/process.json",
+              "sha256": "5c60b01aac20ee85c8cc6bbc503f634fe644585ed1feef1fca685358b7cefe27"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0/attempt-0001/score.json",
+          "sha256": "d88399ddd6521549e31a66afc4503b8e0f1c49acc6ca405cd27c6ebce854add4"
+        },
+        {
+          "path": "cells/a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0/attempt-0001/model-turns.jsonl",
+          "sha256": "6dbc12a02404b8cfb25d643b7acd165ee1f83e5b82498cb6783b7ec45f6163c4"
+        },
+        {
+          "path": "cells/a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0/attempt-0001/report.md",
+          "sha256": "9bcffec43c839470a7dfadd4b7fd7363d72d3e023039826c502f2ee529bfa770"
+        },
+        {
+          "path": "cells/a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0/attempt-0001/notes.json",
+          "sha256": "b701c1ed1091674178ac04a34f3e341aae60ba07b73ad922e677965605c6c0c8"
+        },
+        {
+          "path": "cells/a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0/attempt-0001/command.json",
+          "sha256": "3f0c48dacf43bb7467bb809135c30ee40f942c3dbf9931ece5fddf89daa4498d"
+        },
+        {
+          "path": "cells/a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0/attempt-0001/process.json",
+          "sha256": "5c60b01aac20ee85c8cc6bbc503f634fe644585ed1feef1fca685358b7cefe27"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "a-2p-32x128-canyon-hard-harkonnen-g42-p1",
+      "outcome": "lost",
+      "simulated_seconds": 1148.672,
+      "wall_seconds": 1054.6286618440063,
+      "model_calls": 31,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 1903.888,
+        "digest": "17424704001200313259",
+        "cache_key": "68dba3a4226bae760348177d34b29c0e6636d0abd2149f5ec9122f8081fa169c",
+        "evidence": [
+          {
+            "path": "controls/a-2p-32x128-canyon-hard-harkonnen-g42-p1.json",
+            "sha256": "f9f16c61cc5ec6f7b2b456c5d8811dc448044712ad5410fef2e2adcd1a3f6849"
+          }
+        ],
+        "reference": "native-9da63d762aaf42ce84462a26c3bac82e"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-07T23:06:08.191253Z",
+          "wall_seconds": 1054.6286618440063,
+          "model_calls": 31,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/a-2p-32x128-canyon-hard-harkonnen-g42-p1/attempt-0001/score.json",
+              "sha256": "33ab111faf78c616fbc66de30269aa6b1d0c7043e5e19c6485070d7bac9ac4d9"
+            },
+            {
+              "path": "cells/a-2p-32x128-canyon-hard-harkonnen-g42-p1/attempt-0001/model-turns.jsonl",
+              "sha256": "118aa5bca00b12e3f77753f53a4a5e385887f45009561f04d8c4d3fcd5ccd755"
+            },
+            {
+              "path": "cells/a-2p-32x128-canyon-hard-harkonnen-g42-p1/attempt-0001/report.md",
+              "sha256": "59fd713263a544a51bf11dde7ec0a3c88880ddf1bef36318cc446a64eb98394e"
+            },
+            {
+              "path": "cells/a-2p-32x128-canyon-hard-harkonnen-g42-p1/attempt-0001/notes.json",
+              "sha256": "70b5302d2eca2957b509b3bd3dbac338caa2bb067d97b03ac9e18805423a5ca5"
+            },
+            {
+              "path": "cells/a-2p-32x128-canyon-hard-harkonnen-g42-p1/attempt-0001/command.json",
+              "sha256": "07cfa7623e80dd0c5f7dbe13483b830709c55480afaf67ce79298d7517d2dcd6"
+            },
+            {
+              "path": "cells/a-2p-32x128-canyon-hard-harkonnen-g42-p1/attempt-0001/process.json",
+              "sha256": "1c715413b9360e6b94d245e8f73a9763f931cbe1c9d6a4e50db3ae5ad97d7a4a"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/a-2p-32x128-canyon-hard-harkonnen-g42-p1/attempt-0001/score.json",
+          "sha256": "33ab111faf78c616fbc66de30269aa6b1d0c7043e5e19c6485070d7bac9ac4d9"
+        },
+        {
+          "path": "cells/a-2p-32x128-canyon-hard-harkonnen-g42-p1/attempt-0001/model-turns.jsonl",
+          "sha256": "118aa5bca00b12e3f77753f53a4a5e385887f45009561f04d8c4d3fcd5ccd755"
+        },
+        {
+          "path": "cells/a-2p-32x128-canyon-hard-harkonnen-g42-p1/attempt-0001/report.md",
+          "sha256": "59fd713263a544a51bf11dde7ec0a3c88880ddf1bef36318cc446a64eb98394e"
+        },
+        {
+          "path": "cells/a-2p-32x128-canyon-hard-harkonnen-g42-p1/attempt-0001/notes.json",
+          "sha256": "70b5302d2eca2957b509b3bd3dbac338caa2bb067d97b03ac9e18805423a5ca5"
+        },
+        {
+          "path": "cells/a-2p-32x128-canyon-hard-harkonnen-g42-p1/attempt-0001/command.json",
+          "sha256": "07cfa7623e80dd0c5f7dbe13483b830709c55480afaf67ce79298d7517d2dcd6"
+        },
+        {
+          "path": "cells/a-2p-32x128-canyon-hard-harkonnen-g42-p1/attempt-0001/process.json",
+          "sha256": "1c715413b9360e6b94d245e8f73a9763f931cbe1c9d6a4e50db3ae5ad97d7a4a"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    },
+    {
+      "cell_id": "a-2p-32x128-canyon-brutal-atreides-g43-p1",
+      "outcome": "lost",
+      "simulated_seconds": 1010.048,
+      "wall_seconds": 866.1017671299996,
+      "model_calls": 25,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 1827.776,
+        "digest": "278196439067944278",
+        "cache_key": "57b7db180262aad5c9284e3d78979b59fe572fb02dc74ec64d187d3320e00af9",
+        "evidence": [
+          {
+            "path": "controls/a-2p-32x128-canyon-brutal-atreides-g43-p1.json",
+            "sha256": "6affa1e8fdd7f755bf384d6c498a24bb07d44b3f7e059eaccf873132c21e0261"
+          }
+        ],
+        "reference": "native-eccb8810904f4c678553cbe4c4a5cdd7"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-07T23:07:32.161763Z",
+          "wall_seconds": 866.1017671299996,
+          "model_calls": 25,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/a-2p-32x128-canyon-brutal-atreides-g43-p1/attempt-0001/score.json",
+              "sha256": "b3fcae4c2f8684ab14c492a64a3424d958bcde011c5aa66cf4ad3b5aad1a4c3f"
+            },
+            {
+              "path": "cells/a-2p-32x128-canyon-brutal-atreides-g43-p1/attempt-0001/model-turns.jsonl",
+              "sha256": "c5ea44ff80cbde7085740d7c86cf8799dec3eefa1c45652094523247e0537123"
+            },
+            {
+              "path": "cells/a-2p-32x128-canyon-brutal-atreides-g43-p1/attempt-0001/report.md",
+              "sha256": "26ad6a8ab23b44ace66792d2ab5a29580ffaedbc72db2bfcfc5f9eb10573f4c8"
+            },
+            {
+              "path": "cells/a-2p-32x128-canyon-brutal-atreides-g43-p1/attempt-0001/notes.json",
+              "sha256": "c527351b65e7632c9bc9db6ec44ea1f7bc8aaffbcc7905f44964bf7f2c343b46"
+            },
+            {
+              "path": "cells/a-2p-32x128-canyon-brutal-atreides-g43-p1/attempt-0001/command.json",
+              "sha256": "8cc75497a790179cb5aba43dbd95978d182d4661ddf76d1b6a1310fb8961eb16"
+            },
+            {
+              "path": "cells/a-2p-32x128-canyon-brutal-atreides-g43-p1/attempt-0001/process.json",
+              "sha256": "4f77f382c13aa3f1501cfb35e8a5717fd445d5633587b01437534b16ba63aba3"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/a-2p-32x128-canyon-brutal-atreides-g43-p1/attempt-0001/score.json",
+          "sha256": "b3fcae4c2f8684ab14c492a64a3424d958bcde011c5aa66cf4ad3b5aad1a4c3f"
+        },
+        {
+          "path": "cells/a-2p-32x128-canyon-brutal-atreides-g43-p1/attempt-0001/model-turns.jsonl",
+          "sha256": "c5ea44ff80cbde7085740d7c86cf8799dec3eefa1c45652094523247e0537123"
+        },
+        {
+          "path": "cells/a-2p-32x128-canyon-brutal-atreides-g43-p1/attempt-0001/report.md",
+          "sha256": "26ad6a8ab23b44ace66792d2ab5a29580ffaedbc72db2bfcfc5f9eb10573f4c8"
+        },
+        {
+          "path": "cells/a-2p-32x128-canyon-brutal-atreides-g43-p1/attempt-0001/notes.json",
+          "sha256": "c527351b65e7632c9bc9db6ec44ea1f7bc8aaffbcc7905f44964bf7f2c343b46"
+        },
+        {
+          "path": "cells/a-2p-32x128-canyon-brutal-atreides-g43-p1/attempt-0001/command.json",
+          "sha256": "8cc75497a790179cb5aba43dbd95978d182d4661ddf76d1b6a1310fb8961eb16"
+        },
+        {
+          "path": "cells/a-2p-32x128-canyon-brutal-atreides-g43-p1/attempt-0001/process.json",
+          "sha256": "4f77f382c13aa3f1501cfb35e8a5717fd445d5633587b01437534b16ba63aba3"
+        }
+      ],
+      "reported_model_ids": [],
+      "harness_revision": "cadence-v2+reply-format-1",
+      "setup_passed": null
+    }
+  ],
+  "pending_cells": [],
+  "pending_attempts": [],
+  "summary": {
+    "resolved": 40,
+    "total": 40,
+    "wins": 22,
+    "losses": 18,
+    "time_limits": 0,
+    "reply_failures": 0,
+    "infrastructure_attempts": 8,
+    "model_calls": 1111,
+    "cost_usd": null,
+    "win_rate": 0.55,
+    "control_wins": 20,
+    "control_total": 40,
+    "control_win_rate": 0.5,
+    "ranked": true
+  },
+  "notes": [
+    "Self-reported; digests establish matched execution, not remote attestation.",
+    "First resolved attempt scores; infrastructure cut-offs are retained and replayed.",
+    "Historical controls are context only; this run uses exact current binary/data controls."
+  ]
+}
