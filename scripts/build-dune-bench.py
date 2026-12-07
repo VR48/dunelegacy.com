@@ -41,12 +41,15 @@ def model_name(model, effort):
     leaf = model.split('/')[-1]
     claude = re.fullmatch(r'claude-(.+?)-(\d+)[.-](\d+)', leaf)
     gpt = re.fullmatch(r'gpt-(\d+(?:\.\d+)?)(?:-(.+))?', leaf)
+    gemini = re.fullmatch(r'gemini-(\d+(?:\.\d+)?)(?:-(.+))?', leaf)
     if model == 'quantbot':
         return 'QuantBot'
     if claude:
         name = f'Claude {claude[1].replace("-", " ").title()} {claude[2]}.{claude[3]}'
     elif gpt:
         name = f'GPT-{gpt[1]}' + (f' {gpt[2].replace("-", " ").title()}' if gpt[2] else '')
+    elif gemini:
+        name = f'Gemini {gemini[1]}' + (f' {gemini[2].replace("-", " ").title()}' if gemini[2] else '')
     elif leaf.startswith('MiniMax-'):
         name = leaf.replace('MiniMax-', 'MiniMax ', 1)
     else:

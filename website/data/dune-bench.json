@@ -1,6 +1,6 @@
 {
   "schema": 6,
-  "generated_at": "2026-12-07T02:07:32+00:00",
+  "generated_at": "2026-12-07T02:36:18+00:00",
   "provisional": true,
   "game_version": "1.0.881dev",
   "date_start": "2026-12-04",
@@ -21997,6 +21997,154 @@
                 "cells": 6
               }
             ]
+          },
+          {
+            "games": 5,
+            "ladder_wins": 0,
+            "planned_cells": 6,
+            "resolved_cells": 6,
+            "cells_remaining": 0,
+            "reliability_attempts": 6,
+            "wins": 0,
+            "losses": 5,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 1,
+            "win_rate": 0.0,
+            "win_seconds": {
+              "median": null,
+              "n": 0
+            },
+            "calls": {
+              "median": 63,
+              "n": 5
+            },
+            "cost_usd": {
+              "median": null,
+              "n": 0
+            },
+            "matched_yardstick": {
+              "wins": 6,
+              "games": 6
+            },
+            "maps": [
+              {
+                "map": "5P - 128x128 - All against Atreides",
+                "cells": 6,
+                "wins": 0,
+                "losses": 5,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 1,
+                "native": {
+                  "wins": 6,
+                  "losses": 0,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              }
+            ],
+            "rank": 1,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 0,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 5,
+              "resolved_cells": 6,
+              "planned_cells": 6,
+              "wins": 0,
+              "losses": 5,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 1
+            },
+            "brutal": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 0,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "model": "gemini-4-hydrogen",
+            "effort": "low",
+            "name": "Gemini 4 Hydrogen (low)",
+            "billing": "subscription",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.1.0",
+              "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
+            },
+            "tier": "all-against-atreides",
+            "game_version": "1.0.884dev",
+            "harness": {
+              "name": "antigravity-oneshot",
+              "version": "1.0.0",
+              "repository": "https://github.com/dunecity-project/dunecity",
+              "description": "Google Antigravity (agy) one-shot per decision on the flat-rate Google subscription with the shipped reference prompt and supplied turn state. Single turn, no tool calls, no rules, skills, memory, or post-game review.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "seat_route": "observer",
+              "engine": "command",
+              "model_id": "gemini-4-hydrogen",
+              "thinking_effort": "low",
+              "configuration": {
+                "engine": "command",
+                "model": "gemini-4-hydrogen",
+                "effort": "low",
+                "command": "agy-dune-bench",
+                "schedules": {
+                  "cadence-v2": "ec9ed9fb97a71eff2b0ac1684b484252d344baba53a201f685c3a33f8e3097ed"
+                },
+                "seconds": 60,
+                "max_turns": 3000,
+                "strategy": "standing",
+                "observation_detail": 6,
+                "wake_policy": "all",
+                "management_report": true,
+                "describe_match": "new-cells-only",
+                "billing": "subscription",
+                "external": {}
+              },
+              "configuration_sha256": "c711849defcf4257fa4f70d5f46080a98cc8869f36a081512f11b0e51fac548d",
+              "game_order": [
+                "all-against-atreides-hard-atreides-g1756374161",
+                "all-against-atreides-hard-atreides-g906213928",
+                "all-against-atreides-hard-atreides-g41562270",
+                "all-against-atreides-hard-atreides-g1841712204",
+                "all-against-atreides-hard-atreides-g1430976924",
+                "all-against-atreides-hard-atreides-g1804669015"
+              ],
+              "url": "https://github.com/dunecity-project/dunecity"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": false,
+            "run_id": "b6009d94f9c541ab848375772f1c714f",
+            "created_at": "2026-12-06T15:16:11.154008Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/submissions/b6009d94f9c541ab848375772f1c714f.json",
+            "runs": [
+              {
+                "run_id": "b6009d94f9c541ab848375772f1c714f",
+                "evidence_url": "https://dunelegacy.com/bench-results/submissions/b6009d94f9c541ab848375772f1c714f.json",
+                "suite_version": "1.1.0",
+                "game_version": "1.0.884dev",
+                "cells": 6
+              }
+            ]
           }
         ],
         "yardstick": {
@@ -24472,6 +24620,154 @@
               {
                 "run_id": "8f88fc36b14748f4a292e569db464512",
                 "evidence_url": "https://dunelegacy.com/bench-results/submissions/8f88fc36b14748f4a292e569db464512.json",
+                "suite_version": "1.1.0",
+                "game_version": "1.0.884dev",
+                "cells": 6
+              }
+            ]
+          },
+          {
+            "games": 5,
+            "ladder_wins": 0,
+            "planned_cells": 150,
+            "resolved_cells": 6,
+            "cells_remaining": 144,
+            "reliability_attempts": 6,
+            "wins": 0,
+            "losses": 5,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 1,
+            "win_rate": null,
+            "win_seconds": {
+              "median": null,
+              "n": 0
+            },
+            "calls": {
+              "median": 63,
+              "n": 5
+            },
+            "cost_usd": {
+              "median": null,
+              "n": 0
+            },
+            "matched_yardstick": {
+              "wins": 6,
+              "games": 6
+            },
+            "maps": [
+              {
+                "map": "5P - 128x128 - All against Atreides",
+                "cells": 6,
+                "wins": 0,
+                "losses": 5,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 1,
+                "native": {
+                  "wins": 6,
+                  "losses": 0,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              }
+            ],
+            "rank": null,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 48,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 5,
+              "resolved_cells": 6,
+              "planned_cells": 54,
+              "wins": 0,
+              "losses": 5,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 1
+            },
+            "brutal": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 48,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "model": "gemini-4-hydrogen",
+            "effort": "low",
+            "name": "Gemini 4 Hydrogen (low)",
+            "billing": "subscription",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.1.0",
+              "manifest_sha256": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791"
+            },
+            "tier": "full",
+            "game_version": "1.0.884dev",
+            "harness": {
+              "name": "antigravity-oneshot",
+              "version": "1.0.0",
+              "repository": "https://github.com/dunecity-project/dunecity",
+              "description": "Google Antigravity (agy) one-shot per decision on the flat-rate Google subscription with the shipped reference prompt and supplied turn state. Single turn, no tool calls, no rules, skills, memory, or post-game review.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "seat_route": "observer",
+              "engine": "command",
+              "model_id": "gemini-4-hydrogen",
+              "thinking_effort": "low",
+              "configuration": {
+                "engine": "command",
+                "model": "gemini-4-hydrogen",
+                "effort": "low",
+                "command": "agy-dune-bench",
+                "schedules": {
+                  "cadence-v2": "ec9ed9fb97a71eff2b0ac1684b484252d344baba53a201f685c3a33f8e3097ed"
+                },
+                "seconds": 60,
+                "max_turns": 3000,
+                "strategy": "standing",
+                "observation_detail": 6,
+                "wake_policy": "all",
+                "management_report": true,
+                "describe_match": "new-cells-only",
+                "billing": "subscription",
+                "external": {}
+              },
+              "configuration_sha256": "c711849defcf4257fa4f70d5f46080a98cc8869f36a081512f11b0e51fac548d",
+              "game_order": [
+                "all-against-atreides-hard-atreides-g1756374161",
+                "all-against-atreides-hard-atreides-g906213928",
+                "all-against-atreides-hard-atreides-g41562270",
+                "all-against-atreides-hard-atreides-g1841712204",
+                "all-against-atreides-hard-atreides-g1430976924",
+                "all-against-atreides-hard-atreides-g1804669015"
+              ],
+              "url": "https://github.com/dunecity-project/dunecity"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": false,
+            "run_id": "b6009d94f9c541ab848375772f1c714f",
+            "created_at": "2026-12-06T15:16:11.154008Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/submissions/b6009d94f9c541ab848375772f1c714f.json",
+            "runs": [
+              {
+                "run_id": "b6009d94f9c541ab848375772f1c714f",
+                "evidence_url": "https://dunelegacy.com/bench-results/submissions/b6009d94f9c541ab848375772f1c714f.json",
                 "suite_version": "1.1.0",
                 "game_version": "1.0.884dev",
                 "cells": 6
