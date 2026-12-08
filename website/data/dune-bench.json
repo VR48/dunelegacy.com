@@ -1,6 +1,6 @@
 {
   "schema": 6,
-  "generated_at": "2026-12-08T01:03:58+00:00",
+  "generated_at": "2026-12-08T03:50:58+00:00",
   "provisional": true,
   "game_version": "1.0.881dev",
   "date_start": "2026-12-04",
@@ -24148,10 +24148,191 @@
         "scoring": "survival_series",
         "seat_route": "observer",
         "game": {
-          "version": "",
+          "version": "1.0.884dev",
           "source_sha": null
         },
-        "models": [],
+        "models": [
+          {
+            "games": 3,
+            "ladder_wins": 0,
+            "planned_cells": 3,
+            "resolved_cells": 3,
+            "cells_remaining": 0,
+            "reliability_attempts": 3,
+            "wins": 0,
+            "losses": 3,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0,
+            "win_rate": 0.0,
+            "win_seconds": {
+              "median": null,
+              "n": 0
+            },
+            "calls": {
+              "median": 112,
+              "n": 3
+            },
+            "cost_usd": {
+              "median": null,
+              "n": 0
+            },
+            "matched_yardstick": {
+              "wins": 3,
+              "games": 3
+            },
+            "maps": [
+              {
+                "map": "5P - 128x128 - All against Atreides",
+                "cells": 3,
+                "wins": 0,
+                "losses": 3,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 3,
+                  "losses": 0,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              }
+            ],
+            "rank": 1,
+            "survival": {
+              "deadline_seconds": 5400,
+              "total_rounds": 3,
+              "rounds_played": 3,
+              "best_outcome": "lost",
+              "best_round": 1,
+              "best_simulated_seconds": 1381.872,
+              "won_round": null,
+              "r1_outcome": "lost",
+              "r1_simulated_seconds": 1381.872,
+              "control_best_outcome": "won",
+              "control_best_round": 1,
+              "control_best_simulated_seconds": 1903.44,
+              "rounds": [
+                {
+                  "round": 1,
+                  "cell_id": "all-against-atreides-90m-r1",
+                  "outcome": "lost",
+                  "simulated_seconds": 1381.872
+                },
+                {
+                  "round": 2,
+                  "cell_id": "all-against-atreides-90m-r2",
+                  "outcome": "lost",
+                  "simulated_seconds": 1266.256
+                },
+                {
+                  "round": 3,
+                  "cell_id": "all-against-atreides-90m-r3",
+                  "outcome": "lost",
+                  "simulated_seconds": 1187.04
+                }
+              ]
+            },
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 0,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 3,
+              "resolved_cells": 3,
+              "planned_cells": 3,
+              "wins": 0,
+              "losses": 3,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "brutal": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 0,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "model": "claude-opus-5-5",
+            "effort": "medium",
+            "name": "Claude Opus 5.5 (medium)",
+            "billing": "subscription",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.4.0",
+              "manifest_sha256": "45266aa516354522591de6142aabef3b981ab472721a2bdbd2415a58bad88458"
+            },
+            "tier": "all-against-atreides",
+            "game_version": "1.0.884dev",
+            "harness": {
+              "name": "agent-seat-reference",
+              "version": "1.0.0",
+              "repository": "https://github.com/dunecity-project/dunecity",
+              "engine": "claude",
+              "model_id": "claude-opus-5-5",
+              "thinking_effort": "medium",
+              "description": "Shipped reference prompt, visible native state, management report, finite standing plans, and self-contained post-round reflection memory across sequential rounds (same model/engine/effort; no external memory server or hints). Observer route, cadence-v2, with reply-format correctness patch1.",
+              "learns_across_games": true,
+              "human_in_the_loop": false,
+              "seat_route": "observer",
+              "configuration": {
+                "engine": "claude",
+                "model": "claude-opus-5-5",
+                "effort": "medium",
+                "command": null,
+                "schedules": {
+                  "cadence-v2": "0494ed7a662a68e7b4b5b3ff15a8cd43e79084a25f2465d1753bd5c982fe78dc"
+                },
+                "seconds": 60,
+                "max_turns": 3000,
+                "strategy": "standing",
+                "observation_detail": 6,
+                "wake_policy": "all",
+                "management_report": true,
+                "describe_match": "new-cells-only",
+                "billing": "subscription",
+                "adaptive_rounds": true,
+                "reflection_sha256": "ca9c997ba4ac68904153be273a51ef3f2f4a423178a46e8a6590981904169ea3"
+              },
+              "configuration_sha256": "bfad32c67b10bc217be82884e24cb3e8c99598c6e98463c7211dde86603e28d2",
+              "game_order": [
+                "all-against-atreides-90m-r1",
+                "all-against-atreides-90m-r2",
+                "all-against-atreides-90m-r3"
+              ],
+              "url": "https://github.com/dunecity-project/dunecity"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": false,
+            "run_id": "ce0da628bc1447548178cac72b20564d",
+            "created_at": "2026-12-08T00:33:17.467388Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/submissions/ce0da628bc1447548178cac72b20564d.json",
+            "runs": [
+              {
+                "run_id": "ce0da628bc1447548178cac72b20564d",
+                "evidence_url": "https://dunelegacy.com/bench-results/submissions/ce0da628bc1447548178cac72b20564d.json",
+                "suite_version": "1.4.0",
+                "game_version": "1.0.884dev",
+                "cells": 3
+              }
+            ]
+          }
+        ],
         "yardstick": {
           "games": 1,
           "ladder_wins": 1,
