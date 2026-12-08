@@ -1,9 +1,9 @@
 {
-  "compact_index_sha256": "ca964282bbb4e1483be046d95a90ae12c2c6284f7b1159257fc152dea2701ee7",
+  "compact_index_sha256": "230b602bb6cd506870d7075a716bc9fa50e21e84c8b539032646a6c1cd1f21aa",
   "counts": {
     "archive_files": 11,
-    "control_records": 151,
-    "files": 400,
+    "control_records": 149,
+    "files": 401,
     "history_envelopes": 17,
     "history_files": 229,
     "integrity_records": 1
@@ -2001,6 +2001,13 @@
       "path": "bench-results/controls/dune-bench/1.3.0/index.json",
       "recording_source_sha": "91afbe5b4023e58c724c7f1882b9408726029e24",
       "sha256": "ca964282bbb4e1483be046d95a90ae12c2c6284f7b1159257fc152dea2701ee7"
+    },
+    {
+      "bytes": 57700,
+      "kind": "sanitized_native_observer_reference",
+      "path": "bench-results/controls/dune-bench/1.4.0/index.json",
+      "recording_source_sha": "5aecd50cb6b4833084de542d9443bc26d5ae2e7e",
+      "sha256": "230b602bb6cd506870d7075a716bc9fa50e21e84c8b539032646a6c1cd1f21aa"
     },
     {
       "bytes": 18385,
@@ -5064,7 +5071,7 @@
       "url": "https://dunelegacy.com/bench-results/history/20261204/omp-openai-codex-gpt-6-luna-low-core/result.json"
     }
   ],
-  "game_manifest_sha256": "c4fa7aeff5a58febc4cf27aa58ec89c58eee37e32acebcd8143938d8ff02871a",
+  "game_manifest_sha256": "45266aa516354522591de6142aabef3b981ab472721a2bdbd2415a58bad88458",
   "previous_inventory": {
     "path": "evidence://prior-website-package/inventory-final.json",
     "sha256": "02b690c5592d0982854015301a7e94dbe503eb6d68bb4b1fa661bf77146ef8fe"
@@ -5081,10 +5088,10 @@
     "live_log_discovery": false,
     "outcomes_calls_costs_order_and_game_builds_unchanged": true,
     "raw_original_locators_not_transported": 332,
-    "typed_evidence_references_verified": 1564,
+    "typed_evidence_references_verified": 1713,
     "versus_records": 0
   },
   "schema_version": 1,
   "suite_id": "dune-bench",
-  "suite_version": "1.3.0"
+  "suite_version": "1.4.0"
 }
