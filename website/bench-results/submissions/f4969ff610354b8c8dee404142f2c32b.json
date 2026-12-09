@@ -1,0 +1,904 @@
+{
+  "schema_version": 1,
+  "run_id": "f4969ff610354b8c8dee404142f2c32b",
+  "created_at": "2026-12-09T14:37:12.131096Z",
+  "suite": {
+    "id": "dune-bench",
+    "version": "1.6.0",
+    "manifest_sha256": "4956e838ea2b3c8f81d434763b21fc76bb567d671ac7e386371bd33b045dbd08"
+  },
+  "tier": "all-against-atreides",
+  "game": {
+    "version": "1.0.884dev",
+    "source_sha": "1d93d972ff956aec437bc7ec47aeace5fdcb956b",
+    "binary_sha256": "dba9414dbaa94958f6dc21144e39954b3cc0f8a8135c37a7fcd6f29eff443c14",
+    "data_sha256": "a23718795b237eba71b01fb28f3bb63555585bb89fd66a6448da963cdefaff98",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "build_description": "Detached observer; Ninja Release; direct P2P OFF; sanitizers OFF; Apple clang version 21.0.0 (clang-2100.1.1.101)"
+  },
+  "harness": {
+    "name": "agent-seat-informed",
+    "version": "1.0.0",
+    "repository": "https://github.com/dunecity-project/dunecity",
+    "engine": "claude",
+    "model_id": "claude-opus-5-5",
+    "thinking_effort": "medium",
+    "description": "Informed reference seat (informed-v2): the shipped prompt plus a written manual and pages generated for the game (rules, tech tree, initial conditions, enemy, terrain), an exact per-turn intelligence section (no fog) with the army's combat record (kills, losses, K/D and damage, per turn, over time and per wave), an early-attack order that QuantBot applies (no retreat; QuantBot still launches its own waves, and each one wakes the model), a decision journal the model keeps and reviews against waves launched and the enemy economy, same-turn correction of rejected orders, optionally the native control game as a benchmark with its waves and army traded, and post-round reflection memory with decision, QuantBot, combat and loss pages. Observer route, with reply-format correctness patch1.",
+    "learns_across_games": true,
+    "human_in_the_loop": false,
+    "seat_route": "observer",
+    "configuration": {
+      "engine": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "command": null,
+      "schedules": {
+        "informed-v2": "bf49b029a5eb05bb169c0b44d7ba1bdf91c9105341b46339af7a3c51a100c5e2"
+      },
+      "seconds": 60,
+      "max_turns": 3000,
+      "strategy": "standing",
+      "observation_detail": 6,
+      "wake_policy": "all",
+      "management_report": true,
+      "describe_match": "new-cells-only",
+      "billing": "subscription",
+      "adaptive_rounds": true,
+      "reflection_sha256": "53aff1f316f7bc9c3c792c08e25baaf63448dc092a4231a5ca60ff82a2a30f59",
+      "informed": {
+        "revision": "informed-v2",
+        "benchmark": true,
+        "fix_rounds": 3,
+        "army_orders": [
+          "attack"
+        ]
+      }
+    },
+    "configuration_sha256": "2c99557cb037bf990b28863e832dc1b1d1cffbb4a984b4797de4aa3cb5bef493",
+    "game_order": [
+      "all-against-atreides-90m-r1",
+      "all-against-atreides-90m-r2",
+      "all-against-atreides-90m-r3",
+      "all-against-atreides-90m-r4",
+      "all-against-atreides-90m-r5"
+    ]
+  },
+  "status": "completed",
+  "run_before_release": false,
+  "self_reported": true,
+  "integrity": {
+    "verified": true,
+    "fixture": "observer-vanilla-64-7301-symmetric-medium-hard-atreides-seed43-60s-v1",
+    "seat_route": "observer",
+    "ordinary_native_digest": "6bea0ec7c5529f3a",
+    "seat_none_digest": "6bea0ec7c5529f3a",
+    "expected_digest": null,
+    "match": true,
+    "evidence": [
+      {
+        "path": "integrity/attempt-0pdw3zha/game/control.json",
+        "sha256": "fceaf1bf1b0f78b7f72473211bcac75eadae094927e32a88379621c2b84f4499"
+      },
+      {
+        "path": "integrity/attempt-0pdw3zha/game/ordinary/run.log",
+        "sha256": "b298708cac3b4f4bf6fbe8c715c62e0374de9134e29eb7e10da028377da0c897"
+      },
+      {
+        "path": "integrity/attempt-0pdw3zha/game/none/game/run.log",
+        "sha256": "b295e7515380cc5e6e4a7401aa7ac35fbcb5ccc14c6d82e8457e5d848ec54352"
+      }
+    ],
+    "limitations": "One detached-observer fixture at cycles0/1875/3750, not all states. Both arms use the same private native probe and data; ordinary native runs without agent-seat transport or any AGENT_SEAT environment. Digests are not attestation."
+  },
+  "cells": [
+    {
+      "cell_id": "all-against-atreides-90m-r1",
+      "outcome": "lost",
+      "simulated_seconds": 1595.232,
+      "wall_seconds": 4317.460781041998,
+      "model_calls": 293,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 1903.44,
+        "digest": "13778752619566038559",
+        "cache_key": "48b2547667bf51147c36edae3c560e19bc7fafc390f5df726afb00d456cb417a",
+        "evidence": [
+          {
+            "path": "controls/all-against-atreides-90m-r1.json",
+            "sha256": "52bb959827ad1dcf709625b3c4ff31bdc497df17aee3b286b8642690ef118bc5"
+          }
+        ],
+        "reference": "native-22863cc99aff4fed96422433aa005d23"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-09T14:43:11.949750Z",
+          "wall_seconds": 4317.460781041998,
+          "model_calls": 293,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/all-against-atreides-90m-r1/attempt-0001/score.json",
+              "sha256": "6406c927bb7dffc4972482686646a8e919e6a8731741242e681a92eec0ba8faf"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r1/attempt-0001/model-turns.jsonl",
+              "sha256": "8f5143dcbdad652aba326e6b3e3053afbf351d057370cc9d53302e39d81c35b6"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r1/attempt-0001/report.md",
+              "sha256": "e5dc28eca8d834824ce84c6e0d3893513553b6900819a51cf36215c25c22db45"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r1/attempt-0001/notes.json",
+              "sha256": "39cf53cc5507cb59117527e3f769e2e7375af3ed88c0bfc77a4dc2372476423f"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r1/attempt-0001/command.json",
+              "sha256": "a61bfa2f115fa4d7b3fcd7147ada7d57b18a7dcef78aeeaa68c6a02b66ec74d5"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r1/attempt-0001/process.json",
+              "sha256": "0121ca9059bf3decdfc6328014b1cf9b19cc69aa6b204ab2eff6fab388524516"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r1/attempt-0001/brief.md",
+              "sha256": "0c16fa193c7e0efe692cfc3abe42f8a45a1643ce3122d06609c0245c5283ac2c"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r1/attempt-0001/decision-journal.jsonl",
+              "sha256": "8e70c070bb1f3b0a5aba5a68718820518d188c1ae1e5f6b621e2c0fac99723ed"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r1/attempt-0001/decision-summary.md",
+              "sha256": "a86dee5d09496df1c6e8f0f21e8cc3f69cdffee41d84e9c5f3af89aa3efca6c2"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r1/attempt-0001/benchmark.json",
+              "sha256": "f37ab83874d5414155ef03083f55a49f02dfcb95f0c0b9ddf0123fe56ca95443"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/all-against-atreides-90m-r1/attempt-0001/score.json",
+          "sha256": "6406c927bb7dffc4972482686646a8e919e6a8731741242e681a92eec0ba8faf"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r1/attempt-0001/model-turns.jsonl",
+          "sha256": "8f5143dcbdad652aba326e6b3e3053afbf351d057370cc9d53302e39d81c35b6"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r1/attempt-0001/report.md",
+          "sha256": "e5dc28eca8d834824ce84c6e0d3893513553b6900819a51cf36215c25c22db45"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r1/attempt-0001/notes.json",
+          "sha256": "39cf53cc5507cb59117527e3f769e2e7375af3ed88c0bfc77a4dc2372476423f"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r1/attempt-0001/command.json",
+          "sha256": "a61bfa2f115fa4d7b3fcd7147ada7d57b18a7dcef78aeeaa68c6a02b66ec74d5"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r1/attempt-0001/process.json",
+          "sha256": "0121ca9059bf3decdfc6328014b1cf9b19cc69aa6b204ab2eff6fab388524516"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r1/attempt-0001/brief.md",
+          "sha256": "0c16fa193c7e0efe692cfc3abe42f8a45a1643ce3122d06609c0245c5283ac2c"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r1/attempt-0001/decision-journal.jsonl",
+          "sha256": "8e70c070bb1f3b0a5aba5a68718820518d188c1ae1e5f6b621e2c0fac99723ed"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r1/attempt-0001/decision-summary.md",
+          "sha256": "a86dee5d09496df1c6e8f0f21e8cc3f69cdffee41d84e9c5f3af89aa3efca6c2"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r1/attempt-0001/benchmark.json",
+          "sha256": "f37ab83874d5414155ef03083f55a49f02dfcb95f0c0b9ddf0123fe56ca95443"
+        }
+      ],
+      "reported_model_ids": [
+        "claude-opus-5-5"
+      ],
+      "harness_revision": "informed-v2+reply-format-1",
+      "setup_passed": null,
+      "reflection": {
+        "status": "completed",
+        "diagnosis": "Round 1: I lost at 26:35. My last yard (CY 36) died at 21:12, every building was gone by about 23:04, and my remaining Sonics hunted until they died. Native QuantBot in the same seat won at 31:43.\n\nRoot causes, from the evidence:\n1) Slow early army. I kept the starting 100k bank idle and gave the Heavies harvesters before tanks. At 7:00 I had 78.5k credits and 3.0k army, against native 39.9k credits and 15.1k army. At 10:00: 51k credits and 24.6k army vs 9.1k and 37.7k. Army built at 20:00 was 147k vs native 234k. My waves 1-3 traded at 0.03/0.89/0.67 by value, while native waves 3-4 traded at 1.95/3.33.\n2) Too many refineries. I built 59 refineries spread from x=19 to x=71 and south to y=30, while native peaked at about 34 refineries with about 100 harvesters. Each extra refinery and its windtrap cost yard time and money, and the sprawl gave Sardaukar and Fremen Sonic raids many soft targets: 67 refineries and 29 windtraps lost. Income per refinery was poor: about 7.3k/min with 59 refineries vs native 13.4k/min with 33 at 20:00.\n3) Bank went to zero. By 17:03 credits were 1,984; from 18:00 they sat at 0, with 12+ Heavies and 3 yards on deep queues. Every lane stalled on cash, so I had no money to replace losses, repair buildings or rebuild yards when the 18:00-22:00 raids hit.\n4) No static defence and no backup builder. I built 0 Rocket Turrets, never upgraded a yard to level 2, and kept no spare MCV, so losing the yards ended all building. Defence declined 394 calls in 15-20 min and 224 in 20-25 min for want of reachable force, because the army was always out hunting.\n5) Wasted spending: 32 Quads and 12 Trikes had poor K/D by value (Quads 0.45). Starport and Light Factory sat mostly idle. A Starport dispatch without a queued item was rejected.\n\nWhat worked: Sonic Tanks (K/D 1.43 by value, 632 kills); the Repair Yard by 3:36 let QuantBot launch its waves on time; the 2 MCVs deployed as extra yards at 5:17.",
+        "memory_sha256": "8db9f9bf78c6f5395ec1abb5b77fa0a531354de11eae16003bc1d1271e9bbb90",
+        "model_calls": 1,
+        "reply_failures": 0,
+        "cost_usd": null,
+        "evidence": [
+          {
+            "path": "cells/all-against-atreides-90m-r1/reflection/reflection-input.json",
+            "sha256": "85041bb1b4dc36475562037ccd9847c7e394e74ece21ca1ceebeda018ba5e398"
+          },
+          {
+            "path": "cells/all-against-atreides-90m-r1/reflection/reflection.json",
+            "sha256": "42933709b167f77204e67f22f8d66a66855f579860c67a843cee590520eb9639"
+          },
+          {
+            "path": "cells/all-against-atreides-90m-r1/reflection/memory-after.txt",
+            "sha256": "8db9f9bf78c6f5395ec1abb5b77fa0a531354de11eae16003bc1d1271e9bbb90"
+          },
+          {
+            "path": "cells/all-against-atreides-90m-r1/reflection/command.json",
+            "sha256": "ee058a2e22b92eb61c91c1222f6ec0324ac57a7d908bd083b0bec68beae65036"
+          },
+          {
+            "path": "cells/all-against-atreides-90m-r1/reflection/process.json",
+            "sha256": "5b85cba541841975dfddd6cc89aad06e0ce5294d8eb6a27e27db5a6d30a80f8a"
+          }
+        ]
+      }
+    },
+    {
+      "cell_id": "all-against-atreides-90m-r2",
+      "outcome": "lost",
+      "simulated_seconds": 1537.168,
+      "wall_seconds": 3537.277102000022,
+      "model_calls": 248,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 1903.44,
+        "digest": "13778752619566038559",
+        "cache_key": "48b2547667bf51147c36edae3c560e19bc7fafc390f5df726afb00d456cb417a",
+        "evidence": [
+          {
+            "path": "controls/all-against-atreides-90m-r2.json",
+            "sha256": "52bb959827ad1dcf709625b3c4ff31bdc497df17aee3b286b8642690ef118bc5"
+          }
+        ],
+        "reference": "native-00ce994400624f87ae3efc3e0b913e86"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-09T15:56:31.202226Z",
+          "wall_seconds": 3537.277102000022,
+          "model_calls": 248,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/all-against-atreides-90m-r2/attempt-0001/score.json",
+              "sha256": "221b00392d1b4e53abb1816172eefd4439434cdc44dacf4f7f15778f8fa9eaea"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r2/attempt-0001/model-turns.jsonl",
+              "sha256": "a5d8b9d89e5cbc6464fb2d79db159210d1bd60217f271e7baaab19f53eee023f"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r2/attempt-0001/report.md",
+              "sha256": "1f5cc8531573e905c3f76acc2d983470826783c1738e85ea2115c7fa8189bab1"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r2/attempt-0001/notes.json",
+              "sha256": "f47619a6306af62fba0f58f323f934695c6750fbd80a66e717adca8b46425024"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r2/attempt-0001/command.json",
+              "sha256": "c9b9dc2d05495100cab63ba4b7338f745154e063d6d62b438939e66dc4fdcbbe"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r2/attempt-0001/process.json",
+              "sha256": "03dcd0f4bbaa46362213a1b1372623c974fa1556122f43c497bad0dcb2f57da9"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r2/attempt-0001/brief.md",
+              "sha256": "0c16fa193c7e0efe692cfc3abe42f8a45a1643ce3122d06609c0245c5283ac2c"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r2/attempt-0001/decision-journal.jsonl",
+              "sha256": "f1cd8c67e0d66773bc7c017c4a60d8df5e8a35c3e1b20d2ee3248a169ccc67f2"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r2/attempt-0001/decision-summary.md",
+              "sha256": "1d895ce5da706f9f49414d38a48e9e4f21d0825be621dd98a8f6f56b43f28876"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r2/attempt-0001/benchmark.json",
+              "sha256": "943072d381d4739eedc0d77a9cca1d844d6ce56b5d5bbf7272afbc16902baf47"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/all-against-atreides-90m-r2/attempt-0001/score.json",
+          "sha256": "221b00392d1b4e53abb1816172eefd4439434cdc44dacf4f7f15778f8fa9eaea"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r2/attempt-0001/model-turns.jsonl",
+          "sha256": "a5d8b9d89e5cbc6464fb2d79db159210d1bd60217f271e7baaab19f53eee023f"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r2/attempt-0001/report.md",
+          "sha256": "1f5cc8531573e905c3f76acc2d983470826783c1738e85ea2115c7fa8189bab1"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r2/attempt-0001/notes.json",
+          "sha256": "f47619a6306af62fba0f58f323f934695c6750fbd80a66e717adca8b46425024"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r2/attempt-0001/command.json",
+          "sha256": "c9b9dc2d05495100cab63ba4b7338f745154e063d6d62b438939e66dc4fdcbbe"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r2/attempt-0001/process.json",
+          "sha256": "03dcd0f4bbaa46362213a1b1372623c974fa1556122f43c497bad0dcb2f57da9"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r2/attempt-0001/brief.md",
+          "sha256": "0c16fa193c7e0efe692cfc3abe42f8a45a1643ce3122d06609c0245c5283ac2c"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r2/attempt-0001/decision-journal.jsonl",
+          "sha256": "f1cd8c67e0d66773bc7c017c4a60d8df5e8a35c3e1b20d2ee3248a169ccc67f2"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r2/attempt-0001/decision-summary.md",
+          "sha256": "1d895ce5da706f9f49414d38a48e9e4f21d0825be621dd98a8f6f56b43f28876"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r2/attempt-0001/benchmark.json",
+          "sha256": "943072d381d4739eedc0d77a9cca1d844d6ce56b5d5bbf7272afbc16902baf47"
+        }
+      ],
+      "reported_model_ids": [
+        "claude-opus-5-5"
+      ],
+      "harness_revision": "informed-v2+reply-format-1",
+      "setup_passed": null,
+      "reflection": {
+        "status": "completed",
+        "diagnosis": "Round 2 was lost at 25:37, about 1 minute earlier than Round 1 (26:35). The army-first change worked early. At 10:00 I had 46.8k army built against native's 51.8k, and the bank was down to 5k. Round 1 had 27k army and a 51k bank at the same point. That fix created three new problems.\n\n1) The factories took more money than the economy made. I ran 14+ Heavies on Sonic and Harvester loops, and from 10:19 the bank sat at 0 almost permanently. At 14:46 all 16 producer items were cash-blocked at 3-88%, and turret plans and repairs stalled too. Building pays as it goes, so spreading the cash over 16 lanes finished almost nothing. Army built rose only 95.4k\u219299.6k from 15:00 to 20:00, against native's 122k\u2192234k.\n\n2) The economy collapsed early. Harvesters peaked at 102 at 12:00, then fell to 78 (14:00), 63 (15:00), 41 (16:00) and 18 (18:00). 136 harvesters were lost in total. Refinery losses began on the southern ring (y 12-16: [43,16], [40,16], [65,14], [68,14]) and then moved inward. In Round 1 harvesters held at 89-101 until 18:00. Income at 15:00 was 5.1k/min against native's 9.8k.\n\n3) Waves were small and traded badly. My waves had 20-52 units with K/D by value 0.15-0.93. Native's waves had 34-197 units, mostly 0.9-3.8. Native hit Ordos repeatedly from 7:29 and kept growing. My wave 1 (the 20 starting units, 5.1k) left at 2:54 because the Repair Yard was done early. It went almost entirely to waste (K/D 0.15). Wave 3 (52 Sonics) went to Fremen and lost 45. Wave 5 left at 15:18. From 19:00 the 44-56 Sonic Sardaukar raids entered the west base with no home army and only 7 R-Turrets. The turrets got only 8 kills, and the first one finished only around 8:30 because harvesters blocked the sites. All 5 yards died between 17:00 and 19:55, including the 4th MCV, which I had deployed instead of keeping as a spare. With 0 credits nothing could be rebuilt.\n\nRoot cause: too many producer lanes for the income (overspend), so there was no cash for defence, replacements or a reserve. The economy was spread onto exposed southern fields, and there was no defence while waves were away. Native shows that about 33 refineries and 100 harvesters held steady through 20:00 can win (it won at 31:43).",
+        "memory_sha256": "921697a318df161fa75a9f67a5aa6ef7ee95d96fcb97b52ba6ee6fefe018f1fe",
+        "model_calls": 1,
+        "reply_failures": 0,
+        "cost_usd": null,
+        "evidence": [
+          {
+            "path": "cells/all-against-atreides-90m-r2/reflection/reflection-input.json",
+            "sha256": "abd26b9cd7a4fd486758b36f4928d869aebc6269d3ba8d00fcd7cf85b9d1103b"
+          },
+          {
+            "path": "cells/all-against-atreides-90m-r2/reflection/reflection.json",
+            "sha256": "b1896c8fa104847f17cd06c9043ab85977b3baf3db747a69f16ddf0d4a243459"
+          },
+          {
+            "path": "cells/all-against-atreides-90m-r2/reflection/memory-after.txt",
+            "sha256": "921697a318df161fa75a9f67a5aa6ef7ee95d96fcb97b52ba6ee6fefe018f1fe"
+          },
+          {
+            "path": "cells/all-against-atreides-90m-r2/reflection/command.json",
+            "sha256": "33c30589ae3519f0a29772a4efa6007ef711f8d6ba956fe5a9cbeb06db06907e"
+          },
+          {
+            "path": "cells/all-against-atreides-90m-r2/reflection/process.json",
+            "sha256": "5a796e2331977a96e969c3d982a7852816302b599bfb08030fb2f768ba5ca78c"
+          }
+        ]
+      }
+    },
+    {
+      "cell_id": "all-against-atreides-90m-r3",
+      "outcome": "lost",
+      "simulated_seconds": 1463.2,
+      "wall_seconds": 4111.353144707973,
+      "model_calls": 243,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 1903.44,
+        "digest": "13778752619566038559",
+        "cache_key": "48b2547667bf51147c36edae3c560e19bc7fafc390f5df726afb00d456cb417a",
+        "evidence": [
+          {
+            "path": "controls/all-against-atreides-90m-r3.json",
+            "sha256": "52bb959827ad1dcf709625b3c4ff31bdc497df17aee3b286b8642690ef118bc5"
+          }
+        ],
+        "reference": "native-50b16162329e4e2bb4b7e0938af433d7"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-09T16:57:43.862640Z",
+          "wall_seconds": 4111.353144707973,
+          "model_calls": 243,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/all-against-atreides-90m-r3/attempt-0001/score.json",
+              "sha256": "1a0de259fed60318356b05c62b48c84407b967c644b7fa44193727e60ab8ecbd"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r3/attempt-0001/model-turns.jsonl",
+              "sha256": "2e7495ca246ef547897ddb18ce8ad6a00afd64af4ef8cc8101a974b10b02ecec"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r3/attempt-0001/report.md",
+              "sha256": "b06888e49166a2024bb0b61359ff5034a68f80c9891860c19694221a37efd3bb"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r3/attempt-0001/notes.json",
+              "sha256": "77660cd113bdee6690c9fa3c7db686df357d87183ba1c858d6d0fdf275ce8c7b"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r3/attempt-0001/command.json",
+              "sha256": "8d94a26ac5fed478de0b33a9ee6d81ec99107f8c520781fc7e9e8c6f88286f9a"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r3/attempt-0001/process.json",
+              "sha256": "017908deb5bc41d986f1177d608175870b38ed66cc63d58d9aa94131785bdf5c"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r3/attempt-0001/brief.md",
+              "sha256": "0c16fa193c7e0efe692cfc3abe42f8a45a1643ce3122d06609c0245c5283ac2c"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r3/attempt-0001/decision-journal.jsonl",
+              "sha256": "7d48740423274ca94f58b807c9e9db92f3be76b075fa44af5488c8db0a5cd598"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r3/attempt-0001/decision-summary.md",
+              "sha256": "d418dd7e2cfc864380b59716eb3b3d6a156a250995569fe03adc0a0e0f8b9216"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r3/attempt-0001/benchmark.json",
+              "sha256": "61276c4d386e99e34f6a4e06afadf999e1fb5dac373f5ee59ede63d1ca20454a"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/all-against-atreides-90m-r3/attempt-0001/score.json",
+          "sha256": "1a0de259fed60318356b05c62b48c84407b967c644b7fa44193727e60ab8ecbd"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r3/attempt-0001/model-turns.jsonl",
+          "sha256": "2e7495ca246ef547897ddb18ce8ad6a00afd64af4ef8cc8101a974b10b02ecec"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r3/attempt-0001/report.md",
+          "sha256": "b06888e49166a2024bb0b61359ff5034a68f80c9891860c19694221a37efd3bb"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r3/attempt-0001/notes.json",
+          "sha256": "77660cd113bdee6690c9fa3c7db686df357d87183ba1c858d6d0fdf275ce8c7b"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r3/attempt-0001/command.json",
+          "sha256": "8d94a26ac5fed478de0b33a9ee6d81ec99107f8c520781fc7e9e8c6f88286f9a"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r3/attempt-0001/process.json",
+          "sha256": "017908deb5bc41d986f1177d608175870b38ed66cc63d58d9aa94131785bdf5c"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r3/attempt-0001/brief.md",
+          "sha256": "0c16fa193c7e0efe692cfc3abe42f8a45a1643ce3122d06609c0245c5283ac2c"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r3/attempt-0001/decision-journal.jsonl",
+          "sha256": "7d48740423274ca94f58b807c9e9db92f3be76b075fa44af5488c8db0a5cd598"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r3/attempt-0001/decision-summary.md",
+          "sha256": "d418dd7e2cfc864380b59716eb3b3d6a156a250995569fe03adc0a0e0f8b9216"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r3/attempt-0001/benchmark.json",
+          "sha256": "61276c4d386e99e34f6a4e06afadf999e1fb5dac373f5ee59ede63d1ca20454a"
+        }
+      ],
+      "reported_model_ids": [
+        "claude-opus-5-5"
+      ],
+      "harness_revision": "informed-v2+reply-format-1",
+      "setup_passed": null,
+      "reflection": {
+        "status": "completed",
+        "diagnosis": "I lost Round 3 at 24:23, earlier than Round 1 (26:35) and Round 2 (25:37). The changes I made in the Round 3 memory fixed some things but broke others.\n\n1) I built the army far too late and sat on the bank. Army built was 1.8k at 7:00 and 19.8k at 10:00. Native QuantBot had 17.3k and 51.8k. My bank was still 53k at 10:00 and 46k at 12:00, against native's 9k. Rule 'Heavies 6 by 7:00' got the factories up, but the Sonic lanes only started around 6:30, and turrets and refineries took yard time first. My early waves were small: 20, 25 and 44 units, against native's 34, 47 and 79. Wave 1 had a K/D of 0.23. The enemy was never pushed back. It still had 1054 buildings and 121 harvesters at the end.\n\n2) The 'compact economy, cap about 30 refineries' change cut my income. Round 3 peaked at 29 refineries with no carryalls and averaged 3.7k income per game minute at 15:00 (game average). Round 1 had 41 refineries, a High Tech Factory and 24 carryalls, and averaged 6.4k at 15:00. It also had 89k army built by then, against 63k in Round 3. Native had 34 refineries, 100 harvesters and 9.8k at 15:00 (as listed in the benchmark table). My harvester trips averaged 211-273s; with no carryalls there are no lifts. Income per harvester was well below native's.\n\n3) Base layout and defence. At 10:07 a Death Hand hit the core and killed yard 36, the Light Factory, 6 windtraps and 2 refineries. The manual says it aims at the building closest to the average position of all my buildings, and my main yard sat there. Idle harvesters near the bays kept blocking turret and windtrap sites. 21 R-Turrets got only 24 kills, so they slowed the 40-60 Sonic raids at 19:00-21:00 but did not stop them. The bank was 0 from about 18:00, so I could not rebuild. Power fell short by 150-200 from 12:00 onward because consumers grew faster than windtraps. The spare MCV idea failed: 8 MCVs were built and all 8 were lost, some killed before they could deploy. The last one was started on a burning Heavy during the raid.\n\nNet effect: fixing Round 2's overspending (14+ Heavies and a zero bank) made me underspend early. Capping refineries starved income. The late game then went the same way as before: a big raid after 18:00 with no money and no army at home.",
+        "memory_sha256": "441d869818f78533344c32a36254c491e4f57c4d003783b7278ee751ed44700a",
+        "model_calls": 1,
+        "reply_failures": 0,
+        "cost_usd": null,
+        "evidence": [
+          {
+            "path": "cells/all-against-atreides-90m-r3/reflection/reflection-input.json",
+            "sha256": "32818ca2fbbe7e9296b9685c3f1b5d8b9fc225eec8beb306c7ef51321fa3a514"
+          },
+          {
+            "path": "cells/all-against-atreides-90m-r3/reflection/reflection.json",
+            "sha256": "3b2f20ddfb21e6a5d632b47ef3284891462218452f8fb083b86864a92244b888"
+          },
+          {
+            "path": "cells/all-against-atreides-90m-r3/reflection/memory-after.txt",
+            "sha256": "441d869818f78533344c32a36254c491e4f57c4d003783b7278ee751ed44700a"
+          },
+          {
+            "path": "cells/all-against-atreides-90m-r3/reflection/command.json",
+            "sha256": "518072d2a4ef475300fc691440bfbb84abb2a0fa35a1759b63b8b048598be3f1"
+          },
+          {
+            "path": "cells/all-against-atreides-90m-r3/reflection/process.json",
+            "sha256": "12f073761591a47825e1d8177bfffbf21637bdacee4f6d09322dc258930b522e"
+          }
+        ]
+      }
+    },
+    {
+      "cell_id": "all-against-atreides-90m-r4",
+      "outcome": "lost",
+      "simulated_seconds": 1703.952,
+      "wall_seconds": 5430.273546000011,
+      "model_calls": 342,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 1903.44,
+        "digest": "13778752619566038559",
+        "cache_key": "48b2547667bf51147c36edae3c560e19bc7fafc390f5df726afb00d456cb417a",
+        "evidence": [
+          {
+            "path": "controls/all-against-atreides-90m-r4.json",
+            "sha256": "52bb959827ad1dcf709625b3c4ff31bdc497df17aee3b286b8642690ef118bc5"
+          }
+        ],
+        "reference": "native-22863cc99aff4fed96422433aa005d23"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-09T18:09:03.907824Z",
+          "wall_seconds": 5430.273546000011,
+          "model_calls": 342,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/all-against-atreides-90m-r4/attempt-0001/score.json",
+              "sha256": "345103e28c1b0d61b1c4fd4f96a3c5d06ac85c25c7ce7152faef7d1641d6a55b"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r4/attempt-0001/model-turns.jsonl",
+              "sha256": "54b0d9a46c082ed5d948af5a92c0c93987b22c776675865a6b2f8bb94ee3fc24"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r4/attempt-0001/report.md",
+              "sha256": "097d827fbb185f6b0f10dae24a0ad2346950265770df398dc3698618cf7582e1"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r4/attempt-0001/notes.json",
+              "sha256": "d42835dd827e970a9a7308e5437495c48294f4fdfe10862b658ccd88757868a5"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r4/attempt-0001/command.json",
+              "sha256": "561d9ef6c8cf4f9fb11d7bc2bccdf955752284b3aa4603e5788fe6ace8da0bf1"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r4/attempt-0001/process.json",
+              "sha256": "c65f190ddbc21fbf7061c0a25c7038d06e1cd03cd197466003003036320b7d2d"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r4/attempt-0001/brief.md",
+              "sha256": "0c16fa193c7e0efe692cfc3abe42f8a45a1643ce3122d06609c0245c5283ac2c"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r4/attempt-0001/decision-journal.jsonl",
+              "sha256": "8980db452eb6761d39f5e09c7557b918159de9a5da3d8bbc6b128ad3759d0c22"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r4/attempt-0001/decision-summary.md",
+              "sha256": "924c29f8c0993a0ac1d2a746b9872fc540aa9e1529e042c6143f67c206dddcb3"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r4/attempt-0001/benchmark.json",
+              "sha256": "46559b75b24cf2e83abbb3afce61ee1539487b42507bdbede5f738be9f5087b1"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/all-against-atreides-90m-r4/attempt-0001/score.json",
+          "sha256": "345103e28c1b0d61b1c4fd4f96a3c5d06ac85c25c7ce7152faef7d1641d6a55b"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r4/attempt-0001/model-turns.jsonl",
+          "sha256": "54b0d9a46c082ed5d948af5a92c0c93987b22c776675865a6b2f8bb94ee3fc24"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r4/attempt-0001/report.md",
+          "sha256": "097d827fbb185f6b0f10dae24a0ad2346950265770df398dc3698618cf7582e1"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r4/attempt-0001/notes.json",
+          "sha256": "d42835dd827e970a9a7308e5437495c48294f4fdfe10862b658ccd88757868a5"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r4/attempt-0001/command.json",
+          "sha256": "561d9ef6c8cf4f9fb11d7bc2bccdf955752284b3aa4603e5788fe6ace8da0bf1"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r4/attempt-0001/process.json",
+          "sha256": "c65f190ddbc21fbf7061c0a25c7038d06e1cd03cd197466003003036320b7d2d"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r4/attempt-0001/brief.md",
+          "sha256": "0c16fa193c7e0efe692cfc3abe42f8a45a1643ce3122d06609c0245c5283ac2c"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r4/attempt-0001/decision-journal.jsonl",
+          "sha256": "8980db452eb6761d39f5e09c7557b918159de9a5da3d8bbc6b128ad3759d0c22"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r4/attempt-0001/decision-summary.md",
+          "sha256": "924c29f8c0993a0ac1d2a746b9872fc540aa9e1529e042c6143f67c206dddcb3"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r4/attempt-0001/benchmark.json",
+          "sha256": "46559b75b24cf2e83abbb3afce61ee1539487b42507bdbede5f738be9f5087b1"
+        }
+      ],
+      "reported_model_ids": [
+        "claude-opus-5-5"
+      ],
+      "harness_revision": "informed-v2+reply-format-1",
+      "setup_passed": null,
+      "reflection": {
+        "status": "completed",
+        "diagnosis": "Round 4 was lost at 28:24. That is my longest survival so far (R1 26:35, R2 25:37, R3 24:23), but I still died about 62 minutes before the deadline. The three changes from Round 3 worked up to about 12:00. Army built was 14.4k at 7:00 and 47.4k at 10:00 (targets 15k and 45k; R3 had 1.8k and 19.8k). The bank was 10.6k at 10:00 (R3: 53k). There were 34 carryalls, and income was 7.9k/min at 15:00 (R3: 3.7k).\n\nFixing the bank created a new mistake: I sprawled refineries. I built 87 refineries with a peak of 82, while native QuantBot ran 22 at 10:00 and 34 at 15:00. They did not pay back. At 15:00 native made 9.8k/min from 34 refineries and 100 harvesters; I made 7.96k from 80 refineries and 82 harvesters. At 20:00 native made 13.4k with 99 harvesters; I had 9 harvesters. Building spending reached about 67k. From 14:00 the bank sat at 0, so army built stalled: 97.8k at 15:00 and 109.2k at 20:00, against native's 122k and 234k. Army value at 15:00 was 30.7k against 84k. Losses started at the outer refineries: south [64-67,21-27] and [39-40,20-27] from 14:00, then the far west x29-31 and far east x86. Raids then reached the core. Refineries lost: 83. Harvesters fell from 102 at 13:00 to 49 at 18:00 and 9 at 20:00. With a 0 bank and wide Heavy queues, lost harvesters could not be replaced, and the economy and the army collapsed together.\n\nMy waves also traded badly after 12:50. Wave 4 lost 36.8k for 13.8k destroyed, and wave 5 lost 50.2k for 18.0k. Native's waves at the same time were 129 to 197 units strong with K/D 0.93 to 3.8. Mine were 22 to 63 units, because each one was the whole free army, which was small.\n\nThe Death Hand at 10:07 again hit near the base centroid and killed 2 Heavies and a windtrap at [56-60,6-8]. Spreading the yards did not keep the Heavies away from the centroid. The 9 R-Turrets got 7 kills in total. All 5 MCVs were lost, and no spare survived past 21:19.\n\nRoot cause: income was capped by harvester survival, not by refinery count. Credits that went into 80+ exposed refineries should have built a home army of 80k+ at 15:00, as native had.",
+        "memory_sha256": "69995ee319a3885e350c868f9288cc9d83d2ecf065657a2e3728a7c4ad989253",
+        "model_calls": 1,
+        "reply_failures": 0,
+        "cost_usd": null,
+        "evidence": [
+          {
+            "path": "cells/all-against-atreides-90m-r4/reflection/reflection-input.json",
+            "sha256": "9acdc3c23fa6568022ecddcf114ea0add8551d69eea7c81fe711869d74a2641f"
+          },
+          {
+            "path": "cells/all-against-atreides-90m-r4/reflection/reflection.json",
+            "sha256": "9accc2172affea49fba21d0aa218f4767eda11f1c13f851067a77f9ec484a4fb"
+          },
+          {
+            "path": "cells/all-against-atreides-90m-r4/reflection/memory-after.txt",
+            "sha256": "69995ee319a3885e350c868f9288cc9d83d2ecf065657a2e3728a7c4ad989253"
+          },
+          {
+            "path": "cells/all-against-atreides-90m-r4/reflection/command.json",
+            "sha256": "67395bd47ebbcdb647894a8fab5354af1943aacdcb2c57db054b9e5e7e269309"
+          },
+          {
+            "path": "cells/all-against-atreides-90m-r4/reflection/process.json",
+            "sha256": "ee7b99953e5f9ba6f5a4c8fe59d2428d0f9dd189d061b3c6ab43ff5f1e478fe2"
+          }
+        ]
+      }
+    },
+    {
+      "cell_id": "all-against-atreides-90m-r5",
+      "outcome": "lost",
+      "simulated_seconds": 1385.216,
+      "wall_seconds": 4522.527329917008,
+      "model_calls": 317,
+      "reply_failures": 0,
+      "cost_usd": null,
+      "control": {
+        "outcome": "won",
+        "simulated_seconds": 1903.44,
+        "digest": "13778752619566038559",
+        "cache_key": "48b2547667bf51147c36edae3c560e19bc7fafc390f5df726afb00d456cb417a",
+        "evidence": [
+          {
+            "path": "controls/all-against-atreides-90m-r5.json",
+            "sha256": "52bb959827ad1dcf709625b3c4ff31bdc497df17aee3b286b8642690ef118bc5"
+          }
+        ],
+        "reference": "native-22863cc99aff4fed96422433aa005d23"
+      },
+      "attempts": [
+        {
+          "index": 1,
+          "classification": "resolved",
+          "outcome": "lost",
+          "started_at": "2026-12-09T19:43:04.654015Z",
+          "wall_seconds": 4522.527329917008,
+          "model_calls": 317,
+          "reply_failures": 0,
+          "cost_usd": null,
+          "reason": null,
+          "evidence": [
+            {
+              "path": "cells/all-against-atreides-90m-r5/attempt-0001/score.json",
+              "sha256": "fffc09c1c473c5a4f52560c691f4b2c3a4231be7fafe8b32a55af48e7466b7df"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r5/attempt-0001/model-turns.jsonl",
+              "sha256": "4f4377367e30de19738dc700fbbd3a815f0191967053ea8395592a06b1b3bf4b"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r5/attempt-0001/report.md",
+              "sha256": "4a640a7032c3e226ebe1463f7f35fce5ba32bfc016426f4b6fd980fa46cffb2e"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r5/attempt-0001/notes.json",
+              "sha256": "42e2c4cd766d0fdcba45090e137aeee1d8e1e4f46e0fc0809daf6df1420abe08"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r5/attempt-0001/command.json",
+              "sha256": "e2d763794daf182df93a1958d8d2d67944fcab73a094c84cd8d6300eb7a76bd0"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r5/attempt-0001/process.json",
+              "sha256": "fe9dbdefdf16a9c6b677e799a2938e33117d617f393c8249b2b756b547da2f14"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r5/attempt-0001/brief.md",
+              "sha256": "0c16fa193c7e0efe692cfc3abe42f8a45a1643ce3122d06609c0245c5283ac2c"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r5/attempt-0001/decision-journal.jsonl",
+              "sha256": "c2d0d1651c2a5d5075d408c1ed9a1ad0b739ae2ec1e22035a0fa051ac254ec58"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r5/attempt-0001/decision-summary.md",
+              "sha256": "40eaedf715a8bb6bea4b253a7fb88859bdc147ddd5f822d7f5c0b3c51a77149e"
+            },
+            {
+              "path": "cells/all-against-atreides-90m-r5/attempt-0001/benchmark.json",
+              "sha256": "76dbe1f19ece56bec00061577b29ae2a126d8097cc83a9a3edcd4336481630bc"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "path": "cells/all-against-atreides-90m-r5/attempt-0001/score.json",
+          "sha256": "fffc09c1c473c5a4f52560c691f4b2c3a4231be7fafe8b32a55af48e7466b7df"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r5/attempt-0001/model-turns.jsonl",
+          "sha256": "4f4377367e30de19738dc700fbbd3a815f0191967053ea8395592a06b1b3bf4b"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r5/attempt-0001/report.md",
+          "sha256": "4a640a7032c3e226ebe1463f7f35fce5ba32bfc016426f4b6fd980fa46cffb2e"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r5/attempt-0001/notes.json",
+          "sha256": "42e2c4cd766d0fdcba45090e137aeee1d8e1e4f46e0fc0809daf6df1420abe08"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r5/attempt-0001/command.json",
+          "sha256": "e2d763794daf182df93a1958d8d2d67944fcab73a094c84cd8d6300eb7a76bd0"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r5/attempt-0001/process.json",
+          "sha256": "fe9dbdefdf16a9c6b677e799a2938e33117d617f393c8249b2b756b547da2f14"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r5/attempt-0001/brief.md",
+          "sha256": "0c16fa193c7e0efe692cfc3abe42f8a45a1643ce3122d06609c0245c5283ac2c"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r5/attempt-0001/decision-journal.jsonl",
+          "sha256": "c2d0d1651c2a5d5075d408c1ed9a1ad0b739ae2ec1e22035a0fa051ac254ec58"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r5/attempt-0001/decision-summary.md",
+          "sha256": "40eaedf715a8bb6bea4b253a7fb88859bdc147ddd5f822d7f5c0b3c51a77149e"
+        },
+        {
+          "path": "cells/all-against-atreides-90m-r5/attempt-0001/benchmark.json",
+          "sha256": "76dbe1f19ece56bec00061577b29ae2a126d8097cc83a9a3edcd4336481630bc"
+        }
+      ],
+      "reported_model_ids": [
+        "claude-opus-5-5"
+      ],
+      "harness_revision": "informed-v2+reply-format-1",
+      "setup_passed": null
+    }
+  ],
+  "pending_cells": [],
+  "pending_attempts": [],
+  "summary": {
+    "resolved": 5,
+    "total": 5,
+    "wins": 0,
+    "losses": 5,
+    "time_limits": 0,
+    "reply_failures": 0,
+    "infrastructure_attempts": 0,
+    "model_calls": 1447,
+    "cost_usd": null,
+    "win_rate": 0.0,
+    "control_wins": 5,
+    "control_total": 5,
+    "control_win_rate": 1.0,
+    "ranked": true,
+    "survival": {
+      "deadline_seconds": 5400,
+      "total_rounds": 5,
+      "rounds_played": 5,
+      "best_outcome": "lost",
+      "best_round": 4,
+      "best_simulated_seconds": 1703.952,
+      "won_round": null,
+      "r1_outcome": "lost",
+      "r1_simulated_seconds": 1595.232,
+      "control_best_outcome": "won",
+      "control_best_round": 1,
+      "control_best_simulated_seconds": 1903.44,
+      "rounds": [
+        {
+          "round": 1,
+          "cell_id": "all-against-atreides-90m-r1",
+          "outcome": "lost",
+          "simulated_seconds": 1595.232
+        },
+        {
+          "round": 2,
+          "cell_id": "all-against-atreides-90m-r2",
+          "outcome": "lost",
+          "simulated_seconds": 1537.168
+        },
+        {
+          "round": 3,
+          "cell_id": "all-against-atreides-90m-r3",
+          "outcome": "lost",
+          "simulated_seconds": 1463.2
+        },
+        {
+          "round": 4,
+          "cell_id": "all-against-atreides-90m-r4",
+          "outcome": "lost",
+          "simulated_seconds": 1703.952
+        },
+        {
+          "round": 5,
+          "cell_id": "all-against-atreides-90m-r5",
+          "outcome": "lost",
+          "simulated_seconds": 1385.216
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Self-reported; digests establish matched execution, not remote attestation.",
+    "First resolved attempt scores; infrastructure cut-offs are retained and replayed.",
+    "Historical controls are context only; this run uses exact current binary/data controls."
+  ]
+}
