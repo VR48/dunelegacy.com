@@ -69,8 +69,12 @@ class StaticHTMLTests(unittest.TestCase):
         values, visible = html.board(snapshot)
         self.assertTrue(visible['all-against-atreides'])
         self.assertIn('All against Atreides', values['bench-aaa-caption'])
-        self.assertIn('Gemini 4 Neon', values['bench-aaa-models'])
-        self.assertIn('Claude Opus 5.5', values['bench-aaa-models'])
+        group = next(item for item in snapshot['public_suite']['groups'] if item.get('scoring') == 'survival_series')
+        ranked = [model for model in group['models'] if model['rank'] is not None]
+        for model in ranked:
+            self.assertIn(html.text(html.model_name(model)), values['bench-aaa-models'])
+        if not ranked:
+            self.assertIn('No model has played this tier yet.', values['bench-aaa-models'])
         self.assertIn('QuantBot', values['bench-aaa-yardstick'])
         self.assertIn('1-shot benchmark', values['bench-aaa-yardstick'])
 
