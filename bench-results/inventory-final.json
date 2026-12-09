@@ -1,9 +1,9 @@
 {
-  "compact_index_sha256": "7d1f2140aaf8d8471078daa4f71757da6bb115a52c0ee98ccc682266551c6cee",
+  "compact_index_sha256": "5a68e690e653163686d25c436e9ab16134b39a1f3322a64648521efbc1412999",
   "counts": {
     "archive_files": 11,
     "control_records": 151,
-    "files": 402,
+    "files": 403,
     "history_envelopes": 17,
     "history_files": 229,
     "integrity_records": 1
@@ -2015,6 +2015,13 @@
       "path": "bench-results/controls/dune-bench/1.5.0/index.json",
       "recording_source_sha": "c5ccbd7616a9352f367c63f8b9220652ad6c46a1",
       "sha256": "7d1f2140aaf8d8471078daa4f71757da6bb115a52c0ee98ccc682266551c6cee"
+    },
+    {
+      "bytes": 58457,
+      "kind": "sanitized_native_observer_reference",
+      "path": "bench-results/controls/dune-bench/1.6.0/index.json",
+      "recording_source_sha": "1d93d972ff956aec437bc7ec47aeace5fdcb956b",
+      "sha256": "5a68e690e653163686d25c436e9ab16134b39a1f3322a64648521efbc1412999"
     },
     {
       "bytes": 18385,
@@ -5078,7 +5085,7 @@
       "url": "https://dunelegacy.com/bench-results/history/20261204/omp-openai-codex-gpt-6-luna-low-core/result.json"
     }
   ],
-  "game_manifest_sha256": "38ae9ee2de72ad7ab5033dd287ed212ec675a6029d4b48532cee990b856449d5",
+  "game_manifest_sha256": "4956e838ea2b3c8f81d434763b21fc76bb567d671ac7e386371bd33b045dbd08",
   "previous_inventory": {
     "path": "evidence://prior-website-package/inventory-final.json",
     "sha256": "02b690c5592d0982854015301a7e94dbe503eb6d68bb4b1fa661bf77146ef8fe"
@@ -5095,10 +5102,10 @@
     "live_log_discovery": false,
     "outcomes_calls_costs_order_and_game_builds_unchanged": true,
     "raw_original_locators_not_transported": 332,
-    "typed_evidence_references_verified": 1864,
+    "typed_evidence_references_verified": 2015,
     "versus_records": 0
   },
   "schema_version": 1,
   "suite_id": "dune-bench",
-  "suite_version": "1.5.0"
+  "suite_version": "1.6.0"
 }
