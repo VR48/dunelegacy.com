@@ -219,6 +219,27 @@ def harness_cell(model):
     return cell(link(f'{harness["name"]} {harness["version"]}', url), markup=True)
 
 
+def survival_rounds_text(model):
+    s = model['survival']
+    parts = []
+    for r in s['rounds']:
+        if r['outcome'] == 'skipped_after_win':
+            if model.get('model') == 'quantbot':
+                continue
+            parts.append(f"R{r['round']} skip")
+        elif r['outcome'] == 'pending':
+            parts.append(f"R{r['round']} …")
+        elif r['outcome'] == 'won':
+            parts.append(f"R{r['round']} Win {clock(r['simulated_seconds'])}")
+        elif r['outcome'] == 'time_limit':
+            parts.append(f"R{r['round']} Draw")
+        elif r['outcome'] == 'reply_failure':
+            parts.append(f"R{r['round']} fail")
+        else:
+            parts.append(f"R{r['round']} {clock(r['simulated_seconds'])}")
+    return ' → '.join(parts) or '—'
+
+
 def survival_score(model):
     s = model['survival']
     best = s['best_outcome']
@@ -233,25 +254,41 @@ def survival_score(model):
         main = 'Reply failed'
     else:
         main = 'Pending'
-    if model.get('model') == 'quantbot':
-        detail = '1-shot benchmark'
-    else:
-        parts = []
-        for r in s['rounds']:
-            if r['outcome'] == 'skipped_after_win':
-                parts.append(f"R{r['round']} skip")
-            elif r['outcome'] == 'pending':
-                parts.append(f"R{r['round']} …")
-            elif r['outcome'] == 'won':
-                parts.append(f"R{r['round']} Win {clock(r['simulated_seconds'])}")
-            elif r['outcome'] == 'time_limit':
-                parts.append(f"R{r['round']} Draw")
-            elif r['outcome'] == 'reply_failure':
-                parts.append(f"R{r['round']} fail")
-            else:
-                parts.append(f"R{r['round']} {clock(r['simulated_seconds'])}")
-        detail = ' → '.join(parts)
+    detail = '1-shot benchmark' if model.get('model') == 'quantbot' else survival_rounds_text(model)
     return main, detail
+
+
+def survival_row(model):
+    s = model['survival']
+    name = text(model_name(model))
+    if model.get('evidence_url'):
+        name += '<small>' + link('Self-reported' if model['self_reported'] else 'Run by us', model['evidence_url']) + '</small>'
+    score_main, _ = survival_score(model)
+    if model.get('model') == 'quantbot':
+        score_detail = '1-shot benchmark'
+    elif s.get('best_round'):
+        score_detail = f'Best: Round {s["best_round"]} of {s["total_rounds"]}'
+    else:
+        score_detail = f'{s["rounds_played"]}/{s["total_rounds"]} rounds'
+    harness = model['harness']
+    url = harness['url']
+    if url.startswith('#'):
+        url = 'dune-bench-method.html' + url
+    flags = [flag for cond, flag in ((harness.get('human_in_the_loop'), 'Human-assisted'),
+                                     (harness.get('learns_across_games'), 'Learns between games')) if cond]
+    harness_markup = link(f'{harness["name"]} {harness["version"]}', url)
+    if flags:
+        harness_markup += f'<small>{text("; ".join(flags))}</small>'
+    return row([
+        cell(model.get('rank') or ''),
+        cell(name, heading=True, markup=True),
+        cell(score_main, score_detail),
+        cell(survival_rounds_text(model)),
+        cell(model['effort']),
+        cell(harness_markup, markup=True),
+        cell(number(model['calls']['median']) if model['calls']['n'] else 'Not recorded', f'n = {model["calls"]["n"]}'),
+        cell(cost(model), f'n = {cost_n(model)}'),
+    ])
 
 
 def leader_cells(model):
@@ -301,6 +338,19 @@ def board(data):
     values = {'bench-group': ''.join(options), 'bench-models': ''.join(leader(model) for model in group['models'] if model['rank'] is not None) or empty_tier(len(leader_cells(group['yardstick']))), 'bench-yardstick': leader(group['yardstick']),
               'bench-status': text(f'{"Pre-release core" if group.get("historical") else group["suite"]["version"] + "/" + group["tier"]} · {group["seat_route"]} route{" · game " + group["game"]["version"] if group["game"]["version"] else ""} · small samples. Snapshot: {stamp(data["generated_at"])}. ') + link('Raw scores', 'data/dune-bench.json')}
     visible = {'bench-table': True}
+    aaa = next((item for item in data['public_suite']['groups'] if item.get('scoring') == 'survival_series'), None)
+    if aaa:
+        s = aaa['yardstick']['survival']
+        game_note = f' · game {aaa["game"]["version"]}' if aaa['game']['version'] else ''
+        values['bench-aaa-caption'] = (
+            '<strong>All against Atreides</strong>'
+            + text(f' · suite {aaa["suite"]["version"]} · 1v4 adaptive survival ({s["total_rounds"]} rounds, {clock(s["deadline_seconds"])} draw limit, no fog of war){game_note}; ranked by earliest win, then draw, then longest survival. ')
+            + link('Method', 'dune-bench-method.html#scoring')
+        )
+        aaa_rows = ''.join(survival_row(model) for model in aaa['models'] if model['rank'] is not None)
+        values['bench-aaa-models'] = aaa_rows or empty_tier(8)
+        values['bench-aaa-yardstick'] = survival_row(aaa['yardstick'])
+    visible['all-against-atreides'] = bool(aaa)
     harder = data['harder_starts']
     values['bench-harder-head'] = ''.join(f'<th scope="col">{text(label)}</th>' for label in ['Model', *(setup['label'] for setup in harder['setups']), 'Total'])
     rows = []

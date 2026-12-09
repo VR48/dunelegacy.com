@@ -59,6 +59,16 @@
         row.append(holder);
         return row;
     }
+    function survivalRoundsText(model) {
+        return model.survival.rounds.flatMap(r => {
+            if (r.outcome === 'skipped_after_win') return model.model === 'quantbot' ? [] : [`R${r.round} skip`];
+            if (r.outcome === 'pending') return [`R${r.round} …`];
+            if (r.outcome === 'won') return [`R${r.round} Win ${time(r.simulated_seconds)}`];
+            if (r.outcome === 'time_limit') return [`R${r.round} Draw`];
+            if (r.outcome === 'reply_failure') return [`R${r.round} fail`];
+            return [`R${r.round} ${time(r.simulated_seconds)}`];
+        }).join(' → ') || '—';
+    }
     function survivalScore(model) {
         const s = model.survival;
         const deadline = time(s.deadline_seconds);
@@ -67,16 +77,35 @@
         else if (s.best_outcome === 'time_limit') main = `Draw ${deadline} (R${s.best_round})`;
         else if (s.best_outcome === 'lost') main = `Lost ${time(s.best_simulated_seconds)} / ${deadline}`;
         else if (s.best_outcome === 'reply_failure') main = 'Reply failed';
-        if (model.model === 'quantbot') return [main, '1-shot benchmark'];
-        const detail = s.rounds.map(r => {
-            if (r.outcome === 'skipped_after_win') return `R${r.round} skip`;
-            if (r.outcome === 'pending') return `R${r.round} …`;
-            if (r.outcome === 'won') return `R${r.round} Win ${time(r.simulated_seconds)}`;
-            if (r.outcome === 'time_limit') return `R${r.round} Draw`;
-            if (r.outcome === 'reply_failure') return `R${r.round} fail`;
-            return `R${r.round} ${time(r.simulated_seconds)}`;
-        }).join(' → ');
-        return [main, detail];
+        return [main, model.model === 'quantbot' ? '1-shot benchmark' : survivalRoundsText(model)];
+    }
+    function survivalRow(model) {
+        const s = model.survival;
+        const row = document.createElement('tr');
+        add(row, model.rank === null || model.rank === undefined ? '' : String(model.rank));
+        const name = add(row, modelName(model), null, true);
+        if (model.evidence_url) {
+            const detail = document.createElement('small');
+            const link = document.createElement('a');
+            link.href = model.evidence_url;
+            link.textContent = model.self_reported ? 'Self-reported' : 'Run by us';
+            detail.append(link);
+            name.append(detail);
+        }
+        const [main] = survivalScore(model);
+        const detail = model.model === 'quantbot' ? '1-shot benchmark' : s.best_round ? `Best: Round ${s.best_round} of ${s.total_rounds}` : `${s.rounds_played}/${s.total_rounds} rounds`;
+        add(row, main, detail);
+        add(row, survivalRoundsText(model));
+        add(row, model.effort);
+        harness(row, model);
+        if (model.harness.human_in_the_loop || model.harness.learns_across_games) {
+            const note = document.createElement('small');
+            note.textContent = [model.harness.human_in_the_loop ? 'Human-assisted' : '', model.harness.learns_across_games ? 'Learns between games' : ''].filter(Boolean).join('; ');
+            row.lastElementChild.append(note);
+        }
+        add(row, model.calls.n ? number(model.calls.median) : 'Not recorded', `n = ${model.calls.n}`);
+        add(row, cost(model), `n = ${model.billing === 'subscription' || model.billing === 'built_in' ? model.games : model.cost_usd.n}`);
+        return row;
     }
     function survivalSortValue(model) {
         const s = model.survival;
@@ -215,6 +244,33 @@
             selector.value = String(standard < 0 ? 0 : standard);
             selector.addEventListener('change', () => showGroup(Number(selector.value)));
             showGroup(Number(selector.value));
+            const aaaSection = byId('all-against-atreides');
+            if (aaaSection) {
+                const aaa = (data.public_suite?.groups || []).find(group => group.scoring === 'survival_series');
+                aaaSection.hidden = !aaa;
+                if (aaa) {
+                    const s = aaa.yardstick.survival;
+                    const caption = byId('bench-aaa-caption');
+                    const title = document.createElement('strong');
+                    title.textContent = 'All against Atreides';
+                    const method = document.createElement('a');
+                    method.href = 'dune-bench-method.html#scoring';
+                    method.textContent = 'Method';
+                    caption.replaceChildren(title, ` · suite ${aaa.suite.version} · 1v4 adaptive survival (${s.total_rounds} rounds, ${time(s.deadline_seconds)} draw limit, no fog of war)${aaa.game.version ? ` · game ${aaa.game.version}` : ''}; ranked by earliest win, then draw, then longest survival. `, method);
+                    const ranked = aaa.models.filter(model => model.rank !== null).map(survivalRow);
+                    if (!ranked.length) {
+                        const empty = document.createElement('tr');
+                        const msg = document.createElement('td');
+                        empty.className = 'bench-empty';
+                        msg.colSpan = 8;
+                        msg.textContent = 'No model has played this tier yet.';
+                        empty.append(msg);
+                        ranked.push(empty);
+                    }
+                    byId('bench-aaa-models').replaceChildren(...ranked);
+                    byId('bench-aaa-yardstick').replaceChildren(survivalRow(aaa.yardstick));
+                }
+            }
             sorting(state);
             byId('bench-table').hidden = false;
         } catch (error) {
