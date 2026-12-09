@@ -337,6 +337,38 @@ nav a:hover {
     border-color: rgba(212, 175, 55, 0.15);
 }
 
+.install-guide > :not(summary) {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+}
+
+.install-guide h4 {
+    margin-top: 24px;
+    color: var(--primary);
+}
+
+/* details.* outranks .site-page pre (site-navigation.css, loaded later). */
+details.install-guide pre {
+    max-width: 720px;
+    overflow-x: auto;
+    padding: 12px 16px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 6px;
+}
+
+.install-guide ol {
+    padding-left: 24px;
+}
+
+.install-guide li {
+    margin-bottom: 8px;
+}
+
 /* Screenshot Gallery */
 .screenshot-gallery {
     display: grid;

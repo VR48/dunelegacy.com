@@ -34,7 +34,7 @@
     <meta name="twitter:image" content="https://dunelegacy.com/img/screenshot1.png">
 
     <title>Dune Legacy - Free Dune II Remake | Download for Windows, Mac, Linux</title>
-    <link rel="stylesheet" href="css/style.css?v=20260914-monthly-downloads">
+    <link rel="stylesheet" href="css/style.css?v=20261209-riscv64">
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
     <link rel="stylesheet" href="css/changelog.css">
 
@@ -292,6 +292,30 @@
                 </div>
                 <a href="tornie.html" class="button secondary highlight-action">About the Tornie mod &rarr;</a>
             </div>
+
+            <details id="riscv64" class="legacy-details install-guide">
+                <summary>Linux riscv64 (experimental): VisionFive 2 and Batocera</summary>
+                <p>Dune City 1.0.884 for RV64GC boards such as the StarFive VisionFive 2. It uses the board's own SDL2 (2.0.18 or newer) and needs glibc 2.34 or newer. It has been tested under emulation, not yet on real hardware. It does not update itself, and online play from riscv64 is untested.</p>
+                <p><a href="https://github.com/dunecity-project/dunecity/releases/download/riscv64-experimental-1.0.884/DuneCity-1.0.884-Linux-riscv64.tar.gz" class="button primary">Download riscv64 .tar.gz</a> <a href="https://github.com/dunecity-project/dunecity/releases/tag/riscv64-experimental-1.0.884">Release notes and SHA-256</a></p>
+                <h4>Batocera</h4>
+                <ol>
+                    <li>Copy the archive to the board, for example to <code>/userdata/roms/ports</code> over the network share or with <code>scp</code>.</li>
+                    <li>Open a terminal on the board (SSH, user <code>root</code>) and extract it into the ports folder:
+                        <pre><code>tar -xzf DuneCity-1.0.884-Linux-riscv64.tar.gz -C /userdata/roms/ports</code></pre></li>
+                    <li>Refresh the game list: Start &gt; Game Settings &gt; Update Gamelists.</li>
+                    <li>Start DuneCity from Ports. Connect a mouse and a keyboard.</li>
+                </ol>
+                <p>To upgrade, extract the new archive over the old one. Saves and settings live in <code>/userdata/system/.config/DuneCity</code> and are kept.</p>
+                <h4>Debian, Ubuntu and other distributions</h4>
+                <pre><code>sudo apt install libsdl2-2.0-0
+tar -xzf DuneCity-1.0.884-Linux-riscv64.tar.gz
+./DuneCity.sh</code></pre>
+                <h4>If it does not start</h4>
+                <p>Run these from a terminal in the folder you extracted to and post what they print in a <a href="https://github.com/dunecity-project/dunecity/issues/new">GitHub issue</a>:</p>
+                <pre><code>./DuneCity.sh --showlog
+./dunecity/bin/dunecity --check-video-runtime
+./dunecity/bin/dunecity --check-audio-runtime</code></pre>
+            </details>
 
             <details class="legacy-details">
                 <summary>Looking for classic Dune Legacy 0.99.5?</summary>
