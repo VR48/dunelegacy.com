@@ -220,14 +220,17 @@ export async function gameplay(config, output) {
     const commonDigestCycles = compareGameplay(clients);
     for (const [index, page] of pages.entries()) await page.screenshot({ path: join(output, index + '-gameplay-recovery.png') });
     save('wire-observation.json', { clients, beforeCycle: before, duringCycle: restored, recovered });
-    for (const [index, page] of [[1, guest], [0, host]]) {
-      const left = page.waitForResponse(response => response.url().split('?')[0] === endpoint + '/v1/p2p/leave',
-        { timeout: 30000 });
-      await click(page, 519, 80); // Options
-      await click(page, 640, index ? 568 : 591); // Quit
-      await click(page, 596, 436); // Confirm
-      assert.equal((await left).status(), 200, 'Normal game exit did not release the owned room');
-    }
+    // A normal quit ends the match for both players: the roster is frozen, so the host's lockstep game
+    // cannot continue without the guest (the game's DirectRoomTransport). The guest leaves through the
+    // real Quit and the host as its match ends; each must release its own room, so both waits start first.
+    const left = pages.map(page => page.waitForResponse(response =>
+      response.url().split('?')[0] === endpoint + '/v1/p2p/leave', { timeout: 30000 }));
+    await click(guest, 519, 80); // Options
+    await click(guest, 640, 568); // Quit
+    await click(guest, 596, 436); // Confirm
+    for (const response of await Promise.all(left))
+      assert.equal(response.status(), 200, 'Normal game exit did not release the owned room');
+    for (const [index, page] of pages.entries()) await page.screenshot({ path: join(output, index + '-after-quit.png') });
     assert.deepEqual(errors, []);
     const receipt = { schema: 1, status: 'passed', scope: 'browser-browser', publication: config.publication,
       preview: config.preview, runtimeSha256: config.runtimeSha256, openedAtUtc, finishedAtUtc: new Date().toISOString(),
