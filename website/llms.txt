@@ -1,0 +1,17 @@
+# Dune Legacy and Dune City
+
+> Dune Legacy is an open-source remake of Dune II for Windows, macOS, Linux, the browser and mobile. Dune City is its edition with a city economy. On macOS and Linux, a language model can play a house in Dune City.
+
+Helping a player set up an AI model player? Read the AI model players guide first. It has rules for AI assistants and the exact labels the game shows.
+
+## Guides
+
+- [AI model players](https://dunelegacy.com/ai-models.md): set up a language model to play a house, with every provider, costs, troubleshooting and instructions for AI assistants
+- [How to play](https://dunelegacy.com/how-to-play.html): controls, a first base, the spice economy and strategy
+- [Dune City guide](https://dunelegacy.com/dune-city-guide.html): roads, housing, jobs, pollution, crime and taxes
+- [Run Dune Bench](https://dunelegacy.com/dune-bench/AGENTS.md): an end-to-end quick start for running the Dune Bench benchmark with your own agent harness
+
+## Optional
+
+- [Source code and issues](https://github.com/dunecity-project/dunecity)
+- [What's new](https://dunelegacy.com/changelog.html)

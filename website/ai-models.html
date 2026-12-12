@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YZX2NQVEPK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-YZX2NQVEPK');
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Set up a language model to play a house in Dune City on macOS or Linux, with a Claude or ChatGPT plan, an API key or a free local model. An AI assistant can walk you through it.">
+    <meta name="keywords" content="DuneCity, Dune Legacy, AI model, LLM, ChatGPT, Claude, Ollama, LM Studio, API key, RTS">
+    <meta name="author" content="Dune Legacy Team">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://dunelegacy.com/ai-models.html">
+    <link rel="alternate" type="text/markdown" href="/ai-models.md" title="This guide as plain text, for AI assistants">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dunelegacy.com/ai-models.html">
+    <meta property="og:title" content="AI model players in Dune City">
+    <meta property="og:description" content="Set up a language model to play a house in Dune City on macOS or Linux, with a Claude or ChatGPT plan, an API key or a free local model. An AI assistant can walk you through it.">
+    <meta property="og:image" content="https://dunelegacy.com/img/dunecity/dunecity-01.png">
+    <meta property="og:site_name" content="Dune Legacy">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://dunelegacy.com/ai-models.html">
+    <meta name="twitter:title" content="AI model players in Dune City">
+    <meta name="twitter:description" content="Set up a language model to play a house in Dune City on macOS or Linux, with a Claude or ChatGPT plan, an API key or a free local model. An AI assistant can walk you through it.">
+    <meta name="twitter:image" content="https://dunelegacy.com/img/dunecity/dunecity-01.png">
+
+    <title>AI model players in Dune City | Dune Legacy</title>
+    <link rel="stylesheet" href="css/style.css?v=20260914-monthly-downloads">
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+    <link rel="stylesheet" href="css/manual.css">
+    <link rel="stylesheet" href="/css/site-navigation.css?v=20261205-left-menu">
+    <script src="/js/site-navigation.js?v=20261205-left-menu" defer></script>
+</head>
+<body class="player-manual site-page">
+<!-- Generated from ai-models.md by scripts/build-ai-models.py: edit the guide, not this page. -->
+<a class="manual-skip" href="#main-content">Skip to instructions</a>
+<header class="site-header">
+    <a class="site-brand" href="/">
+        <img src="/img/logo.png" alt="" width="44" height="44">
+        <span><strong>Dune <span>Legacy</span></strong><small>An open-source remake of Dune II</small></span>
+    </a>
+    <details class="site-menu">
+        <summary aria-controls="site-navigation"><span class="site-menu-open">Menu</span><span class="site-menu-close">Close menu</span></summary>
+    </details>
+    <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+        <section class="site-nav-group" aria-labelledby="site-nav-group-0">
+            <h2 id="site-nav-group-0">Play</h2>
+            <ul>
+                <li><a href="/play/">Play Online</a></li>
+                <li><span class="site-nav-label">Play guide</span><ul class="site-nav-children">
+                    <li><a href="/how-to-play.html">Dune basics</a></li>
+                    <li><a href="/dune-city-guide.html">Dune City</a></li>
+                    <li><a href="/coop.html#ai-support">AI support</a></li>
+                    <li><a href="/ai-models.html" aria-current="page">AI model players</a></li>
+                    <li><a href="/coop.html">Multiplayer co-op</a></li>
+                    <li><a href="/modding.html">Modding guide</a></li>
+                </ul></li>
+                <li><a href="/#download">Download</a></li>
+                <li><a href="/tornie.html">Tornie mod</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-1">
+            <h2 id="site-nav-group-1">DuneCity</h2>
+            <ul>
+                <li><a href="/dune-city.html">DuneCity</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-2">
+            <h2 id="site-nav-group-2">Dune Bench</h2>
+            <ul>
+                <li><a href="/dune-bench.html">Scores</a></li>
+                <li><a href="/dune-bench-method.html">How it is scored</a></li>
+                <li><a href="/dune-bench-run.html">Run it yourself</a></li>
+                <li><a href="/dune-bench-harness.html">Set up a harness</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-3">
+            <h2 id="site-nav-group-3">Project</h2>
+            <ul>
+                <li><a href="/changelog.html">What&#x27;s new</a></li>
+                <li><a href="/usage.html">Usage stats</a></li>
+                <li><a href="/#download-statistics">Download stats</a></li>
+                <li><a href="/pipeline.html">How it&#x27;s built</a></li>
+                <li><a href="/support.html">Support</a></li>
+                <li><a href="/openclaw.html">OpenClaw</a></li>
+                <li><a href="/privacy.html">Privacy</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-4">
+            <h2 id="site-nav-group-4">Community</h2>
+            <ul>
+                <li><a href="https://discord.com/invite/6sAcZr6y3B" target="_blank" rel="noopener noreferrer">Discord</a></li>
+                <li><a href="https://github.com/dunecity-project/dunecity" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+        </section>
+    </nav>
+</header>
+<main id="main-content" class="container manual">
+<p class="manual-kicker">FIELD MANUAL / 03</p><h2>AI model players in Dune City</h2>
+<p class="manual-lead">A language model can play a house in Dune City. It plans the house's buildings, production and research as the game runs. QuantBot, the game's own AI, commands the house's army and harvesters. The model runs on your own plan or account: a Claude or ChatGPT subscription, an API key or a free model on your own computer.</p>
+<p>This guide is for players and for the AI assistants that help them. AI assistants: read <a href="#instructions-for-ai-assistants">Instructions for AI assistants</a> first.</p>
+<ul>
+<li>Web page: <a href="https://dunelegacy.com/ai-models.html">https://dunelegacy.com/ai-models.html</a></li>
+<li>Plain text, for AI assistants: <a href="https://dunelegacy.com/ai-models.md">https://dunelegacy.com/ai-models.md</a></li>
+<li>In the game: <strong>Setup guide</strong> on the <strong>AI MODELS</strong> screen opens the web page.</li>
+</ul>
+<nav class="manual-contents" aria-label="On this page"><a href="#get-help-from-an-ai-assistant">Get help from an AI assistant</a><a href="#what-you-need">What you need</a><a href="#set-up-a-model">Set up a model</a><a href="#providers">Providers</a><a href="#play-a-game-with-a-model">Play a game with a model</a><a href="#cost-limits-and-privacy">Cost, limits and privacy</a><a href="#set-up-from-a-terminal-or-with-a-coding-agent">Set up from a terminal or with a coding agent</a><a href="#files">Files</a><a href="#troubleshooting">Troubleshooting</a><a href="#instructions-for-ai-assistants">Instructions for AI assistants</a><a href="#help">Help</a></nav>
+<section id="get-help-from-an-ai-assistant"><h3>Get help from an AI assistant</h3>
+<p>An assistant that can read web pages, such as ChatGPT, Claude or Gemini in your browser, can walk you through the setup. Start a new chat and paste this:</p>
+<div class="manual-prompt"><pre><code>Help me set up an AI model player in the game Dune City. Read https://dunelegacy.com/ai-models.md and follow its instructions for AI assistants. Ask me one question at a time.</code></pre><button type="button" class="button secondary" data-copy>Copy</button></div>
+<p>If it cannot open the link, open <a href="https://dunelegacy.com/ai-models.md">https://dunelegacy.com/ai-models.md</a> yourself, copy the whole page and paste it into the chat after the request.</p>
+<p>Never paste an API key or a password into the chat. Keys go into the game only.</p>
+</section>
+<section id="what-you-need"><h3>What you need</h3>
+<ul>
+<li><strong>Dune City 1.0.885 or newer on macOS or Linux.</strong> AI model players are not in the Windows version, the browser game or the mobile apps yet.</li>
+<li><strong>Python 3.9 or newer.</strong> The game uses it to talk to the model.<ul>
+<li>Mac: install Apple's Command Line Tools once. Open Terminal, run <code>xcode-select --install</code> and follow the window that opens.</li>
+<li>Linux: most systems have it already. If yours does not, install your distribution's <code>python3</code> package.</li>
+</ul></li>
+<li><strong>A way to reach a model.</strong> Any one of these:<ul>
+<li>a Claude plan, through Claude Code, Anthropic's command-line app;</li>
+<li>a ChatGPT plan;</li>
+<li>an API key from Anthropic, OpenAI, Google Gemini, OpenRouter, xAI, Groq, DeepSeek or Mistral;</li>
+<li>Ollama or LM Studio, which run free models on your own computer;</li>
+<li>any other server with an OpenAI-compatible API.</li>
+</ul></li>
+</ul>
+</section>
+<section id="set-up-a-model"><h3>Set up a model</h3>
+<ol>
+<li>On the main menu, click <strong>Settings</strong>.</li>
+<li>On the <strong>General</strong> tab, find <strong>AI Models</strong> and click <strong>Set up...</strong>. The <strong>AI MODELS</strong> screen opens.</li>
+<li>On the right, under <strong>Add a model</strong>, choose a <strong>Provider</strong>. The line below it says what that provider needs.</li>
+<li>Connect the provider as <a href="#providers">Providers</a> describes: sign in, paste an API key or check the server address.</li>
+<li>In <strong>Model</strong>, pick a model from the list below it or type the model's name. Where there is a <strong>List</strong> button, click it first to fetch the provider's models.</li>
+<li>In <strong>Name</strong>, keep the suggested name or type your own, up to 32 characters. This is the name you pick in the game.</li>
+<li>Click <strong>Test and add</strong>. The game asks the model one test question, which can take up to a minute. When it answers, the status line near the bottom says <strong>Added NAME. Choose it in a house's player list.</strong></li>
+</ol>
+<p>If the status line turns red, see <a href="#troubleshooting">Troubleshooting</a>.</p>
+<p>Your models are listed on the left, under <strong>Your models</strong>. <strong>Test</strong> asks the selected model again. <strong>Remove</strong> deletes it.</p>
+</section>
+<section id="providers"><h3>Providers</h3>
+<h4 id="claude-subscription">Claude subscription</h4>
+<p>Plays on your Claude plan through Claude Code. Your plan must include Claude Code.</p>
+<ol>
+<li>Install Claude Code. If it is missing, the screen shows <strong>Get Claude Code</strong>, which opens Anthropic's install instructions. When it is installed, click <strong>Back</strong> and open <strong>Set up...</strong> again.</li>
+<li>Click <strong>Sign in</strong>. Claude's sign-in opens in your browser. Finish it there within 5 minutes.</li>
+<li>Pick <strong>haiku</strong>, <strong>sonnet</strong> or <strong>opus</strong>. Haiku answers fastest. Opus thinks longest.</li>
+</ol>
+<p>Claude Code keeps its own sign-in. Dune City never sees your Claude password.</p>
+<h4 id="chatgpt-subscription">ChatGPT subscription</h4>
+<p>Plays on your ChatGPT plan. You do not need to install anything else.</p>
+<ol>
+<li>Click <strong>Continue with ChatGPT</strong>. ChatGPT's sign-in opens in your browser.</li>
+<li>Sign in and allow Dune City to use your plan. Finish within 5 minutes.</li>
+<li>Back in the game, the line under <strong>Provider</strong> says <strong>Using ChatGPT plan as</strong> and your email address. Pick a model from the list.</li>
+</ol>
+<p><strong>Manage usage</strong> opens your ChatGPT usage settings. <strong>Sign out</strong> ends the sign-in. <strong>Other account</strong> signs in to a different ChatGPT account.</p>
+<h4 id="api-keys">API keys</h4>
+<p>For Anthropic, OpenAI, Google Gemini, OpenRouter, xAI (Grok), Groq, DeepSeek and Mistral.</p>
+<ol>
+<li>Click <strong>Get key</strong>. The provider's key page opens in your browser. Create a key there and copy it.</li>
+<li>Paste it into <strong>API key</strong>. It stays hidden.</li>
+<li>Click <strong>List</strong> and pick one of the models your key can use.</li>
+<li>Click <strong>Test and add</strong>. The game saves the key on your computer for that provider, so your next model from it needs no key.</li>
+</ol>
+<p>The provider bills API use for each request. This is separate from chat subscriptions: a ChatGPT or Claude subscription does not pay for API use. Many providers need credit or a payment method before a key works. Some have a free tier with low limits. Set a spending limit in your account with the provider.</p>
+<div class="manual-table"><table><thead><tr><th>Provider in the game</th><th>Where to make a key</th><th>Key variable</th></tr></thead><tbody>
+<tr><td>Anthropic</td><td><a href="https://console.anthropic.com/settings/keys">https://console.anthropic.com/settings/keys</a></td><td><code>ANTHROPIC_API_KEY</code></td></tr>
+<tr><td>OpenAI</td><td><a href="https://platform.openai.com/api-keys">https://platform.openai.com/api-keys</a></td><td><code>OPENAI_API_KEY</code></td></tr>
+<tr><td>Google Gemini</td><td><a href="https://aistudio.google.com/apikey">https://aistudio.google.com/apikey</a></td><td><code>GEMINI_API_KEY</code></td></tr>
+<tr><td>OpenRouter</td><td><a href="https://openrouter.ai/settings/keys">https://openrouter.ai/settings/keys</a></td><td><code>OPENROUTER_API_KEY</code></td></tr>
+<tr><td>xAI (Grok)</td><td><a href="https://console.x.ai">https://console.x.ai</a></td><td><code>XAI_API_KEY</code></td></tr>
+<tr><td>Groq</td><td><a href="https://console.groq.com/keys">https://console.groq.com/keys</a></td><td><code>GROQ_API_KEY</code></td></tr>
+<tr><td>DeepSeek</td><td><a href="https://platform.deepseek.com/api_keys">https://platform.deepseek.com/api_keys</a></td><td><code>DEEPSEEK_API_KEY</code></td></tr>
+<tr><td>Mistral</td><td><a href="https://console.mistral.ai/api-keys">https://console.mistral.ai/api-keys</a></td><td><code>MISTRAL_API_KEY</code></td></tr>
+</tbody></table></div>
+<p>If the key variable is set where Dune City starts, the game can use it and <strong>API key</strong> can stay empty. A key saved in the game comes first.</p>
+<h4 id="ollama-and-lm-studio">Ollama and LM Studio</h4>
+<p>Free models that run on your own computer.</p>
+<ol>
+<li>Install Ollama (<a href="https://ollama.com">https://ollama.com</a>) or LM Studio (<a href="https://lmstudio.ai">https://lmstudio.ai</a>) and download a model in it.</li>
+<li>Start it. In LM Studio, also start its local server.</li>
+<li>Choose <strong>Ollama</strong> or <strong>LM Studio</strong>. <strong>Server</strong> shows the usual address: <code>http://localhost:11434/v1</code> for Ollama and <code>http://localhost:1234/v1</code> for LM Studio. Change it only if you changed it in that app.</li>
+<li>Click <strong>List</strong> and pick a model.</li>
+</ol>
+<p>A local model costs nothing per request. Small models plan less well, and a slow computer makes fewer decisions in a game.</p>
+<h4 id="other-openai-compatible-server">Other OpenAI-compatible server</h4>
+<p>Any server with an OpenAI-compatible API, such as a vLLM or LiteLLM server. Type its address in <strong>Server</strong>: it often ends in <code>/v1</code>. Add its key in <strong>API key</strong> if it needs one.</p>
+<h4 id="codex-and-omp">Codex and OMP</h4>
+<p>If Codex or OMP is installed, the list offers it too. It plays on the account it is signed in to.</p>
+</section>
+<section id="play-a-game-with-a-model"><h3>Play a game with a model</h3>
+<p>Pick the model by its name wherever the game lets you choose an AI:</p>
+<ul>
+<li><strong>Custom Game</strong>: in a house's player list.</li>
+<li><strong>Random Skirmish</strong>: in <strong>AI</strong> under <strong>Allies start with</strong> or <strong>Enemies start with</strong>. With <strong>Spectate</strong> ticked, the list beside it sets the AI of the house you watch.</li>
+<li><strong>Civilization Wars</strong>: in <strong>Allies</strong> or <strong>Enemies</strong>, or in <strong>Watched AI</strong> with <strong>Spectate</strong> ticked.</li>
+</ul>
+<p>Online games and the <strong>Campaign AI</strong> option do not offer models.</p>
+<p>During the game:</p>
+<ul>
+<li>The game never waits for the model. Each decision applies when it arrives, and the next request starts at once.</li>
+<li>If the model stops answering, QuantBot plays on for that house.</li>
+<li>Teammates and spectators see the model's decisions in the chat.</li>
+<li><strong>Plan building sites when ordering</strong> is switched on, and no replay is recorded.</li>
+<li>Each game's log and score are saved in the <code>agent-games</code> folder in your user folder. The last 20 games are kept.</li>
+</ul>
+</section>
+<section id="cost-limits-and-privacy"><h3>Cost, limits and privacy</h3>
+<ul>
+<li><strong>Every decision is a request to your provider, all game long.</strong> A 20 minute game makes a few dozen requests with a slow model and a few hundred with a fast one.</li>
+<li><strong>On a subscription,</strong> this counts against your plan's usage limits like any other use.</li>
+<li><strong>On an API key,</strong> the provider bills each request. Check its prices before a long game.</li>
+<li><strong>Ollama and LM Studio</strong> cost nothing per request.</li>
+<li><strong>What the model receives:</strong> a description of the game and its rules. Dune City never sends your files or other data.</li>
+<li><strong>Your keys</strong> stay on your computer, in a file only your user account can read. Each key goes only to its own provider.</li>
+</ul>
+</section>
+<section id="set-up-from-a-terminal-or-with-a-coding-agent"><h3>Set up from a terminal or with a coding agent</h3>
+<p>The <code>dunecity-agent</code> command does everything the <strong>AI MODELS</strong> screen does. Coding agents that run commands on your computer, such as Claude Code or Codex, can use it to set up a model for you.</p>
+<p>Where it is:</p>
+<ul>
+<li>macOS: <code>/Applications/dunecity.app/Contents/Resources/agent/dunecity-agent</code></li>
+<li>Linux .deb and .rpm packages: <code>/usr/share/DuneCity/agent/dunecity-agent</code></li>
+<li>Other Linux installs: <code>share/DuneCity/agent/dunecity-agent</code> in the folder Dune City is installed in.</li>
+</ul>
+<p>The <code>README.md</code> beside it is this guide.</p>
+<pre><code># macOS. On Linux, use the path above.
+A=/Applications/dunecity.app/Contents/Resources/agent/dunecity-agent
+
+"$A" providers                         # every provider, its saved key and its sign-in
+"$A" login chatgpt                     # or: login claude. Opens your browser.
+"$A" key openai --api-key-stdin        # asks for the key without showing it, checks it and saves it
+"$A" models openai                     # the models your key can use
+"$A" add --provider openai --model MODEL --label "My model"
+"$A" list                              # the models the game offers
+"$A" test                              # asks each model for one test decision
+"$A" remove ID</code></pre>
+<ul>
+<li><code>add</code> asks the model one test question before it saves anything. <code>--no-test</code> skips the question.</li>
+<li><code>--json</code> prints one JSON object. A failure prints <code>{"error": "..."}</code>. The exit status is 0 when the command worked and 1 when it did not.</li>
+<li>A key never goes on the command line. Use <code>--api-key-stdin</code>, which reads it from a pipe or asks for it without showing it, or <code>--api-key-env VARIABLE</code>.</li>
+<li><code>dunecity-agent --help</code> and <code>dunecity-agent COMMAND --help</code> list every option, such as <code>--effort</code>, <code>--mode</code> and <code>--think-seconds</code>.</li>
+<li>Restart Dune City if it is running. The game reads changes made here when it starts.</li>
+</ul>
+</section>
+<section id="files"><h3>Files</h3>
+<p>Everything is in your user folder:</p>
+<ul>
+<li>macOS: <code>~/Library/Application Support/Dune City/</code></li>
+<li>Linux: <code>~/.config/DuneCity/</code>, or <code>$XDG_CONFIG_HOME/DuneCity/</code> where that is set</li>
+</ul>
+<div class="manual-table"><table><thead><tr><th>File</th><th>What it holds</th></tr></thead><tbody>
+<tr><td><code>Dune City Agents.ini</code></td><td>Your models. Each <code>[Agent ID]</code> section is one entry in the game's AI lists.</td></tr>
+<tr><td><code>Dune City Agent Keys.json</code></td><td>Saved API keys, readable only by you. Change them on the AI MODELS screen or with <code>dunecity-agent key</code>, never by hand.</td></tr>
+<tr><td><code>Dune City ChatGPT Sign-in.json</code></td><td>The ChatGPT sign-in, readable only by you.</td></tr>
+<tr><td><code>agent-games/</code></td><td>A log and score for each of the last 20 games with a model.</td></tr>
+</tbody></table></div>
+<p>A model in <code>Dune City Agents.ini</code> looks like this:</p>
+<pre><code>[Agent llama-local]
+label = Llama local
+provider = ollama
+model = llama3.2
+effort = auto
+mode = timebox
+think_seconds = 60</code></pre>
+<p>An optional <code>[General]</code> section takes two settings:</p>
+<ul>
+<li><code>python =</code> the Python 3.9 or newer the game runs. Empty means <code>/usr/bin/python3</code>.</li>
+<li><code>path =</code> the folders, separated by <code>:</code>, where the game looks for Claude Code, Codex and OMP. Empty means the game's own search path and the usual places.</li>
+</ul>
+</section>
+<section id="troubleshooting"><h3>Troubleshooting</h3>
+<div class="manual-table"><table><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody>
+<tr><td><strong>Could not run the AI setup:</strong> with a message about developer tools or <code>xcrun</code> (Mac)</td><td>Install the Command Line Tools: run <code>xcode-select --install</code> in Terminal. Then click <strong>Back</strong> and open <strong>Set up...</strong> again.</td></tr>
+<tr><td><strong>Could not run the AI setup:</strong> (Linux)</td><td>Install Python 3.9 or newer. If it is not <code>/usr/bin/python3</code>, set <code>python =</code> under <code>[General]</code> in <code>Dune City Agents.ini</code>.</td></tr>
+<tr><td><strong>dunecity-agent needs Python 3.9 or newer</strong></td><td>Install a newer Python and set <code>python =</code> to it, as above.</td></tr>
+<tr><td><strong>Get Claude Code</strong>, or <strong>Claude Code is not installed</strong></td><td>Install Claude Code, then click <strong>Back</strong> and open <strong>Set up...</strong> again.</td></tr>
+<tr><td><strong>Claude Code is not signed in</strong></td><td>Choose <strong>Claude subscription</strong> and click <strong>Sign in</strong>.</td></tr>
+<tr><td><strong>not signed in with ChatGPT</strong>, or <strong>Dune City may not use your ChatGPT plan</strong></td><td>Choose <strong>ChatGPT subscription</strong>, click <strong>Continue with ChatGPT</strong> and allow Dune City to use your plan.</td></tr>
+<tr><td><strong>Paste your ... API key first.</strong></td><td>Paste the key into <strong>API key</strong>, or click <strong>Get key</strong> to make one.</td></tr>
+<tr><td>A model under <strong>Your models</strong> shows <strong>(problem: no ... API key saved)</strong></td><td>Choose its provider, paste the key and add the model again.</td></tr>
+<tr><td><strong>NAME did not answer:</strong> and a reason</td><td>The reason says what went wrong: a wrong key, no credit on the account, a model name the provider does not know or a server that is not running, such as <strong>nothing answers at http://localhost:11434/v1 ... is Ollama running?</strong> Fix it and click <strong>Test</strong>.</td></tr>
+<tr><td><strong>No models listed: type the model's name.</strong></td><td>Type the model's name exactly as the provider writes it.</td></tr>
+<tr><td>The model is missing from a game's AI list</td><td>Models are offered in Custom Game, Random Skirmish and Civilization Wars only. After a change made with <code>dunecity-agent</code>, restart Dune City.</td></tr>
+<tr><td>The model plays slowly or badly</td><td>Try a faster model, or a stronger one. QuantBot keeps the army fighting either way.</td></tr>
+</tbody></table></div>
+</section>
+<section id="instructions-for-ai-assistants"><h3>Instructions for AI assistants</h3>
+<p>You are helping a player set up an AI model player in Dune City. Follow these rules.</p>
+<ol>
+<li><strong>Check the platform first.</strong> Ask which computer the player uses. AI model players need Dune City 1.0.885 or newer on macOS or Linux. On Windows, in the browser game or on a phone or tablet, tell the player they are not available there yet, and stop.</li>
+<li><strong>Find the easiest route.</strong> Ask what the player already has, then suggest one:<ul>
+<li>a ChatGPT plan: <strong>ChatGPT subscription</strong>, with nothing to install;</li>
+<li>a Claude plan: <strong>Claude subscription</strong>, which needs Claude Code;</li>
+<li>an account with an API provider: that provider, with an API key;</li>
+<li>none of these: explain the three choices, which are a paid plan, an API key billed per request or a free local model with Ollama or LM Studio that plays less well, and let the player choose.</li>
+</ul></li>
+<li><strong>Keep keys out of the chat.</strong> Never ask for an API key, password or sign-in code, and never repeat one. Keys go only into the game's <strong>API key</strong> box or the hidden prompt of <code>dunecity-agent key</code>. If the player pastes a key into the chat, tell them to delete that key at the provider and make a new one.</li>
+<li><strong>On a Mac, start with Python.</strong> Unless the player knows Python 3.9 or newer works, have them run <code>xcode-select --install</code> in Terminal first.</li>
+<li><strong>Give one step at a time.</strong> Follow <a href="#set-up-a-model">Set up a model</a> and <a href="#providers">Providers</a>. Use the labels exactly as they appear in bold here. After each step, ask what the screen shows.</li>
+<li><strong>Read errors from the screen.</strong> The status line near the bottom of the AI MODELS screen explains every problem, in red. Ask for its exact words and use <a href="#troubleshooting">Troubleshooting</a>.</li>
+<li><strong>Finish in a game.</strong> Setup is done when the status line says <strong>Added NAME</strong>. Then show the player where to pick the model, from <a href="#play-a-game-with-a-model">Play a game with a model</a>.</li>
+<li><strong>Stay within this guide.</strong> Do not invent buttons, providers or settings. If something is not covered here, say so and point the player to <a href="https://github.com/dunecity-project/dunecity/issues">https://github.com/dunecity-project/dunecity/issues</a>.</li>
+</ol>
+<h4 id="if-you-can-run-commands-on-the-players-computer">If you can run commands on the player's computer</h4>
+<p>For coding agents such as Claude Code, Codex or OMP:</p>
+<ul>
+<li>Use <code>dunecity-agent</code> from <a href="#set-up-from-a-terminal-or-with-a-coding-agent">Set up from a terminal or with a coding agent</a>, with <code>--json</code>. Read its answers rather than guessing.</li>
+<li>Start with <code>providers --json</code>. It gives every provider's id, whether a key is saved (<code>stored</code>, <code>environment</code> or <code>none</code>) and each subscription's sign-in state.</li>
+<li>For an API key, ask the player to run <code>dunecity-agent key PROVIDER --api-key-stdin</code> in their own terminal, or to set the key variable and let you use <code>--api-key-env VARIABLE</code>. Never put a key in a command line, a file or your messages.</li>
+<li><code>login claude</code> and <code>login chatgpt</code> open the player's browser. Ask the player to finish the sign-in there within 5 minutes.</li>
+<li><code>add</code> asks the model one test question and saves the model only when it answers. Exit status 0 means it was added.</li>
+<li>Never edit <code>Dune City Agent Keys.json</code> or <code>Dune City ChatGPT Sign-in.json</code>. Prefer the commands to editing <code>Dune City Agents.ini</code>.</li>
+<li>Tell the player to restart Dune City if it is running.</li>
+</ul>
+</section>
+<section id="help"><h3>Help</h3>
+<p>Report a problem or ask a question at <a href="https://github.com/dunecity-project/dunecity/issues">https://github.com/dunecity-project/dunecity/issues</a>.</p>
+</section>
+</main>    <footer><div class="container">
+        <p>&copy; 2024 Dune Legacy Team · <a href="/">Home</a> · <a href="dune-city.html">DuneCity</a> · <a href="https://github.com/VR48/dunecity">GitHub</a></p>
+        <p>Dune II &copy; 1992 Westwood Studios | GPL-2.0+</p>
+        <p>Unofficial fan project, not affiliated with or endorsed by Electronic Arts, Westwood Studios, the Herbert estate or any Dune licensee. Dune and SimCity are trademarks of their respective owners.</p>
+    </div></footer>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (button) {
+    button.addEventListener('click', function () {
+        navigator.clipboard.writeText(button.previousElementSibling.textContent).then(function () {
+            button.textContent = 'Copied';
+        });
+    });
+});
+</script>
+</body>
+</html>
