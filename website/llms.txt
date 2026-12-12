@@ -6,7 +6,7 @@ Helping a player set up an AI model player? Read the AI model players guide firs
 
 ## Guides
 
-- [AI model players](https://dunelegacy.com/ai-models.md): set up a language model to play a house, with every provider, costs, troubleshooting and instructions for AI assistants
+- [AI model players](https://dunelegacy.com/ai-models.md): set up a language model to play a house, with every provider, costs, how the real-time harness plays, troubleshooting and instructions for AI assistants
 - [How to play](https://dunelegacy.com/how-to-play.html): controls, a first base, the spice economy and strategy
 - [Dune City guide](https://dunelegacy.com/dune-city-guide.html): roads, housing, jobs, pollution, crime and taxes
 - [Run Dune Bench](https://dunelegacy.com/dune-bench/AGENTS.md): an end-to-end quick start for running the Dune Bench benchmark with your own agent harness

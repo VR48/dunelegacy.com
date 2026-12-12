@@ -112,7 +112,7 @@
 <li>Plain text, for AI assistants: <a href="https://dunelegacy.com/ai-models.md">https://dunelegacy.com/ai-models.md</a></li>
 <li>In the game: <strong>Setup guide</strong> on the <strong>AI MODELS</strong> screen opens the web page.</li>
 </ul>
-<nav class="manual-contents" aria-label="On this page"><a href="#get-help-from-an-ai-assistant">Get help from an AI assistant</a><a href="#what-you-need">What you need</a><a href="#set-up-a-model">Set up a model</a><a href="#providers">Providers</a><a href="#play-a-game-with-a-model">Play a game with a model</a><a href="#cost-limits-and-privacy">Cost, limits and privacy</a><a href="#set-up-from-a-terminal-or-with-a-coding-agent">Set up from a terminal or with a coding agent</a><a href="#files">Files</a><a href="#troubleshooting">Troubleshooting</a><a href="#instructions-for-ai-assistants">Instructions for AI assistants</a><a href="#help">Help</a></nav>
+<nav class="manual-contents" aria-label="On this page"><a href="#get-help-from-an-ai-assistant">Get help from an AI assistant</a><a href="#what-you-need">What you need</a><a href="#set-up-a-model">Set up a model</a><a href="#providers">Providers</a><a href="#play-a-game-with-a-model">Play a game with a model</a><a href="#the-real-time-harness">The real-time harness</a><a href="#cost-limits-and-privacy">Cost, limits and privacy</a><a href="#set-up-from-a-terminal-or-with-a-coding-agent">Set up from a terminal or with a coding agent</a><a href="#files">Files</a><a href="#troubleshooting">Troubleshooting</a><a href="#instructions-for-ai-assistants">Instructions for AI assistants</a><a href="#help">Help</a></nav>
 <section id="get-help-from-an-ai-assistant"><h3>Get help from an AI assistant</h3>
 <p>An assistant that can read web pages, such as ChatGPT, Claude or Gemini in your browser, can walk you through the setup. Start a new chat and paste this:</p>
 <div class="manual-prompt"><pre><code>Help me set up an AI model player in the game Dune City. Read https://dunelegacy.com/ai-models.md and follow its instructions for AI assistants. Ask me one question at a time.</code></pre><button type="button" class="button secondary" data-copy>Copy</button></div>
@@ -215,6 +215,63 @@
 <li><strong>Plan building sites when ordering</strong> is switched on, and no replay is recorded.</li>
 <li>Each game's log and score are saved in the <code>agent-games</code> folder in your user folder. The last 20 games are kept.</li>
 </ul>
+</section>
+<section id="the-real-time-harness"><h3>The real-time harness</h3>
+<p>The real-time harness is the part of Dune City that plays for the model. It is installed with the game, in the <code>agent</code> folder with <code>dunecity-agent</code>, and the game starts it for each house a model plays. The game keeps running while the model thinks.</p>
+<h4 id="how-it-decides">How it decides</h4>
+<ol>
+<li>The harness sends the model a fresh view of the game: the house's buildings, credits and power, what it can build and what it can see of the enemy.</li>
+<li>The model replies with orders and notes. The orders apply when the reply arrives, a few game seconds after the view the model saw.</li>
+<li>The next request starts at once, with a new view.</li>
+</ol>
+<p>A reply can also leave standing plans, such as keeping a factory building Harvesters. Between replies, the harness checks every second and gives each idle factory its next item. Every fifth request asks the model to review its plans.</p>
+<p>There are two modes:</p>
+<ul>
+<li><strong>Timebox</strong>, the default: one request at a time. A reply that takes longer than the time limit, 60 seconds unless you change it, is dropped and the model is asked again.</li>
+<li><strong>Relay</strong>: a new request starts every 30 seconds, with up to 4 running at once. A slow model still sends orders every 30 seconds, and each request may take up to 2 minutes. Relay makes more requests than timebox.</li>
+</ul>
+<p>If 3 replies in a row fail with an error, the model stops and QuantBot plays the house for the rest of the game.</p>
+<h4 id="follow-its-decisions">Follow its decisions</h4>
+<ul>
+<li><strong>In the chat:</strong> each decision appears as a line such as <code>Agent #10 (saw 1:02, 8s late): build Light Fctry at 24,52</code>. <strong>saw</strong> is the game time of the view the model answered. <strong>late</strong> is how many game seconds passed before its orders applied. A late or failed reply says so.</li>
+<li><strong>As a spectator:</strong> in Random Skirmish or Civilization Wars, tick <strong>Spectate</strong> and choose the model for the house you watch.</li>
+<li><strong>After the game:</strong> the game's folder in <code>agent-games</code> holds:<ul>
+<li><code>report.md</code>: what the model was shown before each request;</li>
+<li><code>live-turns.jsonl</code>: every request, its orders and how late they applied;</li>
+<li><code>brief.md</code>: the rules the model was given;</li>
+<li><code>score.json</code>: the result.</li>
+</ul></li>
+</ul>
+<h4 id="change-how-it-plays">Change how it plays</h4>
+<p>Each model has these settings in <code>Dune City Agents.ini</code>:</p>
+<div class="manual-table"><table><thead><tr><th>Setting</th><th>What it sets</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>mode</code></td><td><code>timebox</code> or <code>relay</code></td><td><code>timebox</code></td></tr>
+<tr><td><code>think_seconds</code></td><td>the time limit in timebox mode, 5 to 300 seconds</td><td><code>60</code></td></tr>
+<tr><td><code>poll_seconds</code></td><td>how often standing plans are checked, 0.2 to 10 seconds</td><td><code>1</code></td></tr>
+<tr><td><code>effort</code></td><td>how hard the model thinks: <code>auto</code>, <code>low</code>, <code>medium</code> or <code>high</code></td><td><code>auto</code> for API keys and servers, <code>low</code> for subscriptions, Codex and OMP</td></tr>
+</tbody></table></div>
+<p>The <strong>AI MODELS</strong> screen adds models with these defaults. To change a model, edit its lines in <code>Dune City Agents.ini</code> and restart Dune City. Or replace it with <code>dunecity-agent</code>, set up as in <a href="#set-up-from-a-terminal-or-with-a-coding-agent">Set up from a terminal or with a coding agent</a>:</p>
+<pre><code>"$A" list                                  # each model's ID
+"$A" add --provider openai --model MODEL --id ID --replace --mode relay</code></pre>
+<h4 id="watch-a-whole-game-in-your-browser">Watch a whole game in your browser</h4>
+<p>The harness can also run a game by itself, from the game's source code, while you watch in a web browser. The page shows the game, the requests that are running and each decision with the model's notes. It needs a source build on macOS or Linux, so it suits developers.</p>
+<p>First install the build tools listed under <strong>Dependencies</strong> in <a href="https://dunelegacy.com/dune-bench/AGENTS.md">https://dunelegacy.com/dune-bench/AGENTS.md</a>. Then install Pillow, which draws the page: <code>python3 -m pip install --user Pillow</code>, or your Linux distribution's <code>python3-pil</code> package.</p>
+<p>Get the source and build it. The first build takes a while:</p>
+<pre><code>git clone https://github.com/dunecity-project/dunecity.git
+cd dunecity
+git checkout v1.0.885
+python3 tools/dune-bench/prepare.py --build-dir "$PWD/../dunecity-build" --runtime-dir "$PWD/../dunecity-runtime"</code></pre>
+<p>Start a game. This one plays on your Claude plan through Claude Code:</p>
+<pre><code>python3 scenarios/harness/agent-seat-live.py --build-dir "$PWD/../dunecity-build" --results "$PWD/../live-game" --engine claude --model haiku</code></pre>
+<p>Open <a href="http://localhost:8765/">http://localhost:8765/</a> to watch.</p>
+<p>The game runs for 20 minutes at normal speed. Other options:</p>
+<ul>
+<li><code>--engine</code> takes <code>claude</code>, <code>codex</code> or <code>omp</code>, which use that program and its sign-in, or <code>anthropic</code> or <code>openai</code>, which use <code>ANTHROPIC_API_KEY</code> or <code>OPENAI_API_KEY</code> and need <code>--model</code>.</li>
+<li><code>--mode relay</code>, <code>--think-seconds 60</code>, <code>--speed 2</code> (0.25 to 8) and <code>--minutes 10</code> change the harness and the game.</li>
+<li><code>--port 8766</code> moves the page. <code>--no-spectate</code> plays without it.</li>
+<li><code>--help</code> lists every option.</li>
+</ul>
+<p>The results folder gets the same files as <code>agent-games</code>.</p>
 </section>
 <section id="cost-limits-and-privacy"><h3>Cost, limits and privacy</h3>
 <ul>
@@ -322,6 +379,7 @@ think_seconds = 60</code></pre>
 <li><code>login claude</code> and <code>login chatgpt</code> open the player's browser. Ask the player to finish the sign-in there within 5 minutes.</li>
 <li><code>add</code> asks the model one test question and saves the model only when it answers. Exit status 0 means it was added.</li>
 <li>Never edit <code>Dune City Agent Keys.json</code> or <code>Dune City ChatGPT Sign-in.json</code>. Prefer the commands to editing <code>Dune City Agents.ini</code>.</li>
+<li>To change how a model plays, run <code>add</code> with <code>--id ID --replace</code> and the settings in <a href="#change-how-it-plays">Change how it plays</a>.</li>
 <li>Tell the player to restart Dune City if it is running.</li>
 </ul>
 </section>
