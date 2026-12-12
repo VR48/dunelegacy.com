@@ -13,7 +13,11 @@
 .manual-chapters a, .manual-contents a { padding: .5rem 0; text-decoration: underline; }
 .manual-callout { border-left: 4px solid #9be5ff; background: #242119; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
 .manual-callout p:last-child { margin-bottom: 0; }
-.manual ol { padding-left: 1.65rem; }
+.manual pre { background: #242119; border: 1px solid #5b482a; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; line-height: 1.5; }
+.manual code { font-family: monospace; font-size: .95em; }
+.manual-prompt { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 1rem; }
+.manual-prompt pre { flex: 1 1 28rem; margin-top: 0; white-space: pre-wrap; }
+.manual ol, .manual ul { padding-left: 1.65rem; }
 .manual li { padding-left: .5rem; margin-bottom: 1rem; }
 .manual li::marker { color: #f4d27a; font-weight: bold; }
 .income-flow { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 1rem; padding: 1rem 0; }

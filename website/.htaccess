@@ -9,3 +9,9 @@ Options -Indexes
   Header always set Permissions-Policy "accelerometer=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), publickey-credentials-get=(), serial=(), usb=()"
   Header always unset X-Powered-By
 </IfModule>
+
+# Guides for AI assistants (ai-models.md, llms.txt) read as UTF-8 text in a browser too.
+<IfModule mod_mime.c>
+  AddType text/plain .md
+  AddCharset UTF-8 .md .txt
+</IfModule>

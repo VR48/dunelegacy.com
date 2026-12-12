@@ -12,6 +12,7 @@ GROUPS = (
             ('Dune basics', '/how-to-play.html'),
             ('Dune City', '/dune-city-guide.html'),
             ('AI support', '/coop.html#ai-support'),
+            ('AI model players', '/ai-models.html'),
             ('Multiplayer co-op', '/coop.html'),
             ('Modding guide', '/modding.html'),
         )),
