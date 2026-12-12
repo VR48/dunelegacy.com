@@ -92,7 +92,7 @@ export async function gameplay(config, output) {
   const base = 'https://dunelegacy.com/' + config.preview.path + '/';
   const endpoint = base + 'p2p';
   const errors = [], log = [];
-  const contexts = [];
+  const contexts = [], pages = [];
   const openedAtUtc = new Date().toISOString();
   const pause = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
   const snapshot = page => page.evaluate(async () => await __releaseObserver.snapshot());
@@ -108,7 +108,6 @@ export async function gameplay(config, output) {
     throw new Error(message);
   }
   try {
-    const pages = [];
     for (const role of ['host', 'guest']) {
       const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1,
         permissions: ['clipboard-read', 'clipboard-write'] });
@@ -182,7 +181,18 @@ export async function gameplay(config, output) {
     await until(() => Promise.all(pages.map(snapshot)), clients => clients.every(client =>
       client.connections.some(connection => connection.state === 'connected')), 'Direct peers did not connect', 60000);
     await pause(2500);
-    await click(host, 1100, 748); // Start Game
+    // The host's Start is refused ("Waiting for ... to confirm its game content") until the guest's content
+    // check has arrived, which can take longer than the link itself on a slow runner. A refused click changes
+    // nothing and the host clicks again, as a player would. An accepted start moves the room into its match phase.
+    for (let attempt = 1; ; ++attempt) {
+      const matchPhase = host.waitForResponse(response => response.url().split('?')[0] === endpoint + '/v1/p2p/phase' &&
+        new URLSearchParams(response.request().postData() || '').get('phase') === 'match', { timeout: 30000 })
+        .catch(error => { if (error.name === 'TimeoutError') return null; throw error; });
+      await click(host, 1100, 748); // Start Game
+      const phase = await matchPhase;
+      if (phase) { assert.equal(phase.status(), 200, 'The room did not enter its match phase'); break; }
+      if (attempt === 4) throw new Error('The host could not start the match');
+    }
     await until(() => Promise.all(pages.map(snapshot)), clients => clients.every(client => maxCycle(client) >= 400),
       'Both official clients did not enter actual lockstep gameplay');
     for (const [page, box, target] of [[host, [[415, 270], [615, 430]], [760, 240]],
@@ -240,6 +250,8 @@ export async function gameplay(config, output) {
     save('gameplay.json', receipt);
     return receipt;
   } catch (error) {
+    for (const [index, page] of pages.entries())
+      await page.screenshot({ path: join(output, index + '-failure.png') }).catch(() => {}); // keep the first error
     save('failure.json', { status: 'failed', message: error.message, publication: config.publication, errors, log });
     throw error;
   } finally {
