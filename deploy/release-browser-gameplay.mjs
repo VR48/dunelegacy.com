@@ -130,7 +130,7 @@ export async function gameplay(config, output) {
       assert.equal(build.releaseBuild, 'ON');
       assert.deepEqual(build.sha256, config.runtimeSha256);
       await page.evaluate(installObserver);
-      await pause(2500);
+      await page.locator('#loading').waitFor({ state: 'hidden', timeout: 120000 });
       await page.screenshot({ path: join(output, index + '-main-menu.png') });
       const name = 'Gate' + (index ? 'Guest' : 'Host') + config.publication.runId.toString().slice(-6);
       await click(page, 640, 535); // first-launch notice
@@ -155,9 +155,8 @@ export async function gameplay(config, output) {
         assert.equal(body.get('runtime'), 'browser');
       }
     }
-    await click(host, 310, 661); // Private visibility
-    await click(host, 146, 690);
-    await click(host, 1055, 698, 700); // Random Skirmish
+    await click(host, 696, 167); // Create game
+    await click(host, 425, 351, 700); // Create Random Skirmish
     await click(host, 403, 143); // 64x64
     await click(host, 482, 319);
     await host.keyboard.press('End');
@@ -167,16 +166,23 @@ export async function gameplay(config, output) {
     await click(host, 958, 759, 1500); // Next
     await click(host, 1201, 132); // Mod
     await click(host, 1109, 173, 1500); // Dune City
+    await click(host, 310, 167); // Visibility in game setup
+    await click(host, 225, 192); // Private - invite code
+    const hosting = host.waitForResponse(response => response.url().split('?')[0] === endpoint + '/v1/admission/host');
     await click(host, 1100, 748, 1000); // Create Lobby
+    const room = await hosting;
+    assert.equal(room.status(), 200);
+    assert.equal(new URLSearchParams(room.request().postData()).get('visibility'), 'private');
     await host.waitForResponse(response => response.url().includes(endpoint + '/v1/p2p/poll') &&
       response.status() === 200, { timeout: 30000 });
     await click(host, 1191, 98, 600); // Copy Code through the real UI
     const invite = await host.evaluate(async () => await navigator.clipboard.readText());
     assert.match(invite, /^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/);
-    await click(guest, 360, 626);
+    await click(guest, 425, 167); // Private invite
+    await click(guest, 425, 256); // Invite code
     await guest.keyboard.type(invite, { delay: 30 });
     const admitted = guest.waitForResponse(response => response.url().split('?')[0] === endpoint + '/v1/admission/join');
-    await click(guest, 767, 626); // Join Code
+    await click(guest, 425, 301); // Join by code
     assert.equal((await admitted).status(), 200);
     await until(() => Promise.all(pages.map(snapshot)), clients => clients.every(client =>
       client.connections.some(connection => connection.state === 'connected')), 'Direct peers did not connect', 60000);
@@ -233,12 +239,14 @@ export async function gameplay(config, output) {
     // A normal quit ends the match for both players: the roster is frozen, so the host's lockstep game
     // cannot continue without the guest (the game's DirectRoomTransport). The guest leaves through the
     // real Quit and the host as its match ends; each must release its own room, so both waits start first.
-    const left = pages.map(page => page.waitForResponse(response =>
-      response.url().split('?')[0] === endpoint + '/v1/p2p/leave', { timeout: 30000 }));
     await click(guest, 519, 80); // Options
     await click(guest, 640, 568); // Quit
-    await click(guest, 596, 436); // Confirm
-    for (const response of await Promise.all(left))
+    const [left] = await Promise.all([
+      Promise.all(pages.map(page => page.waitForResponse(response =>
+        response.url().split('?')[0] === endpoint + '/v1/p2p/leave', { timeout: 30000 }))),
+      click(guest, 596, 436), // Confirm
+    ]);
+    for (const response of left)
       assert.equal(response.status(), 200, 'Normal game exit did not release the owned room');
     for (const [index, page] of pages.entries()) await page.screenshot({ path: join(output, index + '-after-quit.png') });
     assert.deepEqual(errors, []);
