@@ -4,31 +4,31 @@
   "scope": "browser-browser",
   "publication": {
     "repository": "dunecity-project/dunecity",
-    "sourceCommit": "141f8f4aa49fe05fc9994da1b423f52056d63449",
-    "releaseTag": "v1.0.885",
-    "publicationManifestSha256": "036d8670b5dc240c69d98cfdc61c0ffd656554bd2ac9c39ce038e7f01011fdc3",
-    "browserArchiveSha256": "5eda8037c8dc486c506be8ece3ef7763867b685408903b36209bfb958259b1c3",
-    "serviceArchiveSha256": "523f5622992497657ad9132d03773969f59485f8184618f7c98f89bb79b0a904",
-    "runId": 48990623916,
-    "runAttempt": 2
+    "sourceCommit": "1ee793df585b27fd2d864264f0380fa912298fe6",
+    "releaseTag": "v1.0.887",
+    "publicationManifestSha256": "1f03666d7abca1db2a686e6b6bd6b66369b216847eb7930aba6193ecc02d3d39",
+    "browserArchiveSha256": "f2c98d97722e7647da73628ab484318904625df3d65a90887e7381a51ec92845",
+    "serviceArchiveSha256": "0753c2fdc5a96c8099382d88f4c15ce6804d347bdee26976ef9c5b533c21dcde",
+    "runId": 49558922119,
+    "runAttempt": 1
   },
   "preview": {
-    "path": "play-test-1-0-885-141f8f4aa",
-    "websiteCommit": "2f92223033e54c7c0ac2b8008b79e1f7504591cc",
-    "inputsSha256": "80851cd4267a16f3f870ffe94455d6b0e04dd92be174ba252aca6df2a63256d0"
+    "path": "play-test-1-0-887-1ee793df5",
+    "websiteCommit": "d81209a9d58ca9354dd76bb40f31eeb390cc80ab",
+    "inputsSha256": "41c05299fc3a4025e241ee66a41eec940947f2c61a70921e271360ef85cd31fb"
   },
   "runtimeSha256": {
-    "index.html": "6907d2092a870cb2114a14f793db31eff072e89d0283c81f818cca0e8ba9d183",
-    "dunecity.js": "41ce9ae6b636bfb20a422b036c678c6f15eb37be7e60571a875b6a32d51ac84a",
-    "dunecity.wasm": "852ba054d38d66a96f9ca79865d64b5e63c6bcd4452ce6aa4bb8fbbbbc1384b2",
+    "index.html": "6b4b8e724bc38d0a9eeccdcbc4174e00f132b24c4cba10172f8afc89d87a414e",
+    "dunecity.js": "5b9b865347fc8eb3f6baaf16d0f794855699fbe0dbaeaaeaf459c2d174c11196",
+    "dunecity.wasm": "79740ee8df4e95c4dd9eba958f0ed18c8f23994b16bc76354380e5b3889b0f17",
     "dunecity.data": "4955484a9af6d47ded4da231cb0075114853597e0f26d75c4fcc068407e09739",
     "p2p-direct.js": "2ba520aeb585db9123997e06d0bb5b61e26fdb651fee54d3ad5c04d286db3aa4",
     "shell.js": "807359aa7bff17d39c177d3353535c051c1e75468a96d038d5af0015b4d0cdf9",
     "shell.css": "819445a30ce3f58fbf08fa56870eb404dfc837c9f0338a02e2600d4950c375bc"
   },
-  "openedAtUtc": "2026-12-12T17:38:02.115Z",
-  "finishedAtUtc": "2026-12-12T17:41:11.724Z",
-  "commonDigestCycles": 7,
+  "openedAtUtc": "2026-12-15T14:30:47.507Z",
+  "finishedAtUtc": "2026-12-15T14:33:17.294Z",
+  "commonDigestCycles": 8,
   "mismatches": 0,
   "nonRelayIce": true,
   "turnConfigured": false,
