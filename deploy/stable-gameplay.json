@@ -4,30 +4,30 @@
   "scope": "browser-browser",
   "publication": {
     "repository": "dunecity-project/dunecity",
-    "sourceCommit": "1ee793df585b27fd2d864264f0380fa912298fe6",
-    "releaseTag": "v1.0.887",
-    "publicationManifestSha256": "1f03666d7abca1db2a686e6b6bd6b66369b216847eb7930aba6193ecc02d3d39",
-    "browserArchiveSha256": "f2c98d97722e7647da73628ab484318904625df3d65a90887e7381a51ec92845",
-    "serviceArchiveSha256": "0753c2fdc5a96c8099382d88f4c15ce6804d347bdee26976ef9c5b533c21dcde",
-    "runId": 49558922119,
+    "sourceCommit": "58f930ae0d0e23e628639ebe69406138f6e1fd00",
+    "releaseTag": "v1.0.888",
+    "publicationManifestSha256": "23d348794dbcfb0e379511e24615b49f190feccb2caa797e4d6b51770d7db012",
+    "browserArchiveSha256": "237d9f6514946be891ed36d720df2e035192aaceb37e0131aec45acf5c5e5ace",
+    "serviceArchiveSha256": "b55f6328fa9901b2340c79bf8f000dc46aa4613309220cff5771cab2ec58858e",
+    "runId": 49805288450,
     "runAttempt": 1
   },
   "preview": {
-    "path": "play-test-1-0-887-1ee793df5",
-    "websiteCommit": "d81209a9d58ca9354dd76bb40f31eeb390cc80ab",
-    "inputsSha256": "41c05299fc3a4025e241ee66a41eec940947f2c61a70921e271360ef85cd31fb"
+    "path": "play-test-1-0-888-58f930ae0",
+    "websiteCommit": "4dbd142df538344dcf88b2bf73cf3651aa812a30",
+    "inputsSha256": "64150b2f45069a0bdf985b9325126c11852e69c614d6bbb57e6d31968aa44613"
   },
   "runtimeSha256": {
-    "index.html": "6b4b8e724bc38d0a9eeccdcbc4174e00f132b24c4cba10172f8afc89d87a414e",
+    "index.html": "470baed3a7273ca66df84fe488278e8dbc388213d9de8dd3c5ab386b88b666e4",
     "dunecity.js": "5b9b865347fc8eb3f6baaf16d0f794855699fbe0dbaeaaeaf459c2d174c11196",
-    "dunecity.wasm": "79740ee8df4e95c4dd9eba958f0ed18c8f23994b16bc76354380e5b3889b0f17",
+    "dunecity.wasm": "d63510c9aad2a448ca9dae871daab7a0d88038c29a8ad5d96af4fbf912da4e44",
     "dunecity.data": "4955484a9af6d47ded4da231cb0075114853597e0f26d75c4fcc068407e09739",
     "p2p-direct.js": "2ba520aeb585db9123997e06d0bb5b61e26fdb651fee54d3ad5c04d286db3aa4",
     "shell.js": "807359aa7bff17d39c177d3353535c051c1e75468a96d038d5af0015b4d0cdf9",
     "shell.css": "819445a30ce3f58fbf08fa56870eb404dfc837c9f0338a02e2600d4950c375bc"
   },
-  "openedAtUtc": "2026-12-15T14:30:47.507Z",
-  "finishedAtUtc": "2026-12-15T14:33:17.294Z",
+  "openedAtUtc": "2026-12-16T13:39:43.136Z",
+  "finishedAtUtc": "2026-12-16T13:42:31.483Z",
   "commonDigestCycles": 8,
   "mismatches": 0,
   "nonRelayIce": true,
