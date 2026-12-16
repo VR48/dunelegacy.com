@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "websiteCodeCommit": "a88e98c3883f140d829b0c536d60001b2cb2b5b5",
+  "websiteCodeCommit": "70f0621e1ca2f5211ced3d17c889b6fc835ab527",
   "repository": "dunecity-project/dunecity",
-  "releaseTag": "staging-2f9f0812d72f7d55c09d60c78104b6ba8fd99f8c-96819a306a87",
-  "sourceCommit": "2f9f0812d72f7d55c09d60c78104b6ba8fd99f8c",
-  "publicationManifestSha256": "3629dcc42145e7c99a4b5d55a91f80fa620d4730ff6e1989c85e592c498d1e5b",
-  "browserArchiveSha256": "6e3afb93d5ae6687b96fbf87a369e966b860de299a171420d640389833b69a48",
-  "serviceArchiveSha256": "cf03c67cd95a12278dc4c7a409e76e4a1897523fd6fdea12daf40e8612058d04"
+  "releaseTag": "staging-58f930ae0d0e23e628639ebe69406138f6e1fd00-342a03bbfb06",
+  "sourceCommit": "58f930ae0d0e23e628639ebe69406138f6e1fd00",
+  "publicationManifestSha256": "93e7d516c1afc1e9902899787f3a6882f05a4ec5c07f39fcc756850e2ff5e04e",
+  "browserArchiveSha256": "aa0c234c3e920bc373a51e2df4254bb762ec437955d8ee9a7e19d7455b3b7200",
+  "serviceArchiveSha256": "81afd1d3ae9b0a3f1ffaf75341bba3e48e5a3964e55472fb324939dd3c1ca832"
 }
