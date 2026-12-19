@@ -18,6 +18,7 @@ GROUPS = (
         )),
         ('Download', '/#download'),
         ('Tornie mod', '/tornie.html'),
+        ('Level 9 leaderboard', '/level9-leaderboard.html'),
     )),
     ('DuneCity', (('DuneCity', '/dune-city.html'),)),
     ('Dune Bench', (

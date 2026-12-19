@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 9 Campaign Leaderboard — Dune Legacy &amp; Dune City</title>
+    <meta name="description" content="Vanilla Campaign Level 9 leaderboard ranked by win time against Brutal, Hard and Medium QuantBot opponents, with house, difficulty and AI-assist filters plus combat and spice stats.">
+    <link rel="canonical" href="https://dunelegacy.com/level9-leaderboard.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dunelegacy.com/level9-leaderboard.html">
+    <meta property="og:title" content="Level 9 Campaign Leaderboard — Dune Legacy &amp; Dune City">
+    <meta property="og:description" content="Fastest recorded vanilla Campaign Level 9 victories against Brutal, Hard and Medium QuantBot opponents.">
+    <meta property="og:site_name" content="Dune Legacy">
+    <link rel="icon" href="img/favicon.ico">
+    <link rel="stylesheet" href="css/style.css?v=20260915-usage">
+    <link rel="stylesheet" href="css/level9-leaderboard.css?v=20261219-l9">
+    <script src="js/level9-leaderboard.js?v=20261219-l9" defer></script>
+    <link rel="stylesheet" href="/css/site-navigation.css?v=20261205-left-menu">
+    <script src="/js/site-navigation.js?v=20261205-left-menu" defer></script>
+</head>
+<body class="site-page">
+<header class="site-header">
+    <a class="site-brand" href="/">
+        <img src="/img/logo.png" alt="" width="44" height="44">
+        <span><strong>Dune <span>Legacy</span></strong><small>An open-source remake of Dune II</small></span>
+    </a>
+    <details class="site-menu">
+        <summary aria-controls="site-navigation"><span class="site-menu-open">Menu</span><span class="site-menu-close">Close menu</span></summary>
+    </details>
+    <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+        <section class="site-nav-group" aria-labelledby="site-nav-group-0">
+            <h2 id="site-nav-group-0">Play</h2>
+            <ul>
+                <li><a href="/play/">Play Online</a></li>
+                <li><span class="site-nav-label">Play guide</span><ul class="site-nav-children">
+                    <li><a href="/how-to-play.html">Dune basics</a></li>
+                    <li><a href="/dune-city-guide.html">Dune City</a></li>
+                    <li><a href="/coop.html#ai-support">AI support</a></li>
+                    <li><a href="/ai-models.html">AI model players</a></li>
+                    <li><a href="/coop.html">Multiplayer co-op</a></li>
+                    <li><a href="/modding.html">Modding guide</a></li>
+                </ul></li>
+                <li><a href="/#download">Download</a></li>
+                <li><a href="/tornie.html">Tornie mod</a></li>
+                <li><a href="/level9-leaderboard.html" aria-current="page">Level 9 leaderboard</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-1">
+            <h2 id="site-nav-group-1">DuneCity</h2>
+            <ul>
+                <li><a href="/dune-city.html">DuneCity</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-2">
+            <h2 id="site-nav-group-2">Dune Bench</h2>
+            <ul>
+                <li><a href="/dune-bench.html">Scores</a></li>
+                <li><a href="/dune-bench-method.html">How it is scored</a></li>
+                <li><a href="/dune-bench-run.html">Run it yourself</a></li>
+                <li><a href="/dune-bench-harness.html">Set up a harness</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-3">
+            <h2 id="site-nav-group-3">Project</h2>
+            <ul>
+                <li><a href="/changelog.html">What&#x27;s new</a></li>
+                <li><a href="/usage.html">Usage stats</a></li>
+                <li><a href="/#download-statistics">Download stats</a></li>
+                <li><a href="/pipeline.html">How it&#x27;s built</a></li>
+                <li><a href="/support.html">Support</a></li>
+                <li><a href="/openclaw.html">OpenClaw</a></li>
+                <li><a href="/privacy.html">Privacy</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-4">
+            <h2 id="site-nav-group-4">Community</h2>
+            <ul>
+                <li><a href="https://discord.com/invite/6sAcZr6y3B" target="_blank" rel="noopener noreferrer">Discord</a></li>
+                <li><a href="https://github.com/dunecity-project/dunecity" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+        </section>
+    </nav>
+</header>
+<main class="container l9-page">
+    <div class="l9-intro">
+        <p class="eyebrow">Vanilla campaign · Final mission</p>
+        <h2>Level 9 leaderboard</h2>
+        <p>Fastest recorded <strong>vanilla</strong> Campaign Level 9 victories against Brutal, Hard and Medium QuantBot opponents, ranked by in-game time taken to win.</p>
+    </div>
+
+    <div class="l9-status-row">
+        <p id="l9-status" role="status">Loading Level 9 leaderboard…</p>
+        <button type="button" id="l9-reset" class="l9-reset" hidden>Reset filters</button>
+    </div>
+
+    <noscript><p class="l9-note">Enable JavaScript to view and filter the Level 9 leaderboard.</p></noscript>
+
+    <div id="l9-content" hidden>
+        <section class="l9-filters" aria-label="Leaderboard filters">
+            <fieldset id="filter-difficulty">
+                <legend>Enemy difficulty</legend>
+                <button type="button" data-difficulty="all" aria-pressed="true">All (Brutal / Hard / Medium)</button>
+                <button type="button" data-difficulty="brutal" aria-pressed="false">Brutal</button>
+                <button type="button" data-difficulty="hard" aria-pressed="false">Hard</button>
+                <button type="button" data-difficulty="medium" aria-pressed="false">Medium</button>
+            </fieldset>
+
+            <fieldset id="filter-house">
+                <legend>House</legend>
+            </fieldset>
+
+            <fieldset id="filter-assist">
+                <legend>AI assisted</legend>
+                <button type="button" data-assist="all" aria-pressed="true">All</button>
+                <button type="button" data-assist="solo" aria-pressed="false">Solo (no AI)</button>
+                <button type="button" data-assist="ai" aria-pressed="false">AI assisted</button>
+            </fieldset>
+
+            <div class="l9-select-wrap" id="filter-ai-wrap" hidden>
+                <label for="filter-ai">Assistant AI</label>
+                <select id="filter-ai"></select>
+            </div>
+        </section>
+
+        <div class="l9-cards" id="l9-cards"></div>
+
+        <section class="l9-panel">
+            <div class="l9-panel-head">
+                <h3>Ranked victories</h3>
+                <p id="l9-count" class="l9-count"></p>
+            </div>
+            <div id="l9-table-host"></div>
+            <details>
+                <summary>How entries qualify and refresh</summary>
+                <ul class="l9-rules">
+                    <li><strong>Vanilla only:</strong> Only games played with the <code>vanilla</code> mod are included. DuneCity, Tornie, Jericho, Dune2R and custom Workshop mods are excluded.</li>
+                    <li><strong>Level 9 scenarios:</strong> Includes mission 22 (<code>SCEN*022</code>) and Reworked campaign Level 9 (<code>RWRK_SCEN*022</code>, marked with a <em>Reworked</em> badge).</li>
+                    <li><strong>Ranking:</strong> Sorted by client-reported in-game time (<code>duration_seconds</code>, which excludes pauses), fastest first. Hover a win time to see real elapsed wall time where recorded.</li>
+                    <li><strong>Verified victories:</strong> Requires Brutal, Hard or Medium enemy opponents and either every enemy house defeated or at least 100 enemy structures destroyed (building-wipe endings), filtering out instant-win skips.</li>
+                    <li><strong>AI assisted:</strong> Lists every AI sharing control of the player’s house (such as QuantBot Brutal, Fighter or Support). Games with no same-house AI are marked <em>Solo</em>.</li>
+                    <li><strong>Daily refresh:</strong> A scheduled job on the metaserver rebuilds the leaderboard daily at 00:15 UTC from recorded match telemetry. Games resumed from a save are not sent to match analytics, and builds before <code>1.0.865</code> often omitted campaign end reports.</li>
+                </ul>
+            </details>
+        </section>
+    </div>
+</main>
+<footer>
+    <div class="container">
+        <p><a href="/">Dune Legacy &amp; Dune City</a> · <a href="/usage.html">Usage statistics</a> · <a href="/dune-bench.html">Dune Bench</a></p>
+    </div>
+</footer>
+</body>
+</html>

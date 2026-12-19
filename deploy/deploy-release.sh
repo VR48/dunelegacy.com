@@ -133,6 +133,40 @@ else
 fi
 find "$PERMISSION_ROOT" -type d -exec chmod 0755 {} +
 find "$PERMISSION_ROOT" -type f -exec chmod 0644 {} +
+if [[ "$DEPLOY_CHANNEL" = site ]]; then
+    if command -v crontab >/dev/null 2>&1; then
+        python3 - "$WEB_ROOT" <<'PY'
+import subprocess, sys
+web_root = sys.argv[1]
+begin = "# BEGIN DUNECITY LEVEL9 LEADERBOARD"
+end = "# END DUNECITY LEVEL9 LEADERBOARD"
+job = (
+    f"{begin}\n"
+    f"15 0 * * * /usr/bin/python3 {web_root}/metaserver/level9_leaderboard.py "
+    f"/var/www/data/games.sqlite --write-cache /var/www/data/level9-leaderboard-v1.json >/dev/null 2>&1\n"
+    f"{end}\n"
+)
+current = subprocess.run(["crontab", "-l"], capture_output=True, text=True)
+lines = current.stdout.splitlines() if current.returncode == 0 else []
+kept, skip = [], False
+for line in lines:
+    if line.strip() == begin:
+        skip = True
+        continue
+    if skip:
+        if line.strip() == end:
+            skip = False
+        continue
+    kept.append(line)
+text = ("\n".join(kept).rstrip() + "\n\n" + job) if kept else job
+subprocess.run(["crontab", "-"], input=text, text=True, check=True)
+PY
+    fi
+    if [[ -f /var/www/data/games.sqlite ]]; then
+        /usr/bin/python3 "$WEB_ROOT/metaserver/level9_leaderboard.py" \
+            /var/www/data/games.sqlite --write-cache /var/www/data/level9-leaderboard-v1.json || true
+    fi
+fi
 if [[ "$DEPLOY_CHANNEL" = staging ]]; then
     cp "$STAGING_INPUT_ROOT/staging-browser.json" "$HOME/dunelegacy-staging-publication.json"
 fi
