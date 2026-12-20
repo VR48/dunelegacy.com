@@ -52,6 +52,7 @@
 .usage-axis-label { fill: #b8b2a2; font-size: 12px; font-variant-numeric: tabular-nums; }
 .usage-axis-sub { fill: #8f8978; font-size: 11px; }
 .usage-area-total { fill: none; stroke: #f4e2a1; stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: round; }
+.usage-area-projected { stroke-dasharray: 5 4; stroke-opacity: .75; }
 .usage-crosshair { stroke: #dfc565; stroke-width: 1; stroke-dasharray: 3 3; stroke-opacity: .85; pointer-events: none; }
 .usage-hover-dot { fill: #f4e2a1; stroke: #16130a; stroke-width: 1.75; pointer-events: none; }
 .usage-area-hit { cursor: crosshair; touch-action: pan-y; }

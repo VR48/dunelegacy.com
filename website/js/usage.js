@@ -131,11 +131,28 @@ function chartWidth(host) {
 // Continuous stacked area chart that fits the full series inside the panel without a scrollbar.
 // players=true: someone playing on two platforms appears in both platform columns but once in the
 // total, so stacked bands share out the platform sum up to r.total.
+// The newest bucket is still filling up; the chart draws it at its projected full-bucket rate
+// (count so far divided by the elapsed share of the bucket) so the line does not dive at the end.
+function projectedLast(rows, granularity) {
+    const n = rows.length;
+    if (n < 2 || !usageReport?.generated) return null;
+    const span = granularity === 'hour' ? 3600e3 : 86400e3;
+    const start = parseBucketDate(rows[n - 1].label, granularity).getTime();
+    const elapsed = (new Date(usageReport.generated).getTime() - start) / span;
+    if (!(elapsed > 0) || elapsed >= 0.98) return null;
+    const factor = 1 / Math.max(elapsed, 0.1);
+    const r = rows[n - 1];
+    const out = {total: Math.round(Number(r.total || 0) * factor), elapsed};
+    PLATFORMS.forEach(rt => { out[rt] = Math.round(Number(r[rt] || 0) * factor); });
+    return out;
+}
 function areaChart(target, rows, granularity, players) {
     const host = document.getElementById(target); host.replaceChildren();
     if (!rows.length) { host.append(element('p', 'No activity recorded.', 'usage-note')); return; }
     const unit = players ? 'players' : 'sessions';
-    const scale = niceScale(Math.max(0, ...rows.map(r => Number(r.total || 0))));
+    const projection = projectedLast(rows, granularity);
+    const drawRows = projection ? [...rows.slice(0, -1), {...rows[rows.length - 1], ...projection}] : rows;
+    const scale = niceScale(Math.max(0, ...drawRows.map(r => Number(r.total || 0))));
     const width = chartWidth(host);
     const height = granularity === 'hour' ? 236 : 226;
     const padTop = 14;
@@ -147,7 +164,7 @@ function areaChart(target, rows, granularity, players) {
     const n = rows.length;
     const xAt = i => n === 1 ? padLeft + plotW / 2 : padLeft + (i / (n - 1)) * plotW;
     const yAt = v => padTop + plotH - (v / scale.max) * plotH;
-    const stacks = rows.map(r => {
+    const stacks = drawRows.map(r => {
         const total = Number(r.total || 0);
         const parts = PLATFORMS.reduce((sum, rt) => sum + Number(r[rt] || 0), 0);
         let acc = 0;
@@ -201,22 +218,30 @@ function areaChart(target, rows, granularity, players) {
         }));
     } else {
         const fmt = (x, y) => x.toFixed(1) + ' ' + y.toFixed(1);
-        PLATFORMS.forEach(rt => {
-            if (rows.every(r => !Number(r[rt] || 0))) return;
-            const topPts = stacks.map((s, i) => fmt(xAt(i), yAt(s.bands[rt][1])));
-            const botPts = [];
-            for (let i = n - 1; i >= 0; i--) botPts.push(fmt(xAt(i), yAt(stacks[i].bands[rt][0])));
+        // Solid series up to the last complete bucket; the projected final segment is faded and dashed.
+        const drawSpan = (i0, i1, faded) => {
+            const idx = []; for (let i = i0; i <= i1; i++) idx.push(i);
+            PLATFORMS.forEach(rt => {
+                if (drawRows.every(r => !Number(r[rt] || 0))) return;
+                const topPts = idx.map(i => fmt(xAt(i), yAt(stacks[i].bands[rt][1])));
+                const botPts = [...idx].reverse().map(i => fmt(xAt(i), yAt(stacks[i].bands[rt][0])));
+                svg.append(svgEl('path', {
+                    d: 'M ' + topPts.join(' L ') + ' L ' + botPts.join(' L ') + ' Z',
+                    fill: PLATFORM_COLORS[rt], 'fill-opacity': faded ? '0.3' : '0.72',
+                }));
+                svg.append(svgEl('path', {
+                    d: 'M ' + topPts.join(' L '),
+                    fill: 'none', stroke: PLATFORM_COLORS[rt], 'stroke-width': '1', 'stroke-opacity': faded ? '0.5' : '0.9',
+                    ...(faded ? {'stroke-dasharray': '4 3'} : {}),
+                }));
+            });
             svg.append(svgEl('path', {
-                d: 'M ' + topPts.join(' L ') + ' L ' + botPts.join(' L ') + ' Z',
-                fill: PLATFORM_COLORS[rt], 'fill-opacity': '0.72',
+                d: 'M ' + idx.map(i => fmt(xAt(i), yAt(stacks[i].total))).join(' L '),
+                class: faded ? 'usage-area-total usage-area-projected' : 'usage-area-total',
             }));
-            svg.append(svgEl('path', {
-                d: 'M ' + topPts.join(' L '),
-                fill: 'none', stroke: PLATFORM_COLORS[rt], 'stroke-width': '1', 'stroke-opacity': '0.9',
-            }));
-        });
-        const totalPts = stacks.map((s, i) => fmt(xAt(i), yAt(s.total)));
-        svg.append(svgEl('path', {d: 'M ' + totalPts.join(' L '), class: 'usage-area-total'}));
+        };
+        drawSpan(0, projection ? n - 2 : n - 1, false);
+        if (projection) drawSpan(n - 2, n - 1, true);
     }
     // X-axis labels.
     const xTicks = pickAreaTicks(rows, granularity, plotW, padLeft);
@@ -282,7 +307,10 @@ function areaChart(target, rows, granularity, players) {
         dot.setAttribute('visibility', 'visible');
         tooltip.replaceChildren();
         tooltip.append(element('div', formatTooltipDate(r.label, granularity), 'usage-tooltip-date'));
-        tooltip.append(element('div', count(r.total) + ' ' + unit, 'usage-tooltip-total'));
+        tooltip.append(element('div', count(r.total) + ' ' + unit + (projection && activeIndex === n - 1 ? ' so far' : ''), 'usage-tooltip-total'));
+        if (projection && activeIndex === n - 1) {
+            tooltip.append(element('div', 'Projected ~' + count(projection.total) + ' for the full ' + (granularity === 'hour' ? 'hour' : 'day') + ' (' + Math.round(projection.elapsed * 100) + '% elapsed)', 'usage-tooltip-meta'));
+        }
         const list = element('ul', undefined, 'usage-tooltip-list');
         PLATFORMS.forEach(rt => {
             if (!Number(r[rt] || 0)) return;
