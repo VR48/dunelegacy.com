@@ -42,6 +42,27 @@
 .android-key::before, .bar-android { background: #8cc152; }
 .ios-key::before, .bar-ios { background: #c98bd8; }
 .unknown-key::before, .bar-unknown { background: #8b8794; }
+.usage-chart { padding: 4px 0; }
+.usage-area-wrap { position: relative; width: 100%; user-select: none; -webkit-user-select: none; }
+.usage-area-wrap:focus-visible { outline: 2px solid #dfc565; outline-offset: 2px; border-radius: 4px; }
+.usage-area-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.usage-axis-grid { stroke: #2c281c; stroke-width: 1; }
+.usage-axis-base { stroke: #665b32; stroke-width: 1; }
+.usage-axis-tick { stroke: #665b32; stroke-width: 1; }
+.usage-axis-label { fill: #b8b2a2; font-size: 12px; font-variant-numeric: tabular-nums; }
+.usage-axis-sub { fill: #8f8978; font-size: 11px; }
+.usage-area-total { fill: none; stroke: #f4e2a1; stroke-width: 1.75; stroke-linejoin: round; stroke-linecap: round; }
+.usage-crosshair { stroke: #dfc565; stroke-width: 1; stroke-dasharray: 3 3; stroke-opacity: .85; pointer-events: none; }
+.usage-hover-dot { fill: #f4e2a1; stroke: #16130a; stroke-width: 1.75; pointer-events: none; }
+.usage-area-hit { cursor: crosshair; touch-action: pan-y; }
+.usage-tooltip { position: absolute; top: 8px; z-index: 4; min-width: 170px; max-width: 240px; padding: 10px 12px; border-radius: 7px; border: 1px solid #6b5b27; background: rgba(24, 22, 15, .96); box-shadow: 0 6px 20px rgba(0, 0, 0, .55); pointer-events: none; font-size: .82rem; font-variant-numeric: tabular-nums; line-height: 1.45; }
+.usage-tooltip-date { color: #cabd89; font-weight: 600; margin-bottom: 2px; }
+.usage-tooltip-total { color: #fff; font-size: .95rem; font-weight: 700; margin-bottom: 6px; }
+.usage-tooltip-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.usage-tooltip-list li { display: grid; grid-template-columns: 8px 1fr auto; align-items: center; gap: 7px; color: #ddd; }
+.usage-tooltip-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.usage-tooltip-val { color: #eee; font-weight: 600; }
+.usage-tooltip-meta { color: #a9a59a; font-size: .76rem; margin-top: 6px; padding-top: 5px; border-top: 1px solid #343124; }
 .usage-chart-scroll { overflow-x: auto; padding: 4px 0; }
 .usage-bars { display: flex; gap: 12px; min-width: max-content; align-items: end; border-bottom: 1px solid #665b32; padding-bottom: 8px; }
 .usage-column { flex: 1 0 54px; max-width: 110px; text-align: center; font-size: .875rem; font-variant-numeric: tabular-nums; }
@@ -50,7 +71,7 @@
 .usage-bar-stack { display: flex; flex-direction: column-reverse; width: 100%; overflow: hidden; border-radius: 3px 3px 0 0; }
 .usage-bar-stack span { display: block; }
 .usage-bar-label { color: #ccc; white-space: nowrap; }
-.usage-panel .usage-chart-scroll + details { margin-bottom: 12px; }
+.usage-panel .usage-chart-scroll + details, .usage-panel .usage-chart + details { margin-bottom: 12px; }
 @media(max-width: 950px) { .usage-pair { grid-template-columns: 1fr; gap: 0; } .usage-cards { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width: 520px) { .usage-panel { padding: 16px 12px; } .usage-card { padding: 12px; } .usage-card strong { font-size: 1.7rem; } .usage-table { font-size: .875rem; } .usage-toolbar button { padding: 8px 12px; } }
 

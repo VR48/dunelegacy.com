@@ -7,9 +7,9 @@
     <meta name="description" content="Explore recorded Dune Legacy and Dune City game sessions and players: daily and monthly activity, browser, desktop, Android and iPhone play, campaign levels, the DuneCity Campaign, mods and AI opponents.">
     <link rel="canonical" href="https://dunelegacy.com/usage.html">
     <link rel="stylesheet" href="css/style.css?v=20260915-usage">
-    <link rel="stylesheet" href="css/usage.css?v=20261121-likes">
+    <link rel="stylesheet" href="css/usage.css?v=20261220-charts">
     <link rel="icon" href="img/favicon.ico">
-    <script src="js/usage.js?v=20261122-wins" defer></script>
+    <script src="js/usage.js?v=20261220-charts" defer></script>
     <link rel="stylesheet" href="/css/site-navigation.css?v=20261205-left-menu">
     <script src="/js/site-navigation.js?v=20261205-left-menu" defer></script>
 </head>
@@ -87,15 +87,15 @@
         <nav class="usage-jump" aria-label="Statistics sections"><a href="#activity">Activity</a><a href="#players-section">Players</a><a href="#modes">Modes &amp; mods</a><a href="#players-by">What players play</a><a href="#likes">What players like</a><a href="#wins">Wins</a><a href="#campaign">Campaign</a><a href="#dunecity-campaign">DuneCity Campaign</a><a href="#bots">AI players</a><a href="#outcomes">Outcomes &amp; duration</a><a href="#history">Multiplayer history</a></nav>
         <section class="usage-panel" id="activity"><h3>Activity over time</h3>
             <div class="usage-legend"><span class="browser-key">Browser</span><span class="native-key">Desktop</span><span class="android-key">Android</span><span class="ios-key">iPhone &amp; iPad</span><span class="unknown-key">Platform unknown</span></div>
-            <h4>Daily sessions</h4><p id="daily-note" class="usage-note"></p><div id="daily-chart" class="usage-chart-scroll"></div>
+            <h4 id="daily-heading">Hourly sessions</h4><p id="daily-note" class="usage-note"></p><div id="daily-chart" class="usage-chart"></div>
             <h4>Monthly sessions</h4><p id="monthly-note" class="usage-note"></p><div id="monthly-chart" class="usage-chart-scroll"></div>
             <div id="players-section" hidden>
-                <h4>Daily players</h4><p id="daily-players-note" class="usage-note"></p><div id="daily-players-chart" class="usage-chart-scroll"></div>
+                <h4 id="daily-players-heading">Hourly players</h4><p id="daily-players-note" class="usage-note"></p><div id="daily-players-chart" class="usage-chart"></div>
                 <h4>Monthly players</h4><p id="monthly-players-note" class="usage-note"></p><div id="monthly-players-chart" class="usage-chart-scroll"></div>
                 <p id="players-coverage" class="usage-note"></p>
                 <details><summary>How players are counted</summary><p class="usage-note">A player is a distinct in-game name among the recorded human players, or an anonymous installation ID once a game version sends one. Names that many people share identify nobody and are not counted: the game’s defaults (“Player” in the browser, “Mobile” on iPhone and iPad) and common computer account names such as “User”, “Admin” or a laptop brand. Most browser and iPhone/iPad games still use the default name, so those players are largely missing from these counts. One person using two names or devices counts more than once; the same name on two platforms counts once in the total. Player counts never show names.</p></details>
             </div>
-            <p class="usage-note">Dates use UTC. First and current days/months may be partial. Dates before tracking began are not shown.</p>
+            <p class="usage-note">Times and dates use UTC. First and current hours, days or months may be partial. Dates before tracking began are not shown.</p>
         </section>
         <div class="usage-pair" id="modes">
             <section class="usage-panel"><h3>Game modes</h3><div id="modes-table"></div><p class="usage-note">DuneCity Campaign missions are counted as their own mode, not as Campaign. Network multiplayer is the reported game mode. Single-player can still have an internet connection or an AI sharing the player’s house.</p><p id="online-summary" class="usage-note"></p></section>
@@ -135,8 +135,8 @@
             <p id="dc-empty" class="usage-note">No DuneCity Campaign games recorded in this period.</p>
             <div id="dc-body" hidden>
                 <div class="usage-cards" id="dc-cards"></div>
-                <h4>Games per day</h4><div id="dc-daily-chart" class="usage-chart-scroll"></div>
-                <h4>Players per day</h4><div id="dc-players-chart" class="usage-chart-scroll"></div>
+                <h4 id="dc-daily-heading">Games per hour</h4><div id="dc-daily-chart" class="usage-chart"></div>
+                <h4 id="dc-players-heading">Players per hour</h4><div id="dc-players-chart" class="usage-chart"></div>
                 <h4>Missions</h4><div id="dc-missions-table"></div>
                 <p class="usage-note">Starts count every game of a mission, including retries. Players are distinct identified players, counted as described under Players. A missing end report is neither a win nor a loss.</p>
                 <p id="dc-since" class="usage-note"></p>

@@ -7,6 +7,8 @@ const names = {browser:'Browser', native:'Desktop', android:'Android', ios:'iPho
 const label = value => names[value] || value;
 // Reported client runtimes, in column order; native is the desktop game (usage_stats.RUNTIMES).
 const PLATFORMS = ['browser','native','android','ios','unknown'];
+const PLATFORM_COLORS = {browser:'#d4af37', native:'#79b5cc', android:'#8cc152', ios:'#c98bd8', unknown:'#8b8794'};
+const SVG_NS = 'http://www.w3.org/2000/svg';
 // Android app 0.2.32 (engine 1.0.855) predates the android runtime and reports as desktop.
 const ANDROID_PENDING = 'Counted from the next Android release; 0.2.32 reports as Desktop';
 const platformHeaders = PLATFORMS.map(label);
@@ -49,6 +51,294 @@ function comparison(target, rows, title, transform=label, sort='total') {
         headers[i+1].replaceChildren(button);
         headers[i+1].setAttribute('aria-sort',sort===key?'descending':'none');
     });
+}
+function svgEl(tag, attrs, text) {
+    const el = document.createElementNS(SVG_NS, tag);
+    if (attrs) Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+    if (text !== undefined) el.textContent = text;
+    return el;
+}
+function parseBucketDate(value, granularity) {
+    if (granularity === 'hour') return new Date(value.replace(' ', 'T') + ':00Z');
+    return new Date(value + (granularity === 'month' ? '-01' : '') + 'T00:00:00Z');
+}
+function niceScale(maxValue) {
+    if (!maxValue || maxValue <= 0) return {max: 4, ticks: [0, 1, 2, 3, 4]};
+    const raw = maxValue / 5;
+    const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const norm = raw / mag;
+    let step = (norm <= 1 ? 1 : norm <= 2 ? 2 : (norm <= 2.5 && mag >= 10) ? 2.5 : norm <= 5 ? 5 : 10) * mag;
+    step = Math.max(1, Math.round(step));
+    const top = Math.max(step, Math.ceil(maxValue / step) * step);
+    const ticks = [];
+    for (let v = 0; v <= top; v += step) ticks.push(v);
+    return {max: top, ticks};
+}
+function formatTooltipDate(value, granularity) {
+    const d = parseBucketDate(value, granularity);
+    if (granularity === 'hour') {
+        const end = new Date(d.getTime() + 3600 * 1000);
+        const day = d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'});
+        const pad = n => String(n).padStart(2, '0');
+        return day + ', ' + pad(d.getUTCHours()) + ':00–' + pad(end.getUTCHours()) + ':00 UTC';
+    }
+    return d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}) + ' (UTC)';
+}
+function pickAreaTicks(rows, granularity, plotW, padLeft) {
+    const n = rows.length;
+    if (n <= 1) return [0];
+    const xAt = i => padLeft + (i / (n - 1)) * plotW;
+    const labelW = granularity === 'hour' ? 46 : 52;
+    const minSep = 12;
+    const bounds = i => {
+        const x = xAt(i);
+        if (x < padLeft + 26) return [x, x + labelW];
+        if (x > padLeft + plotW - 26) return [x - labelW, x];
+        return [x - labelW / 2, x + labelW / 2];
+    };
+    const fitsBetween = (leftIdx, rightIdx) => bounds(leftIdx)[1] + minSep <= bounds(rightIdx)[0];
+    const minGap = labelW + minSep + 8;
+    const maxTicks = Math.max(2, Math.floor(plotW / minGap));
+    let ticks = [];
+    if (granularity === 'hour') {
+        const steps = [1, 2, 3, 4, 6, 8, 12];
+        const step = steps.find(s => Math.ceil(n / s) <= maxTicks) || 12;
+        rows.forEach((r, i) => {
+            if (parseBucketDate(r.label, 'hour').getUTCHours() % step === 0) ticks.push(i);
+        });
+        if (!ticks.length) ticks = [0, n - 1];
+        if (ticks[0] !== 0 && fitsBetween(0, ticks[0])) ticks.unshift(0);
+        if (ticks[ticks.length - 1] !== n - 1 && fitsBetween(ticks[ticks.length - 1], n - 1)) ticks.push(n - 1);
+    } else {
+        const steps = [1, 2, 3, 4, 5, 7, 10, 14, 21, 30, 60, 90];
+        const step = steps.find(s => Math.ceil(n / s) <= maxTicks) || Math.max(1, Math.ceil(n / maxTicks));
+        for (let i = 0; i < n; i += step) {
+            if (!ticks.length || fitsBetween(ticks[ticks.length - 1], i)) ticks.push(i);
+        }
+        const last = ticks[ticks.length - 1];
+        if (last !== n - 1) {
+            if (fitsBetween(last, n - 1)) ticks.push(n - 1);
+            else if (ticks.length > 1 && fitsBetween(ticks[ticks.length - 2], n - 1)) ticks[ticks.length - 1] = n - 1;
+        }
+    }
+    return ticks;
+}
+function chartWidth(host) {
+    const panel = host.closest('.usage-panel');
+    const measured = host.clientWidth || (panel ? Math.max(0, panel.clientWidth - 44) : 0);
+    return Math.max(300, Math.round(measured || 960));
+}
+// Continuous stacked area chart that fits the full series inside the panel without a scrollbar.
+// players=true: someone playing on two platforms appears in both platform columns but once in the
+// total, so stacked bands share out the platform sum up to r.total.
+function areaChart(target, rows, granularity, players) {
+    const host = document.getElementById(target); host.replaceChildren();
+    if (!rows.length) { host.append(element('p', 'No activity recorded.', 'usage-note')); return; }
+    const unit = players ? 'players' : 'sessions';
+    const scale = niceScale(Math.max(0, ...rows.map(r => Number(r.total || 0))));
+    const width = chartWidth(host);
+    const height = granularity === 'hour' ? 236 : 226;
+    const padTop = 14;
+    const padRight = 14;
+    const padBottom = granularity === 'hour' ? 38 : 28;
+    const padLeft = Math.max(40, count(scale.max).length * 7.5 + 16);
+    const plotW = Math.max(120, width - padLeft - padRight);
+    const plotH = height - padTop - padBottom;
+    const n = rows.length;
+    const xAt = i => n === 1 ? padLeft + plotW / 2 : padLeft + (i / (n - 1)) * plotW;
+    const yAt = v => padTop + plotH - (v / scale.max) * plotH;
+    const stacks = rows.map(r => {
+        const total = Number(r.total || 0);
+        const parts = PLATFORMS.reduce((sum, rt) => sum + Number(r[rt] || 0), 0);
+        let acc = 0;
+        const bands = {};
+        PLATFORMS.forEach((rt, idx) => {
+            const share = parts > 0 ? total * (Number(r[rt] || 0) / parts) : 0;
+            const top = idx === PLATFORMS.length - 1 ? total : Math.min(total, acc + share);
+            bands[rt] = [acc, top];
+            acc = top;
+        });
+        return {total, bands};
+    });
+    const wrap = element('div', undefined, 'usage-area-wrap');
+    const svg = svgEl('svg', {
+        class: 'usage-area-svg',
+        viewBox: '0 0 ' + width + ' ' + height,
+        width,
+        height,
+        role: 'img',
+        'aria-label': (granularity === 'hour' ? 'Hourly ' : 'Daily ') + unit + ' over time',
+    });
+    // Horizontal gridlines and Y-axis labels.
+    scale.ticks.forEach(tick => {
+        const y = yAt(tick);
+        svg.append(svgEl('line', {
+            x1: padLeft, x2: padLeft + plotW, y1: y.toFixed(1), y2: y.toFixed(1),
+            class: tick === 0 ? 'usage-axis-base' : 'usage-axis-grid',
+        }));
+        svg.append(svgEl('text', {
+            x: (padLeft - 8).toFixed(1), y: (y + 4).toFixed(1),
+            'text-anchor': 'end', class: 'usage-axis-label',
+        }, count(tick)));
+    });
+    // Stacked areas (or centered column when there is only one data point).
+    if (n === 1) {
+        const barW = Math.min(48, plotW * 0.25);
+        const x0 = xAt(0) - barW / 2;
+        PLATFORMS.forEach(rt => {
+            const [lo, hi] = stacks[0].bands[rt];
+            if (hi <= lo) return;
+            svg.append(svgEl('rect', {
+                x: x0.toFixed(1), y: yAt(hi).toFixed(1), width: barW.toFixed(1),
+                height: Math.max(0.5, yAt(lo) - yAt(hi)).toFixed(1),
+                fill: PLATFORM_COLORS[rt], 'fill-opacity': '0.78',
+            }));
+        });
+        svg.append(svgEl('line', {
+            x1: x0.toFixed(1), x2: (x0 + barW).toFixed(1),
+            y1: yAt(stacks[0].total).toFixed(1), y2: yAt(stacks[0].total).toFixed(1),
+            class: 'usage-area-total',
+        }));
+    } else {
+        const fmt = (x, y) => x.toFixed(1) + ' ' + y.toFixed(1);
+        PLATFORMS.forEach(rt => {
+            if (rows.every(r => !Number(r[rt] || 0))) return;
+            const topPts = stacks.map((s, i) => fmt(xAt(i), yAt(s.bands[rt][1])));
+            const botPts = [];
+            for (let i = n - 1; i >= 0; i--) botPts.push(fmt(xAt(i), yAt(stacks[i].bands[rt][0])));
+            svg.append(svgEl('path', {
+                d: 'M ' + topPts.join(' L ') + ' L ' + botPts.join(' L ') + ' Z',
+                fill: PLATFORM_COLORS[rt], 'fill-opacity': '0.72',
+            }));
+            svg.append(svgEl('path', {
+                d: 'M ' + topPts.join(' L '),
+                fill: 'none', stroke: PLATFORM_COLORS[rt], 'stroke-width': '1', 'stroke-opacity': '0.9',
+            }));
+        });
+        const totalPts = stacks.map((s, i) => fmt(xAt(i), yAt(s.total)));
+        svg.append(svgEl('path', {d: 'M ' + totalPts.join(' L '), class: 'usage-area-total'}));
+    }
+    // X-axis labels.
+    const xTicks = pickAreaTicks(rows, granularity, plotW, padLeft);
+    const multiYear = rows[0].label.slice(0, 4) !== rows[n - 1].label.slice(0, 4);
+    let prevDay = null, prevYear = null;
+    xTicks.forEach((idx, pos) => {
+        const x = xAt(idx);
+        const anchor = x < padLeft + 26 ? 'start' : x > padLeft + plotW - 26 ? 'end' : 'middle';
+        svg.append(svgEl('line', {
+            x1: x.toFixed(1), x2: x.toFixed(1),
+            y1: (padTop + plotH).toFixed(1), y2: (padTop + plotH + 4).toFixed(1),
+            class: 'usage-axis-tick',
+        }));
+        const d = parseBucketDate(rows[idx].label, granularity);
+        if (granularity === 'hour') {
+            const hh = String(d.getUTCHours()).padStart(2, '0') + ':00';
+            svg.append(svgEl('text', {
+                x: x.toFixed(1), y: (padTop + plotH + 17).toFixed(1),
+                'text-anchor': anchor, class: 'usage-axis-label',
+            }, hh));
+            const dayKey = rows[idx].label.slice(0, 10);
+            if (pos === 0 || dayKey !== prevDay) {
+                svg.append(svgEl('text', {
+                    x: x.toFixed(1), y: (padTop + plotH + 31).toFixed(1),
+                    'text-anchor': anchor, class: 'usage-axis-sub',
+                }, d.toLocaleDateString('en', {month: 'short', day: 'numeric', timeZone: 'UTC'})));
+                prevDay = dayKey;
+            }
+        } else {
+            const yr = rows[idx].label.slice(0, 4);
+            const showYear = multiYear && (pos === 0 || yr !== prevYear);
+            svg.append(svgEl('text', {
+                x: x.toFixed(1), y: (padTop + plotH + 18).toFixed(1),
+                'text-anchor': anchor, class: 'usage-axis-label',
+            }, d.toLocaleDateString('en', {month: 'short', day: 'numeric', ...(showYear ? {year: '2-digit'} : {}), timeZone: 'UTC'})));
+            prevYear = yr;
+        }
+    });
+    // Interactive crosshair, highlight dot, and floating tooltip.
+    const crosshair = svgEl('line', {
+        x1: 0, x2: 0, y1: padTop, y2: padTop + plotH,
+        class: 'usage-crosshair', visibility: 'hidden',
+    });
+    const dot = svgEl('circle', {cx: 0, cy: 0, r: '4', class: 'usage-hover-dot', visibility: 'hidden'});
+    const hit = svgEl('rect', {
+        x: padLeft, y: padTop, width: plotW, height: plotH,
+        fill: 'transparent', class: 'usage-area-hit',
+    });
+    svg.append(crosshair, dot, hit);
+    const tooltip = element('div', undefined, 'usage-tooltip');
+    tooltip.hidden = true;
+    let activeIndex = -1;
+    function showPoint(index) {
+        activeIndex = Math.max(0, Math.min(n - 1, index));
+        const r = rows[activeIndex];
+        const x = xAt(activeIndex);
+        const y = yAt(stacks[activeIndex].total);
+        crosshair.setAttribute('x1', x.toFixed(1));
+        crosshair.setAttribute('x2', x.toFixed(1));
+        crosshair.setAttribute('visibility', 'visible');
+        dot.setAttribute('cx', x.toFixed(1));
+        dot.setAttribute('cy', y.toFixed(1));
+        dot.setAttribute('visibility', 'visible');
+        tooltip.replaceChildren();
+        tooltip.append(element('div', formatTooltipDate(r.label, granularity), 'usage-tooltip-date'));
+        tooltip.append(element('div', count(r.total) + ' ' + unit, 'usage-tooltip-total'));
+        const list = element('ul', undefined, 'usage-tooltip-list');
+        PLATFORMS.forEach(rt => {
+            if (!Number(r[rt] || 0)) return;
+            const item = element('li');
+            const swatch = element('span', undefined, 'usage-tooltip-dot bar-' + rt);
+            item.append(swatch, element('span', label(rt), 'usage-tooltip-name'), element('span', count(r[rt]), 'usage-tooltip-val'));
+            list.append(item);
+        });
+        if (list.childNodes.length) tooltip.append(list);
+        if (players) {
+            tooltip.append(element('div', count(r.unidentified_sessions) + ' of ' + count(r.sessions) + ' sessions unidentified', 'usage-tooltip-meta'));
+        }
+        tooltip.hidden = false;
+        const rect = svg.getBoundingClientRect();
+        const scaleX = rect.width ? rect.width / width : 1;
+        const px = x * scaleX;
+        const flipLeft = px > (rect.width || width) * 0.56;
+        if (flipLeft) {
+            tooltip.style.left = 'auto';
+            tooltip.style.right = Math.max(8, Math.round((rect.width || width) - px + 12)) + 'px';
+        } else {
+            tooltip.style.right = 'auto';
+            tooltip.style.left = Math.max(8, Math.round(px + 12)) + 'px';
+        }
+    }
+    function hidePoint() {
+        activeIndex = -1;
+        crosshair.setAttribute('visibility', 'hidden');
+        dot.setAttribute('visibility', 'hidden');
+        tooltip.hidden = true;
+    }
+    function indexFromClientX(clientX) {
+        if (n === 1) return 0;
+        const rect = svg.getBoundingClientRect();
+        if (!rect.width) return 0;
+        const svgX = ((clientX - rect.left) / rect.width) * width;
+        return Math.round(((svgX - padLeft) / plotW) * (n - 1));
+    }
+    hit.addEventListener('pointermove', e => showPoint(indexFromClientX(e.clientX)));
+    hit.addEventListener('pointerdown', e => showPoint(indexFromClientX(e.clientX)));
+    wrap.addEventListener('pointerleave', hidePoint);
+    wrap.tabIndex = 0;
+    wrap.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); showPoint(activeIndex < 0 ? 0 : activeIndex + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); showPoint(activeIndex < 0 ? n - 1 : activeIndex - 1); }
+        else if (e.key === 'Escape') hidePoint();
+    });
+    wrap.addEventListener('blur', hidePoint);
+    wrap.append(svg, tooltip);
+    host.append(wrap);
+    const details = element('details');
+    details.append(element('summary', 'View exact ' + (granularity === 'hour' ? 'hourly' : 'daily') + ' ' + unit));
+    const tab = element('div');
+    comparisonNode(tab, rows, granularity === 'hour' ? 'Hour (UTC)' : 'Day (UTC)', players);
+    details.append(tab);
+    host.append(details);
 }
 // players=true: distinct players. Someone playing on two platforms appears in both platform
 // columns but once in the total, so bar segments share out the platform sum, not the total.
@@ -98,13 +388,21 @@ function renderUsage() {
      ['Platform unknown',runtimes.unknown,'Excluded from platform shares']].forEach(([title,n,note])=>{
         const card=element('article',undefined,'usage-card');card.append(element('h3',title),element('strong',count(n)),element('p',note));cards.append(card);
     });
-    chart('daily-chart',p.daily.slice(-30),false); chart('monthly-chart',p.monthly.slice(-12),true);
-    document.getElementById('daily-note').textContent='Recorded sessions within this view, grouped by day'+(p.daily.length>30?' · latest 30 days shown.':'.');
+    document.getElementById('usage-content').hidden=false;
+    lastChartWidth=document.getElementById('activity')?.clientWidth||0;
+    const hourly=usagePeriod==='day'&&Array.isArray(p.hourly);
+    document.getElementById('daily-heading').textContent=hourly?'Hourly sessions':'Daily sessions';
+    document.getElementById('daily-note').textContent='Recorded sessions within this view, grouped by '+(hourly?'hour.':'day.');
+    areaChart('daily-chart',hourly?p.hourly:p.daily,hourly?'hour':'day',false);
+    chart('monthly-chart',p.monthly.slice(-12),true);
     document.getElementById('monthly-note').textContent='Recorded sessions within this view, grouped by month'+(p.monthly.length>12?' · latest 12 months shown.':'.');
     const players=document.getElementById('players-section');players.hidden=!p.daily_players;
     if(p.daily_players){
-        chart('daily-players-chart',p.daily_players.slice(-30),false,true); chart('monthly-players-chart',p.monthly_players.slice(-12),true,true);
-        document.getElementById('daily-players-note').textContent='Distinct identified players within this view, grouped by day'+(p.daily_players.length>30?' · latest 30 days shown.':'.');
+        const hourlyPlayers=hourly&&Array.isArray(p.hourly_players);
+        document.getElementById('daily-players-heading').textContent=hourlyPlayers?'Hourly players':'Daily players';
+        document.getElementById('daily-players-note').textContent='Distinct identified players within this view, grouped by '+(hourlyPlayers?'hour.':'day.');
+        areaChart('daily-players-chart',hourlyPlayers?p.hourly_players:p.daily_players,hourlyPlayers?'hour':'day',true);
+        chart('monthly-players-chart',p.monthly_players.slice(-12),true,true);
         document.getElementById('monthly-players-note').textContent='Distinct identified players within this view, grouped by month'+(p.monthly_players.length>12?' · latest 12 months shown.':'.');
         const byPlatform=PLATFORMS.filter(rt=>rt!=='unknown').map(rt=>[rt,p.players[rt]]);
         document.getElementById('players-coverage').textContent=count(p.players.unidentified_sessions)+' of '+count(p.players.sessions)+' sessions in this view have no identified player and are left out of player counts. Players by platform: '+byPlatform.map(([rt,n])=>label(rt)+' '+count(n)).join(' · ')+'.'
@@ -128,7 +426,6 @@ function renderUsage() {
     table('lengths-table',['Platform / mode','Starts','Measured','Average','Median','Longest','Longest result'],p.lengths.filter(r=>r.sessions).map(r=>[label(r.runtime)+' · '+r.label,count(r.sessions),count(r.measured),duration(r.average_seconds),duration(r.median_seconds),duration(r.longest_seconds),r.longest_outcome||'—']));
     table('quick-table',['Platform','Level-1 starts','Measured','Exits ≤60s','Share of starts','No end report'],p.lengths.filter(r=>r.label==='Campaign level 1').map(r=>[label(r.runtime),count(r.sessions),count(r.measured),count(r.quick_exits),pct(r.quick_exits,r.sessions),count(r.missing_end)]));
     document.getElementById('coverage-note').textContent=usageReport.tracking_since?'Tracking began '+date(usageReport.tracking_since)+'. Statistics cover games reported to the metaserver. Multiplayer history below lists games with at least two recorded human players.':'';
-    document.getElementById('usage-content').hidden=false;
 }
 // Distinct identified players per mode, mod and campaign level, and the combinations each player plays.
 function playerRows(rows, transform=label) {
@@ -242,7 +539,11 @@ function renderDuneCityCampaign(c) {
      ['Missions won',c.won,count(c.lost)+' lost · '+pct(c.won,c.games)+' of games won']].forEach(([title,n,note])=>{
         const card=element('article',undefined,'usage-card');card.append(element('h3',title),element('strong',count(n)),element('p',note));cards.append(card);
     });
-    chart('dc-daily-chart',c.daily.slice(-30),false);chart('dc-players-chart',c.daily_players.slice(-30),false,true);
+    const hourly=usagePeriod==='day'&&Array.isArray(c.hourly);
+    document.getElementById('dc-daily-heading').textContent=hourly?'Games per hour':'Games per day';
+    document.getElementById('dc-players-heading').textContent=hourly?'Players per hour':'Players per day';
+    areaChart('dc-daily-chart',hourly?c.hourly:c.daily,hourly?'hour':'day',false);
+    areaChart('dc-players-chart',hourly&&Array.isArray(c.hourly_players)?c.hourly_players:c.daily_players,hourly?'hour':'day',true);
     table('dc-missions-table',['Mission','Starts','Players','Won','Lost','Early exit','No end report'],
         c.missions.map(m=>[m.mission+' · '+m.name,count(m.starts),count(m.players),count(m.won),count(m.lost),count(m.exited),count(m.missing_end)]),'DuneCity Campaign missions');
     document.getElementById('dc-since').textContent='First DuneCity Campaign game in this view: '+new Date(c.since).toLocaleString('en-GB',{timeZone:'UTC',dateStyle:'medium',timeStyle:'short'})+' UTC.';
@@ -268,6 +569,18 @@ async function refreshUsage() {
     }
 }
 document.querySelectorAll('[data-period]').forEach(button=>button.addEventListener('click',()=>{usagePeriod=button.dataset.period;renderUsage();}));
+let lastChartWidth=0,resizeTimer;
+window.addEventListener('resize',()=>{
+    clearTimeout(resizeTimer);
+    resizeTimer=setTimeout(()=>{
+        const panel=document.getElementById('activity');
+        const nextWidth=panel?panel.clientWidth:0;
+        if(usageReport&&Math.abs(nextWidth-lastChartWidth)>=4){
+            lastChartWidth=nextWidth;
+            renderUsage();
+        }
+    },150);
+});
 let historyPage=1,historyBusy=false;
 const utc=value=>new Date(value).toLocaleString('en-GB',{timeZone:'UTC',dateStyle:'medium',timeStyle:'short'})+' UTC';
 function playerText(player) {

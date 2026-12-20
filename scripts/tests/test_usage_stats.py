@@ -51,6 +51,33 @@ class UsageTests(unittest.TestCase):
         self.assertEqual({r['runtime']:r['sessions'] for r in p['outcomes']}['ios'],2)
         # Days without games still carry every platform column for the page's chart.
         self.assertTrue(all(set(usage.RUNTIMES)<=set(d) for d in self.report()['periods']['all']['daily']))
+
+    def test_day_period_includes_hourly_sessions_and_players(self):
+        self.match('older',rt='native',start=NOW-2*86400);self.player('older',name='Old')
+        self.match('h1a',rt='native',start=NOW-10*3600+120);self.player('h1a',name='Alice')
+        self.match('h1b',rt='browser',start=NOW-10*3600+900);self.player('h1b',name='Alice')
+        self.match('h1c',rt='browser',start=NOW-10*3600+1200);self.player('h1c',name='Player')
+        self.match('h2',rt='android',start=NOW-3600+60,map_name='DCITY_M01');self.player('h2',name='Bob')
+        report=self.report()
+        day=report['periods']['day']
+        self.assertEqual(len(day['hourly']),25)
+        self.assertEqual(sum(h['total'] for h in day['hourly']),4)
+        self.assertEqual(day['hourly'][0]['label'],'2026-09-14 00:00')
+        self.assertEqual(day['hourly'][-1]['label'],'2026-09-15 00:00')
+        by_hour={h['label']:h for h in day['hourly']}
+        self.assertEqual((by_hour['2026-09-14 14:00']['native'],by_hour['2026-09-14 14:00']['browser'],by_hour['2026-09-14 14:00']['total']),(1,2,3))
+        self.assertEqual((by_hour['2026-09-14 23:00']['android'],by_hour['2026-09-14 23:00']['total']),(1,1))
+        self.assertEqual(by_hour['2026-09-14 00:00']['total'],0)
+        players_by_hour={h['label']:h for h in day['hourly_players']}
+        self.assertEqual(len(day['hourly_players']),25)
+        self.assertEqual((players_by_hour['2026-09-14 14:00']['total'],players_by_hour['2026-09-14 14:00']['native'],
+                          players_by_hour['2026-09-14 14:00']['browser'],players_by_hour['2026-09-14 14:00']['unidentified_sessions']),(1,1,1,1))
+        dc=day['dunecity_campaign']
+        self.assertEqual(len(dc['hourly']),25)
+        self.assertEqual(sum(h['total'] for h in dc['hourly']),1)
+        self.assertEqual(sum(h['total'] for h in dc['hourly_players']),1)
+        self.assertNotIn('hourly',report['periods']['month'])
+        self.assertNotIn('hourly',report['periods']['all'])
     def test_bot_deduplication_and_relationships(self):
         self.match('game');self.player('game')
         self.player('game',controller='qbot',ai='qbot',support=1)

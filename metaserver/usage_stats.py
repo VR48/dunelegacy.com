@@ -489,7 +489,7 @@ def dunecity_mission(map_name):
     return number if 1 <= number <= len(DUNECITY_MISSIONS) else None
 
 
-def dunecity_campaign(rows, players, identities, today):
+def dunecity_campaign(rows, players, identities, today, hourly_window=None):
     """Games, players and results of the DuneCity Campaign within one period's rows."""
     whole = player_counts(rows, identities, lambda r: 'all').get('all', empty_player_count('all'))
     result = outcomes(rows, players)
@@ -510,10 +510,23 @@ def dunecity_campaign(rows, players, identities, today):
             daily.setdefault(key, dict(label=key, **dict.fromkeys(RUNTIMES, 0), total=0))
             daily_players.setdefault(key, empty_player_count(key))
             day += dt.timedelta(days=1)
-    return {'since': iso(min(r['started_at'] for r in rows)) if rows else None, 'games': len(rows),
-            'players': whole, 'won': result['human_wins'], 'lost': result['human_losses'],
-            'missions': missions, 'daily': sorted(daily.values(), key=lambda r: r['label']),
-            'daily_players': sorted(daily_players.values(), key=lambda r: r['label'])}
+    output = {'since': iso(min(r['started_at'] for r in rows)) if rows else None, 'games': len(rows),
+              'players': whole, 'won': result['human_wins'], 'lost': result['human_losses'],
+              'missions': missions, 'daily': sorted(daily.values(), key=lambda r: r['label']),
+              'daily_players': sorted(daily_players.values(), key=lambda r: r['label'])}
+    if hourly_window is not None:
+        hourly = {r['label']: r for r in matrix(rows, lambda r: r['hour'])}
+        hourly_players = player_counts(rows, identities, lambda r: r['hour'])
+        if rows:
+            hour, end_hour = hourly_window
+            while hour <= end_hour:
+                key = hour.strftime('%Y-%m-%d %H:00')
+                hourly.setdefault(key, dict(label=key, **dict.fromkeys(RUNTIMES, 0), total=0))
+                hourly_players.setdefault(key, empty_player_count(key))
+                hour += dt.timedelta(hours=1)
+        output['hourly'] = sorted(hourly.values(), key=lambda r: r['label'])
+        output['hourly_players'] = sorted(hourly_players.values(), key=lambda r: r['label'])
+    return output
 
 
 def display_name(value, fallback='Unknown'):
@@ -607,9 +620,11 @@ def build_report(connection, now=None, content_dir=CONTENT_DIR):
         outcome, game_type, map_name, mod_name, game_version, start_json IS NOT NULL AS has_start, '''
         + ('duration_seconds' if 'duration_seconds' in match_columns else 'NULL AS duration_seconds')
         + ''' FROM analytics_matches WHERE started_at IS NOT NULL AND started_at <= ?''', (now,))]
-    for row in rows:   # UTC day and month labels, formatted once for every chart and period
-        row['day'] = iso(row['started_at'])[:10]
-        row['month'] = row['day'][:7]
+    for row in rows:   # UTC hour, day and month labels, formatted once for every chart and period
+        stamp = iso(row['started_at'])
+        row['day'] = stamp[:10]
+        row['month'] = stamp[:7]
+        row['hour'] = stamp[:10] + ' ' + stamp[11:13] + ':00'
         row['mission'] = dunecity_mission(row['map_name'])
         row['mode'] = 'dunecity_campaign' if row['mission'] else (row['game_type'] or 'unknown')
         row['mod'] = mod_label(row['mod_name'])
@@ -641,7 +656,8 @@ def build_report(connection, now=None, content_dir=CONTENT_DIR):
         daily_players = player_counts(selected, identities, lambda r: r['day'])
         monthly_players = player_counts(selected, identities, lambda r: r['month'])
         # Include zero-activity days/months within the observed tracking period.
-        begin = dt.datetime.fromtimestamp(max(cutoff, first or now), UTC).date()
+        start_ts = max(cutoff, first or now)
+        begin = dt.datetime.fromtimestamp(start_ts, UTC).date()
         end = dt.datetime.fromtimestamp(now, UTC).date()
         daily = {r['label']: r for r in period['daily']}
         months = {r['label']: r for r in period['monthly']}
@@ -658,6 +674,21 @@ def build_report(connection, now=None, content_dir=CONTENT_DIR):
         period['monthly'].sort(key=lambda r:r['label'])
         period['daily_players'] = sorted(daily_players.values(), key=lambda r: r['label'])
         period['monthly_players'] = sorted(monthly_players.values(), key=lambda r: r['label'])
+        hourly_window = None
+        if name == 'day':
+            begin_hour = dt.datetime.fromtimestamp(start_ts, UTC).replace(minute=0, second=0, microsecond=0)
+            end_hour = dt.datetime.fromtimestamp(now, UTC).replace(minute=0, second=0, microsecond=0)
+            hourly_window = (begin_hour, end_hour)
+            hourly = {r['label']: r for r in matrix(selected, lambda r: r['hour'])}
+            hourly_players = player_counts(selected, identities, lambda r: r['hour'])
+            hour = begin_hour
+            while hour <= end_hour:
+                hour_key = hour.strftime('%Y-%m-%d %H:00')
+                hourly.setdefault(hour_key, dict(label=hour_key, **dict.fromkeys(RUNTIMES, 0), total=0))
+                hourly_players.setdefault(hour_key, empty_player_count(hour_key))
+                hour += dt.timedelta(hours=1)
+            period['hourly'] = sorted(hourly.values(), key=lambda r: r['label'])
+            period['hourly_players'] = sorted(hourly_players.values(), key=lambda r: r['label'])
         # What the identified players play: distinct players per mode, mod and campaign level,
         # and how many play each combination of modes and of mods.
         period['players_by'] = {
@@ -676,7 +707,8 @@ def build_report(connection, now=None, content_dir=CONTENT_DIR):
             'dunecity_missions': engagement(selected, identities, lambda r: r['mission'], progression=True),
             'maps': engagement(custom, identities, lambda r: clean_map(r['map_name']) if clean_map(r['map_name']) in top_maps else None)}
         period['wins'] = wins(selected, players, identities)
-        period['dunecity_campaign'] = dunecity_campaign([r for r in selected if r['mission']], players, identities, end)
+        period['dunecity_campaign'] = dunecity_campaign(
+            [r for r in selected if r['mission']], players, identities, end, hourly_window)
         for rt in RUNTIMES:
             cohort = [r for r in selected if runtime(r['client_runtime']) == rt]
             period['outcomes'].append(dict(runtime=rt, **outcomes(cohort, players)))
