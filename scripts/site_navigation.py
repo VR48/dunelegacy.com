@@ -38,7 +38,6 @@ GROUPS = (
         ('Download stats', '/#download-statistics'),
         ("How it's built", '/pipeline.html'),
         ('Support', '/support.html'),
-        ('OpenClaw', '/openclaw.html'),
         ('Privacy', '/privacy.html'),
     )),
     ('Community', (
