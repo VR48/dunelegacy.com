@@ -10,22 +10,27 @@ GROUPS = (
         ('Play Online', '/play/'),
         ('Play guide', (
             ('Dune basics', '/how-to-play.html'),
-            ('Dune City', '/dune-city-guide.html'),
             ('AI support', '/coop.html#ai-support'),
             ('AI model players', '/ai-models.html'),
             ('Multiplayer co-op', '/coop.html'),
             ('Modding guide', '/modding.html'),
         )),
         ('Download', '/#download'),
-        ('Tornie mod', '/tornie.html'),
         ('Level 9 leaderboard', '/level9-leaderboard.html'),
     )),
-    ('DuneCity', (('DuneCity', '/dune-city.html'),)),
     ('Dune Bench', (
         ('Scores', '/dune-bench.html'),
         ('How it is scored', '/dune-bench-method.html'),
         ('Run it yourself', '/dune-bench-run.html'),
         ('Set up a harness', '/dune-bench-harness.html'),
+    )),
+    ('DuneCity', (
+        ('DuneCity', '/dune-city.html'),
+        ('Play guide', '/dune-city-guide.html'),
+    )),
+    ('Tornie mod', (
+        ('Tornie mod', '/tornie.html'),
+        ('Mod variants', '/tornie.html#variants'),
     )),
     ('Project', (
         ("What's new", '/changelog.html'),
