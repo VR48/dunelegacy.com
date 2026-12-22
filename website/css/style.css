@@ -414,17 +414,26 @@ details.install-guide pre {
 
 .screenshot { overflow: hidden; text-decoration: none; }
 .screenshot img { width: 100%; height: auto; display: block; }
-#screenshots .screenshot img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+#screenshots { padding-block: clamp(32px, 5vh, 60px); }
+#screenshots .screenshot-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
+#screenshots .screenshot { border-bottom: 1px solid var(--rule); padding-bottom: 16px; text-align: center; }
+#screenshots .screenshot img { aspect-ratio: 16 / 9; object-fit: cover; }
 #screenshots .screenshot span {
     display: block;
-    border-bottom: 1px solid var(--rule);
-    text-align: center;
-    padding: 18px 0;
-    font: .77rem/1.6 var(--display);
+    margin: 14px 0 6px;
+    font: clamp(.68rem, .85vw, .78rem)/1.55 var(--display);
     text-transform: uppercase;
-    letter-spacing: .08em;
+    letter-spacing: .07em;
+    text-wrap: balance;
 }
-#screenshots .screenshot:hover span { border-color: currentColor; }
+#screenshots .screenshot small { display: block; font-size: .9rem; line-height: 1.45; text-wrap: pretty; color: var(--gray); }
+#screenshots .screenshot:hover { border-color: currentColor; }
+@media (max-width: 840px) {
+    #screenshots .screenshot-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+    #screenshots .screenshot-gallery { grid-template-columns: 1fr; }
+}
 .screenshot p { padding: 14px; }
 
 /* DuneCity page styles */
@@ -587,7 +596,6 @@ nav a[aria-current="page"] { color: var(--primary); border-bottom: 2px solid cur
 .coop-facts article { padding: 24px; background: var(--darker); border: 1px solid #554827; border-radius: 8px; }
 .coop-facts h3, .coop-steps h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.15rem; }
 .coop-facts p:last-child, .coop-steps p:last-child { margin-bottom: 0; }
-.coop-guide { scroll-margin-top: 140px; }
 .coop-guide h2 { text-align: left; margin-bottom: 28px; }
 .coop-steps { list-style: none; counter-reset: step; display: grid; gap: 28px; }
 .coop-steps li { counter-increment: step; position: relative; padding-left: 64px; }
@@ -602,7 +610,6 @@ nav a[aria-current="page"] { color: var(--primary); border-bottom: 2px solid cur
     .coop-hero { padding: 44px 0; }
     .coop-steps li { padding-left: 50px; }
     .coop-availability { padding: 16px; }
-    .coop-guide { scroll-margin-top: 290px; }
 }
 
 /* Monthly downloads */

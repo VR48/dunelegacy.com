@@ -8,30 +8,27 @@ import re
 GROUPS = (
     ('Play', (
         ('Play Online', '/play/'),
-        ('Play guide', (
-            ('Dune basics', '/how-to-play.html'),
-            ('AI support', '/coop.html#ai-support'),
-            ('AI model players', '/ai-models.html'),
-            ('Multiplayer co-op', '/coop.html'),
-            ('Modding guide', '/modding.html'),
-        )),
         ('Download', '/#download'),
+        ('Screenshots', '/#screenshots'),
+        ('How to play', '/how-to-play.html'),
+        ('Campaign co-op', '/coop.html'),
+        ('AI support', '/coop.html#ai-support'),
         ('Level 9 leaderboard', '/level9-leaderboard.html'),
+    )),
+    ('Mods', (
+        ('Dune City', '/dune-city.html'),
+        ('Dune City guide', '/dune-city-guide.html'),
+        ('Campaign leaderboard', '/dunecity-leaderboard.html'),
+        ('Tornie', '/tornie.html'),
+        ('Tornie variants', '/tornie.html#variants'),
+        ('Modding guide', '/modding.html'),
     )),
     ('Dune Bench', (
         ('Scores', '/dune-bench.html'),
         ('How it is scored', '/dune-bench-method.html'),
+        ('AI model players', '/ai-models.html'),
         ('Run it yourself', '/dune-bench-run.html'),
         ('Set up a harness', '/dune-bench-harness.html'),
-    )),
-    ('DuneCity', (
-        ('DuneCity', '/dune-city.html'),
-        ('Play guide', '/dune-city-guide.html'),
-        ('Campaign leaderboard', '/dunecity-leaderboard.html'),
-    )),
-    ('Tornie mod', (
-        ('Tornie mod', '/tornie.html'),
-        ('Mod variants', '/tornie.html#variants'),
     )),
     ('Project', (
         ("What's new", '/changelog.html'),
@@ -46,7 +43,7 @@ GROUPS = (
         ('GitHub', 'https://github.com/dunecity-project/dunecity'),
     )),
 )
-ASSET_VERSION = '20261222-arrakis'
+ASSET_VERSION = '20261222-gallery'
 ASSETS = (f'    <link rel="stylesheet" href="/css/site-navigation.css?v={ASSET_VERSION}">\n'
           f'    <script src="/js/site-navigation.js?v={ASSET_VERSION}" defer></script>\n')
 
@@ -60,29 +57,23 @@ def header(filename):
             attributes += ' target="_blank" rel="noopener noreferrer"'
         return f'<a href="{escape(href, quote=True)}"{attributes}>{escape(label)}</a>'
 
-    lines = ['<header class="site-header">']
-    if current != '/':
-        lines.append('    <a class="site-brand" href="/"><img src="/img/dune.svg" width="118" height="15" alt="Dune"> Legacy</a>')
-    lines.extend([
+    lines = [
+        '<header class="site-header">',
+        '    <a class="site-brand" href="/"><img src="/img/dune.svg" width="118" height="15" alt="Dune"> Legacy</a>',
         '    <details class="site-menu">',
         '        <summary aria-controls="site-navigation"><span class="site-menu-open">Menu</span><span class="site-menu-close">Close menu</span></summary>',
         '    </details>',
         '    <nav class="site-nav" id="site-navigation" aria-label="Main navigation">',
         '        ' + link('Home', '/'),
-    ])
+    ]
     for index, (group, entries) in enumerate(GROUPS):
         lines.extend([
             f'        <section class="site-nav-group" aria-labelledby="site-nav-group-{index}">',
             f'            <h2 id="site-nav-group-{index}">{escape(group)}</h2>',
             '            <ul>',
         ])
-        for label, destination in entries:
-            if isinstance(destination, str):
-                lines.append('                <li>' + link(label, destination) + '</li>')
-            else:
-                lines.append(f'                <li><span class="site-nav-label">{escape(label)}</span><ul class="site-nav-children">')
-                lines.extend('                    <li>' + link(child, href) + '</li>' for child, href in destination)
-                lines.append('                </ul></li>')
+        for label, href in entries:
+            lines.append('                <li>' + link(label, href) + '</li>')
         lines.extend(['            </ul>', '        </section>'])
     lines.extend(['    </nav>', '</header>'])
     return '\n'.join(lines)
