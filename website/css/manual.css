@@ -1,17 +1,18 @@
 /* Reading layout for the player manual; keep the existing site palette. */
 .manual { max-width: 1080px; padding-top: 28px; padding-bottom: 64px; font-size: 1rem; line-height: 1.75; }
-.manual h2 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.15; margin: .4em 0; color: #f4d27a; }
-.manual h3 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 1rem; color: #f4d27a; }
+.manual h2 { font-size: clamp(1.6rem, 4vw, 2.75rem); margin: .4em 0; color: var(--light); }
+.manual h3 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 1rem; color: var(--primary); }
 .manual h4 { font-size: 1.15rem; margin: 1.5rem 0 .5rem; }
 .manual p { margin: .75rem 0 1.25rem; }
-.manual section { padding: 2.5rem 0; border-bottom: 1px solid #5b482a; scroll-margin-top: 130px; }
-.manual-kicker { font-family: monospace; letter-spacing: .15em; color: #d5b975; margin-top: 2rem !important; }
+.manual section { padding: 2.5rem 0; border-bottom: 1px solid var(--rule); }
+.manual-kicker { font-size: .8rem; letter-spacing: .15em; color: var(--primary); margin-top: 2rem !important; }
 .manual-lead { font-size: 1.2rem; max-width: 800px; }
 .manual-chapters, .manual-contents { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; padding: 1rem 0; }
 .manual-chapters { border-bottom: 2px solid #9f7d3b; }
-.manual a { color: #9be5ff; text-underline-offset: .2em; }
+.manual a { color: var(--primary); text-underline-offset: .2em; }
+.manual a:hover { color: var(--light); }
 .manual-chapters a, .manual-contents a { padding: .5rem 0; text-decoration: underline; }
-.manual-callout { border-left: 4px solid #9be5ff; background: #242119; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+.manual-callout { border-left: 2px solid var(--primary); background: var(--panel); padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
 .manual-callout p:last-child { margin-bottom: 0; }
 .manual pre { background: #242119; border: 1px solid #5b482a; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; line-height: 1.5; }
 .manual code { font-family: monospace; font-size: .95em; }

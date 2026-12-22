@@ -2,19 +2,19 @@
 const siteMenu = document.querySelector('.site-menu');
 const siteNavigation = document.getElementById('site-navigation');
 const siteMenuTrigger = siteMenu.querySelector('summary');
-const siteMenuMobile = window.matchMedia('(max-width: 999px)');
 
 function closeSiteMenu() {
     siteMenu.open = false;
-    siteMenuTrigger.focus();
+    siteMenuTrigger.focus({preventScroll: true});
 }
 
-siteNavigation.addEventListener('click', (event) => {
-    if (event.target.closest('a') && siteMenu.open) closeSiteMenu();
+document.addEventListener('click', (event) => {
+    if (!siteMenu.open || siteMenu.contains(event.target)) return;
+    if (!siteNavigation.contains(event.target) || event.target.closest('a')) closeSiteMenu();
 });
 
 document.addEventListener('keydown', (event) => {
-    if (!siteMenu.open || !siteMenuMobile.matches) return;
+    if (!siteMenu.open) return;
     if (event.key === 'Escape') {
         closeSiteMenu();
         event.preventDefault();

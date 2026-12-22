@@ -46,8 +46,9 @@ GROUPS = (
         ('GitHub', 'https://github.com/dunecity-project/dunecity'),
     )),
 )
-ASSETS = ('    <link rel="stylesheet" href="/css/site-navigation.css?v=20261205-left-menu">\n'
-          '    <script src="/js/site-navigation.js?v=20261205-left-menu" defer></script>\n')
+ASSET_VERSION = '20261222-arrakis'
+ASSETS = (f'    <link rel="stylesheet" href="/css/site-navigation.css?v={ASSET_VERSION}">\n'
+          f'    <script src="/js/site-navigation.js?v={ASSET_VERSION}" defer></script>\n')
 
 
 def header(filename):
@@ -59,18 +60,16 @@ def header(filename):
             attributes += ' target="_blank" rel="noopener noreferrer"'
         return f'<a href="{escape(href, quote=True)}"{attributes}>{escape(label)}</a>'
 
-    home_current = ' aria-current="page"' if current == '/' else ''
-    lines = [
-        '<header class="site-header">',
-        f'    <a class="site-brand" href="/"{home_current}>',
-        '        <img src="/img/logo.png" alt="" width="44" height="44">',
-        '        <span><strong>Dune <span>Legacy</span></strong><small>An open-source remake of Dune II</small></span>',
-        '    </a>',
+    lines = ['<header class="site-header">']
+    if current != '/':
+        lines.append('    <a class="site-brand" href="/"><img src="/img/dune.svg" width="118" height="15" alt="Dune"> Legacy</a>')
+    lines.extend([
         '    <details class="site-menu">',
         '        <summary aria-controls="site-navigation"><span class="site-menu-open">Menu</span><span class="site-menu-close">Close menu</span></summary>',
         '    </details>',
         '    <nav class="site-nav" id="site-navigation" aria-label="Main navigation">',
-    ]
+        '        ' + link('Home', '/'),
+    ])
     for index, (group, entries) in enumerate(GROUPS):
         lines.extend([
             f'        <section class="site-nav-group" aria-labelledby="site-nav-group-{index}">',
@@ -94,6 +93,8 @@ def render_page(source, filename):
     if not count:
         raise ValueError(f'{filename} has no site header')
     source = re.sub(r'[ \t]*<(?:link|script)\b[^\n]*(?:css/(?:play-guide-menu|site-navigation)\.css|js/(?:play-guide-menu|site-navigation)\.js)[^\n]*\n', '', source)
+    source = re.sub(r'(css/(?:style|changelog|manual)\.css|js/main\.js)(?:\?v=[^"]*)?"',
+                    rf'\g<1>?v={ASSET_VERSION}"', source)
     source = source.replace('</head>', ASSETS + '</head>', 1)
 
     def body(match):
