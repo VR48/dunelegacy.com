@@ -2,23 +2,23 @@
   "schema": 1,
   "publication": {
     "repository": "dunecity-project/dunecity",
-    "sourceCommit": "0a48cd8dc3f3bedb8f53abe40d3f23a0d6a876ea",
-    "releaseTag": "v1.0.889",
-    "publicationManifestSha256": "19de0f63f7d59b98519adc88921b525f67c79860f43c0de6cadf861d116996af",
-    "browserArchiveSha256": "d58806e9646c3b6b382e45cc40c5af09b786eadbffe60256a50ce447bb224400",
-    "serviceArchiveSha256": "08b9fe2d0665d9bab2893890694a7211b2a2bd0ef710af5e2700b8ea45a9658b",
-    "runId": 50598233915,
-    "runAttempt": 1
+    "sourceCommit": "f6c208dfb5e5c15f7201497d12dc43039a12cf5e",
+    "releaseTag": "v1.0.890",
+    "publicationManifestSha256": "f1db1fd5262ddd959d556c0b4c3b72856a9f3e6683e67723f1f13555dea56f14",
+    "browserArchiveSha256": "38fd781d3d0fa7fab52f2809d16fbe4745761d6a43a123f9e8b54e6abe4cda50",
+    "serviceArchiveSha256": "7431fad0e609e70a33f2d68c73a5ad63addfa0aad4ac591a1a0ac38681c1c487",
+    "runId": 51040650085,
+    "runAttempt": 2
   },
   "preview": {
-    "path": "play-test-1-0-889-0a48cd8dc",
-    "websiteCommit": "3e67c77a6986180867565fdc526b964562a0f656",
-    "inputsSha256": "60e99190d7469b419e69b7a10a6c74bb83ba3a2c19706cd90e95437f55ae9860"
+    "path": "play-test-1-0-890-f6c208dfb",
+    "websiteCommit": "c9092d81eae5ee6d44566843042357ad77e1ee67",
+    "inputsSha256": "399f4fbc61871f4d887421d1b613dc375953daecfb633bb7b990f4ff8e3b3a09"
   },
   "pages": {
-    "index.html": "0fc50c2e7ac5af9ee9cd24320626a2c6c2d7721738f837c3eb25e6875ff84819",
-    "dune-city.html": "f87bf60905c9beff623c9b26b844fb0e43acef515eec2d82b8dea0f260f03a3b",
-    "changelog.html": "8ac736f09de4702f5b751cbc59092d3502338da1bff79ff4cc33f54743dcd2d0"
+    "index.html": "0be3130625260b6764475b727ccefb6a49dd26e9e939807f24010484ddf8e6a6",
+    "dune-city.html": "2befbdcc91db8cfaf2d5477e179663f51a55b7c5509d7ed581f7b8ed6c6356fc",
+    "changelog.html": "8e6a8488433b79f3de705571b649a68e9784f6cbd9a97e102e12f584a1039aca"
   },
-  "gameplaySha256": "0e00939aa6eea239b95a33890e623cabf5d1701925661a9167a7a87e4c81e501"
+  "gameplaySha256": "6009b830d6ac49a8a9070d7fac88288d7a311be688baa00feee8c3f3ef1295e4"
 }
