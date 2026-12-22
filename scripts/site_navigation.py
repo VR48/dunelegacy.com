@@ -27,6 +27,7 @@ GROUPS = (
     ('DuneCity', (
         ('DuneCity', '/dune-city.html'),
         ('Play guide', '/dune-city-guide.html'),
+        ('Campaign leaderboard', '/dunecity-leaderboard.html'),
     )),
     ('Tornie mod', (
         ('Tornie mod', '/tornie.html'),

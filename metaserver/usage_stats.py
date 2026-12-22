@@ -20,12 +20,17 @@ AI_NAMES = {'qbot': 'QuantBot', 'campaign': 'Campaign AI', 'classic': 'Classic A
             'smartbot': 'SmartBot', 'mentat': 'Mentat'}
 HISTORY_PAGE_SIZE = 20
 MAP_LIMIT = 15   # the page lists the most-played maps; publishing every map name made the report ~0.5 MB
-# The DuneCity Campaign (1.0.875): ten missions DCITY_M01..M10, whatever the reported game type,
-# matching the game's GameInitSettings::isDuneCityCampaign() file name test.
+# The DuneCity Campaign: missions DCITY_M01.., whatever the reported game type, matching the game's
+# GameInitSettings::isDuneCityCampaign() file name test. 1.0.875 shipped ten missions; 1.0.889
+# replaced them with the sixteen below. Older games still count as DuneCity Campaign games, but a
+# mission number from them names a different map, so per-mission figures use 1.0.889 on.
 DUNECITY_MISSION = re.compile(r'DCITY_M(\d{2})(?:\.INI)?', re.I)
-DUNECITY_MISSIONS = ('Sihaya Basin', 'Hagal Flats', 'Ash Quarter', 'Arrakeen Blackout', 'Cielago Watch',
-                     'Harg Pass Convoy', 'Shield Wall Breach', 'Tuono Crossing', 'Carthag Vise',
-                     'All Against Atreides')
+DUNECITY_MISSION_SET_VERSION = (1, 0, 889)
+DUNECITY_MISSIONS = ('Frontier Outpost', 'Alley Brawl', 'Three-Way Foothold', 'Three Districts',
+                     'Basin Expansion', 'Street Fight', 'Five Strongholds', 'Urban Encirclement',
+                     'Six-House Scramble', 'Metropolis Siege', 'Seven Houses', 'Megacity War',
+                     'Arrakis Ascendant', 'Imperial Street Fight', 'Last Stand of the Duke',
+                     'Siege of Arrakeen')
 HISTORY_MAX_PAGE = 10 ** 7
 # Modes as players see them. A DuneCity Campaign mission reports game type "campaign" but is its own
 # mode here, so the Dune Legacy campaign figures never include it.
@@ -483,9 +488,18 @@ def clean_map(value):
     return re.split(r'[/\\]', value or '')[-1][:120] or 'Unknown map'
 
 
-def dunecity_mission(map_name):
+def is_dunecity_campaign(map_name):
+    """Any DuneCity Campaign mission file; both mission sets number from 1 within 1..16."""
     match = DUNECITY_MISSION.fullmatch(clean_map(map_name))
-    number = int(match[1]) if match else 0
+    return match is not None and 1 <= int(match[1]) <= len(DUNECITY_MISSIONS)
+
+
+def dunecity_mission(map_name, game_version):
+    """The current mission set's number, or None for other maps and games before that set."""
+    match = DUNECITY_MISSION.fullmatch(clean_map(map_name))
+    if not match or (version_tuple(game_version) or (0,)) < DUNECITY_MISSION_SET_VERSION:
+        return None
+    number = int(match[1])
     return number if 1 <= number <= len(DUNECITY_MISSIONS) else None
 
 
@@ -511,6 +525,7 @@ def dunecity_campaign(rows, players, identities, today, hourly_window=None):
             daily_players.setdefault(key, empty_player_count(key))
             day += dt.timedelta(days=1)
     output = {'since': iso(min(r['started_at'] for r in rows)) if rows else None, 'games': len(rows),
+              'mission_set_version': '.'.join(map(str, DUNECITY_MISSION_SET_VERSION)),
               'players': whole, 'won': result['human_wins'], 'lost': result['human_losses'],
               'missions': missions, 'daily': sorted(daily.values(), key=lambda r: r['label']),
               'daily_players': sorted(daily_players.values(), key=lambda r: r['label'])}
@@ -625,8 +640,8 @@ def build_report(connection, now=None, content_dir=CONTENT_DIR):
         row['day'] = stamp[:10]
         row['month'] = stamp[:7]
         row['hour'] = stamp[:10] + ' ' + stamp[11:13] + ':00'
-        row['mission'] = dunecity_mission(row['map_name'])
-        row['mode'] = 'dunecity_campaign' if row['mission'] else (row['game_type'] or 'unknown')
+        row['mission'] = dunecity_mission(row['map_name'], row['game_version'])
+        row['mode'] = 'dunecity_campaign' if is_dunecity_campaign(row['map_name']) else (row['game_type'] or 'unknown')
         row['mod'] = mod_label(row['mod_name'])
     columns = {row[1] for row in connection.execute('PRAGMA table_info(analytics_players)')}
     players = collections.defaultdict(list)
@@ -708,7 +723,7 @@ def build_report(connection, now=None, content_dir=CONTENT_DIR):
             'maps': engagement(custom, identities, lambda r: clean_map(r['map_name']) if clean_map(r['map_name']) in top_maps else None)}
         period['wins'] = wins(selected, players, identities)
         period['dunecity_campaign'] = dunecity_campaign(
-            [r for r in selected if r['mission']], players, identities, end, hourly_window)
+            [r for r in selected if r['mode'] == 'dunecity_campaign'], players, identities, end, hourly_window)
         for rt in RUNTIMES:
             cohort = [r for r in selected if runtime(r['client_runtime']) == rt]
             period['outcomes'].append(dict(runtime=rt, **outcomes(cohort, players)))
