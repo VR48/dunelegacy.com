@@ -28,13 +28,13 @@ board = load_module('dunecity_leaderboard', ROOT / 'metaserver/dunecity_leaderbo
 
 
 def record(connection, database, match_id, mission, name, *, result='winner', seconds=600,
-           version='1.0.889', outcome='finished', install_id=None):
+           version='1.0.889', outcome='finished', install_id=None, game_type='campaign'):
     human = {'slot': 0, 'player_name': name, 'house_slot': 0, 'house_name': 'Atreides', 'team': 1,
              'controller': 'human', 'player_class': 'HumanPlayer', 'result': result}
     if install_id:
         human['install_id'] = install_id
     payload = {
-        'schema_version': 3, 'client_runtime': 'native', 'game_type': 'campaign', 'game_version': version,
+        'schema_version': 3, 'client_runtime': 'native', 'game_type': game_type, 'game_version': version,
         'map': {'name': f'DCITY_M{mission:02d}.INI'}, 'mod': {'name': 'dunecity'}, 'outcome': outcome,
         'duration_seconds': seconds,
         'players': [human, {'slot': 1, 'player_name': 'Harkonnen', 'house_slot': 1, 'house_name': 'Harkonnen',
@@ -65,6 +65,7 @@ class DuneCityLeaderboardTests(unittest.TestCase):
         # The pre-1.0.889 mission 9 was another map and never ranks.
         record(self.connection, self.database, 'd9-old', 9, 'Dave', seconds=100, version='1.0.888')
         record(self.connection, self.database, 'e-quit', 4, 'Erin', outcome='abandoned')
+        record(self.connection, self.database, 'f-custom', 16, 'Fay', seconds=900, game_type='single_custom')
         report = board.build_leaderboard(self.database, now=0)
         self.assertEqual(
             [(e['player'], e['mission'], e['duration_seconds'], e['missions_won']) for e in report['entries']],

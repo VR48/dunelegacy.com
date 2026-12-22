@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the DuneCity Campaign leaderboard from games.sqlite (read-only).
 
-One row per player: the highest DuneCity mission they have won and their fastest win of it.
+Only games the client reported as campaign games count: a Custom or Skirmish game on a mission map is
+not the campaign. One row per player: the highest DuneCity mission they have won and their fastest win of it.
 Players are ranked by that mission (highest first), then by in-game time (fastest first), so the
 board means something before anyone has won the last mission. The top 50 are published.
 
@@ -89,7 +90,7 @@ def build_leaderboard(database: str, now: float | None = None) -> dict[str, Any]
                 """SELECT match_id, started_at, ended_at, map_name, game_version, client_runtime,
                           duration_seconds
                    FROM analytics_matches
-                   WHERE map_name LIKE '%DCITY_M%' AND outcome = 'finished'
+                   WHERE map_name LIKE '%DCITY_M%' AND game_type = 'campaign' AND outcome = 'finished'
                      AND duration_seconds IS NOT NULL AND duration_seconds > 0"""):
             number = mission_number(row['map_name'], row['game_version'])
             if number:
