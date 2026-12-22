@@ -34,9 +34,9 @@
     <meta name="twitter:image" content="https://dunelegacy.com/img/screenshot1.png">
 
     <title>Dune Legacy - Free Dune II Remake | Download for Windows, Mac, Linux</title>
-    <link rel="stylesheet" href="css/style.css?v=20261209-riscv64">
+    <link rel="stylesheet" href="css/style.css?v=20261222-arrakis">
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
-    <link rel="stylesheet" href="css/changelog.css">
+    <link rel="stylesheet" href="css/changelog.css?v=20261222-arrakis">
 
     <!-- Structured Data -->
     <script type="application/ld+json">
@@ -63,19 +63,16 @@
         "license": "https://opensource.org/licenses/GPL-2.0"
     }
     </script>
-    <link rel="stylesheet" href="/css/site-navigation.css?v=20261205-left-menu">
-    <script src="/js/site-navigation.js?v=20261205-left-menu" defer></script>
+    <link rel="stylesheet" href="/css/site-navigation.css?v=20261222-arrakis">
+    <script src="/js/site-navigation.js?v=20261222-arrakis" defer></script>
 </head>
-<body class="site-page">
+<body class="site-page home">
     <header class="site-header">
-    <a class="site-brand" href="/" aria-current="page">
-        <img src="/img/logo.png" alt="" width="44" height="44">
-        <span><strong>Dune <span>Legacy</span></strong><small>An open-source remake of Dune II</small></span>
-    </a>
     <details class="site-menu">
         <summary aria-controls="site-navigation"><span class="site-menu-open">Menu</span><span class="site-menu-close">Close menu</span></summary>
     </details>
     <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+        <a href="/" aria-current="page">Home</a>
         <section class="site-nav-group" aria-labelledby="site-nav-group-0">
             <h2 id="site-nav-group-0">Play</h2>
             <ul>
@@ -136,36 +133,52 @@
     </nav>
 </header>
 
-    <section class="hero">
-        <div class="hero-overlay"></div>
-        <div class="container">
-            <div class="hero-content">
-                <h2>Command the Desert Planet</h2>
-                <p>A faithful remake of Westwood's 1992 classic. Lead the Atreides, Harkonnen, or Ordos across Arrakis with modern enhancements, HD graphics, online multiplayer, and battles with over 2,000 units.</p>
-                <div class="cta-buttons">
-                    <a href="how-to-play.html" class="button secondary">Play guide</a>
-                    <a href="play/" class="button primary">Play in Browser</a>
-                    <a href="#download" class="button secondary">Download</a>
-                </div>
-                <p class="coop-hero-link"><a href="coop.html">Play campaign co-op with your friends online!</a></p>
-                <p class="version-info">Windows/Linux: 1.0.889 · macOS: 1.0.889 · Android: 0.2.36 · iPhone &amp; iPad: TestFlight beta</p>
-            </div>
+    <main>
+    <section class="poster" aria-labelledby="title">
+        <picture>
+            <source media="(max-aspect-ratio: 4/5)" srcset="img/arrakis-portrait.webp">
+            <img src="img/arrakis.webp" alt="" width="2560" height="1600" fetchpriority="high">
+        </picture>
+        <h1 id="title"><img src="img/dune.svg" width="800" height="100" alt="Dune"> <span>Legacy</span></h1>
+        <p>A free, open-source remake of Dune II</p>
+        <div class="cta-buttons">
+            <a href="play/" class="button primary">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 1l12 7-12 7z"/></svg>
+                Play in browser
+            </a>
+            <a href="#download" class="button secondary">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M8 0v11M3 6l5 5 5-5M1 11v4h14v-4"/></svg>
+                Download
+            </a>
         </div>
+        <div class="poster-links">
+            <a href="how-to-play.html">Play guide</a>
+            <a href="coop.html">Campaign co-op</a>
+        </div>
+        <a class="explore" href="#screenshots" aria-label="Explore the game">
+            <svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path opacity=".5" d="m2 1 12 9L26 1"/><path d="m2 10 12 9 12-9"/>
+            </svg>
+        </a>
     </section>
 
     <section id="screenshots" class="section alt">
         <div class="container">
+            <h2>Command the desert planet</h2>
+            <p class="lead">Lead the Atreides, Harkonnen or Ordos across Arrakis. Play Westwood's 1992 classic with HD graphics, online multiplayer and battles with over 2,000 units.</p>
             <div class="screenshot-gallery">
-                <div class="screenshot">
-                    <img src="img/screenshot1.png" alt="Dune Legacy gameplay with HD graphics" loading="lazy">
-                </div>
-                <div class="screenshot">
-                    <a href="dune-city.html"><img src="img/dunecity-home.png" alt="Dune City colony with residential districts, roads, factories and defences" loading="lazy"></a>
-                    <p><a href="dune-city.html">Now including Dune City — a city-building mod!</a></p>
-                </div>
-                <div class="screenshot">
+                <a class="screenshot" href="how-to-play.html">
+                    <img src="img/screenshot1.png" alt="Dune Legacy gameplay" loading="lazy">
+                    <span>How to play</span>
+                </a>
+                <a class="screenshot" href="dune-city.html">
+                    <img src="img/dunecity-home.png" alt="A colony with residential districts, roads, factories and defences" loading="lazy">
+                    <span>Build a city in DuneCity</span>
+                </a>
+                <a class="screenshot" href="coop.html">
                     <img src="img/screenshot2.png" alt="Base building and resource management" loading="lazy">
-                </div>
+                    <span>Play the campaign together</span>
+                </a>
             </div>
         </div>
     </section>
@@ -176,36 +189,30 @@
             <p class="lead">Fresh maps every game, armies that march in formation, and the controls you expect from a modern RTS. All of it plays in single player, against QuantBot and online.</p>
             <div class="feature-grid">
                 <div class="highlight-card">
-                    <div class="icon">🎲</div>
                     <h3>Random Skirmish</h3>
                     <p>Choose <strong>Random Skirmish</strong> on the main menu for a new map every time: natural terrain, rock and spice as you like, and bases from a small outpost to a fortress.</p>
                     <p>Pick your start, an AI partner in your house, up to 6 allies and 7 enemies, and the starting army and city. Keep the seed to replay the same map.</p>
                 </div>
                 <div class="highlight-card">
-                    <div class="icon">🌐</div>
                     <h3>Random maps online</h3>
                     <p>Hosts choose <strong>Random map…</strong> in the map chooser. Set the size, terrain and 2–8 start positions; every house starts with the same base, army and city, and mirrored starts keep it fair.</p>
                     <p>Friends join in the normal lobby; empty starts can be AI.</p>
                 </div>
                 <div class="highlight-card">
-                    <div class="icon">🛡️</div>
                     <h3>Formations</h3>
                     <p>Select a group and choose <strong>Box, Pincer, Column, Staggered</strong> or <strong>Echelon</strong>. The units form up where they stand, then move, attack-move and patrol together at one speed.</p>
                     <p>Siege tanks lead, harvesters stay out and nothing stands in a sonic tank's line of fire. <kbd>Ctrl+F</kbd> turns formations on or off; <kbd>Ctrl+Shift+F</kbd> cycles the shape.</p>
                 </div>
                 <div class="highlight-card">
-                    <div class="icon">🎯</div>
                     <h3>Modern RTS orders</h3>
                     <p><kbd>A</kbd> attack-move, <kbd>Q</kbd> patrol, <kbd>H</kbd> hold position, and <kbd>Shift</kbd> to queue waypoints. <kbd>Alt</kbd>+click a factory item to repeat it.</p>
                     <p><kbd>Ctrl+A</kbd> selects your army, <kbd>Alt+1–9</kbd> adds to a group, and double-click selects every unit of a type.</p>
                 </div>
                 <div class="highlight-card">
-                    <div class="icon">📐</div>
                     <h3>Plan building sites</h3>
                     <p>Click a building in the Construction Yard list, then click where it should go. Numbered ghosts mark the plan; each building is built in turn and placed for you, shared across all your Construction Yards.</p>
                 </div>
                 <div class="highlight-card">
-                    <div class="icon">🗂️</div>
                     <h3>Two-column build list</h3>
                     <p>The sidebar shows build items as a two-column grid, so a full Construction Yard fits on screen without scrolling.</p>
                 </div>
@@ -214,38 +221,9 @@
         </div>
     </section>
 
-    <section id="download-statistics" class="section download-statistics" aria-labelledby="stats-title">
-        <div class="container">
-            <h2 id="stats-title">Download stats</h2>
-            <p class="usage-link"><a href="usage.html">See game usage: activity, maps, mods and AI players →</a></p>
-            <div class="stats-grid">
-                <article class="stat-card"><h3>Total downloads</h3><strong data-stat="total">—</strong><p>All recorded downloads</p></article>
-                <article class="stat-card"><h3>This year</h3><strong data-stat="year">—</strong><p>Since 1 January (UTC)</p></article>
-                <article class="stat-card"><h3>Last 30 days</h3><strong data-stat="month">—</strong><p>Including today so far</p></article>
-                <article class="stat-card"><h3 id="stats-day-title">Last 24 hours</h3><strong data-stat="day">—</strong><p id="stats-day-note">Latest recorded interval</p></article>
-            </div>
-            <p id="stats-updated" role="status">Loading download statistics…</p>
-            <noscript><p>Enable JavaScript to see the latest download statistics.</p></noscript>
-            <figure class="monthly-downloads" aria-labelledby="monthly-downloads-title">
-                <h3 id="monthly-downloads-title">Downloads per month</h3>
-                <div class="monthly-scroll"><div id="stats-monthly-chart" class="monthly-chart">Loading monthly downloads…</div></div>
-                <figcaption>Last 12 calendar months (UTC). *Current month so far. Recorded SourceForge and GitHub downloads; older GitHub history is incomplete.</figcaption>
-            </figure>
-            <details class="stats-details">
-                <summary>Downloads by year</summary>
-                <div class="stats-table-wrap"><table>
-                    <caption>Calendar years, including the current year so far</caption>
-                    <thead><tr><th scope="col">Year</th><th scope="col">SourceForge</th><th scope="col">GitHub</th><th scope="col">Combined</th></tr></thead>
-                    <tbody id="stats-years"></tbody>
-                </table></div>
-            </details>
-        </div>
-    </section>
-
     <section id="download" class="section">
         <div class="container">
             <h2>Download</h2>
-            <p>New in 1.0.889: 16 missions that alternate: odd missions are Build, even missions are Street Fight. Early Build maps are bigger, growing from 64×64 to 256×256. Your side is always outnumbered. From mission 7 one computer ally fights beside you; the briefing names it. Every house, allies included, starts with 5,000 credits. <a href="https://github.com/dunecity-project/dunecity/releases/tag/v1.0.889">Release notes and compatibility</a> · <a href="changelog.html">What's new in every release</a> · <a href="tornie.html">About the Tornie mod</a> · <a href="coop.html">Play campaign co-op with your friends online!</a></p>
             <p><strong>Current releases:</strong> Windows and Linux 1.0.889 · macOS 1.0.889 · Android 0.2.36 (engine 1.0.882) · iPhone &amp; iPad TestFlight beta (engine 1.0.882).</p>
 
             <div class="download-grid">
@@ -287,8 +265,7 @@
                 </div>
             </div>
 
-            <p class="download-dunecity-total"></p>
-            <p class="download-legacy-total"></p>
+            <p>New in 1.0.889: 16 missions that alternate: odd missions are Build, even missions are Street Fight. Early Build maps are bigger, growing from 64×64 to 256×256. Your side is always outnumbered. From mission 7 one computer ally fights beside you; the briefing names it. Every house, allies included, starts with 5,000 credits. <a href="https://github.com/dunecity-project/dunecity/releases/tag/v1.0.889">Release notes and compatibility</a> · <a href="changelog.html">What's new in every release</a> · <a href="tornie.html">About the Tornie mod</a> · <a href="coop.html">Play campaign co-op with your friends online!</a></p>
             <p class="note">On macOS and Linux, a language model can play a house: <a href="ai-models.html">AI model setup guide</a>.</p>
 
             <p class="note"><a href="changelog.html">What's new</a> · <a href="https://github.com/dunecity-project/dunecity/releases/tag/v1.0.889">Release notes</a> · <a href="dune-city.html">DuneCity feature page</a></p>
@@ -346,6 +323,35 @@ tar -xzf DuneCity-1.0.884-Linux-riscv64.tar.gz
         </div>
     </section>
 
+    <section id="download-statistics" class="section download-statistics" aria-labelledby="stats-title">
+        <div class="container">
+            <h2 id="stats-title">Download stats</h2>
+            <p class="usage-link"><a href="usage.html">See game usage: activity, maps, mods and AI players →</a></p>
+            <div class="stats-grid">
+                <article class="stat-card"><h3>Total downloads</h3><strong data-stat="total">—</strong><p>All recorded downloads</p></article>
+                <article class="stat-card"><h3>This year</h3><strong data-stat="year">—</strong><p>Since 1 January (UTC)</p></article>
+                <article class="stat-card"><h3>Last 30 days</h3><strong data-stat="month">—</strong><p>Including today so far</p></article>
+                <article class="stat-card"><h3 id="stats-day-title">Last 24 hours</h3><strong data-stat="day">—</strong><p id="stats-day-note">Latest recorded interval</p></article>
+            </div>
+            <p id="stats-updated" role="status">Loading download statistics…</p>
+            <noscript><p>Enable JavaScript to see the latest download statistics.</p></noscript>
+            <figure class="monthly-downloads" aria-labelledby="monthly-downloads-title">
+                <h3 id="monthly-downloads-title">Downloads per month</h3>
+                <div class="monthly-scroll"><div id="stats-monthly-chart" class="monthly-chart">Loading monthly downloads…</div></div>
+                <figcaption>Last 12 calendar months (UTC). *Current month so far. Recorded SourceForge and GitHub downloads; older GitHub history is incomplete.</figcaption>
+            </figure>
+            <details class="stats-details">
+                <summary>Downloads by year</summary>
+                <div class="stats-table-wrap"><table>
+                    <caption>Calendar years, including the current year so far</caption>
+                    <thead><tr><th scope="col">Year</th><th scope="col">SourceForge</th><th scope="col">GitHub</th><th scope="col">Combined</th></tr></thead>
+                    <tbody id="stats-years"></tbody>
+                </table></div>
+            </details>
+        </div>
+    </section>
+    </main>
+
     <footer>
         <div class="container">
             <p>&copy; 2024 Dune Legacy Team | <a href="https://github.com/ggtothemax/dunecity">GitHub</a> | <a href="dune-city.html">DuneCity</a> | <a href="changelog.html">What's new</a> | <a href="/metaserver/">Metaserver</a> | <a href="dune-city.html">Guide</a> | <a href="privacy.html">Privacy</a></p>
@@ -356,6 +362,6 @@ tar -xzf DuneCity-1.0.884-Linux-riscv64.tar.gz
         </div>
     </footer>
 
-    <script src="js/main.js?v=20261030-testflight"></script>
+    <script src="js/main.js?v=20261222-arrakis"></script>
 </body>
 </html>
