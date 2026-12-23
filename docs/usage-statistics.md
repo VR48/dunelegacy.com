@@ -151,17 +151,19 @@ rate is `won / tries`.
 ## DuneCity Campaign
 
 Each period has `dunecity_campaign`: games, players (as above), human wins and
-losses, one row per mission and daily games and players. A game belongs to the
-campaign when its map file name is `DCITY_M01`..`DCITY_M10` (optionally `.INI`,
-any directory), whatever the reported game type; this mirrors the game's
-`GameInitSettings::isDuneCityCampaign()`. The game already reports this name, so
-no client change was needed.
+losses, one row per mission played and daily games and players. A game belongs
+to a campaign when its map file name is `DCITY_D01`..`D09` (DuneCity), `U01`..`U09`
+(Urban Terror), `S01`..`S09` (City Sprawl) or `M01`..`M16` (the 1.0.889 campaign),
+optionally with `.INI` or a directory, whatever the reported game type. Before
+1.0.889 the `M` names were a different mission set: those games count as campaign
+games but get no mission row. `metaserver/dunecity_campaigns.py` holds these rules
+for this report and the leaderboard.
 The game reports these missions with game type `campaign`; everywhere else in
 the report (modes, players by mode, AI players, game lengths) they are the
 separate mode `dunecity_campaign` (AI label "DuneCity Campaign"), so Dune
 Legacy campaign figures and levels never include them, and they are not listed
-among custom and multiplayer maps. Mission names come from the mission files' header
-comments in the game repository (`DUNECITY_MISSIONS`). Per mission: starts
+among custom and multiplayer maps. Mission names come from each game's
+own report (`campaign.mission_name`), the newest one per mission. Per mission: starts
 (every game, retries included), distinct players, games with a human win, a
 human loss, an early exit and no end report. Daily rows start at the first
 campaign game within the period.

@@ -14,23 +14,14 @@ import sqlite3
 import sys
 import time
 
+from dunecity_campaigns import CAMPAIGNS, campaign_mission, current_mission, mission_name, version_tuple
+
 UTC = dt.timezone.utc
 RUNTIMES = ('browser', 'native', 'android', 'ios', 'unknown')   # native is desktop
 AI_NAMES = {'qbot': 'QuantBot', 'campaign': 'Campaign AI', 'classic': 'Classic AI',
             'smartbot': 'SmartBot', 'mentat': 'Mentat'}
 HISTORY_PAGE_SIZE = 20
 MAP_LIMIT = 15   # the page lists the most-played maps; publishing every map name made the report ~0.5 MB
-# The DuneCity Campaign: missions DCITY_M01.., whatever the reported game type, matching the game's
-# GameInitSettings::isDuneCityCampaign() file name test. 1.0.875 shipped ten missions; 1.0.889
-# replaced them with the sixteen below. Older games still count as DuneCity Campaign games, but a
-# mission number from them names a different map, so per-mission figures use 1.0.889 on.
-DUNECITY_MISSION = re.compile(r'DCITY_M(\d{2})(?:\.INI)?', re.I)
-DUNECITY_MISSION_SET_VERSION = (1, 0, 889)
-DUNECITY_MISSIONS = ('Frontier Outpost', 'Alley Brawl', 'Three-Way Foothold', 'Three Districts',
-                     'Basin Expansion', 'Street Fight', 'Five Strongholds', 'Urban Encirclement',
-                     'Six-House Scramble', 'Metropolis Siege', 'Seven Houses', 'Megacity War',
-                     'Arrakis Ascendant', 'Imperial Street Fight', 'Last Stand of the Duke',
-                     'Siege of Arrakeen')
 HISTORY_MAX_PAGE = 10 ** 7
 # Modes as players see them. A DuneCity Campaign mission reports game type "campaign" but is its own
 # mode here, so the Dune Legacy campaign figures never include it.
@@ -310,8 +301,19 @@ def engagement_row(label, rows, identities):
                                        if durations else None, '_ids': set(games)}
 
 
+def mission_order(label):
+    letter, number = progress(label)
+    return (list(CAMPAIGNS).index(letter) if letter else 0), number
+
+
 def rate(part, whole):
     return part / whole if whole else None
+
+
+def progress(label):
+    """(campaign, number) of a level "3" or a DuneCity mission "U3", for ordering and for the next one."""
+    letter = label.rstrip('0123456789')
+    return letter, int(label[len(letter):])
 
 
 def engagement(rows, identities, key, progression=False):
@@ -333,7 +335,8 @@ def engagement(rows, identities, key, progression=False):
     table = [engagement_row(label, subset, identities) for label, subset in groups.items()]
     ids = {r['label']: r.pop('_ids') for r in table}
     for row in table:
-        following = ids.get(str(int(row['label']) + 1)) if progression else None
+        letter, number = progress(row['label']) if progression else ('', 0)
+        following = ids.get(f'{letter}{number + 1}') if progression else None
         row['continued_players'] = len(ids[row['label']] & following) if following is not None else None
     with_next = [r for r in table if r['continued_players'] is not None]
     pooled = {field: sum(r[field] for r in table) for field in
@@ -377,13 +380,8 @@ def engagement(rows, identities, key, progression=False):
         else:
             verdict = ('mixed' if good and bad else 'liked' if good else 'disliked' if bad else 'average')
         row.update(verdict=verdict, good=good, bad=bad)
-    table.sort(key=(lambda r: int(r['label'])) if progression else (lambda r: (-r['games'], r['label'])))
+    table.sort(key=(lambda r: mission_order(r['label'])) if progression else (lambda r: (-r['games'], r['label'])))
     return {'baseline': base, 'rows': table}
-
-
-def version_tuple(value):
-    match = re.fullmatch(r'(\d+)\.(\d+)\.(\d+)', value or '')
-    return tuple(int(part) for part in match.groups()) if match else None
 
 
 def game_seconds(row):
@@ -476,7 +474,8 @@ def wins(rows, players, identities):
             'levels': win_table(campaign, players, identities, lambda r: level(r['map_name']), numbered),
             'levels_easy': win_table([r for r in campaign if r['difficulty'] == 'easy'], players, identities,
                                      lambda r: level(r['map_name']), numbered),
-            'dunecity_missions': win_table(counted, players, identities, lambda r: r['mission'], numbered)}
+            'dunecity_missions': win_table(counted, players, identities, lambda r: r['mission'],
+                                           [f'{letter}{n}' for letter, c in CAMPAIGNS.items() for n in range(1, c.missions + 1)])}
 
 
 def empty_player_count(label):
@@ -488,30 +487,19 @@ def clean_map(value):
     return re.split(r'[/\\]', value or '')[-1][:120] or 'Unknown map'
 
 
-def is_dunecity_campaign(map_name):
-    """Any DuneCity Campaign mission file; both mission sets number from 1 within 1..16."""
-    match = DUNECITY_MISSION.fullmatch(clean_map(map_name))
-    return match is not None and 1 <= int(match[1]) <= len(DUNECITY_MISSIONS)
-
-
-def dunecity_mission(map_name, game_version):
-    """The current mission set's number, or None for other maps and games before that set."""
-    match = DUNECITY_MISSION.fullmatch(clean_map(map_name))
-    if not match or (version_tuple(game_version) or (0,)) < DUNECITY_MISSION_SET_VERSION:
-        return None
-    number = int(match[1])
-    return number if 1 <= number <= len(DUNECITY_MISSIONS) else None
-
-
 def dunecity_campaign(rows, players, identities, today, hourly_window=None):
-    """Games, players and results of the DuneCity Campaign within one period's rows."""
+    """Games, players and results of the Dune City campaigns within one period's rows."""
     whole = player_counts(rows, identities, lambda r: 'all').get('all', empty_player_count('all'))
     result = outcomes(rows, players)
     missions = []
-    for number, name in enumerate(DUNECITY_MISSIONS, 1):
-        subset = [r for r in rows if r['mission'] == number]
+    for label in sorted({r['mission'] for r in rows if r['mission']}, key=mission_order):
+        subset = [r for r in rows if r['mission'] == label]
         mission = outcomes(subset, players)
-        missions.append({'mission': number, 'name': name, 'starts': len(subset),
+        letter, number = progress(label)
+        # The newest report names the mission: a later release may put another map at this number.
+        named = max(subset, key=lambda r: (r['mission_name'] is not None, r['started_at']))
+        missions.append({'id': label, 'campaign': CAMPAIGNS[letter].name, 'mission': number,
+                         'name': mission_name(named['mission_name'], number), 'starts': len(subset),
                          'players': player_counts(subset, identities, lambda r: 'm').get('m', empty_player_count('m'))['total'],
                          'won': mission['human_wins'], 'lost': mission['human_losses'],
                          'exited': mission['exited'], 'missing_end': mission['missing_end']})
@@ -525,7 +513,6 @@ def dunecity_campaign(rows, players, identities, today, hourly_window=None):
             daily_players.setdefault(key, empty_player_count(key))
             day += dt.timedelta(days=1)
     output = {'since': iso(min(r['started_at'] for r in rows)) if rows else None, 'games': len(rows),
-              'mission_set_version': '.'.join(map(str, DUNECITY_MISSION_SET_VERSION)),
               'players': whole, 'won': result['human_wins'], 'lost': result['human_losses'],
               'missions': missions, 'daily': sorted(daily.values(), key=lambda r: r['label']),
               'daily_players': sorted(daily_players.values(), key=lambda r: r['label'])}
@@ -632,7 +619,9 @@ def build_report(connection, now=None, content_dir=CONTENT_DIR):
     connection.execute('BEGIN')
     match_columns = {row[1] for row in connection.execute('PRAGMA table_info(analytics_matches)')}
     rows = [dict(r) for r in connection.execute('''SELECT match_id, client_runtime, started_at, ended_at,
-        outcome, game_type, map_name, mod_name, game_version, start_json IS NOT NULL AS has_start, '''
+        outcome, game_type, map_name, mod_name, game_version, start_json IS NOT NULL AS has_start,
+        CASE WHEN map_name LIKE '%DCITY_%' THEN json_extract(start_json, '$.campaign.mission_name') END
+            AS mission_name, '''
         + ('duration_seconds' if 'duration_seconds' in match_columns else 'NULL AS duration_seconds')
         + ''' FROM analytics_matches WHERE started_at IS NOT NULL AND started_at <= ?''', (now,))]
     for row in rows:   # UTC hour, day and month labels, formatted once for every chart and period
@@ -640,8 +629,9 @@ def build_report(connection, now=None, content_dir=CONTENT_DIR):
         row['day'] = stamp[:10]
         row['month'] = stamp[:7]
         row['hour'] = stamp[:10] + ' ' + stamp[11:13] + ':00'
-        row['mission'] = dunecity_mission(row['map_name'], row['game_version'])
-        row['mode'] = 'dunecity_campaign' if is_dunecity_campaign(row['map_name']) else (row['game_type'] or 'unknown')
+        mission = current_mission(row['map_name'], row['game_version'])
+        row['mission'] = f'{mission[0]}{mission[1]}' if mission else None
+        row['mode'] = 'dunecity_campaign' if campaign_mission(row['map_name']) else (row['game_type'] or 'unknown')
         row['mod'] = mod_label(row['mod_name'])
     columns = {row[1] for row in connection.execute('PRAGMA table_info(analytics_players)')}
     players = collections.defaultdict(list)

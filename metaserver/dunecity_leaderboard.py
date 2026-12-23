@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Build the DuneCity Campaign leaderboard from games.sqlite (read-only).
+"""Build the Dune City campaign leaderboards from games.sqlite (read-only).
 
+Each campaign has its own board, because mission numbers only compare within one campaign.
 Only games the client reported as campaign games count: a Custom or Skirmish game on a mission map is
-not the campaign. One row per player: the highest DuneCity mission they have won and their fastest win of it.
-Players are ranked by that mission (highest first), then by in-game time (fastest first), so the
-board means something before anyone has won the last mission. The top 50 are published.
+not the campaign. One row per player and campaign: the highest mission they have won and their fastest
+win of it. Players are ranked by that mission (highest first), then by in-game time (fastest first), so
+a board means something before anyone has won the last mission. The top 50 of each are published.
 
 Without --write-cache, prints the JSON report to stdout.
 With --write-cache PATH, atomically writes PATH and PATH.gz (mode 0660) under a lock file,
@@ -16,43 +17,23 @@ import collections
 import json
 import os
 from pathlib import Path
-import re
 import sys
 import time
 from typing import Any
 
-from level9_leaderboard import clean_map, display_name, iso, open_readonly, write_cache_atomic
+from dunecity_campaigns import CAMPAIGNS, current_mission, mission_name
+from level9_leaderboard import display_name, iso, open_readonly, write_cache_atomic
 
 SCHEMA_VERSION = 1
 LIMIT = 50
-# The sixteen-mission campaign shipped in 1.0.889; earlier DCITY_M games were a different
-# ten-mission set, so a mission number from them is not the same map and never ranks.
-MISSION_SET_VERSION = (1, 0, 889)
-MISSIONS = ('Frontier Outpost', 'Alley Brawl', 'Three-Way Foothold', 'Three Districts',
-            'Basin Expansion', 'Street Fight', 'Five Strongholds', 'Urban Encirclement',
-            'Six-House Scramble', 'Metropolis Siege', 'Seven Houses', 'Megacity War',
-            'Arrakis Ascendant', 'Imperial Street Fight', 'Last Stand of the Duke', 'Siege of Arrakeen')
-MISSION_MAP = re.compile(r'DCITY_M(\d{2})(?:\.INI)?', re.I)
 DIFFICULTIES = ('easiest', 'easy', 'medium', 'hard', 'brutal', 'defend')
 
 
-def version_tuple(value: str | None) -> tuple[int, ...] | None:
-    match = re.fullmatch(r'(\d+)\.(\d+)\.(\d+)', (value or '').strip())
-    return tuple(int(part) for part in match.groups()) if match else None
-
-
-def mission_number(map_name: str | None, version: str | None) -> int | None:
-    match = MISSION_MAP.fullmatch(clean_map(map_name))
-    if not match or (version_tuple(version) or (0,)) < MISSION_SET_VERSION:
-        return None
-    number = int(match[1])
-    return number if 1 <= number <= len(MISSIONS) else None
-
-
 def empty_report(generated: str, available: bool = True) -> dict[str, Any]:
-    return {'schema': SCHEMA_VERSION, 'generated': generated, 'available': available,
-            'missions': list(MISSIONS), 'since_version': '.'.join(map(str, MISSION_SET_VERSION)),
-            'limit': LIMIT, 'players': 0, 'entries': []}
+    return {'schema': SCHEMA_VERSION, 'generated': generated, 'available': available, 'limit': LIMIT,
+            'campaigns': [{'id': c.id, 'name': c.name, 'missions': c.missions, 'players': 0}
+                          for c in CAMPAIGNS.values()],
+            'entries': []}
 
 
 def identity(person, keyed: bool, match_id: str) -> str:
@@ -88,15 +69,16 @@ def build_leaderboard(database: str, now: float | None = None) -> dict[str, Any]
         wins = []
         for row in connection.execute(
                 """SELECT match_id, started_at, ended_at, map_name, game_version, client_runtime,
-                          duration_seconds
+                          duration_seconds,
+                          json_extract(coalesce(end_json, start_json), '$.campaign.mission_name') AS mission_name
                    FROM analytics_matches
-                   WHERE map_name LIKE '%DCITY_M%' AND game_type = 'campaign' AND outcome = 'finished'
+                   WHERE map_name LIKE '%DCITY_%' AND game_type = 'campaign' AND outcome = 'finished'
                      AND duration_seconds IS NOT NULL AND duration_seconds > 0"""):
-            number = mission_number(row['map_name'], row['game_version'])
-            if number:
-                wins.append((row, number))
+            mission = current_mission(row['map_name'], row['game_version'])
+            if mission:
+                wins.append((row, *mission))
         people: dict[str, list] = collections.defaultdict(list)
-        ids = [row['match_id'] for row, _ in wins]
+        ids = [row['match_id'] for row, _, _ in wins]
         for start in range(0, len(ids), 400):
             batch = ids[start:start + 400]
             for person in connection.execute(
@@ -108,17 +90,18 @@ def build_leaderboard(database: str, now: float | None = None) -> dict[str, Any]
     finally:
         connection.close()
 
-    best: dict[str, dict[str, Any]] = {}
-    won: dict[str, set[int]] = collections.defaultdict(set)
-    for row, number in wins:
+    best: dict[str, dict[str, dict[str, Any]]] = {letter: {} for letter in CAMPAIGNS}
+    won: dict[tuple[str, str], set[int]] = collections.defaultdict(set)
+    for row, letter, number in wins:
         players = people.get(row['match_id'], [])
         humans = [p for p in players if p['controller'] == 'human']
         winners = [h for h in humans if h['result'] == 'winner']
         if not winners:
             continue
         finished = row['ended_at'] or row['started_at'] or 0
-        entry = {'player': ' + '.join(dict.fromkeys(display_name(h['player_name']) for h in winners)),
-                 'mission': number, 'mission_name': MISSIONS[number - 1],
+        entry = {'campaign': CAMPAIGNS[letter].id,
+                 'player': ' + '.join(dict.fromkeys(display_name(h['player_name']) for h in winners)),
+                 'mission': number, 'mission_name': mission_name(row['mission_name'], number),
                  'duration_seconds': int(row['duration_seconds']),
                  'difficulty': opponent_difficulty(players, humans),
                  'date': iso(finished) if finished else None,
@@ -126,19 +109,16 @@ def build_leaderboard(database: str, now: float | None = None) -> dict[str, Any]
                  'runtime': (row['client_runtime'] or 'unknown').strip() or 'unknown',
                  '_sort': (-number, int(row['duration_seconds']), finished, row['match_id'])}
         for key in dict.fromkeys(identity(h, keyed, row['match_id']) for h in winners):
-            won[key].add(number)
-            if key not in best or entry['_sort'] < best[key]['_sort']:
-                best[key] = entry
+            won[letter, key].add(number)
+            if key not in best[letter] or entry['_sort'] < best[letter][key]['_sort']:
+                best[letter][key] = entry
 
-    ranked = sorted(best.items(), key=lambda item: item[1]['_sort'])
-    entries = []
-    for key, entry in ranked[:LIMIT]:
-        entry = {k: v for k, v in entry.items() if k != '_sort'}
-        entry['missions_won'] = len(won[key])
-        entries.append(entry)
     report = empty_report(generated)
-    report['players'] = len(ranked)
-    report['entries'] = entries
+    for campaign, (letter, players) in zip(report['campaigns'], best.items()):
+        campaign['players'] = len(players)
+        for key, entry in sorted(players.items(), key=lambda item: item[1]['_sort'])[:LIMIT]:
+            published = {k: v for k, v in entry.items() if k != '_sort'}   # co-op winners share one entry
+            report['entries'].append({**published, 'missions_won': len(won[letter, key])})
     return report
 
 
