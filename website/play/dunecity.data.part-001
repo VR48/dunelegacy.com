@@ -1,4 +1,853 @@
-all
+56,695
+ID003=Tharpique,Heavy Fctry,256,762
+ID004=Tharpique,Light Fctry,256,1019
+ID005=Tharpique,WOR,256,1210
+ID006=Tharpique,Windtrap,256,957
+ID007=Tharpique,Repair,256,1402
+ID008=Tharpique,R-Turret,256,1399
+ID009=Tharpique,Windtrap,256,1085
+ID010=Tharpique,Const Yard,256,1213
+ID011=Tharpique,Light Fctry,256,450
+ID014=Tharpique,Hi-Tech,256,1341
+ID018=Tharpique,R-Turret,256,1533
+ID019=Tharpique,Windtrap,256,899
+ID020=Tharpique,Turret,256,693
+ID021=Tharpique,R-Turret,256,888
+ID022=Tharpique,Spice Silo,256,260
+ID023=Tharpique,Heavy Fctry,256,645
+ID024=Tharpique,WOR,256,838
+ID025=Tharpique,Windtrap,256,642
+ID026=Tharpique,Outpost,256,969
+ID027=Tharpique,Repair,256,1028
+ID028=Tharpique,R-Turret,256,1100
+ID029=Tharpique,Turret,256,777
+ID030=Tharpique,R-Turret,256,1154
+ID031=Tharpique,R-Turret,256,391
+ID032=Tharpique,Const Yard,256,258
+
+[REINFORCEMENTS]
+1=Tharpique,Troopers,Enemybase,12
+2=Tharpique,Quad,Enemybase,12
+3=Tharpique,Troopers,Enemybase,12
+4=Tharpique,Troopers,Enemybase,20
+5=Tharpique,Siege Tank,Enemybase,20
+6=Rebels,Tank,Homebase,13
+7=Rebels,Launcher,Homebase,13
+8=Rebels,Tank,Homebase,21
+9=Rebels,Siege Tank,Homebase,21
+; Scenario 16 control for house Rebels.
+
+[BASIC]
+LosePicture=LOSTBILD.WSA
+WinPicture=WIN1.WSA
+BriefPicture=HVYFTRY.WSA
+TimeOut=0
+MapScale=0
+CursorPos=988
+TacticalPos=661
+LoseFlags=1
+WinFlags=3
+
+[MAP]
+Field=3947,3960
+Seed=504
+
+[Rebels]
+Quota=0
+Credits=1700
+Brain=Human
+MaxUnit=25
+
+[Tharpique]
+Quota=0
+Credits=800
+Brain=CPU
+MaxUnit=25
+
+[CHOAM]
+Trike=5
+Quad=5
+Tank=4
+Launcher=3
+Harvester=2
+MCV=2
+Carryall=2
+
+[TEAMS]
+1=Tharpique,Kamikaze,Foot,4,6
+2=Tharpique,Kamikaze,Track,6,8
+3=Tharpique,Normal,Wheel,5,7
+4=Tharpique,Normal,Foot,4,6
+5=Tharpique,Kamikaze,Wheel,4,6
+6=Tharpique,Normal,Track,5,7
+7=Tharpique,Kamikaze,Track,6,9
+
+[UNITS]
+ID038=Tharpique,Siege Tank,256,3803,64,Ambush
+ID037=Tharpique,Siege Tank,256,3823,64,Area Guard
+ID036=Tharpique,Siege Tank,256,3684,64,Area Guard
+ID035=Tharpique,Siege Tank,256,3445,64,Area Guard
+ID041=Tharpique,Troopers,256,3428,64,Area Guard
+ID028=Tharpique,Siege Tank,256,3370,64,Area Guard
+ID044=Tharpique,Quad,256,3287,64,Ambush
+ID029=Tharpique,Siege Tank,256,3298,64,Area Guard
+ID042=Tharpique,Troopers,256,3239,64,Area Guard
+ID032=Tharpique,Siege Tank,256,3124,64,Area Guard
+ID031=Tharpique,Siege Tank,256,3094,64,Area Guard
+ID048=Tharpique,Tank,256,3056,64,Ambush
+ID030=Tharpique,Siege Tank,256,3039,64,Area Guard
+ID046=Tharpique,Quad,256,2902,64,Ambush
+ID034=Tharpique,Siege Tank,256,2939,64,Area Guard
+ID033=Tharpique,Siege Tank,256,2932,64,Ambush
+ID045=Tharpique,Quad,256,2848,64,Ambush
+ID040=Tharpique,Siege Tank,256,2842,64,Ambush
+ID047=Tharpique,Quad,256,2807,64,Ambush
+ID039=Tharpique,Tank,256,2777,64,Ambush
+ID043=Tharpique,Troopers,256,2787,64,Ambush
+ID024=Tharpique,Sandworm,256,2078,64,Ambush
+ID025=Tharpique,Sandworm,256,1842,64,Ambush
+ID052=Rebels,Quad,256,1118,64,Guard
+ID050=Rebels,Tank,256,1113,64,Guard
+ID055=Rebels,Launcher,256,1055,64,Guard
+ID053=Rebels,Quad,256,1050,64,Guard
+ID056=Rebels,Troopers,256,992,64,Guard
+ID049=Rebels,Tank,256,927,64,Guard
+ID054=Rebels,Quad,256,860,64,Guard
+ID051=Rebels,Troopers,256,922,64,Guard
+
+[STRUCTURES]
+GEN3063=Tharpique,Wall
+GEN3064=Tharpique,Wall
+GEN3065=Tharpique,Wall
+GEN3066=Tharpique,Wall
+GEN3067=Tharpique,Wall
+GEN3068=Tharpique,Concrete
+GEN3069=Tharpique,Concrete
+GEN3127=Tharpique,Concrete
+GEN3133=Tharpique,Concrete
+GEN3134=Tharpique,Concrete
+GEN3191=Tharpique,Concrete
+GEN3197=Tharpique,Concrete
+GEN3198=Tharpique,Concrete
+GEN3224=Tharpique,Wall
+GEN3225=Tharpique,Wall
+GEN3226=Tharpique,Wall
+GEN3227=Tharpique,Wall
+GEN3228=Tharpique,Wall
+GEN3229=Tharpique,Wall
+GEN3230=Tharpique,Wall
+GEN3231=Tharpique,Wall
+GEN3232=Tharpique,Wall
+GEN3233=Tharpique,Wall
+GEN3255=Tharpique,Concrete
+GEN3262=Tharpique,Concrete
+GEN3288=Tharpique,Wall
+GEN3297=Tharpique,Wall
+GEN3298=Tharpique,Concrete
+GEN3319=Tharpique,Concrete
+GEN3326=Tharpique,Concrete
+GEN3351=Tharpique,Wall
+GEN3352=Tharpique,Wall
+GEN3361=Tharpique,Wall
+GEN3362=Tharpique,Concrete
+GEN3363=Tharpique,Concrete
+GEN3365=Tharpique,Wall
+GEN3366=Tharpique,Wall
+GEN3367=Tharpique,Wall
+GEN3383=Tharpique,Concrete
+GEN3384=Tharpique,Concrete
+GEN3385=Tharpique,Concrete
+GEN3386=Tharpique,Concrete
+GEN3387=Tharpique,Concrete
+GEN3388=Tharpique,Concrete
+GEN3389=Tharpique,Concrete
+GEN3390=Tharpique,Concrete
+GEN3416=Tharpique,Concrete
+GEN3425=Tharpique,Wall
+GEN3426=Tharpique,Concrete
+GEN3427=Tharpique,Concrete
+GEN3428=Tharpique,Concrete
+GEN3449=Tharpique,Wall
+GEN3450=Tharpique,Wall
+GEN3451=Tharpique,Wall
+GEN3480=Tharpique,Concrete
+GEN3489=Tharpique,Concrete
+GEN3490=Tharpique,Concrete
+GEN3544=Tharpique,Concrete
+GEN3545=Tharpique,Concrete
+GEN3546=Tharpique,Concrete
+GEN3547=Tharpique,Concrete
+GEN3548=Tharpique,Concrete
+GEN3549=Tharpique,Concrete
+GEN3550=Tharpique,Concrete
+GEN3551=Tharpique,Concrete
+GEN3552=Tharpique,Concrete
+GEN3553=Tharpique,Concrete
+GEN3554=Tharpique,Concrete
+GEN3558=Tharpique,Concrete
+GEN3559=Tharpique,Concrete
+GEN3560=Tharpique,Concrete
+GEN3561=Tharpique,Concrete
+GEN3613=Tharpique,Concrete
+GEN3614=Tharpique,Concrete
+GEN3615=Tharpique,Concrete
+GEN3616=Tharpique,Concrete
+GEN3617=Tharpique,Concrete
+GEN3618=Tharpique,Concrete
+GEN3640=Tharpique,Concrete
+GEN3641=Tharpique,Concrete
+GEN3642=Tharpique,Concrete
+GEN3678=Tharpique,Concrete
+GEN3679=Tharpique,Concrete
+GEN3680=Tharpique,Concrete
+GEN3681=Tharpique,Concrete
+GEN3682=Tharpique,Concrete
+GEN3705=Tharpique,Concrete
+GEN3706=Tharpique,Concrete
+GEN3810=Tharpique,Wall
+GEN3811=Tharpique,Wall
+GEN3812=Tharpique,Wall
+GEN3872=Tharpique,Concrete
+GEN3873=Tharpique,Concrete
+GEN3877=Tharpique,Concrete
+GEN3941=Tharpique,Concrete
+ID000=Rebels,Const Yard,256,988
+ID001=Tharpique,Outpost,256,3432
+ID002=Tharpique,Windtrap,256,3289
+ID003=Tharpique,Windtrap,256,3291
+ID004=Tharpique,Windtrap,256,3293
+ID005=Tharpique,Turret,256,3254
+ID006=Tharpique,Const Yard,256,3744
+ID007=Tharpique,Windtrap,256,3742
+ID008=Tharpique,Windtrap,256,3295
+ID009=Tharpique,Heavy Fctry,256,3417
+ID010=Tharpique,Hi-Tech,256,3420
+ID011=Tharpique,WOR,256,3423
+ID012=Tharpique,Const Yard,256,3643
+ID013=Tharpique,Heavy Fctry,256,3130
+ID014=Tharpique,Light Fctry,256,3128
+ID015=Tharpique,WOR,256,3258
+ID016=Tharpique,Windtrap,256,3256
+ID017=Tharpique,Windtrap,256,3260
+ID018=Tharpique,R-Turret,256,3448
+ID019=Tharpique,Repair,256,3429
+ID020=Tharpique,R-Turret,256,3364
+ID021=Tharpique,R-Turret,256,3368
+ID022=Tharpique,R-Turret,256,3168
+ID023=Tharpique,R-Turret,256,3160
+ID024=Tharpique,R-Turret,256,3062
+ID025=Tharpique,R-Turret,256,3005
+ID026=Tharpique,Refinery,256,3512
+ID027=Tharpique,Spice Silo,256,3515
+ID028=Tharpique,Spice Silo,256,3517
+ID029=Tharpique,Refinery,256,3874
+ID030=Tharpique,R-Turret,256,3746
+
+[REINFORCEMENTS]
+1=Tharpique,Troopers,Enemybase,12
+2=Tharpique,Quad,Enemybase,12
+3=Tharpique,Troopers,Enemybase,12
+4=Tharpique,Troopers,Enemybase,20
+5=Tharpique,Siege Tank,Enemybase,20
+6=Rebels,Tank,Homebase,13
+7=Rebels,Launcher,Homebase,13
+8=Rebels,Tank,Homebase,21
+9=Rebels,Siege Tank,Homebase,21
+; Scenario 17 control for house Rebels.
+
+[BASIC]
+LosePicture=LOSTVEHC.WSA
+WinPicture=WIN2.WSA
+BriefPicture=IX.WSA
+TimeOut=0
+MapScale=0
+CursorPos=2914
+TacticalPos=2588
+LoseFlags=1
+WinFlags=3
+
+[MAP]
+Field=439,822,1125,1458,1479,1592,1635,1915,3091,3523,3571,3580
+Bloom=199,844,1508,1692,2009,2928,3143
+Seed=552
+
+[Rebels]
+Quota=0
+Credits=1800
+Brain=Human
+MaxUnit=25
+
+[Tharpique]
+Quota=0
+Credits=1000
+Brain=CPU
+MaxUnits=25
+
+[CHOAM]
+Trike=5
+Quad=5
+Tank=5
+Siege Tank=3
+Launcher=4
+Harvester=2
+MCV=2
+Carryall=2
+
+[TEAMS]
+1=Tharpique,Kamikaze,Foot,4,6
+2=Tharpique,Kamikaze,Track,5,7
+3=Tharpique,Normal,Wheel,5,7
+4=Tharpique,Normal,Foot,3,5
+5=Tharpique,Kamikaze,Wheel,5,7
+6=Tharpique,Normal,Track,5,7
+7=Tharpique,Kamikaze,Track,7,9
+
+[UNITS]
+ID053=Rebels,Tank,256,3044,64,Guard
+ID051=Rebels,Siege Tank,256,3040,64,Guard
+ID055=Rebels,Quad,256,2975,64,Guard
+ID054=Rebels,Launcher,256,2917,64,Guard
+ID052=Rebels,Tank,256,2848,64,Guard
+ID050=Rebels,Siege Tank,256,2852,64,Guard
+ID056=Rebels,Troopers,256,2786,64,Guard
+ID024=Tharpique,Sandworm,256,1897,64,Ambush
+ID044=Tharpique,Quad,256,1782,64,Ambush
+ID038=Tharpique,Siege Tank,256,1725,64,Area Guard
+ID037=Tharpique,Special,256,1595,64,Area Guard
+ID025=Tharpique,Sandworm,256,1562,64,Ambush
+ID039=Tharpique,Siege Tank,256,1461,64,Area Guard
+ID048=Tharpique,Launcher,256,1396,64,Area Guard
+ID045=Tharpique,Quad,256,1326,64,Ambush
+ID046=Tharpique,Tank,256,1257,64,Ambush
+ID040=Tharpique,Siege Tank,256,1263,64,Area Guard
+ID041=Tharpique,Special,256,1070,64,Area Guard
+ID049=Tharpique,Quad,256,991,64,Ambush
+ID043=Tharpique,Launcher,256,1023,64,Guard
+ID042=Tharpique,Launcher,256,948,64,Area Guard
+ID033=Tharpique,Special,256,865,64,Area Guard
+ID034=Tharpique,Siege Tank,256,811,64,Area Guard
+ID032=Tharpique,Launcher,256,789,64,Ambush
+ID030=Tharpique,Siege Tank,256,596,64,Ambush
+ID026=Tharpique,Launcher,256,542,64,Guard
+ID047=Tharpique,Special,256,469,64,Ambush
+ID035=Tharpique,Launcher,256,421,64,Guard
+ID036=Tharpique,Launcher,256,295,64,Area Guard
+ID029=Tharpique,Siege Tank,256,276,64,Area Guard
+ID031=Tharpique,Launcher,256,155,64,Guard
+
+[STRUCTURES]
+GEN1022=Tharpique,Concrete
+GEN1074=Tharpique,Wall
+GEN1078=Tharpique,Concrete
+GEN1079=Tharpique,Concrete
+GEN1086=Tharpique,Concrete
+GEN1087=Tharpique,Concrete
+GEN1138=Tharpique,Wall
+GEN1142=Tharpique,Concrete
+GEN1143=Tharpique,Concrete
+GEN1150=Tharpique,Concrete
+GEN1151=Tharpique,Concrete
+GEN1202=Tharpique,Wall
+GEN1203=Tharpique,Wall
+GEN1204=Tharpique,Concrete
+GEN1205=Tharpique,Concrete
+GEN1206=Tharpique,Concrete
+GEN1207=Tharpique,Concrete
+GEN1214=Tharpique,Concrete
+GEN1215=Tharpique,Concrete
+GEN1271=Tharpique,Concrete
+GEN1278=Tharpique,Concrete
+GEN1279=Tharpique,Concrete
+GEN1335=Tharpique,Wall
+GEN1336=Tharpique,Wall
+GEN1337=Tharpique,Wall
+GEN1342=Tharpique,Concrete
+GEN1343=Tharpique,Concrete
+GEN1401=Tharpique,Wall
+GEN1406=Tharpique,Concrete
+GEN1407=Tharpique,Concrete
+GEN1465=Tharpique,Wall
+GEN1466=Tharpique,Wall
+GEN1467=Tharpique,Wall
+GEN1468=Tharpique,Wall
+GEN1469=Tharpique,Wall
+GEN1470=Tharpique,Concrete
+GEN1471=Tharpique,Concrete
+GEN214=Tharpique,Concrete
+GEN219=Tharpique,Concrete
+GEN220=Tharpique,Concrete
+GEN221=Tharpique,Concrete
+GEN222=Tharpique,Concrete
+GEN223=Tharpique,Concrete
+GEN224=Tharpique,Concrete
+GEN225=Tharpique,Concrete
+GEN226=Tharpique,Concrete
+GEN278=Tharpique,Concrete
+GEN282=Tharpique,Wall
+GEN283=Tharpique,Concrete
+GEN346=Tharpique,Wall
+GEN347=Tharpique,Concrete
+GEN411=Tharpique,Concrete
+GEN412=Tharpique,Concrete
+GEN413=Tharpique,Concrete
+GEN414=Tharpique,Concrete
+GEN415=Tharpique,Concrete
+GEN416=Tharpique,Concrete
+GEN417=Tharpique,Concrete
+GEN418=Tharpique,Concrete
+GEN419=Tharpique,Concrete
+GEN420=Tharpique,Concrete
+GEN421=Tharpique,Concrete
+GEN475=Tharpique,Concrete
+GEN476=Tharpique,Concrete
+GEN477=Tharpique,Concrete
+GEN478=Tharpique,Concrete
+GEN479=Tharpique,Concrete
+GEN480=Tharpique,Concrete
+GEN481=Tharpique,Concrete
+GEN482=Tharpique,Concrete
+GEN483=Tharpique,Concrete
+GEN484=Tharpique,Concrete
+GEN485=Tharpique,Concrete
+GEN539=Tharpique,Concrete
+GEN540=Tharpique,Concrete
+GEN541=Tharpique,Concrete
+GEN542=Tharpique,Concrete
+GEN605=Tharpique,Wall
+GEN606=Tharpique,Wall
+GEN615=Tharpique,Wall
+GEN670=Tharpique,Wall
+GEN671=Tharpique,Wall
+GEN672=Tharpique,Wall
+GEN673=Tharpique,Wall
+GEN674=Tharpique,Wall
+GEN675=Tharpique,Wall
+GEN676=Tharpique,Wall
+GEN677=Tharpique,Wall
+GEN678=Tharpique,Wall
+GEN679=Tharpique,Wall
+GEN735=Tharpique,Concrete
+GEN737=Tharpique,Concrete
+GEN890=Tharpique,Concrete
+GEN891=Tharpique,Concrete
+GEN892=Tharpique,Concrete
+GEN893=Tharpique,Concrete
+GEN894=Tharpique,Concrete
+GEN958=Tharpique,Concrete
+ID000=Rebels,Const Yard,256,2914
+ID001=Tharpique,Heavy Fctry,256,1208
+ID002=Tharpique,Hi-Tech,256,1211
+ID003=Tharpique,Light Fctry,256,1080
+ID004=Tharpique,Barracks,256,1082
+ID005=Tharpique,Windtrap,256,1338
+ID006=Tharpique,Windtrap,256,1340
+ID007=Tharpique,Windtrap,256,956
+ID008=Tharpique,Turret,256,1270
+ID009=Tharpique,Const Yard,256,287
+ID010=Tharpique,Repair,256,1075
+ID011=Tharpique,Windtrap,256,1084
+ID012=Tharpique,R-Turret,256,1400
+ID013=Tharpique,Const Yard,256,954
+ID014=Tharpique,Refinery,256,762
+ID015=Tharpique,R-Turret,256,1533
+ID016=Tharpique,IX,256,765
+ID017=Tharpique,Heavy Fctry,256,284
+ID018=Tharpique,Light Fctry,256,289
+ID019=Tharpique,Refinery,256,279
+ID020=Tharpique,Windtrap,256,545
+ID021=Tharpique,Windtrap,256,547
+ID022=Tharpique,Windtrap,256,549
+ID023=Tharpique,R-Turret,256,1201
+ID024=Tharpique,Outpost,256,543
+ID025=Tharpique,Spice Silo,256,151
+ID026=Tharpique,Spice Silo,256,153
+ID027=Tharpique,R-Turret,256,410
+ID028=Tharpique,R-Turret,256,604
+ID029=Tharpique,R-Turret,256,744
+ID030=Tharpique,R-Turret,256,736
+ID031=Tharpique,R-Turret,256,342
+
+[REINFORCEMENTS]
+1=Tharpique,Special,Enemybase,12
+2=Tharpique,Quad,Enemybase,12
+3=Tharpique,Tank,Enemybase,12
+4=Tharpique,Special,Enemybase,20
+5=Tharpique,Siege Tank,Enemybase,20
+6=Tharpique,Special,Enemybase,20
+7=Rebels,Tank,Homebase,13
+8=Rebels,Launcher,Homebase,13
+9=Rebels,Devistator,Homebase,21
+10=Rebels,Siege Tank,Homebase,21
+; Scenario 18 control for house Rebels.
+
+[BASIC]
+LosePicture=LOSTVEHC.WSA
+WinPicture=WIN2.WSA
+BriefPicture=IX.WSA
+TimeOut=0
+MapScale=0
+CursorPos=666
+TacticalPos=403
+LoseFlags=1
+WinFlags=3
+
+[MAP]
+Field=3474,3878
+Seed=563
+
+[Rebels]
+Quota=0
+Credits=2000
+Brain=Human
+MaxUnit=25
+
+[Tharpique]
+Quota=0
+Credits=1000
+Brain=CPU
+MaxUnits=25
+
+[CHOAM]
+Trike=5
+Quad=5
+Tank=5
+Siege Tank=3
+Launcher=4
+Harvester=2
+MCV=2
+Carryall=2
+
+[TEAMS]
+1=Tharpique,Kamikaze,Foot,4,6
+2=Tharpique,Kamikaze,Track,5,7
+3=Tharpique,Normal,Wheel,5,7
+4=Tharpique,Normal,Foot,3,5
+5=Tharpique,Kamikaze,Wheel,5,7
+6=Tharpique,Normal,Track,5,7
+7=Tharpique,Kamikaze,Track,7,9
+
+[UNITS]
+ID038=Tharpique,Launcher,256,3607,64,Guard
+ID039=Tharpique,Launcher,256,3368,64,Guard
+ID048=Tharpique,Siege Tank,256,3285,64,Area Guard
+ID037=Tharpique,Launcher,256,3231,64,Guard
+ID036=Tharpique,Launcher,256,3171,64,Guard
+ID047=Tharpique,Siege Tank,256,3093,64,Ambush
+ID046=Tharpique,Siege Tank,256,3054,64,Ambush
+ID053=Tharpique,Special,256,2966,64,Area Guard
+ID054=Tharpique,Special,256,2864,64,Area Guard
+ID045=Tharpique,Siege Tank,256,2858,64,Area Guard
+ID035=Tharpique,Siege Tank,256,2787,64,Area Guard
+ID049=Tharpique,Quad,256,2646,64,Ambush
+ID026=Tharpique,Launcher,256,2592,64,Area Guard
+ID040=Tharpique,Launcher,256,2545,64,Guard
+ID027=Tharpique,Special,256,2529,64,Area Guard
+ID042=Tharpique,Launcher,256,2409,64,Area Guard
+ID051=Tharpique,Special,256,2292,64,Area Guard
+ID043=Tharpique,Siege Tank,256,2215,64,Area Guard
+ID024=Tharpique,Sandworm,256,2140,64,Ambush
+ID050=Tharpique,Special,256,2025,64,Area Guard
+ID044=Tharpique,Siege Tank,256,1902,64,Ambush
+ID041=Tharpique,Launcher,256,1900,64,Area Guard
+ID025=Tharpique,Sandworm,256,1384,64,Ambush
+ID032=Rebels,Launcher,256,797,64,Guard
+ID029=Rebels,Siege Tank,256,792,64,Guard
+ID034=Rebels,Troopers,256,734,64,Guard
+ID033=Rebels,Quad,256,665,64,Guard
+ID031=Rebels,Tank,256,602,64,Guard
+ID028=Rebels,Siege Tank,256,605,64,Guard
+ID030=Rebels,Tank,256,536,64,Guard
+
+[STRUCTURES]
+GEN2091=Tharpique,Wall
+GEN2092=Tharpique,Wall
+GEN2093=Tharpique,Wall
+GEN2094=Tharpique,Wall
+GEN2095=Tharpique,Wall
+GEN2096=Tharpique,Wall
+GEN2097=Tharpique,Wall
+GEN2155=Tharpique,Wall
+GEN2219=Tharpique,Wall
+GEN2283=Tharpique,Wall
+GEN2289=Tharpique,Concrete
+GEN2346=Tharpique,Wall
+GEN2347=Tharpique,Wall
+GEN2353=Tharpique,Concrete
+GEN2410=Tharpique,Concrete
+GEN2411=Tharpique,Concrete
+GEN2412=Tharpique,Concrete
+GEN2413=Tharpique,Concrete
+GEN2414=Tharpique,Concrete
+GEN2475=Tharpique,Concrete
+GEN2476=Tharpique,Concrete
+GEN2477=Tharpique,Concrete
+GEN2478=Tharpique,Concrete
+GEN2545=Tharpique,Concrete
+GEN2668=Tharpique,Concrete
+GEN2669=Tharpique,Concrete
+GEN2732=Tharpique,Concrete
+GEN2733=Tharpique,Concrete
+GEN2796=Tharpique,Concrete
+GEN2797=Tharpique,Concrete
+GEN2860=Tharpique,Concrete
+GEN2861=Tharpique,Concrete
+GEN2907=Tharpique,Wall
+GEN2908=Tharpique,Wall
+GEN2909=Tharpique,Wall
+GEN2924=Tharpique,Concrete
+GEN2925=Tharpique,Concrete
+GEN2970=Tharpique,Concrete
+GEN2971=Tharpique,Concrete
+GEN2972=Tharpique,Concrete
+GEN2973=Tharpique,Concrete
+GEN2974=Tharpique,Concrete
+GEN2975=Tharpique,Concrete
+GEN2977=Tharpique,Wall
+GEN2978=Tharpique,Wall
+GEN2979=Tharpique,Wall
+GEN2980=Tharpique,Wall
+GEN2987=Tharpique,Concrete
+GEN2988=Tharpique,Concrete
+GEN2989=Tharpique,Concrete
+GEN3033=Tharpique,Wall
+GEN3036=Tharpique,Concrete
+GEN3039=Tharpique,Concrete
+GEN3040=Tharpique,Wall
+GEN3041=Tharpique,Wall
+GEN3046=Tharpique,Concrete
+GEN3047=Tharpique,Concrete
+GEN3049=Tharpique,Wall
+GEN3050=Tharpique,Wall
+GEN3051=Tharpique,Wall
+GEN3096=Tharpique,Wall
+GEN3097=Tharpique,Wall
+GEN3100=Tharpique,Concrete
+GEN3103=Tharpique,Concrete
+GEN3110=Tharpique,Concrete
+GEN3111=Tharpique,Concrete
+GEN3112=Tharpique,Concrete
+GEN3113=Tharpique,Concrete
+GEN3114=Tharpique,Concrete
+GEN3115=Tharpique,Concrete
+GEN3160=Tharpique,Wall
+GEN3164=Tharpique,Concrete
+GEN3165=Tharpique,Concrete
+GEN3166=Tharpique,Concrete
+GEN3167=Tharpique,Concrete
+GEN3171=Tharpique,Concrete
+GEN3175=Tharpique,Concrete
+GEN3178=Tharpique,Concrete
+GEN3179=Tharpique,Concrete
+GEN3224=Tharpique,Wall
+GEN3228=Tharpique,Concrete
+GEN3231=Tharpique,Concrete
+GEN3235=Tharpique,Concrete
+GEN3239=Tharpique,Concrete
+GEN3242=Tharpique,Concrete
+GEN3243=Tharpique,Concrete
+GEN3290=Tharpique,Concrete
+GEN3291=Tharpique,Concrete
+GEN3292=Tharpique,Concrete
+GEN3298=Tharpique,Concrete
+GEN3299=Tharpique,Concrete
+GEN3300=Tharpique,Concrete
+GEN3301=Tharpique,Concrete
+GEN3302=Tharpique,Concrete
+GEN3303=Tharpique,Concrete
+GEN3304=Tharpique,Concrete
+GEN3305=Tharpique,Concrete
+GEN3306=Tharpique,Concrete
+GEN3354=Tharpique,Concrete
+GEN3355=Tharpique,Concrete
+GEN3418=Tharpique,Concrete
+GEN3419=Tharpique,Concrete
+GEN3420=Tharpique,Concrete
+GEN3421=Tharpique,Concrete
+GEN3483=Tharpique,Concrete
+GEN3484=Tharpique,Concrete
+GEN3485=Tharpique,Concrete
+GEN3546=Tharpique,Wall
+GEN3610=Tharpique,Wall
+GEN3674=Tharpique,Wall
+GEN3675=Tharpique,Concrete
+ID000=Rebels,Const Yard,256,666
+ID001=Tharpique,Hi-Tech,256,3361
+ID002=Tharpique,Heavy Fctry,256,3172
+ID003=Tharpique,Light Fctry,256,3176
+ID004=Tharpique,Refinery,256,3736
+ID005=Tharpique,Barracks,256,3037
+ID006=Tharpique,Outpost,256,3034
+ID007=Tharpique,Heavy Fctry,256,3161
+ID008=Tharpique,IX,256,3229
+ID009=Tharpique,Const Yard,256,3364
+ID010=Tharpique,Heavy Fctry,256,2286
+ID011=Tharpique,Light Fctry,256,2284
+ID012=Tharpique,Refinery,256,2415
+ID013=Tharpique,Spice Silo,256,2546
+ID014=Tharpique,Windtrap,256,3042
+ID015=Tharpique,Windtrap,256,3044
+ID016=Tharpique,Windtrap,256,2156
+ID017=Tharpique,Windtrap,256,2158
+ID018=Tharpique,Refinery,256,3422
+ID019=Tharpique,R-Turret,256,2981
+ID020=Tharpique,R-Turret,256,2976
+ID021=Tharpique,R-Turret,256,3048
+ID022=Tharpique,Repair,256,2540
+ID023=Tharpique,R-Turret,256,2910
+ID024=Tharpique,R-Turret,256,2906
+ID025=Tharpique,Windtrap,256,3366
+ID026=Tharpique,R-Turret,256,2282
+ID027=Tharpique,R-Turret,256,2539
+ID028=Tharpique,Windtrap,256,2160
+ID029=Tharpique,R-Turret,256,2032
+ID030=Tharpique,Spice Silo,256,3547
+ID031=Tharpique,R-Turret,256,3482
+
+[REINFORCEMENTS]
+1=Tharpique,Special,Enemybase,12
+2=Tharpique,Quad,Enemybase,12
+3=Tharpique,Tank,Enemybase,12
+4=Tharpique,Special,Enemybase,20
+5=Tharpique,Siege Tank,Enemybase,20
+6=Tharpique,Special,Enemybase,20
+7=Rebels,Tank,Homebase,13
+8=Rebels,Launcher,Homebase,13
+9=Rebels,Devistator,Homebase,21
+10=Rebels,Siege Tank,Homebase,21
+; Scenario 19 control for house Rebels.
+
+[BASIC]
+LosePicture=LOSTVEHC.WSA
+WinPicture=WIN2.WSA
+BriefPicture=IX.WSA
+TimeOut=0
+MapScale=0
+CursorPos=1196
+TacticalPos=934
+LoseFlags=1
+WinFlags=3
+
+[MAP]
+Field=3681,3788
+Seed=582
+
+[Rebels]
+Quota=0
+Credits=1800
+Brain=Human
+MaxUnit=25
+
+[Tharpique]
+Quota=0
+Credits=1000
+Brain=CPU
+MaxUnits=25
+
+[CHOAM]
+Trike=5
+Quad=5
+Tank=5
+Siege Tank=3
+Launcher=4
+Harvester=2
+MCV=2
+Carryall=2
+
+[TEAMS]
+1=Tharpique,Kamikaze,Foot,4,6
+2=Tharpique,Kamikaze,Track,5,7
+3=Tharpique,Normal,Wheel,5,7
+4=Tharpique,Normal,Foot,3,5
+5=Tharpique,Kamikaze,Wheel,5,7
+6=Tharpique,Normal,Track,5,7
+7=Tharpique,Kamikaze,Track,7,9
+
+[UNITS]
+ID051=Tharpique,Tank,256,3540,64,Area Guard
+ID037=Tharpique,Launcher,256,3349,64,Guard
+ID048=Tharpique,Tank,256,3295,64,Area Guard
+ID038=Tharpique,Launcher,256,3276,64,Area Guard
+ID026=Tharpique,Special,256,3102,64,Area Guard
+ID035=Tharpique,Siege Tank,256,2972,64,Area Guard
+ID036=Tharpique,Siege Tank,256,2904,64,Ambush
+ID052=Tharpique,Launcher,256,2837,64,Area Guard
+ID043=Tharpique,Launcher,256,2835,64,Area Guard
+ID042=Tharpique,Launcher,256,2833,64,Area Guard
+ID041=Tharpique,Launcher,256,2831,64,Area Guard
+ID040=Tharpique,Launcher,256,2753,64,Area Guard
+ID049=Tharpique,Quad,256,2717,64,Ambush
+ID044=Tharpique,Siege Tank,256,2582,64,Area Guard
+ID027=Tharpique,Special,256,2586,64,Area Guard
+ID039=Tharpique,Launcher,256,2506,64,Guard
+ID050=Tharpique,Quad,256,2388,64,Ambush
+ID045=Tharpique,Siege Tank,256,2318,64,Area Guard
+ID053=Tharpique,Special,256,2253,64,Ambush
+ID047=Tharpique,Siege Tank,256,2244,64,Area Guard
+ID046=Tharpique,Siege Tank,256,2249,64,Area Guard
+ID024=Tharpique,Sandworm,256,1949,64,Ambush
+ID031=Rebels,Tank,256,1389,64,Guard
+ID032=Rebels,Quad,256,1326,64,Guard
+ID033=Rebels,Launcher,256,1258,64,Guard
+ID028=Rebels,Siege Tank,256,1199,64,Guard
+ID030=Rebels,Tank,256,1132,64,Guard
+ID029=Rebels,Siege Tank,256,1130,64,Guard
+ID034=Rebels,Troopers,256,1134,64,Guard
+ID025=Tharpique,Sandworm,256,1050,64,Ambush
+
+[STRUCTURES]
+GEN2436=Tharpique,Concrete
+GEN2437=Tharpique,Concrete
+GEN2438=Tharpique,Concrete
+GEN2439=Tharpique,Wall
+GEN2440=Tharpique,Wall
+GEN2441=Tharpique,Wall
+GEN2442=Tharpique,Wall
+GEN2443=Tharpique,Wall
+GEN2501=Tharpique,Concrete
+GEN2502=Tharpique,Concrete
+GEN2506=Tharpique,Concrete
+GEN2507=Tharpique,Wall
+GEN2508=Tharpique,Wall
+GEN2509=Tharpique,Wall
+GEN2510=Tharpique,Wall
+GEN2511=Tharpique,Wall
+GEN2565=Tharpique,Concrete
+GEN2566=Tharpique,Concrete
+GEN2570=Tharpique,Concrete
+GEN2571=Tharpique,Concrete
+GEN2572=Tharpique,Concrete
+GEN2573=Tharpique,Concrete
+GEN2574=Tharpique,Concrete
+GEN2575=Tharpique,Concrete
+GEN2629=Tharpique,Concrete
+GEN2630=Tharpique,Concrete
+GEN2631=Tharpique,Concrete
+GEN2632=Tharpique,Concrete
+GEN2633=Tharpique,Concrete
+GEN2634=Tharpique,Concrete
+GEN2635=Tharpique,Concrete
+GEN2636=Tharpique,Concrete
+GEN2695=Tharpique,Concrete
+GEN2698=Tharpique,Concrete
+GEN2699=Tharpique,Concrete
+GEN2759=Tharpique,Concrete
+GEN2762=Tharpique,Concrete
+GEN2823=Tharpique,Concrete
+GEN2824=Tharpique,Concrete
+GEN2825=Tharpique,Concrete
+GEN2826=Tharpique,Concrete
+GEN3021=Tharpique,Wall
+GEN3022=Tharpique,Wall
+GEN3023=Tharpique,Wall
+GEN3024=Tharpique,Wall
+GEN3025=Tharpique,Wall
+GEN3026=Tharpique,Wall
+GEN3027=Tharpique,Wall
+GEN3028=Tharpique,Concrete
+GEN3087=Tharpique,Concrete
+GEN3092=Tharpique,Concrete
+GEN3093=Tharpique,Wall
+GEN3094=Tharpique,Wall
 GEN3095=Tharpique,Wall
 GEN3097=Tharpique,Concrete
 GEN3151=Tharpique,Concrete
@@ -1163865,88 +1164714,4 @@ yq¦Wke×#ŒBÂ(åÍ£C~åËßå¯Şı{|è÷ş”Öñs´Z}Ã^aqûÁŸd¥¨oÜÃæ¼Çy
 †¹D8¬¶º0SF{cÈÿò‹8õ:ÙÏ)Şz`ffš”ÂßîÅ4›ãQ"#6|ùïò–7<µ¥Kk=2õÑy;&±
 gD™@ÍâÊ
 ¾ça¬`¥Œ—kl^æ«OØ§C)¬œ?ç022Aœå(¡eºa”’EÅ7x¹æƒÿtS[÷±°´Æ¹³\v}Ç‘H¡IsI%ĞôcŸÓ«9;&,U_2ˆ4®ÔSCàâÔ&PbæZÍjL”$ŒO4X¾÷$q< Yq¸|‡ÏZWãºãM—a¤Yï¡-ß~è(:Í—¶Láû>ív¿üØwp$´×ÖèNLP¯U8ÓúãoS~•¡ä»TëUærÍìÅXk7RÀD‘ç·q?›ëj#c,%ß'ÍR½ ùÇ·Íñ[œéx€E	¹<P‚rP<péxÈ<Á¼û×Ÿ™A"èşÃ#ÿí¿BWZT+UjeÅØè¯½¹51ãâº–‡;Î7÷ïà9Ï¾'O/b¬!Ï3Ò\£±d¦h^×VZ,/­`(Ëeßá\<%ĞÚÖô§Z |éë'©9TIJ˜Âx]±Ş·”<CÉµ´‡İû‚+j|ãĞ_äúİuöo©áHCªš,—ø®aÿ&É0ÒtbM-(Ÿš/È­&PàUYæ3ÓŒi<<é²yzœ]»wsîÜ)VÖ×ùÛOcq%¥ZQä¹$ÏSNÍÖ°¹ù„Rœgl¤‰¶9'Oß¬(ìÙinùäœdüWcy©
-C…Tß¨V+¥+‹œàœBlb´&MãB¢®Šıûoœ¥á”9×'‹CŒ5¤¹Åª¢	,ù†Lä”ü ı7ïajëVJ¥"\Ò+ù,üÆO!¼ü cÆ†g^¶ë^ÿû<ö…÷Ç¢QáU·má7şä¿sÛ½G¸õúËH³œN7&Óm$­^Âñè´×¸ñ×rÿıRöWáº?ñ¯¥×:J’¯>õÈrËMG¹áy_çoşb+¨D³bXëJ¾"Nµ«ï@˜	ªe‡×Ü:Å>g†$5¤yFšÛ}s~É5dZ!EÍ±Ä©¡8ô†	2ÁÜšÃôHN ã£.qš3ˆËKË„aÄøh…—ß¾›ss}Ç°²’23í3v¨Ë7¿}ßQ¸¾O82ìv™çÄ‘cì¹|Æh¢á›'¼ô?ßÈ_¿Ä_ßaiwúŒ<@…t»©·ø·¸XclqÃ‡ë!ø‹£\şá›“|åè${«§yrXAgEïPÃÌâºl„3K¬6ìÜ¹‹©éÉĞÊ`tÎ–M3´[mÆu:­£U——^]ÇX—GO¯!…ÂJ•.ÜtõN™ãèñ³HÇÅ÷²<'MÂáj­Î•W]ÉH£‚µnÄÖÉ*õ€™Q‡’³ìÒÓáÓ›f0ı‡éFSŒÔ*¬trFË‚aµŠÂA/²«	‹#slğ9¸!IÁw,E’C¦5€P[|Y:Y²”€ı›rC‹_RœŸ2ÙğùÌ]ÑíuÉ’·Ven¥O”h–f&G]ÖÛYa³½ápÙó^ÀÿÖÏqìÜ<ïÿ‡Ïñ¥/Ş İ.ƒ^Ÿ#}Şñ}³|èËŠ^·ÏÑÃG©*Yó±‡R Œ1¸ÊbláoÀø|ãş'¬<ö—sàg&p¤¢ßm#¥¤kW(¥S<âÅå%¶OÕè{´Öb\Gà5äiÆÒüÃ(æÀ1NÍwPJ±e¼ÄoşÒRk”)O^FY®%–ó§Nóî|w¾í‡yë;?B­Vcjr’Z£ÁxU²ŞR0ZÈ´¥&\¿¿ÊŸ}bÏõ5¬rYcŠÕeLÔİ¦ZÄ‰%É äçvà[²Ü+à{š$)rÒ\"„Ş…I2[(yâÒÔà»b#TB }M­ªXk¶Nú¼ôY;yãï~jÙ'N5İ’ËÖÉ*tÄö­¶ˆyw$#ó6ÆĞÆ/{ñí|äÓß İéqÃÕ—óØG®Îqù´äÂyC¸<Ï¿µmN³cªÊ;êT=K;T\±	N/[:‰Ë®QÃbè³­°ùl«ç¬F9zêÍŠds•gÿÚe¬¶–¹fw•‰†æºí—ñé%¿ØåFÊ‚—?K³k"Ásg–[wx,÷,Û'<Â$cuà1ä¬\vLù,uú¬ù,vqçWsätÍR-—Æ1Iœ122Â·>G§ìÙµƒ}3V¯Gåhc¨”½P£¤$Ñ’šŒĞOË,ŠŒ9éL¯,½ĞÒ¨¸tß“Ôˆ2A9¢ŒÀs	\A/Ê‘ÊRòıPào>¡ ?’(5˜U‹”E­Tš\[tîĞ¬gD©df¢Ê_½íyÜyïy^ì!<‡üã	VZ	~P1ãDcµK¥DË0Šğ=!za‚1EñÌ¨Ï>o/÷]ÅS}^ôŒmÌL4p…eµg˜hÀÅuM;4l™pé¤ãåŒÙ¾Ã˜ŸrvÍ2SwØ6Y"ğç–6qa¡Ï3lbË˜O_;ÔKÅ7Ìw|¶Æô>;&‡>S•„M£½fš†01„LTĞa´
-©˜¸Ï'ÿåŸëòÍ ¤[AT¡xŸ˜@º%¾ıÀ“äyB–d\\µ´ı†v=¤Pd94«%Õ Oìßæòø©§Kò4%ıÈ#Î‰)(Fk5qfq6@Œ’'ÑÆĞî§8
-ÒLRi_g ¤EaĞB!,P«’d×-’JH„cˆ"t}ı!Í:¯{ŞNV>}Œù~Lš—¸¸"
-$Q§8Jòìk‹Uíº‚…Å5uËµÜıÍØ²e¬fui‰†—aŒåæıunØ?F»¯™_Òî¥4*Íª"Í,®’ÔÊM´!Ú«HÖúšª'è¦’‘ŠK/‘ìÙ4Åş­ßU¬GĞ(MC{h™ndt‡.ªf0lm¦´ú†±Š@Vƒ¸¸{A9…¢â¢Ô’“³iÜãó_¹JÓ4j”´4kMŒÉùÌßÿ¾u¨CœÊjHN€GF/s(»^ÂÄHßû£>'Î·¹lÇ(¹'xÉõ÷ò±/l)îI|Jo ,ôò–ÂÊ˜RµD–ÄXS˜|Ï!Ëiªñ=gC(Y¨|µ±(ynñKÑ…›Åš×Š Ï2–D»dZSñ:7X¡±FáûÊÉ„•@ƒ(±k““Î±ÒŠ©FÒ\»Q{XÙ0µÀÚÛç½ìİµ™åVÇœÆñ²<&×–å®æÆct†šM“eºaÁF^˜_£Z‰f¼ê0H$À²ùã0Ñhí‚°¬÷Ê¾A:>Á0S¡êZ¡¤dD™‡çæ„‰ Ç¦çÂ 6ø¾ÂuŠË'jeEw‘I”d´†9jÄcë¦QZ¹“2Zx~‰•¸ÆæÍXûêgÄt‘O¨dJœ:ø¾ÛfšŒO±r~™zÙ#w-££sL{ÛÊ>´2#HR«ÖÑŞ+Hí¿€ÖD‰¥H2 Ns”İğ éâŠ4ÇXº?h‹ç»³'‹ùt\§N*åPXA
-[˜İ^]è£¾ëÒ2J`ÏÎQìƒç9r²E˜¢” [\ó²0Òcz¬Á®©2gzen¼nûÔİÂpãZX—ªëa-»8 QØ³mŒå±ÓÓ„±ÃHBíŠ¦Tóà±6Úä§Bfb¬ÈµÜPªTP&!Õ‚ÔøøJ“%…‡”9hßğñTq÷B)P8¦ÈìE”’DÓÓ’7¾~/çzTË.R×ÙÕªûôlœ±eÄeiÑAJÁ‘Ós¼õÏáŸ¿ø(¯zÑA†iÆÙsk´ú!O¾È¾}3«8)ÅıFÀĞºdOG mÎ¹ÙkÇ–jXçXk	G[È0s)ûEtºï@˜fa),Ñ¦øpÓÜâ:Å-$Xƒ¶ßKesPÂ¢³œLXÀÈäÍj%ÀßHÿºfï?÷}Wq÷ƒç0¢8ëu®ñ]zI°o«B*A·;ÀZËöíÛè¶Û¬´:ä:c˜§ÀuNÌö8¸g‚T[Z=M9LŒá(K–ã*ªÁÚ@±>¬!E
-N‰¨ßÇ¯Õ(IC¤ƒ#4iá•Ë()ğòëQ…ª—b¤Ït5c¶•±}Lf1R•IâVf—böo¯p÷±»6û¬w-å ”ŒTGÓh”8½<àµÏç¡ù”¤Y¯c¤Ç3¬¶#™g|´ÁÖ-“<yx®Ğ `ÉóœõnŒÒÚÃJ8 ÏFh-üëWåg~ì¹|÷AI®sÊ¾âÜºbº’`…ÀE¦Š17šZÅEJEo˜á: …&Óci
-Jc”ç@’|	½°ÈÈœâv0E‘ÕJ:}I£bhõ%u?çúı„áÙ•Ú*Æk.alèÇšÍ£°Ò,,,!•ÃÜü< 
-q†±HåPra²¡U°.—³>p˜.KæÛ‚-£‚Õ¾aS<¿Æ–R€¸bŸjIÑñ}FË’v¨Ù1áÑs¦«	¸FÕMˆmÀ ôÙÑTÔƒ”a&ÉÃ-—‚a”±sÒ§öo‡0Ê‰“6Öæ´Ú	YÍbµÁU¢wWC_hQ¯¹dYdØ&†üã§¾A¥VæÎ{a´Y¦39Â±c³¸®‡r
-¸1bÈ‚|¸™Z¹[ˆaj´£?ıúïc×şã%‰T.İAÂÎ1ÃÅ5ÍHÍ§êEœ_“lŸp0™EË¹õœ8•ì·8pj?_AÉeÃN1-„	3{nàô©SLªßQXaISQÜ>–ë4WL×³-Á–QnåeÅÇî<Îêz„ãûlw¹¸uÃşMşöCŸcbj´@/^¤µ¼À-ÏÜAœ[¦š‚~İaÌæQ—mc’ÕË¶qÍBË²sRq¡e™ªIcX˜ÏØ7°ÖêÓ,WIóœzÙãÂR—Éf‰å¡O?Ê‰}cŠ©ZÆ™5EÅ‡Íã9-—M£mÃHà*Á©¹‘ªË J	S‡jÅ^ë€çK„ÍQÒòÍÇ¹8»†_vyÑs¯%³E ÅuÏ¸#|\a¸íÖë)#ÍI˜Ìdf4Wï¿eoÁdOƒ˜nL ÈQá2SA—a4ÍHUÑÂ®é
-F'¬õaûX‘VƒÜaºáŠŒn$H¬`ÏWQM$gqeŸÑZB?uéF)o¼aœ161ÁìÅ‹”ULÅ(’NßP©(êÊb´æô²ÃöIÁrO³©éql6á¯ØGàÀGï<ÉRÇrp™³ìßÖàìb‹Ç.çÏwyŞM;q‡F	–{…âhÛ”âÂŠb¤loäÌ¯6+Î¯ºl‹9³VbïxÈD£I8ì›išœìV™ª¦l¡ÛK0V3ÕğèÆ‚z 57çÌº$Fƒ>Ç+\µ)d~İgû´di5¥^dqÊTSE9¾cèõZä¹`aiÈÌtPR1¬wc´£Z”*>ßøÚ½|íŞ3(4ÊõiõŠ+î”t7‚¨”€M›&8sJĞ†8eM‡X[ÜàipY–"=Áç¸¸ö"®İcXJj$Ó4L×%ƒÄ0H²BJ-Š$‰ Q¶¬KÌ­ôéõ†,.­3µ%çâªG³Ò‘<rt–ñºÇÙk4<‡éŸ4-æ`G#a½W\~¸³e©3Hr}[K-Í¦1ÁŸu]S’ïyÛÍs=—82|é»çI³‚”q]Ë¦†Ïz˜‘Ë®§3ô¨ùåR™•nÂxmC=\òé$š]ã9óÃ*‰YÍ*l8İ«³oB[ŸÕvˆ§$5ÏÒ5ß°<”¤¾ ^…n¨8z\6p|ÁçÀæ˜¥uÅÌ¨`a­PF/®k”è‡9A¥J–®à8ßµD±Á˜œ‰±*‡O¬¥…;©—8~fF³Nšõ8zè0Û¶mb}½CctŒRµÊxÅgf(QÜu\R¬æ<sW‰GNê§×4J^ªÄ9Ë}A³ê€-F óñ46O¹jrHCfÄêÁ­ëZ*%AÂãGO£uÆu;=ŒğÙ<Öæ”ÑôòÄù+™™ôz’Zµ¸˜±äK†qÆDİ0L4+}ÅdÓ°°V?ÕºÏ®é„k’mc9g–47ì°]©rù¦Œcsğ¯Ø'3î¸oåüša¤"xõ3ÇØ±mŠs1ûfV{šé‡DñğñY±_"¥"sgØáœçñev„œê—Ù3n™í”DD¹àap)9­ÄaGC°<ä}MÍOñ=Í¹õ€ı›BZq•ñú€…–Ç¦	˜[ÌØ¹©ÂÃG–ÉRÍäˆbÛ–*{…Ñ×Wd™&ğş¢º$ID©R¡×)—=VW×¸üò½œ<qš‰ÉI²<§“:HaÉ´¡QñHSû_ŒìOç¾ «õŞ?06ñå¢#—–õE6wqëÎËyÏ‡ïà±'[üèóf¨–0±”<µĞêfäÊm.’L”‰Òœ¦*xv!%ã#U¶L+âÔb¬ÄÊè´bYíjFj…U¼+¶43.v«ÌŒEôCAÉÍ9¿.Ù6j¸°î±k<åL»Ê•›sÏ)®Ü¢8º¢Ø>’ñºçl!Ì}.ÌuØ¿£†ãXN/i®Ş^åÄbÊæ‹PÑ\¿IÆàúeÜ|¹¾ËîFÆ\XbOuÈùv•í£†ùø"Ãñ’Ôàº.cÁòPQó#ºC‰
-„pH²"`J)ÃJßc¦™rqÙ0=f9~QsÃi>óÀ¿ú‡1VŠ()béƒ@Ñî9H©¨•<ı%¾ùÀ	V×ÖÑÚ°ŞÊ¹êºÆ†½—_IšeäYD%¤I¶ùôÅ$ƒÓwóÄì³	ü§Á¸Bqÿƒ§9~a“DÌŒ4YXøÛvíæÏ?v—ïÛÅ£‡2âÔåOZ´X$cõi·+Èt¡§¯•q&èG×)B“tãIè%‚f9#ğıP0Ù„ö PæÎ4ó]Ÿû%¼ìú€f-¥=lK™_‡½3‚3KŠ½“†Ë’+¶Îµ\öMfœYq©ñ5{vLKÁ™eËÓ	ÇæSvL¹8®äÜšb»·@¥Z!Ê@š«ÅDMòÈEÅŞ‘˜a-„ókÓîĞĞï'T+Åí…–FÓO\åŒ¹n‰™ºæší9/q`SÆ–‰„Õ¾ÇÌhÎZ·Ä¾­'Î·Ét†t*´»	İ0ÁqqƒÔ°w‹äÉ£…¸ãÅ7lã£ûdq­„Ô[)åRy#ãµĞ/Z«yÖu;)•|­ù³|=‡Î<Êäûw¡©ÊÌïmŞîñ¶_ësâÔ4&™høôcøàrë7²ÚrúìY6Õ;Æ]2#Bà)Ë0‘‚DIf®„pCüé9)
-%O¦%ÚJ<×¥»è4Ãq@¹i–Å†JI‚Õìœ®Pw#Öú–FY°ÚL8,´-›š‚…b×¸b¶'Ù=&8»î±gÂĞK}Â$g¢!xàB‰›¶¦œYwØ1fYÀ0¯0Sîwøä&×¨‚‹íÂò6?pØ>"Xì)&ë+ŒÉ¦‹’$Í(¹!qVŒ‘	ØË³ùäO²iÔgïŒâÖ½’o<ºÊˆ;`} hT%Ö¦x®Çç¿uš‰±çç»"M§—¡¤ÓN)WI"­ùlŸ®qÛ•ÓìŞ2ÎM&¹|÷$Wí˜áÀö:›'›Ü>Æ;JìÚº‰[kl©²Ò‹Qn™¿ıÛ_çÎ¯<ÉÒÊ2ƒÁğ÷ÿçG@ ¯{éµØáï±2ÿ\.¿¦F?Ì­¸|ßÕuşòŸ?KšÁ—½›ôR5P-Aª%³±4)Ü=Æ†8—.¸JÓiñ½WXâÌA)K·›Q)	|Ç¡İÏoz³ÚULXV{–fÙĞ=Æk°:´li
-æ;0S‡¹b×8,´&›EÄÛÙŞu¿Ïw/j®Ş$Yê&.İavâÒô2Ö‡‚Í#­È°6t™®¾µ,ÙÚÌu%“uÁJ'grÄ¡[<µj@˜¸†ªŸÓºŒnßÅ—¿t/ËËó³‡Û¿ÿ§xà¾‡p•ä¡ÓğÌıšõ¾Àâ23ésËÁişõë'H³l#ã h¦µ±\˜\¾gŠ­B^rë6÷øúÃk´Z	{Gg[>WmÑÄZC­ÂØXÍå[+ÜtóôÏ‘™¼P9=å a¤Ñ«cøåQZ¡¢ì&t†šRàóÇo¼‚ajqLH¨%Ï"¬fB¥,±¸Ht‘¤V2-¨x–(+ôÊ Ã(…Ö0ˆ‚è†’ZÉ23ã2QsXikÆŠÑº`¡+˜ªe,õ<f‚Õdf–:†ZP@ÏRjz‰dzL2ßÉºaØ°¥ihx°ûŒUbÂÄ ŸÀ³ÌuvŒ
-f;‚™ª%I5-*šj€–cH2Â$c¼é±ÜNim=âaáHs°Ö¥–Oáá‡OòıÏÛÃîMU>ø¾ÿNs¤Î©sK\µÅ"\!a´j™]Šù™W^À-®Æb¬ÆWEï:Ï5äF²Ö©øM.j¼æög×]¦ê–W—.®ìšĞ|å±˜—^çèœTmæ‘£-²LázŠ$ÿ¡àßßh,só]œ±WÒv¨»}J~ÁğUÜŒö0§äbãâú.^\ljYü6'Ë ×–ïÙ*†™ËÅ®‹#®,lfyf1šb'P ìå+Q¤^ÒŠ€*c-a¬+g¬t-“UXnçŒU,‹mS¸‰ÉB[0Z-lb­`¤dÉsÉH¢DÎJ\f¬bÈ…ƒçjÙAd™iHÚ‘`¼b˜ëÂÉUË¶ºÀ/•iuSf9©öğH¯»dÂ'Ï-¥Àßpõ
-â4'É‹û•ÿÓë®`ß´â‘³)y:äøÙynØ%Ù4YaqEĞ(e´‚©I7’¼ñe—ñÊgmeëx¡6­
-z™d¬ji¦ôöëÇéD.#•˜õÈc¦¡„g—]&*)ÇçÏ>Xfv]‘™ûn|6÷Ÿè¢-(7 âæOO.lİTÆÔïÀu÷‘d TJÉuITË0ƒrÉaq —ÜÏC'pãUKšmäøm$¼kUc-U,¬i·Cöm.Qò$F8`ŠÄ‹45TK
-cYj©”k]ËÔ(hGĞê%E;„™QËZ_2Ù0¬$ãuI/2(¡ñ=Eœ2ã l#5k}ËdÕ°º,õ`¢æ¡*#È¤E’æT*†Õ¡¢¤ÚÎ·sfÕR«2¢ÜEg	ÿwcçdiVŞçç„/İ|;N÷¤ÙÙİÙİÙ,Q$!@d\B–… „UHeYrPI¦T–-,»„dË²)Ëˆ$¢HlbwÙ0ÃÎîÄĞ¹o¾_>çø¯¡Ê6ÖnÿÓÿuW×=}Âû¾¿ç¦­«ª§5qœãyŠ¢´Ô}Ç(-¹aYrâö»ùü—"),7Ì[<?d­saÇrrN/­Ñ­§X4İzÉîÛ¯yÉõ<vvÂ±}Š×7›Œ&9¯ñ…Õ(i0ÂÇ—–3Û>s^Îò¬bwª±B ı
-UûÀ%ÍS—¶9óáßaq¦FO˜&%Ó´Ü3	<#&N¡«³#pÒCJW…!¤E5e:É$³ËÇ¸÷‰5Î­Yiƒk4«”°aÁlíô¸¸!	µcÿ¬‡Òbh„’´”¾%Nµ**Ç8s´jU˜´@¨¡75,4½‰Ã—q®ĞÒF(˜¤‚n­úiÕ 'ØHšİX2ßñˆ¼ŒARÃ/v'–™ºÁ8ÍlÍ<p±d±.YŸztCÍ …@KF‰¡rWñş}-À•^Õ÷ğIœUùÉCGoä;¥7Œ9<{5fj1rxŞ
-¸n.%/A‡A3Ó(Øè),hj0§|æñï±=Hi„Uşmwrr¨•Pı$ ¥ŒÅLÃ°;4œZ-øø§ÿ+«÷}–üëã»ûºÊ	˜g³h©Zãw¿ŠäÌ´ªjYàA e…•DÊğÉ/ÜÇÅÍ”[ö{X\ªb`¶¤æ”°ä.`©ªtë>ÖAéÌ^›Ï’—_A’8ê‘ +*Ğ]¨$£i‰±’NÍÑ]eıÌ%ZêuAš	’ÔÑĞ)tkŠİ‰£ÀBGÒŸ
-f›Á¤ 	Æ¹a½/8Ü±lŒ‹-Ë0«jÇç%¯;–ë†Aá£E‰Ö…"NFätêš¼¨øAªš[ïUù‡/}óq®ng_òé§!Í¶ãûê)#…’‚‹}ŸãsIµ£HKV˜+Xß)Yî”üÑß\á£ö{„µ€¤4š÷=ô4?÷‹äOŞ’¾ñğu¶‚áD2ÓtŒRøË{¶øƒßşç¼ê•ÿÙnƒµ+ëLw6¹zuí‡hı,pñ
-QéË$iIó_/ªbÍ÷:z…“¼áEÙ"ÉJvÆ%‘td% <„-ñ´fqÎ§,-FˆJÂ¬¹±ß%h%0"©ˆsƒ¯ÆJÀ ¤G34Ä™ Ô†ŞÄ1Û”L»g7tj0JÄ^ú:‘ 7……¶£UYÆvèØÂlÓ0Biæj£D¡…ÅÇ²:VìoK†…G×ÏÈUƒ,-ÒĞhD”V0šd’
-_Y¬øÒà©‚qîÓöš‚Ì†Ô"³9óKQHÒRsp¦H÷…5’ ¬vÖi.é6JF¹Of4ñx‡şí*_ûÊ½>²Bóô“gHòÔ½jLÏÓ%QKæW7rÎœÛ&Ò†ßıÀüŞŸáìÙsÜyò¾<@»‚"ÏŸùh!B„ô(]H’BO’[…ïKrSµp¥« B:¬òĞZ¨‹$-«©I^Øï— ´ReEÍ®òñ{	Ù¢ràZWƒ®â ¾"Ë¤Ô=%à)'°*&E>$¹,ãÌÒ­I†IÕ[¨ù0Ê zSG·nN2¦™FKGÍwäF0×RìLm™2É¢Œ)Œ#Ğ–´pyAà+4)B”—ùƒDº_•Œs/ªì¡£Ä¡÷ºš±ñ¨‰„k=Ë0õèÔ4Íš¤p{cwÊQ8M«æïuñ¦a™›ŸÃSI­€<Ï¢$5!ÆU\ ?ùÄ>÷ĞÊ%œ>·ÎWÜâüågkÜqã!,/0I²pø@!p6ÃØŸ¢Ì¾ª’'WIq–¸ĞŒsEZVómB
-j¥t
-”¤¦‹*YK•®øµ¶òïZ‹ö$R:”¨¸wya©íIŒ«ví{dá.íV0É8+}‰qŒÁÓ®L›Š7˜–_Y²Â¢0äÆiIVV—Rc“ÌPó*T]äUıøĞŒ‹R’¸Ğ,´<RëÉ¼
-¦™#TUÊ9ğİ^bÈTñqk	TARTG@3l+ş_ËKR¤_e¨0À!éF†QIV±ëÃJMÍ—X—3™ÄøÚ'‰c–÷/rİ±£(©Ç~ì4X‹/K$%ıÊ?÷®[ùñWu¹ûÆˆ#s)¯¼óËìŸ«WÑN•5l‘#Å³X N:66¶¹÷áıg	¼©Æ„¬‚¥uSÇ(1RÁ4lìæ\Û5ìö¦yUüéÇ°=°l»qX•.©LÛÕ„•øşN‘—•?7+,'X8r+—wà[g’ê>àëêÃßƒ*UdW‰@V.^Y¥kµöÚgËÌñĞj†T…©&™Á§´O
-J43-IVTÏ9ë,)ã¸—#¥‚½É%Ïó0æ{0HCQ|-* %5RKR#®¤îWd_	+)•G¨q©YhT-sµ÷UÉZÊÂP‹1’á`Ä·N]"ÉSÖ·68ùk;”TEÉ—¾}™4éñ¹‡6¹ãÎãüÁ_<ÍgìÓ‰xlåue-»ı1<qëÌ|ü? Kr>wïYêÁ£ÕŒœs8+öæöÀIÉ4ƒvh°Baœ`;Æ¹Ç4lNàZ_Ğ›@o*YBêØì'ô'‚ié@TüÂ”ä¦ªæF’fÕ gná+÷_äÜ•m¤MÀ:,[V-^‹¢@áë*¯gËj+Ìóœ"âÍ§ï8µ¦¸ïÉ]œİÛDYÍ"J	ÖUL^!+ñ²Ì¶|”„¥¶_İc¨şFklUdP8ŸH;0´¸ÂfœBHÉ´ĞÔBIh¶ÇUY<%‰ñ&Ã:É¤ôğµÅÓß{19âÔ’eks”¶œ½°Ã—¾ò>|šûï{Œ"‹1¶š»¼¼•²¾“ğµ®ğ·ÜÀåõ>Ó´DHÉb×#ÈÆøJ2ŒâÉ:;ƒÒ!R«gq°·¿ñnî¼ãÌu<¤+¾oŸ0B‚Ó$Fç±§CÉLµ@„ÔE\X®öÃÄ0-Iİ‡~ÉÆnA™åõP"¥ñªD%¡r”%iÌh¸ÃËn›ÇWf¦OÏ%‘gÉRC-`Ši!h„ši’«9¾ûô*G¯ğé{¯2ÓÖ¤…$òŠ’¤€È$…¢îâ\á«j«?<ï±3D*G*…5eYhGéJ¤1h%™OTÀL'%qá¨IK8´IÂpø*°äÖ#ô`ùÔdI?ö)ËJ‘úª
-Ê {—at;M¦IBY *:i)xâ\õ![kĞ9ıô‘°Üxıİ£D~ÿ~ñsi6ÂJ>ùL`&êRB\±CDÁ0.¨{0ÎÁ‚+#èîİ¨G±¡æWù?Ï)-qfPˆïçì•´äÆYÒ:VG
-¬eƒöÂÏ¡%$…¢¶~æå3,Õ3¶'’N£*ušIìh7ı‘£]³¬õmÅæÈ°ĞÒ|ô_`ß\—GN?E·.QÂP£¬ºÄÎ·Ã¤UÛ;öua”–ÚÕ…pTYĞ,F‰›—%›SÁ¾Z‰’íXV’©Ògjjø*g&²l¦š¦2RIœ[Z,uL‹¡çˆ‹€ÂXæºši&hGíQÅKÎrƒöÆi”ËùöwNÓïíríÚR.^Û¢Yq¬Ä™¥zŒ“ãEÁ'o"wƒiD}å…DQ5ısi·ÆéSOúá3/€¤L‘¢@é€İqÉ|3`’
-Ú 6šCGoZeæ´²d¥!+-ã¸ÀZQI’¬ ôª††g«ù4gãLĞRP+&İÓ±xÊiÇ4—ì›Ñ(iÇ’ù¶ 7†Ù¦c824›‚´P´k–8Sl;š~RòÎç5™/Ïó£7J~åí·rµ/™Ä‚¥ÂÓ>Wv,³u˜fpx^syÛ0×€«}Ë`jxÁJÎîTpfİñœıš‹CMİsX|&¹¥Ä9ŒË0¶¤¦Ë0jX.f¢’n&“ŒnÛ'ÍrF±$òs<	—6aeÆ™d¶¥0yÚG©
-7ÿŞ7ŸdıÜŒ¶®RL{Œ¶¯Áh›îãØ&ƒØ†š4/ñÜ€ÁhÌ]·d7.™ŒÖÙ}ê"Û½>¾ ”¿úò˜8/H³ì™ B"Œä×˜”!ƒ¤d¦)é§’º*xäjIYäŒ3²LrMÃt"Å´hQ²Ô(1NPóÆ2ë®bï-¶<úÆQW%IQR!ijÀß‡Ò“ŠÓ3ßìLUì˜
-ÚmMYÀ óÍKš~ÎúnÎBVû–…ÈËsohqb%dwRrpF1Ó€³%v,Ï
-ÖG]¸´m8² Øê[fj‚ı³’G¯)æ:š÷¼ûœÛÔíˆcs%Ç>×5r²RĞôíĞÑ®’”HEœŸÔ8ÒˆÉt“­^ÎLG1"ÏR[=E[	§¯
-òÂÑJQ§¦¬]5ìö}N¬4øÀİÎ‹o^àö#-^rb†v¸}%b{,Y™S$qİ[:z3¯xñİ|ü3p~½Åÿå7ù¹¯TG‹ƒ8µ¼ÿ5_d»o	uğ,v ;ä¿|üÛ|ğCØèeÌwêìNóuGjáùG4™¨3J3Uçon%ÂX®î–œß6´}GVZ|ßÃWŠÌ:ç˜–%'æ=b#ˆ´Æº-íÎ×¦û¨ ³­lı1ÔkšÑš5K¯oÎòÊŸúÎne|ğãV–"Ö†•Éµ±f©i9»–3Œá@N].™$‚£ó „e½o9Ğ\Ø†]8·^Òˆ­¬÷%³*áä/ã¡Ç/P¤^µ\êÃ]ûJ®¥aõÜ,%ZûdEÆBÍÑOrÚ^‰Q!ÃQÆB×ggPĞi†SÄ’ùYÉî@à©ªó·6”ì›µäé”áĞòÒOM#Â¨Á¾…6ï}ÇsxëKÑŠ<æŞºC!x÷ëV¥9ùÈ—ùæı²'¼ó5[L“œµË—+¶±¨d•~0åŸ¼zˆy6˜8‘F¼ë­/båø×ø§ÿ¬dwPó!5…ãò@qrŸàÔ†c®ÛquÆæ…åı?ÿ.¬ùägîáÂæ„ù™:EQ1…:Àó‡:>ı\1ë—Œ²
-K×-OoM9u~ƒ;Da’@+48Ó4c_WÑZQÁ_|=f5øÌñèw¾ËöpıŸkƒ’]›‚‚zİçì†á†eÉµ¸Ôï°¯9âàœæJO0_›rv³Îõû%qj8¿!iG0³(øŸŸş;b7Ït2åy×	–;–¯­úÜÒí±×©y–iV!òz© j^ÁÚX±¿2*ú6‘,Ï¦¹c4†Ãû·|®_vPÄ\Øğ8Ø•,.4ùoŸ|ˆû>ÇsÚ´çÖ ¶xë«[dYÉö¶áØŠc}'DUQí»—cn¿ëv~ü‡rşø‚7¾şwŞq=ù‹Ï‚£r<*èøñ÷]ÿ‘Èşš™NcÑŞ¬~ ×Íæ\íÇ\×Éæ‚–gÈ³’o>Á©³ë<ğğ“\ÛyäÌ5œ1(%ñmA§!Xnû¤ÆĞr„Rh!˜f
-aàø\Ækïğ8¾F‰¯Á×’¢Èèvºœ¾,É‡ô|~ò‡çøÂÿúŸú›/óó¯§Y“l,Ë3šK[sõëàé+)Çæ4—6öİù:.$‹|ò[ìJ:‘âøKŞÂëç¯ä =öÏ+^˜KÍKjÅ%w(aßÜOl¶yşÒ„Õa€ÂR8Íl;Ä)Ål&…`7QUxÔFŒcC-ôğÇ$ó<ÉÁ¹œk[’›–-£‘`kÜàú}‚Aá³İ/×ä–ı‚zèqn§Ær;§Ó€Õ59\ãÌjÀ\Ë‘gğî×ÜÂ½œ!I&|ü[9ÓdÀı<Í7î?Ë`0byq–¹Ù&››ğÈúÁJVñL#a+ûV~ã…wàS_¼‘µ	Ï¹¾ÆöĞ2Ó¤¥bg­P`œ¥Yú™¦¤|ë;Øœ¿ÚãêµMîº®C·®Yh–»‚F¤(]Å6B2Ê<"Úu‡§Ã±¥ÓVlìZöÍTM ÏƒÛ^ø#<yö2u¿dy&g”h&©ã‡ŸÛæe·Ís`©ÍêzÉÁyÉÕ]ËlêuÉvßqhA³6„™–âËyàñ³\?“³8ßà%¯º@2ó‰û.òê“m^³Ü¼_ñÍ«]²ÁwŸ˜¡?q´"Ãl½d{*¸ù@K»††oéO°RK+ÕhSÒ2à`§ds×°<[`l5T³98ºPre[p [Ğ®»êB8[2-o~Ç1'wøîºÏ¡Î§6|¾rë’õÄÃ‘eÉF_Ój8n::Ëç¾vŠë-qéjŸÍ­	q³»»Kok‹WŞ¹D);ìvøÖ™g.o¥Éoş½`>šû]+yÏ»ÿóç°ØQ¤¥¢4†Ğ—Ëwñ…GwèÖ S¯N­áğ|Ä¹‹Û”ÉÛV*jÅ¡Å*$úíÍ6½IÊrK’0N%¯À––=?¾/™Ä™–¦7Ê™™iqiĞ 	››[v¬N—ÈÓ”Å6ô'†VC±Õ/iÖJòf›Šó[†nc//81,4Á9;ë×ø/?Š¯ıÅSìŒ,÷>v‰ëç·m‘XG×,ójÄ-‡ë\é—,Í„Æ"¨$½qAn<œ¨jùßÓÂ“Œ¹–_=3–í‘âĞrÈú¶¡İXWŒÆ¹b±m¹¸]Á1g4Û#xÁïâé3X‹kˆé&aMsûËßH?ƒO~ù)n=Tcÿ¬í
-º‚¡OİOøá»WÈÇ1ıÑˆcË5ê¾G¤Jwó|eB);üúÏ>Âî¿sWÖˆ“ÿsü?G€}~úíÏ§5ÿó8kéM$¾rä¥"<ü">ÿ'@z|ò-ú“’N”RZE–+îº¡ÃËn_bv&¢¥ô² µt'»£”Ózlô&¾ ¦-/{Ø¸´0Sù‚Á8§ÙĞD'øîå”Ïó)öÏ:2Wcm½GZ”L’œF ØîWìÂVMÒ[fš¡e¹ã|Ø[–g`c"˜­¼ûUËdiÊ$1Ü~¶®\d¹–ó²“çuÖÇš£í„›(6††Ùº$+JvF•-Ü¢™˜Yip6§Dá’Qœ3×Øæ´j’Òø,Ï
-vwsÚ‘a¡YĞ¬	šõˆn]Š•%Eá$;Ã‚Ù†åÛO¬±5HÙ¼v•NÃ2üœ9·Æ©Ó¹²Ñc¡mÙIÚ’a¢™oTt´IòÊçÏóÎW]Oİ÷94qÇ±&¡¯±Î(Â£¯½qP]Ÿéz>^Tg:‰ˆS‰):tëqöüeŒ•deA–HU%†[%I–!AİÔ}É™µ>åğ£Ñ”H9ÂÀG‰JÖÌ”!7J@šIj5»ÇÜwÄ;1£¸$-vr™^ÎrÚ^QM•fd+É£®FÏ²ÌøV(Æ±a¾f±øÊ!\FiT¥r÷I^ò£Ïi°;mS—Ö&äEA³)¦šN˜1ˆ%õ fë‚A,XlIÖ&‚¹†#Íª'®pnMh‡ÖE‰UšÀ÷dì›­Š>g*8–…vµË9$íš ´‚|¸ÃÅ¾æÈ,4ùÑO1·ò®]Y£¦sPÊ9Œ³HW=·ã´Æ\;e0ìŸïğ“¯ùÒ=‘AÉœ T,.-3Ş8‚Ôc¼gS
-o,ü­Oñ…{ŸÀS†Ü(B¿ä[÷=†pñâ%/jæë0Í}¢À©¼Ò•zÚ‘RpãBAÒ»‚™nñ¼•V-`’¬Óc³R*<?¤UZõz¾Tœ>s™Épƒ·¾ü ƒqE!™­M0(êµ”Q"ñ=C;âØĞn:zq†›CËLÍ2)<6ûİšb{¢É³’VäÓ‹%íĞ€€Nc­æJßpó²&4…é%#3)Ó8g\HZ%£,Ä1çB…3%,AØ`’À-ûı4`©S²ºe¸ñBJŸA¬©‹„í¡¢V¯ÜÈƒDĞ¬Y¤–¬õa¦6áhgÈb3#Ë%oyÁ«çÏqSwÊ¯ıØÖ!s‚ÁT¡•Eë‚ñÔÑjæ ;A%½zë«—Y98Ï;ßt„;nZâ3_]å÷?´È'OÏà”ûD¨ÿëëe7ı;tK›?ÿÏÿ‚rõùüâo½”—Ü±ŸDµM¦ì-ífˆ¢¬°î2Àº) Q¥$q>ÎZ$%Fke#CK2µŒSÉLËÇ–†$µ8-‘–Ê`5õ¨à©NŞ0_;óœqQ"Ê©ÛaÄ(Îñ½ŒÙfÀêÏ\-ÇYC»Ód._eİÎ21>iRru{ÌÑ]jâÓr?NXò4e¶¡Y¬_dµ¿‚†Õ¸íÀ:Y.HòOo:n;±]LÙ8áÉ!BDì‹í¹h—QRd’˜aTã¡'ÖxÁÉyŒóÈ
-M#L™ÆÏWÇ)Q­-¯"¬):¨SZ“WxäÚë»)7nS9“1ß­sãÌ9FIÄzºƒd¡ãQ÷¶ÙÎç†É$e©+TBª÷qåÜ“üî>J~%åµï¿Õ­-ÎŸ½,şŞ#`;éãï*·ñÈWÄ¾!úWßâ}¿ı
-~÷7ßD–iv–0Ùˆ+›1³í™ÎŸ’¯gœÜÎ8ó¨5"(c<-M­v‡,Ñî¡}…ÇŸ:Àéõ·ğ¶W,ÓûÄÉ„ncÊ$X˜›g}³O#òø7şo{ÃÑ
-©7ÁÔA–\Ûø—LrKXkĞmCP«óèc;ÌµGW‡âÃìÿˆáXpİÑC|õë§xòÓòş÷¾Ê·Qş-½,â«÷Ÿãío¼ìO‚ùƒéâ=¿ú§üö¯Ş%\¾öAøĞ½üÔÏş“õK|÷©‹œ¼õ:Bñ[¤ù¯pÏ—X9püøŸC|‘õõ_âßNy×ëNğöüŞ÷‹ïàÜ©ó8tŞÖe¢z›O}ñKû$o{İÍ¿L—²\`wúÓ<~¾àå/¾‰43œ¹çş³¼õMwãÕ>Æƒ€_zï«ñ¼¿«Yßı	¾vÿ9ŞñæBş&&[¿Ì»‘æA~á}oBÄ¯çı¿÷3ü‡ÜßÿÈl®nn=ó P¯ùî½ëÈÁÃ<÷èYşıçrüÈ2¾ÖLâc-£qÎÍûG¼èøy¾}á&ÖÆ-¦YÕâTJ‘çqRÒ­k¦iN–—4ZiŒ)©…’q\Ù7µôÈ³cA³pæÜK!ï{écl³-Ã0õ¨9üÄsi4ûg#Jk¹¶1`±ãñË?ò0Ÿzôçv»d¥!|Œ-yêÒ/:ym=`g»Ëî°à†•|$Ã8Ax>§Ï­ó¾Wä<¼¹Ÿİ‰`õÚ./¸e?½IZÁ/u•2Ö’äU¿ıøbÎÄtØìeìôGŞßæìê€İvˆËCÂ@ã‰œÌùìô"ßòK?ò [CvCP–!üÍ#·²K.ÔhÖCÎ]Úbi®AZZÎ¯nqòÄQ3û$ëé\œ¿Üãú•Y"‘’¹Ó,áÂÕw_ ^|âë—øï¹À_İs‚'{k×.”›[}ïYpá†üNñ'õ1÷¼[ïä¾‹wä#ŒqìLc¯ê„iÏãìÎç{óHa }IVZJgÑJ2ÓT¬÷'J‘ä%aY2š&l*¨ã„$‰K/ˆ¢*¸Ğ§d¥!/ÿı“Ôj—¶%‡¢áEh=%Ë=¦©F+GVX2ğïîyieñ¶Ußÿòæˆó5ÊÒ‘9k=¿"—F0§|º<dßlTÒsC–—|ö©}hm)
-KœåäÖ1I©t6“œ t()Éã‚Ç…~)s”çPO’²´ É„’ôSê$MÙŒ9v`†{ÎœàÌVÈ$)hø’f¨è¥‚f#Â	AZ”Œâ’QYÄĞÕ˜û×®!N‡4#Ùn‹8-ˆED^ÄÔCÎ1-,ƒ òÿúSÏ£ÖôÙºü”ÛÜí{¿ÿÒóüò×>óğ½¯Ù¥9É ‚Ô’4++µ»T˜²2n!T¨Ü4{â[VRçÂT„íÊ]k±Î ¥·7`*Á¤­š?ZiŒµkğ<Ÿ²()Šß÷0TĞOk”’Õ|œThOcŒÃì™>¥¨4.¸
-Kç°€Bi‰5½D+‰uUbYIYİèE%oBàl•ÑW¾‡p{Úóp@YVÊv¨^`ñ´GYò¢ ğ½=GreCBì}—{êy@VFRSZ´HYùŠ©P²RIÏ'/òj–J~ïw‰=3`ÅRRRî¿í^8§ú›¥¨~şÅK«ÿßÏùX#hQM¯º    IEND®B`‚‰PNG
-
-   IHDR   €   €   Ã>aË  €GIDATxÚìıw”eWuï~VØáì*wNênµÔÊY–D9°ÁllÀÆ×él‚¹¾Î§kã€mll0É`’ • ¡,µÔİê«ºâ©“v\á÷Ç.x¿7Şõp¿7ŞïùjÑãÔè>]Ugï¹×šs~Ã„§ÖSë©õÔzj=µZO­§ÖSë©õÔzj=µZO­§ÖSë©õÔzj=µZO­§ÖSë©õÔzj=µZO­§ÖSë©õÿ›ë¼ø¢ÿ·ÿxê²ıÿçz×³ÿçñ~w š€îé%ósØù#âİ|„ß}êıW]¯Yÿ#İ+o¾ÜVùª·ı‡}9÷uïÎİå?ö—¿îo˜~†ê
-ı_ÿóİ¿à¼÷ş¿ÿÔ+ıºéi¿nfÊKx¿z¿ÿÍÿñ&¿Yì}*ş+®—]ñ
-~ø‡^fLzÖÿûÇÿÜ·ZM?1>æÇÆÚ~rbÜ?ãæ«|ÿĞçüÇßÿ[îg7½é‡Î÷ûêÿŠËÿ‚‡Wƒ¸å¿NŠ£{šQé¥ìá?üKD‘"KS¼çğ±³èP3¿Ú…¼%ş ñ^Á=ò*ÑÎ‹˜\?A¯;¢Ó
-	ƒçå{=›¶¿å)ğdå!ÔX_¡Ñ($ÆZœ48'ğÎb¬AK—H*#pRb2‹¢tTdL4&I«®pD>Äã1Ş#<x!qX´pÂãL‰(%³ƒ¦Ó|yîßşÃÏd*E¨Ròá"ŸüğŸğšÿe¼¯w{ï=›×M
-ÇÂBìÿGÀ/]şÓ_øvõ8îãô¾¯°íŠ—àÍï|×ïóK?zïı—Û]‡Á¯	cçø™y6LÈ€(‰	•¦²c-RJ´¤y­Â0äØ‰³\tÑÅœšŸGYÀá#}.½y§Na¼İ 4ÎY ¬sH¥ÁÒ’ª(ğŞ#ã¹/×îŞu#pßø¡” ä~‹Å‹Ÿ5ÅË_şFƒÎ¼|èÏ~‰OÜöM>ıÅ{¹I<Ëı 7my¦_!ï1Ğ=À§?û%ö\¼—×¿şçXí¥üğÏİÏ[^÷<yÙÅÛ¥uÒÃ½OÌsé“¬_73R)$ëŞ{<c-B€³SY¾Şø£/à‘ƒG,-³yóÿíİÅ¯½íÕ|ä_¿Äµ—mÅy‡ßİ¥Öå±Æ‘Py.¾øbŞûqû·yñ+Ö½şşO-üËÿ6‰ûÜé…Ó¨ßyò+şöı§øàŸ½|4DJpÎò©Ûîåo?ò–Në‹Ïş Ï¾ôùN¯7üĞs.e4X‚$a¬İáCñ.îâ­¢PóøÑe=~€²2H%Ù8&ù·/ŸfaeD«Õb8L‘J„ÀÃäÄ8«ƒ”¤“eÛ×Oğß÷_Èò­ªªb©›òÓ¿òOÌL4ùÚ½÷PTB*ª"G‡UYÑˆJIèÈãÏm+Z	Ÿ8ğ«gOÜş?Ãy_úß~¾·ì|ÛïïÙµ‹¹…e~ï=ïçáCó?»Ìh”ÒL(%–>~ÒQş ÿíú7<ºá…3b]G°cï¼çæïÇ­>A”sÏÃÇéöóúiö¥4IEXçX-–®ÛÅÂRŸÍ$A¨e8‡T$Í&JI¼ë`lÛ¼œ)‘¦Æ:\qÉvVlÛº±~ò¥ c1€Dàğh)@HÆš¦0xã¹áò‹ƒ}IT½oÿ—‚ÿè3¶m>‹ñCG™œgİtFg"Iá½Î4‘_2òó¾nò¿ÂÍÕ=çmÏ¾âÇ^ó2¾ÿEÏ`şÄãxMYVLOv(Kƒ1%%ŞŒ5xB¤ôXgiÄg-•õd¹ïp@QV(!Ğ²><`]L•ó<yeğŞÇš²¬¿w^VØÊ’•gEYá'Í
-Ê²¬cG+QÈì¹%~ñµ/Ô·>ı÷ñ‹Ïüß}Î+s\ypÈ7¿€(è´¬TTqÎMl¦áC¢ëÿ¿s<hŸƒ«®¾Æ"dH2+Ü=o¹Sñ@­…Q¶öµ]{ukææÚ÷ª€òÿöıÚ{üÚû,ĞZ{_õû^áÚ«X{¿\{mÁÏıŸ›û‚Ÿ~Ö8×ì™B‘y…[ôˆ¥FHÁp˜ÇÎ:œwx/‰#EU9¤…E	ÉÜ|­$RÂ0-HâSU4â`”UŒ·ŠÒ£4#iÄG­fƒá(çà±s„:$ÍK”€´ªh&	eYF!E–"µ¢ÈK”ê jM^”<ºÿ(?ûºg‹·Í~ôö H×> Œ 9¨Í±j‰™o-ğ‰ŸøyşåÑÓ<zÇ}¨aF‰Ä>VÀÛ°Ü´×®ãÇş?€ŸİòC¾r¹9úôşåCäÁGïg};ægßş'òç½²’Û añÎƒP”•©3[Yß× ²Şø*ë±¦"4Rj¤Ì-â6HÁÂü"×îİËÜÜ’‚F(±Î£µÂ8G¤Ã´ V ¤§ª“şië®æÅO»œÎx›îÜ<A¨)¼BÇ“øá)””„a€1ïA©ºD®*‹R
-! ÔŠ\jÖO79qz	åI!¼#Ğ
-ë<ÖZa@oTĞƒáˆFQä%Iå9A²{Û4ÇN-Â×ÇGeaHUè ÀC˜Êàá‘Ra½¤?1ÖüDû%U4¥ˆ¢ˆ¢(aÂ3î—/kFÜ&%?÷~v#Ì0Å ğÇœ;JŞ)ø¥Å×Tz»§›Vöï?ô©à-¼UüêÏ+ şú]ïñ;rg¿NÒÚ¥¯ßy€›·°ğµ;Féˆ_xÃeºÓü2J+„¢t@U	´ç*Ğd¹$R9Îyœ­oKVÓÖXVoäƒš›oºš{Ÿã;÷>Ì¯ıòë¸û¾Ì¨'Ù´ñ.!Êe6@k‰ô’Òx))óŠ»ö¿–Ëönç’¦Y?…ÀSdJJğ!5ÆC¬¦À®•lRJ¬3¡ğœµXW—}Î9œçmàJKJëQxLe‘RPUxOYå¡RSV%x‡!%Ue@UUõÍv)tı TE…P‚<Íxã+nÔ]ôe¼Wd¹A)Í·Êù¡İ°î³_fyf3'-ãÏÍ#ğÄeÆ%6å¬­xë‡ÚûeÎ“º¼ÂŸŸõó…?•çµüĞÓ^æ_ş–—0Ñ}‹iÿö–=Ûv2{ìa¾ğµ{h'*9·#ÜËHó’Q3—Â¬Ÿô>6dr\c´e¾WÒ
-VSAnynHTH;I‘Ñ8ÓZGÄ““˜l€šÙDoå&D<ÁphX?^1”,,{&Ç; JŠ<ç‚]»˜I{Ö9¢F›ª*(‹ï
-¼ˆ¢˜‡}œ••>Öƒk-R*œ÷ <¦2„aÂJw‘noD³áG!Îy”[‘DëÆ””Æ“Ä
-[VXÖœs|ûÁÇè¯¨œGzóß-}½sáQJbgq¼Ù5xŞƒµ· F*f^‚'[293¿zqïÍcüş7âï/C™Á±ƒ\Ş­©LI¯ÿLî{b‰k÷Îò»¿p7_şŒœ~¶ÿô¾¯‹ÿ4 X9ÆXïÇitxøñ·ãÜ—ØªäãŸ¿›é±¤¦‘$œ›%]ÕháHšŸ,ŞPÉÜ	IÒŒ9:Û¥;´lÛ<Å ï³<”Œ5+¢  ‚“çRáø™y8Îìƒ<t|@¶¸H¿Äº©)öPÏôdÂÑ£=‘b”ZÂsÈD¢¨w¶,Ñl¶)Š;8l†”EÎõ×^Æ©³=0ÊJšIŒ¼CŠ¢r`J.İ³#§GdÙ¼Di‰TŠª(‰â²´UE#ªsğ  ª<qröÌ,/¼õ
-8²8Œ±Hé	Ã€²rZãl…ók*¦'ÇğÎ¢µBk‰óë$JkŞÿÉyõ³. *3&ÇÇ˜ÏI») ™êH^½)dıÉ.÷œ<STÖÒˆC*ëùÄ—0ŞŒ¨üóiO~‘IÏ/¨¬e°óØ¡ŸäÉGğú\Ê'¿±÷}àÃDÒ²ÒQr¬jàçG`-*0¥¢2šfs HBmyüğ¡"·‚áĞR¸ -=-¹ÿ¾ĞnDSşéÓ÷púÌ<–“MJ¯8qî,c‡0·’¡„ÃZH"Éº ªB„¯Ğ: *s¢dŒ”I†³‘f9ùbŸş`@‘×g°)2 œóH¥pÎÒ[íÑLBæçWêû*ÖTxaP”%~­;hŠ)%EY"h­9wn•~Àñ³}úƒ>EQh‰ó‚ª(ëŸãëªÃ[‡ÒïİŞ*yQRUçÁ#BpàÀãüãò)~ãÌ¯:
-k9~®Ä¬ô2u‚;=3ÎòÒ*e–C¨1ÆÛ^zËnğ!>üù×pyğy¼Óç F9ôä›¸pâœ[|'Ÿ½ëQn¼h#?ûı»96gÙ½A‘9A±y&¡(-ÖA	©Ç7G#
-ğ¾ÄZÏºÄaÇ8AxÒ,c|\ÑH®ÜĞ]?Aw4äÆëe°2tŒ·ÛÇ,+ƒEpáÇÉA¢
-Jâl‰+3°	Î;ªÊ°m×Eì?t„Gÿ$Ï{ùëxéóFl½øLºˆ
-8·VŞ9‹”z-:HÀæx¡”À‹÷)5ŞÙúÉu$à-RHt³ºÚ£A›û¿õ-¾ï–)óœ ê`ªBÔ%‘s)C¼¯Âƒó¨ ¢Õêğ'ïûw¬u()ğŞ¬ölxø‘G¸ùª]\¼©ÍÙÓk%–ó˜|ÄX+áÔéƒxï	´¢,ÂY¶µ3şê÷òÜ›.âÍ?ğç|åƒ	ˆèüÀyIO0:ZIÈ‘+üÊËf83Š¹ş"Ë¡3)í„+·„œê;ÚÊÓ™9<;`ªa¬§Õøôa¬pØÊ'oÍ%,*fÚs=Ïô˜çÄŠ`÷Œ ´0–œë
-V2Á)Ë°,aº­	µçL&›wpÜz‘'Å#uHZT°óÚïã¯ûYÖ¯ŸæW~ãÏiˆ³ìß¦Ê™_-”d˜Y$uÓ,uûÄaˆ”2/ÉŒ§Çá¨*K§ÓÆ:KådYA#J÷,u‡LMqäøi6LO`œã¾G1,õJÒÊ³~ªÅ0-Y7Ş`quÄâJÆÖu-WG…A+É–Ü÷Ä	
-a ©*‹ B	Æ
-ºCÃgïÚÇÆ™›¦¦‚F¤pRÑìÜ6ÃRw@·—‚W8çÀ[¢0dÃô4aÃ‘ÚïÜy€³=5ÇÕ»T¨‘B²<S±ĞÓ|í±>ƒ¬‡ô†Ü8ZÍW•¥ñnHÜh`İ€ûÛÏ—ÿù¥äeŠóùÄ~şğcò“/ØËÉ,dÇŒbvÙ°sÒ³ĞuäF0Õ°Œ·$‘.©œBJˆ¥ÇÅòÈÒÁ9ÅDâ:@áÉó”v¬9¾`øû·ÿ33¬ôsÊÊAÜfb¬…
-›$±e¹;àÆë®&õ™_eçöÓ‚@+%	£ˆ,á'Œ[XçpU
-í˜ Š”¦`uX‘´7\µ›²´TÆpÙ­\yõÕ<|G+ÉÄ8äYÉ¶ÍÓìÚ®éö‡ìšh‡EQqÕ¥"øWÎ5Úœš/¸N€©J
-ÊÊ` kº}ÃRoL—FÒ!
-4ZIÎÎur:íİ~N#k±Úe˜ŒmÒ8„>Ï#@+CÅç¿ş&†é*O¿f+Ÿ•\8]ñ«x„÷üÎÛøûO|•©3„Jh‰1%ƒÌĞjµÉó”n/c~önî¼ç «ƒc=?¹Àcû–yå-²®­Yí—´"EZJ‚H‘4,óı&“ÍŠ ¨·Â8pRRV-=Q (*ÉbÏÖå§¨Ø{åÕüöïÿ=£"'ŠÕ"d~ Î9„ÍIšm¤¯¨*Ã·9Î‡¾x$I¸í¶Û¸öºkÙ¼y+Ÿÿüç¸öškØ±c;_üâí´Û-^üâ—pÛ¾À`ĞãyÏ}gÎœåàşı\|é^uı.®Û»kR6qÆâ=”EÅj/EI…±†¢2 $QRä†R9¢ @AYÂ@ãUÈX»	ÇÑ4a7¤‘4˜œÚÈKŸ}]¼‹(ñÎò±O~TLwbŒe8J‰#²¼"IB£Œ^?çÊİVV{|ò‹oæ®ùCx÷èy6‚¤dïÖÍ×½/}ñ—YìU¼æi	+¹ãôü"÷>ø8+İa£E¯7øZ–4œ>³\—a¦Bië$ôŞ:-QJÑÏ+Æ'"´x<Â;ZsÉx£¢©-¨¬@:‡Y+£&ÛŠ“ó©¥XíøçO}‚øÇOqÁæ1†•æl×¡• r|…oï"K?G^µp^qß¾lÛ¶‡$å(©i‘g9Ö:¦×m`4J‰ã˜FÒ$¥diÎ¦M›yòÉÃ,./s}«Í0¯(Œ¡êº°„a ¨ò!eUŠÑ°†|˜ÊXLÓj5°¶Ş¢ë±î;xëPâk­]ì*-Á0ãñCgzXJJ–`3c=f“v+f±;ªU÷4Şó‘ûùµ»;¶°wç{Iæ"¾ñ<Ï#@81˜º#›D’ù^‰³¡–|şËwqúì9=L#iá«ŠÁ`ˆP)Z)„¬”Ïßq’QVQU–ÓçR¼wÜùàq^÷’K	ÃS9F¥#Ò‚(–¹ 
-İ:Å{AXÎ-	vMyÎ<i	AGüöúÁ¯‘V1‚çÆ:Jã¡Œ0ĞcHâºûXTZGg°ÎS–Ş9¬µàëmÛZKe*¤¬kû¢(pÎaMİÌÉÒœ@k¤ÒXck·Yd,÷†¼ó=Fé%¡,-yU—½^
-´
-Â™ñ6?ó£Oc”!@Q·»¥§ççáô©Y„¬ÈÉ³”ñ‰IĞ‰¢räeÉÙùU­R²Ô „ài×^ÊoÿÓ½üÃÜ¢ä;ËÏBğíó ‰¢·2ĞŠ5„†,ÉÑàşç[’ÿòÌlÙÊp”R•A¢”B*…­*†yÉGÿî Ï¿i=sK%Zy¾ü­s¬Ì—¬JşùóOò¦¸ŒQihÅš¬ªë_W
-œƒa¿d²à¼BIIYz’Ø3;€Py6v¶Ö
-N-Æ;€ót=~äÃæuPYòÊĞnµ9·´Œ5RÈ5& ,p/eYn-¬5¸5ôp”fjLJiŒµ4“)+zÃŒ±VÈÑSó|ğ}¿ÅÙ“‡ëö±sXgÁ× k,AñOŸ¸ƒß{ßgxË<‡:”5Ş¢(1¶â™Ï¼‰ç_¿“™™	œJøäçï nÄôç#ËRdĞdÃô8Û6M³´2d0Ê(­åòË/aTTSK:\¡ØÕ<‚”ò|± GÜH €Ê	fZuITXAçüÓÇ¾Ì# ½~#j–Œ(Ê¢~-r¬©·ö©ÉqŒ]ÅO*Ò¢ 
-í†  …C!Yh6ŞyœPHŞ5|é;«”Æ‘›ŠÒÂÎ	ó=…Ç¡£ˆÊ¤T´›	ŸúØoqô¾û°&C´ªÏã@+Â0¬›1Ba­AkÖõSì¼Gªú"ZEñZKY ”Bi@Y–!±ÖŞõHXë>
-tÜáş'f¹ûşÃ ¥±8çŞ³Ò[åm¯q¬¹ãÛø©×<«şkïÁ{D¢¤bv¡Ë“Ç2Şúæ—óWø7¾|Û‡yïş1—]z!c‘e¥7àğñy´à~ëGyìğ<ı¯w°´ÒçŸ?şU®¿Ä³>yï§Î³PYÎ-.³ggİôô€›Ûtb5%³K=zƒ>¢Õ!ˆÖn€Šª,ˆª²$-*şøı÷â\óV"¥ ;2XcÑdq`Ù8¦èæ™º•c,‚ÅaI,¿ù¯‡¸÷Å/Ÿ@lÜÌüãrÕ~™c~Œ¯?ş¬ÄAÈ©§øÒç>Ê‰û>ƒ5u-éS•%ë§'X\Z]ëÈY„¬9z Zi¤”c(Š©ê¯“F£Æp5t¼†%(-JÑi%Ó‚™©1V–W‰£©¸‚ş`Àßşı?75ÎàêÆÏÓo}!¥—(¥œœ]æškjxÙ­U½[8N:Ëñ§Ø¼a=ïüƒßa4H‘.åÇNp¦;äûoÙÃ†™q.½psK=FYÉ¯şÕíüò=—ååe*ë9tæ_øpJ+¶8ìù@ 6o˜ICqéÖ6›&#¬Í™hTœ9sŠt4$?u)gqÖ€T%õA†,®L%©ŒgËúœ³®n¶’Pú™a¦£X-q 97²4CEéã‰âŞı}îø·ÿÅ¡oŞÆ?~ò›X<«ƒŒ4òÈ=_DÈÓlæWÿğ-œŞ÷y„THáğ^àu‹0Š™_\&u¿+…\h¤kí\A+Iˆ¢ª,ÍÖ÷ò±öY¤¨ÛèÆ:¬©Œ
-¢P²ºÚ§Ñˆ°^Ğë÷ŞG1/}éK‘ZÖ€÷eÁ`ĞÎTdiÆ(-êÎ ÿ`ğ=|<Ö½»·³Ô¯©¬¨ğ¶à¢ë¸ûŞ}lgv¾ËÁ£s(-YéH’’¤ u€t£4ãıß¾ŒW\z Üy >ÿÕG˜ˆåá*ÛÖ·ÉÓBÁßşÚğÁÏîcizÎ;¬ñ„‘DI¨Œg”W„Ò(ÉÁ¹u,,Vû#”Ò®ÅöÍB%	•fq`iEŠ~)hF… rU“e(*Çr¯$Ş|9G¾òEî|è8ggÏ!…à²Ó|ñÎÇ•ââ§ı¿¹mËK'Îá}Ké*¦Ìsğåa‘¦#tÖ0³©ÈŠ%…©(ªªF÷Œ¥7 ¤@kE^ÔàS$jï-0ÆÕ¨cUPUç=UY°mÛ6ò2Q·v³¢ ?=±UAG!Y–ƒ«BBˆš}äA*É–M˜o“•ªyayôŞÇøéW?›×½üŞşûÿÊ©¹.ıŞ*EYrÙŞ<÷–Ëû”ENQ$±¦pŠO=q•=w~à¼éÇ~ˆ¦ÿ0=º…ÿñ¾¯òæ\ÀôxÀ»şú~Şø#Ï¦ŸY¼ á•±Te®"ˆÊ²®O/+SŞw€Í“M´h­Ù6Ó °‚ŞÈ2Ó	XîçLµŒ
-CeÛÆC%yV13Õ`0@y†ÊC¯?ä-¯¼­ëšÄfTÁ-W¾”£÷|ˆMÛ¶c*1!%B8¼atã!D}ã<Aˆ"ÒÑcÖ:F£!UQEYV%Ş:œuŒÒk-^
-¼”eIU­1Ö1Öi07·ÌúuT¦†xµüİß€(Šköµè@såÕ×ÖI(â{<˜ª*i%bX€gQA@Z”„QDf¶iµŞıçåg~øF¾ÿù7ò×¿÷Sœ89Ï¡ãgèõGtû7\vúüıa@U–T>3àñl;R-_ „2àÔÉıì½ğo9·ò.&[›Æ`d,GÏÌ±2„Ç¯`¬Áƒõu	"¥À»cë¬:i49·°Ä‹oÜ#ÀZƒõØÃ3¯ßÁ0¯hEĞ–	ÂÃÂ "	I èJvî½”á©ıœ[X¡×ïqûıÇiG’²¬ˆ´âg/»¡ClU¬‘8C””äy†Ogñ¤$³¡½áÉ0Á{JcLÁüâ"$!úı>R
-ÚÍéhT“<tPqœ­ÈÓœ¤ÙYcYYutÆ;X/3DĞbëæüúÛßL%dyF…Xk)JC#jrŠó/ĞATï,B „Âª ékäĞV5†Ñcí&ƒQÆ§ïz’‡Xìö1ÊÒ`cP8Şñ'Ÿd×öõlŞ¸ƒO"Ë
-İz¶Í“géù€•–“gVÙ»§.P²¼$Ô•üÔË.æ·ÿôo(
-S£[Æ„Y÷Da€Rš ĞTeÁ•{6sv¥`÷–Ï¸z'3ÅŠIt»héÉŒÄ{ôk`Ã¸f5³ä¥CzÇæİ—óí»ï%KGŒúCúİ€‘P4ã€Ìƒ5%Asz)xƒ©B*D4‰pıº?á*¼ƒ?~Çkø?ÿ•s¼êeÏ¥(Kì`gßrÖ9|”[o¹ç'àŠK//8vè	š‘ä…ÏyÎ[6tj^šµ°aıé(ÃV(ßÊU{7qéî)¼wx¡a—–ªÈ)+‹uc*ğï;tÁƒ* Z#Sç1ÆyHfĞZ²uÃÃ~Ê‡>Ä¶m[‰£QV7›†£”Ã‡óÛ?ûŞıŞÏ ”&Ô
-Á–(:O0ëÙµs+XA¨•±œË¢ào?ÁÃw|˜Ã‡“´ÛŒµ,.÷	”¤0!=$¢7ò?ÿ»\¶kšÅ•!……Ã†©VÆT'¦—:âX)Kn ­8Ö·$RA+ÒÌ;ƒt˜0Ê3Zñ;6ŒiÁR/©ª¢Âùzû•€©J„J <AEcA@wµÏ»~æE”ÆhAi 
-Êª†z…Ô„¤¬Z‡ eQÒŒ5•]wˆúæG3S,-/a4›1Qñ¿~ı—yòô2Hóœ(ë~€w4¢)=ûÏ¢uPW¦d¢“°ĞòSãCŞo]®1I„”P¦cXY]åY7_Ii¾ñ­‡É²œ(©ò­·Ş|%;vl^«H¬¯™J'Ó>˜?ÏFPĞí.Ã&ó‚@+b]!…Âf=^ıæßÂz(C£Õ	‘¨[B‚µc+‚  ÓŒ¤ëÇHÓãİ´¤Êµ QÊP¢¹p×N|ü$ÛÚYİ
-†ş`€­IJA ë‹²e¦Ußp0êwQRà¼Ã	’`ÇPÍ)†ı>ã{¶0*–¨Ê’QáĞR—fíwµ€C« ë,ÃQ4EU~Ï<¡Ÿ–¡ªo¤­Ba2¥$²HpüÔ,×^²“‡œ&Ks’fB^ä4›m¬)HG)Së6W³ÆüA¨µßA0Ê3~vøŸğ¤FYS]¼!i%œ=·È?ùuuËÕüä¾€†€}‡Nqıå{˜šjó²İÊ_ıı'ê`CŒuTÎá\SøóÜ<qh–•³?Éj•›š„Zñ­Ç¸åû®#w–8j`¬!¥=~ŒP[
-kyeq®¦M_½wÛÖ7é+F…§Óô5ÌÚ¨¼'Rp¼ÛàÂ©½Tò±{ìß†·¾lŠÁÂ¾µ–¥•>Ï¾õVàø¹3\sAˆ±oQœ`]Mø´FÅø…Wsß7¾Ê(ğĞ'ÈKÏJoH¤%q# Ë
-%£QÉÄXL^9ª²B«ºìf%q¨QZã¬¡ªI#`”Â@‘4bæ–¹öŠ]tZ-²²âÀşÃ<°û’±t£@é¸-p¶BIĞb˜Ut—ûLN#¼EI 42.×™ ®´TyBS9a£ÅÄÌ&>úñÛyÚ3¾ë.İÉ·>È»ÿûóg÷i>ó•GXXYaç¶M=9‚a·l~Œ»ç yUòªW¼qúîØ·Ê¹®ÁzÍ¡3]Şñš›xï§æñ#Gx÷/¼ÜOoé4{wn$–àE@i,•±l]?Æ`˜3È=S‰b¼!™ïUL75«i„Z²slÄj&h‡%ßáÏß¹%=ÃRğÕ;ç“·İÎêşO¥:üËgäŞïÜÇæñšÓç•Fz~w…½Ïy=¿ü¦7ğ®·şS—¼ˆX¿‡¯ŞÅ±Ó‹(]S¹ãP“å†8±NÒniÒ4§2u­¬dİè§9Ş:ÂPSU5fĞj5(*Gš•ìÜ<AÒLX\ĞiÅ¼ş•Ï
+C…Tß¨V+¥+‹œàœBlb´&MãB¢®Šıûoœ¥á”9×'‹CŒ5¤¹Åª¢	,ù†Lä”ü ı7ïaj
