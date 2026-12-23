@@ -2,8 +2,10 @@ import importlib.util
 import json
 from pathlib import Path
 import sqlite3
+import sys
 import unittest
 
+sys.path.insert(0,str(Path(__file__).parents[2]/'metaserver'))
 spec=importlib.util.spec_from_file_location('usage',Path(__file__).parents[2]/'metaserver/usage_stats.py')
 usage=importlib.util.module_from_spec(spec);spec.loader.exec_module(usage)
 NOW=1789430400
@@ -14,8 +16,8 @@ class UsageTests(unittest.TestCase):
         self.db.executescript('''CREATE TABLE analytics_matches(match_id TEXT,client_runtime TEXT,started_at INTEGER,ended_at INTEGER,outcome TEXT,game_type TEXT,map_name TEXT,mod_name TEXT,game_version TEXT,start_json TEXT);
         CREATE TABLE analytics_players(match_id TEXT,slot INTEGER,player_name TEXT,house_name TEXT,house_slot INTEGER,team INTEGER,controller TEXT,ai_type TEXT,ai_difficulty TEXT,ai_support INTEGER,result TEXT);''')
         self.slots={}
-    def match(self,mid,rt='browser',start=NOW-100,end=NOW-40,outcome='abandoned',mode='campaign',map_name='SCENA001',has_start=True,mod='vanilla',version='1.0.787'):
-        self.db.execute('INSERT INTO analytics_matches VALUES(?,?,?,?,?,?,?,?,?,?)',(mid,rt,start,end,outcome,mode,map_name,mod,version,'{"private":"NEVER_PUBLISH_ME"}' if has_start else None))
+    def match(self,mid,rt='browser',start=NOW-100,end=NOW-40,outcome='abandoned',mode='campaign',map_name='SCENA001',has_start=True,mod='vanilla',version='1.0.787',mission=None):
+        self.db.execute('INSERT INTO analytics_matches VALUES(?,?,?,?,?,?,?,?,?,?)',(mid,rt,start,end,outcome,mode,map_name,mod,version,json.dumps({'private':'NEVER_PUBLISH_ME','campaign':{'mission_name':mission}}) if has_start else None))
     def player(self,mid,house=1,team=1,controller='human',ai=None,support=0,result='alive',name=None,house_name=None):
         slot=self.slots.get(mid,0);self.slots[mid]=slot+1
         self.db.execute('INSERT INTO analytics_players(match_id,slot,player_name,house_name,house_slot,team,controller,ai_type,ai_difficulty,ai_support,result) VALUES(?,?,?,?,?,?,?,?,?,?,?)',
@@ -146,7 +148,7 @@ class UsageTests(unittest.TestCase):
         self.assertNotIn('a'*32,json.dumps(self.report()))
 
     def test_dunecity_campaign_games_players_and_missions(self):
-        self.match('m1-win',rt='native',outcome='finished',map_name='DCITY_M01',version='1.0.889');self.player('m1-win',name='Alice',result='winner')
+        self.match('m1-win',rt='native',outcome='finished',map_name='DCITY_M01',version='1.0.889',mission='Frontier Outpost');self.player('m1-win',name='Alice',result='winner')
         self.match('m1-retry',rt='native',outcome='abandoned',map_name='dcity_m01.ini',version='1.0.889');self.player('m1-retry',name='Alice')
         self.match('m2-loss',rt='browser',outcome='finished',map_name='/maps/DCITY_M02.INI',version='1.0.889');self.player('m2-loss',name='Player',result='defeated')
         self.match('m10-open',rt='android',end=None,outcome='started',map_name='DCITY_M10',version='1.0.889');self.player('m10-open',name='Bob')
@@ -155,19 +157,27 @@ class UsageTests(unittest.TestCase):
         self.match('not-a-mission',mode='single_custom',map_name='DCITY_M17',version='1.0.889');self.player('not-a-mission',name='Erin')
         # Before 1.0.889 DCITY_M01 was a different map: a DuneCity Campaign game, but in no mission row.
         self.match('old-set',rt='native',map_name='DCITY_M01',version='1.0.888');self.player('old-set',name='Alice')
+        self.match('d1',rt='native',start=NOW-2*86400,outcome='finished',map_name='DCITY_D01',version='1.0.890',mission='Frontier Outpost');self.player('d1',name='Carol',result='winner')
+        self.match('d2',rt='native',start=NOW-2*86400,map_name='DCITY_D02',version='1.0.890',mission='New Order');self.player('d2',name='Carol')
+        self.match('u2',rt='native',start=NOW-2*86400,map_name='DCITY_U02',version='1.0.890',mission='City');self.player('u2',name='Dave')
         report=self.report()
         day=report['periods']['day']['dunecity_campaign']
         self.assertEqual((day['games'],day['players']['total'],day['players']['unidentified_sessions'],day['won'],day['lost']),(5,2,1,1,1))
         missions={m['mission']:m for m in day['missions']}
-        self.assertEqual(len(missions),16)
+        self.assertEqual(list(missions),[1,2,10])
         self.assertEqual((missions[1]['name'],missions[1]['starts'],missions[1]['players'],missions[1]['won'],missions[1]['exited']),('Frontier Outpost',2,1,1,1))
-        self.assertEqual((missions[2]['lost'],missions[2]['players'],missions[10]['missing_end'],missions[5]['starts']),(1,0,1,0))
+        self.assertEqual((missions[2]['lost'],missions[2]['players'],missions[10]['missing_end']),(1,0,1))
         self.assertEqual(sum(d['total'] for d in day['daily']),5)
         every=report['periods']['all']['dunecity_campaign']
-        self.assertEqual((every['games'],every['players']['total']),(6,3))
+        self.assertEqual((every['games'],every['players']['total']),(9,4))
+        self.assertEqual([(m['id'],m['campaign'],m['name'],m['starts']) for m in every['missions'][:3]],
+            [('D1','DuneCity','Frontier Outpost',1),('D2','DuneCity','New Order',1),('U2','Urban Terror','City',1)])
+        steps={r['label']:r['continued_players'] for r in report['periods']['all']['engagement']['dunecity_missions']['rows']}
+        self.assertEqual((list(steps)[:3],steps['D1'],steps['D2'],steps['M1']),(['D1','D2','U2'],1,None,0))
+        self.assertEqual([r['label'] for r in report['periods']['all']['wins']['dunecity_missions']],['D1','D2','U2','M1','M2','M3','M10'])
         # Zero days run from the first campaign game, not from when tracking began.
-        self.assertEqual([d['total'] for d in every['daily']],[1,5,0])
-        self.assertEqual([d['total'] for d in every['daily_players']],[1,2,0])
+        self.assertEqual([d['total'] for d in every['daily']],[4,5,0])
+        self.assertEqual([d['total'] for d in every['daily_players']],[2,2,0])
         self.assertNotIn('Alice',json.dumps(report))
 
     def test_no_campaign_games_and_map_list_is_bounded(self):

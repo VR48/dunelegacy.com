@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DuneCity Campaign Leaderboard — Dune Legacy &amp; Dune City</title>
-    <meta name="description" content="DuneCity Campaign leaderboard: the top 50 players ranked by the highest mission won, then by fastest win time.">
+    <title>Dune City Campaign Leaderboard — Dune Legacy &amp; Dune City</title>
+    <meta name="description" content="Dune City Campaign leaderboards for DuneCity, Urban Terror and City Sprawl: the top 50 players ranked by the highest mission won, then by fastest win time.">
     <link rel="canonical" href="https://dunelegacy.com/dunecity-leaderboard.html">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dunelegacy.com/dunecity-leaderboard.html">
-    <meta property="og:title" content="DuneCity Campaign Leaderboard — Dune Legacy &amp; Dune City">
-    <meta property="og:description" content="Top 50 DuneCity Campaign players by highest mission won, then fastest win.">
+    <meta property="og:title" content="Dune City Campaign Leaderboard — Dune Legacy &amp; Dune City">
+    <meta property="og:description" content="The top 50 players of each Dune City campaign by highest mission won, then fastest win.">
     <meta property="og:site_name" content="Dune Legacy">
     <link rel="icon" href="img/favicon.ico">
     <link rel="stylesheet" href="css/style.css?v=20261222-arrakis">
     <link rel="stylesheet" href="css/level9-leaderboard.css?v=20261219-l9">
-    <script src="js/dunecity-leaderboard.js?v=20261222-dc" defer></script>
+    <script src="js/dunecity-leaderboard.js?v=20261223-campaigns" defer></script>
     <link rel="stylesheet" href="/css/site-navigation.css?v=20261222-arrakis">
     <script src="/js/site-navigation.js?v=20261222-arrakis" defer></script>
 </head>
@@ -87,9 +87,9 @@
 </header>
 <main class="container l9-page">
     <div class="l9-intro">
-        <p class="eyebrow">DuneCity campaign · 16 missions</p>
-        <h2>DuneCity Campaign leaderboard</h2>
-        <p>The top 50 players, ranked by the <strong>highest mission</strong> they have won, then by their fastest in-game time on that mission.</p>
+        <p class="eyebrow">DuneCity · Urban Terror · City Sprawl</p>
+        <h2>Dune City Campaign leaderboard</h2>
+        <p>The top 50 players of each nine-mission campaign, ranked by the <strong>highest mission</strong> they have won, then by their fastest in-game time on that mission.</p>
     </div>
 
     <div class="l9-status-row">
@@ -99,6 +99,9 @@
     <noscript><p class="l9-note">Enable JavaScript to view the DuneCity leaderboard.</p></noscript>
 
     <div id="dc-content" hidden>
+        <section class="l9-filters" aria-label="Leaderboard campaign">
+            <fieldset id="dc-campaigns"><legend>Campaign</legend></fieldset>
+        </section>
         <section class="l9-panel">
             <div class="l9-panel-head">
                 <h3>Top players</h3>
@@ -108,10 +111,10 @@
             <details>
                 <summary>How players are ranked and refreshed</summary>
                 <ul class="l9-rules">
-                    <li><strong>One row per player:</strong> each player’s highest won mission and their fastest win of it. A player is their game installation where the game reported one, otherwise their display name.</li>
+                    <li><strong>One row per player and campaign:</strong> each player’s highest won mission and their fastest win of it. A player is their game installation where the game reported one, otherwise their display name.</li>
                     <li><strong>Ranking:</strong> highest mission first; players on the same mission are sorted by client-reported in-game time (<code>duration_seconds</code>, which excludes pauses), fastest first.</li>
                     <li><strong>Campaign games only:</strong> a Custom or Skirmish game played on a mission map does not count.</li>
-                    <li><strong>Current missions only:</strong> the sixteen-mission campaign shipped in <code>1.0.889</code>. Wins from earlier builds were a different mission set and do not count.</li>
+                    <li><strong>Separate boards:</strong> mission numbers only compare within one campaign. The three nine-mission campaigns shipped in <code>1.0.890</code>; the sixteen-mission campaign of <code>1.0.889</code> keeps its own board. Wins from earlier builds do not count.</li>
                     <li><strong>Hourly refresh:</strong> rebuilt every hour from recorded match telemetry. Games resumed from a save are not sent to match analytics.</li>
                 </ul>
             </details>

@@ -28,14 +28,15 @@ board = load_module('dunecity_leaderboard', ROOT / 'metaserver/dunecity_leaderbo
 
 
 def record(connection, database, match_id, mission, name, *, result='winner', seconds=600,
-           version='1.0.889', outcome='finished', install_id=None, game_type='campaign'):
+           version='1.0.889', outcome='finished', install_id=None, game_type='campaign',
+           campaign='M', mission_name=None):
     human = {'slot': 0, 'player_name': name, 'house_slot': 0, 'house_name': 'Atreides', 'team': 1,
              'controller': 'human', 'player_class': 'HumanPlayer', 'result': result}
     if install_id:
         human['install_id'] = install_id
     payload = {
         'schema_version': 3, 'client_runtime': 'native', 'game_type': game_type, 'game_version': version,
-        'map': {'name': f'DCITY_M{mission:02d}.INI'}, 'mod': {'name': 'dunecity'}, 'outcome': outcome,
+        'map': {'name': f'DCITY_{campaign}{mission:02d}.INI'}, 'campaign': {'mission_name': mission_name}, 'mod': {'name': 'dunecity'}, 'outcome': outcome,
         'duration_seconds': seconds,
         'players': [human, {'slot': 1, 'player_name': 'Harkonnen', 'house_slot': 1, 'house_name': 'Harkonnen',
                             'team': 2, 'controller': 'qbot', 'player_class': 'qBotHard', 'ai_type': 'qbot',
@@ -59,7 +60,7 @@ class DuneCityLeaderboardTests(unittest.TestCase):
         record(self.connection, self.database, 'a1', 1, 'Alice', seconds=300)
         record(self.connection, self.database, 'a3-slow', 3, 'Alice', seconds=2000)
         record(self.connection, self.database, 'a3-fast', 3, 'Alice', seconds=1500)
-        record(self.connection, self.database, 'b3', 3, 'Bob', seconds=1000)
+        record(self.connection, self.database, 'b3', 3, 'Bob', seconds=1000, mission_name='Three-Way Foothold')
         record(self.connection, self.database, 'c5-loss', 5, 'Carol', result='defeated', seconds=100)
         record(self.connection, self.database, 'c2', 2, 'Carol', seconds=50)
         # The pre-1.0.889 mission 9 was another map and never ranks.
@@ -70,19 +71,30 @@ class DuneCityLeaderboardTests(unittest.TestCase):
         self.assertEqual(
             [(e['player'], e['mission'], e['duration_seconds'], e['missions_won']) for e in report['entries']],
             [('Bob', 3, 1000, 1), ('Alice', 3, 1500, 2), ('Carol', 2, 50, 1)])
-        self.assertEqual((report['entries'][0]['mission_name'], report['entries'][0]['difficulty'], report['players']),
+        self.assertEqual((report['entries'][0]['mission_name'], report['entries'][0]['difficulty'], report['campaigns'][3]['players']),
                          ('Three-Way Foothold', 'hard', 3))
+
+    def test_each_campaign_has_its_own_board(self):
+        for match_id, campaign, mission, seconds in (('d1', 'D', 1, 300), ('d2', 'D', 2, 900), ('u4', 'U', 4, 700), ('m9', 'M', 9, 50)):
+            record(self.connection, self.database, match_id, mission, 'Alice', seconds=seconds, campaign=campaign,
+                   version='1.0.890', mission_name=f'{campaign} map {mission}')
+        record(self.connection, self.database, 'd10', 10, 'Alice', campaign='D', version='1.0.890')
+        report = board.build_leaderboard(self.database, now=0)
+        self.assertEqual([(e['campaign'], e['mission'], e['mission_name'], e['missions_won']) for e in report['entries']],
+                         [('dunecity', 2, 'D map 2', 2), ('urban-terror', 4, 'U map 4', 1), ('original', 9, 'M map 9', 1)])
+        self.assertEqual([(c['id'], c['missions'], c['players']) for c in report['campaigns']],
+                         [('dunecity', 9, 1), ('urban-terror', 9, 1), ('city-sprawl', 9, 0), ('original', 16, 1)])
 
     def test_top_fifty_only(self):
         for i in range(55):
             record(self.connection, self.database, f'm{i}', 1, f'Player {i}', seconds=100 + i)
         report = board.build_leaderboard(self.database, now=0)
-        self.assertEqual((len(report['entries']), report['players'], report['entries'][-1]['duration_seconds']),
+        self.assertEqual((len(report['entries']), report['campaigns'][3]['players'], report['entries'][-1]['duration_seconds']),
                          (50, 55, 149))
 
     @unittest.skipUnless(shutil.which('php') and Path('/usr/bin/python3').exists(), 'needs php and /usr/bin/python3')
     def test_endpoint_builds_and_serves_the_cache(self):
-        record(self.connection, self.database, 'a1', 16, 'Alice', seconds=4000)
+        record(self.connection, self.database, 'a1', 16, 'Alice', seconds=4000, mission_name='Siege of Arrakeen')
         with socket.socket() as probe:
             probe.bind(('127.0.0.1', 0))
             port = probe.getsockname()[1]

@@ -485,9 +485,10 @@ const REASONS={returning:'players come back on other days',repeat:'players play 
     continued:'more players go on to the next',quick_quits:'many quit within a minute',quits:'more quits',
     not_returning:'players rarely come back',stopped:'few players go on to the next'};
 const VERDICTS={liked:'▲ Liked',disliked:'▼ Disliked',mixed:'◆ Mixed',average:'Average',too_few:'Too few games'};
+const missionLabel=m=>m.campaign+' '+m.mission+' · '+m.name;
 function engagementLabel(group,value,p){
     if(group==='levels')return 'Level '+value;
-    if(group==='dunecity_missions'){const m=(p.dunecity_campaign?.missions||[]).find(x=>String(x.mission)===value);return 'Mission '+value+(m?' · '+m.name:'');}
+    if(group==='dunecity_missions'){const m=(p.dunecity_campaign?.missions||[]).find(x=>x.id===value);return m?missionLabel(m):value;}
     return label(value);
 }
 function verdictText(r){
@@ -554,7 +555,7 @@ function renderWins(p){
 }
 document.querySelectorAll('[data-wins]').forEach(button=>button.addEventListener('click',()=>{
     winsGroup=button.dataset.wins;if(usageReport)renderWins(usageReport.periods[usagePeriod]);}));
-// The DuneCity Campaign (DCITY_M01..M10): games, players and results per mission within this view.
+// The Dune City campaigns (DCITY_D, U, S and the original M missions): games, players and results per mission within this view.
 function renderDuneCityCampaign(c) {
     const panel=document.getElementById('dunecity-campaign');panel.hidden=!c;
     if(!c)return;
@@ -573,7 +574,7 @@ function renderDuneCityCampaign(c) {
     areaChart('dc-daily-chart',hourly?c.hourly:c.daily,hourly?'hour':'day',false);
     areaChart('dc-players-chart',hourly&&Array.isArray(c.hourly_players)?c.hourly_players:c.daily_players,hourly?'hour':'day',true);
     table('dc-missions-table',['Mission','Starts','Players','Won','Lost','Early exit','No end report'],
-        c.missions.map(m=>[m.mission+' · '+m.name,count(m.starts),count(m.players),count(m.won),count(m.lost),count(m.exited),count(m.missing_end)]),'DuneCity Campaign missions');
+        c.missions.map(m=>[missionLabel(m),count(m.starts),count(m.players),count(m.won),count(m.lost),count(m.exited),count(m.missing_end)]),'DuneCity Campaign missions');
     document.getElementById('dc-since').textContent='First DuneCity Campaign game in this view: '+new Date(c.since).toLocaleString('en-GB',{timeZone:'UTC',dateStyle:'medium',timeStyle:'short'})+' UTC.';
 }
 // A stale first answer is served at once while the server rebuilds; fetch again shortly for fresh data.
