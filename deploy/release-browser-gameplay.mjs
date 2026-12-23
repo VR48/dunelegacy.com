@@ -134,7 +134,7 @@ export async function gameplay(config, output) {
       await page.screenshot({ path: join(output, index + '-main-menu.png') });
       const name = 'Gate' + (index ? 'Guest' : 'Host') + config.publication.runId.toString().slice(-6);
       await click(page, 640, 535); // first-launch notice
-      await click(page, 640, 606); // Settings on the Classic title screen
+      await click(page, 805, 602); // Settings on the Modern title screen
       await click(page, 413, 139); // General
       await click(page, 730, 190);
       await page.keyboard.press('End');
@@ -146,7 +146,7 @@ export async function gameplay(config, output) {
       assert.equal(actual, name, 'Real Settings input did not change the player name');
       const requests = ['/v1/admission/list', '/v1/lobby/enter'].map(path =>
         page.waitForResponse(response => response.url().split('?')[0] === endpoint + path, { timeout: 25000 }));
-      await click(page, 640, 361); // Play Online
+      await click(page, 475, 452); // Play Online on the Modern title screen
       for (const response of await Promise.all(requests)) {
         assert.equal(response.status(), 200);
         const body = new URLSearchParams(response.request().postData() || '');
@@ -239,7 +239,7 @@ export async function gameplay(config, output) {
     // A normal quit ends the match for both players: the roster is frozen, so the host's lockstep game
     // cannot continue without the guest (the game's DirectRoomTransport). The guest leaves through the
     // real Quit and the host as its match ends; each must release its own room, so both waits start first.
-    await click(guest, 519, 80); // Options
+    await click(guest, 665, 80); // Options in the top bar
     await click(guest, 640, 568); // Quit
     const [left] = await Promise.all([
       Promise.all(pages.map(page => page.waitForResponse(response =>
