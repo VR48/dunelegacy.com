@@ -1,6 +1,6 @@
 {
   "schema": 6,
-  "generated_at": "2026-12-09T20:59:04+00:00",
+  "generated_at": "2026-12-24T12:31:13+00:00",
   "provisional": true,
   "game_version": "1.0.881dev",
   "date_start": "2026-12-04",
@@ -24132,6 +24132,237 @@
                 "cells": 34
               }
             ]
+          },
+          {
+            "games": 12,
+            "ladder_wins": 1,
+            "planned_cells": 40,
+            "resolved_cells": 12,
+            "cells_remaining": 28,
+            "reliability_attempts": 12,
+            "wins": 1,
+            "losses": 11,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0,
+            "win_rate": null,
+            "win_seconds": {
+              "median": 1106.112,
+              "n": 1
+            },
+            "calls": {
+              "median": 35.5,
+              "n": 12
+            },
+            "cost_usd": {
+              "median": null,
+              "n": 0
+            },
+            "matched_yardstick": {
+              "wins": 5,
+              "games": 12
+            },
+            "maps": [
+              {
+                "map": "2P - 128x128 - 1v1 - Sihaya-Chvrches",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 128x128 - 1v1 - Tuono-Orac",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 128x128 Four Quadrants",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 0,
+                  "losses": 2,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 32x128 - Canyon",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 2,
+                  "losses": 0,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 4,
+                "wins": 1,
+                "losses": 3,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 3,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              }
+            ],
+            "rank": null,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 0,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 6,
+              "resolved_cells": 6,
+              "planned_cells": 20,
+              "wins": 1,
+              "losses": 5,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "brutal": {
+              "games": 6,
+              "resolved_cells": 6,
+              "planned_cells": 20,
+              "wins": 0,
+              "losses": 6,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "model": "subq-savant-1.4-free",
+            "effort": "low",
+            "name": "subq-savant-1.4-free (low)",
+            "billing": "unreported",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.6.0",
+              "manifest_sha256": "4956e838ea2b3c8f81d434763b21fc76bb567d671ac7e386371bd33b045dbd08"
+            },
+            "tier": "standard",
+            "game_version": "1.0.884dev",
+            "harness": {
+              "name": "Huhn",
+              "version": "1.0.0",
+              "repository": "https://github.com/xYossy/dune-bench-harness",
+              "description": "Command harness that asks the Subq model (subq-savant-1.4-free) for construction decisions; QuantBot commands army and harvesters; no memory or learning across games.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "seat_route": "observer",
+              "engine": "command",
+              "model_id": "subq-savant-1.4-free",
+              "thinking_effort": "low",
+              "configuration": {
+                "engine": "command",
+                "model": "subq-savant-1.4-free",
+                "effort": "low",
+                "command": "python3 harness_subq.py",
+                "schedules": {
+                  "5311": "aec481386aaffba6bf218542516478ff4d0ce09ddbf7cddff928c660013aadbd",
+                  "cadence-v2": "c129e687c33dee1ab4e5591e1d5f2c92a5c366bd05c5d90ae38c0ce0cd41bc15"
+                },
+                "seconds": 60,
+                "max_turns": 3000,
+                "strategy": "standing",
+                "observation_detail": 6,
+                "wake_policy": "all",
+                "management_report": true,
+                "describe_match": "new-cells-only",
+                "billing": "unreported",
+                "external": {}
+              },
+              "configuration_sha256": "2d7b1e871e1cc0d1964a4ce7cac6a91f94d1886bdea3a3baa8a81537c79a5d2f",
+              "game_order": [
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-hard-atreides-g43-p0",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p0",
+                "g64-s7301-fortress-a4-brutal-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0",
+                "a-2p-128x128-four-quadrants-hard-atreides-g43-p1",
+                "a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1",
+                "a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0",
+                "a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0",
+                "a-2p-32x128-canyon-hard-harkonnen-g42-p1",
+                "a-2p-32x128-canyon-brutal-atreides-g43-p1"
+              ],
+              "url": "https://github.com/xYossy/dune-bench-harness"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": false,
+            "run_id": "6ea1f7791cea4dea94ca86650b9dd605",
+            "created_at": "2026-12-23T07:02:43.609880Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/submissions/6ea1f7791cea4dea94ca86650b9dd605.json",
+            "runs": [
+              {
+                "run_id": "6ea1f7791cea4dea94ca86650b9dd605",
+                "evidence_url": "https://dunelegacy.com/bench-results/submissions/6ea1f7791cea4dea94ca86650b9dd605.json",
+                "suite_version": "1.6.0",
+                "game_version": "1.0.884dev",
+                "cells": 12
+              }
+            ]
           }
         ],
         "yardstick": {
@@ -27188,6 +27419,161 @@
                 "cells": 8
               }
             ]
+          },
+          {
+            "games": 3,
+            "ladder_wins": 1,
+            "planned_cells": 8,
+            "resolved_cells": 3,
+            "cells_remaining": 5,
+            "reliability_attempts": 3,
+            "wins": 1,
+            "losses": 2,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0,
+            "win_rate": null,
+            "win_seconds": {
+              "median": 1106.112,
+              "n": 1
+            },
+            "calls": {
+              "median": 196,
+              "n": 3
+            },
+            "cost_usd": {
+              "median": null,
+              "n": 0
+            },
+            "matched_yardstick": {
+              "wins": 1,
+              "games": 3
+            },
+            "maps": [
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 3,
+                "wins": 1,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 2,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              }
+            ],
+            "rank": null,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 0,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 2,
+              "resolved_cells": 2,
+              "planned_cells": 4,
+              "wins": 1,
+              "losses": 1,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "brutal": {
+              "games": 1,
+              "resolved_cells": 1,
+              "planned_cells": 4,
+              "wins": 0,
+              "losses": 1,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "model": "subq-savant-1.4-free",
+            "effort": "low",
+            "name": "subq-savant-1.4-free (low)",
+            "billing": "unreported",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.6.0",
+              "manifest_sha256": "4956e838ea2b3c8f81d434763b21fc76bb567d671ac7e386371bd33b045dbd08"
+            },
+            "tier": "core",
+            "game_version": "1.0.884dev",
+            "harness": {
+              "name": "Huhn",
+              "version": "1.0.0",
+              "repository": "https://github.com/xYossy/dune-bench-harness",
+              "description": "Command harness that asks the Subq model (subq-savant-1.4-free) for construction decisions; QuantBot commands army and harvesters; no memory or learning across games.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "seat_route": "observer",
+              "engine": "command",
+              "model_id": "subq-savant-1.4-free",
+              "thinking_effort": "low",
+              "configuration": {
+                "engine": "command",
+                "model": "subq-savant-1.4-free",
+                "effort": "low",
+                "command": "python3 harness_subq.py",
+                "schedules": {
+                  "5311": "aec481386aaffba6bf218542516478ff4d0ce09ddbf7cddff928c660013aadbd",
+                  "cadence-v2": "c129e687c33dee1ab4e5591e1d5f2c92a5c366bd05c5d90ae38c0ce0cd41bc15"
+                },
+                "seconds": 60,
+                "max_turns": 3000,
+                "strategy": "standing",
+                "observation_detail": 6,
+                "wake_policy": "all",
+                "management_report": true,
+                "describe_match": "new-cells-only",
+                "billing": "unreported",
+                "external": {}
+              },
+              "configuration_sha256": "2d7b1e871e1cc0d1964a4ce7cac6a91f94d1886bdea3a3baa8a81537c79a5d2f",
+              "game_order": [
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-hard-atreides-g43-p0",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p0",
+                "g64-s7301-fortress-a4-brutal-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0",
+                "a-2p-128x128-four-quadrants-hard-atreides-g43-p1",
+                "a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1",
+                "a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0",
+                "a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0",
+                "a-2p-32x128-canyon-hard-harkonnen-g42-p1",
+                "a-2p-32x128-canyon-brutal-atreides-g43-p1"
+              ],
+              "url": "https://github.com/xYossy/dune-bench-harness"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": false,
+            "run_id": "6ea1f7791cea4dea94ca86650b9dd605",
+            "created_at": "2026-12-23T07:02:43.609880Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/submissions/6ea1f7791cea4dea94ca86650b9dd605.json",
+            "runs": [
+              {
+                "run_id": "6ea1f7791cea4dea94ca86650b9dd605",
+                "evidence_url": "https://dunelegacy.com/bench-results/submissions/6ea1f7791cea4dea94ca86650b9dd605.json",
+                "suite_version": "1.6.0",
+                "game_version": "1.0.884dev",
+                "cells": 3
+              }
+            ]
           }
         ],
         "yardstick": {
@@ -29782,6 +30168,237 @@
                 "suite_version": "1.1.0",
                 "game_version": "1.0.884dev",
                 "cells": 40
+              }
+            ]
+          },
+          {
+            "games": 12,
+            "ladder_wins": 1,
+            "planned_cells": 144,
+            "resolved_cells": 12,
+            "cells_remaining": 132,
+            "reliability_attempts": 12,
+            "wins": 1,
+            "losses": 11,
+            "draws": 0,
+            "time_limits": 0,
+            "reply_failures": 0,
+            "win_rate": null,
+            "win_seconds": {
+              "median": 1106.112,
+              "n": 1
+            },
+            "calls": {
+              "median": 35.5,
+              "n": 12
+            },
+            "cost_usd": {
+              "median": null,
+              "n": 0
+            },
+            "matched_yardstick": {
+              "wins": 5,
+              "games": 12
+            },
+            "maps": [
+              {
+                "map": "2P - 128x128 - 1v1 - Sihaya-Chvrches",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 128x128 - 1v1 - Tuono-Orac",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 1,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 128x128 Four Quadrants",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 0,
+                  "losses": 2,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "2P - 32x128 - Canyon",
+                "cells": 2,
+                "wins": 0,
+                "losses": 2,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 2,
+                  "losses": 0,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              },
+              {
+                "map": "Random 64x64 seed7301",
+                "cells": 4,
+                "wins": 1,
+                "losses": 3,
+                "draws": 0,
+                "time_limits": 0,
+                "reply_failures": 0,
+                "native": {
+                  "wins": 1,
+                  "losses": 3,
+                  "draws": 0,
+                  "time_limits": 0,
+                  "reply_failures": 0
+                },
+                "game_versions": [
+                  "1.0.884dev"
+                ]
+              }
+            ],
+            "rank": null,
+            "medium": {
+              "games": 0,
+              "resolved_cells": 0,
+              "planned_cells": 48,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "hard": {
+              "games": 6,
+              "resolved_cells": 6,
+              "planned_cells": 48,
+              "wins": 1,
+              "losses": 5,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "brutal": {
+              "games": 6,
+              "resolved_cells": 6,
+              "planned_cells": 48,
+              "wins": 0,
+              "losses": 6,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0
+            },
+            "model": "subq-savant-1.4-free",
+            "effort": "low",
+            "name": "subq-savant-1.4-free (low)",
+            "billing": "unreported",
+            "suite": {
+              "id": "dune-bench",
+              "version": "1.6.0",
+              "manifest_sha256": "4956e838ea2b3c8f81d434763b21fc76bb567d671ac7e386371bd33b045dbd08"
+            },
+            "tier": "full",
+            "game_version": "1.0.884dev",
+            "harness": {
+              "name": "Huhn",
+              "version": "1.0.0",
+              "repository": "https://github.com/xYossy/dune-bench-harness",
+              "description": "Command harness that asks the Subq model (subq-savant-1.4-free) for construction decisions; QuantBot commands army and harvesters; no memory or learning across games.",
+              "learns_across_games": false,
+              "human_in_the_loop": false,
+              "seat_route": "observer",
+              "engine": "command",
+              "model_id": "subq-savant-1.4-free",
+              "thinking_effort": "low",
+              "configuration": {
+                "engine": "command",
+                "model": "subq-savant-1.4-free",
+                "effort": "low",
+                "command": "python3 harness_subq.py",
+                "schedules": {
+                  "5311": "aec481386aaffba6bf218542516478ff4d0ce09ddbf7cddff928c660013aadbd",
+                  "cadence-v2": "c129e687c33dee1ab4e5591e1d5f2c92a5c366bd05c5d90ae38c0ce0cd41bc15"
+                },
+                "seconds": 60,
+                "max_turns": 3000,
+                "strategy": "standing",
+                "observation_detail": 6,
+                "wake_policy": "all",
+                "management_report": true,
+                "describe_match": "new-cells-only",
+                "billing": "unreported",
+                "external": {}
+              },
+              "configuration_sha256": "2d7b1e871e1cc0d1964a4ce7cac6a91f94d1886bdea3a3baa8a81537c79a5d2f",
+              "game_order": [
+                "g64-s7301-medium-a0-hard-harkonnen-g42-p0",
+                "g64-s7301-medium-a0-hard-atreides-g43-p0",
+                "g64-s7301-medium-a0-brutal-harkonnen-g42-p0",
+                "g64-s7301-fortress-a4-brutal-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-hard-atreides-g43-p0",
+                "a-2p-128x128-1v1-sihaya-chvrches-brutal-harkonnen-g42-p0",
+                "a-2p-128x128-four-quadrants-hard-atreides-g43-p1",
+                "a-2p-128x128-four-quadrants-brutal-harkonnen-g42-p1",
+                "a-2p-128x128-1v1-tuono-orac-hard-harkonnen-g42-p0",
+                "a-2p-128x128-1v1-tuono-orac-brutal-atreides-g43-p0",
+                "a-2p-32x128-canyon-hard-harkonnen-g42-p1",
+                "a-2p-32x128-canyon-brutal-atreides-g43-p1"
+              ],
+              "url": "https://github.com/xYossy/dune-bench-harness"
+            },
+            "self_reported": true,
+            "verification": "self_reported",
+            "run_before_release": false,
+            "run_id": "6ea1f7791cea4dea94ca86650b9dd605",
+            "created_at": "2026-12-23T07:02:43.609880Z",
+            "evidence_url": "https://dunelegacy.com/bench-results/submissions/6ea1f7791cea4dea94ca86650b9dd605.json",
+            "runs": [
+              {
+                "run_id": "6ea1f7791cea4dea94ca86650b9dd605",
+                "evidence_url": "https://dunelegacy.com/bench-results/submissions/6ea1f7791cea4dea94ca86650b9dd605.json",
+                "suite_version": "1.6.0",
+                "game_version": "1.0.884dev",
+                "cells": 12
               }
             ]
           },
