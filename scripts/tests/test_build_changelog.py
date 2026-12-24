@@ -54,7 +54,9 @@ class ChangelogGroupTests(unittest.TestCase):
         groups = m.load_groups(m.GROUPS)
         for group in groups:
             self.assertTrue((m.GROUPS.parent / group['notes']).is_file())
-        self.assertEqual(json.loads(m.GROUPS.read_text())[0]['tags'][-1], 'v1.0.871')
+        latest_tags = {g['tags'][-1] for g in json.loads(m.GROUPS.read_text())}
+        self.assertIn('v1.0.871', latest_tags)
+        self.assertIn('v1.0.895', latest_tags)
 
 
 if __name__ == '__main__':

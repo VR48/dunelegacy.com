@@ -30,7 +30,8 @@ GROUPS = (
         ('Play guide', '/dune-city-guide.html'),
         ('Campaign leaderboard', '/dunecity-leaderboard.html'),
     )),
-    ('Tornie mod', (
+    ('Mods', (
+        ('Razor Missions', '/razor.html'),
         ('Tornie mod', '/tornie.html'),
         ('Mod variants', '/tornie.html#variants'),
     )),
