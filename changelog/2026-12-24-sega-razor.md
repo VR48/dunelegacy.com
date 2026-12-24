@@ -1,6 +1,6 @@
-# Dune City 1.0.893 to 1.0.894
+# Dune City 1.0.893 to 1.0.895
 
-Two releases on 24 December bring Sega Mega Drive Dune: The Battle for Arrakis to Dune City: authentic 1993 Mega Drive graphics, the full 45-mission Razor Missions campaign and mod, cleaner graphics and game-rule menus and sharper QuantBot AI.
+The 24 December update brings Sega Mega Drive Dune: The Battle for Arrakis to Dune City: authentic 1993 Mega Drive graphics, the full 45-mission Razor Missions campaign and mod, cleaner graphics and game-rule menus and sharper QuantBot AI.
 
 ## Sega Mega Drive graphics and live style switching
 
@@ -18,9 +18,9 @@ Two releases on 24 December bring Sega Mega Drive Dune: The Battle for Arrakis t
 ## Game rules, AI and performance
 
 - **Game Rules** now shows only the rules that apply to the selected mod (keeping Research Lab, Research Pace and Trooper Anti-Air inside Dune City and Civilization Wars, and turning Manual Carryall Drops on by default in Razor).
-- **QuantBot** now buys and tests Razor and Tornie units by combat performance, builds infantry and light armies cleanly on early tech levels, expands beyond one refinery on rock plateaus, caps harvesters under finite unit limits and relocates opening MCVs off tiny rock islets.
+- **QuantBot** now handles Razor and Tornie economies and tech trees properly: it builds its second refinery and factories ahead of early silos or expensive Starports, scores custom units by combat performance, trains early infantry and light armies, relocates opening MCVs off tiny rock islets and builds Hi-Tech Factories and Rocket Turrets to counter enemy Ornithopters.
 - **Vanilla**, **Razor**, **Dune City** and **Tornie** appear first in every mod list. Improved Metal rendering batching, radar updates and spectator sync.
 
 ## Compatibility
 
-Players and spectators need the same version as the host. Update to **1.0.894** together. Multiplayer protocol **265** and save format **9927** are unchanged from 1.0.892, and existing saves carry over.
+Players and spectators need the same version as the host. Update to **1.0.895** together. Multiplayer protocol **265** and save format **9927** are unchanged from 1.0.892, and existing saves carry over.
