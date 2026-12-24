@@ -395,7 +395,9 @@ jobs:
           php -l metaserver/metaserver.php
           php -l metaserver/analytics.php
           php -l metaserver/usage.php
+          php -l metaserver/popular-maps.php
           python3 -m unittest discover -s scripts/tests -p 'test_usage_stats.py'
+          python3 -m unittest discover -s scripts/tests -p 'test_popular_maps.py'
           php -l metaserver/feedback.php
           php -l metaserver/feedback_service.php
           php -l metaserver/feedback_storage.php

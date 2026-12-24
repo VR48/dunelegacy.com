@@ -16,6 +16,7 @@ GROUPS = (
             ('Modding guide', '/modding.html'),
         )),
         ('Download', '/#download'),
+        ('Popular custom maps', '/popular-maps.html'),
         ('Level 9 leaderboard', '/level9-leaderboard.html'),
     )),
     ('Dune Bench', (

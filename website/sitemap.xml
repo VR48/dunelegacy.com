@@ -49,6 +49,7 @@
   <url><loc>https://dunelegacy.com/usage.html</loc></url>
   <url><loc>https://dunelegacy.com/level9-leaderboard.html</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://dunelegacy.com/dunecity-leaderboard.html</loc><changefreq>hourly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://dunelegacy.com/popular-maps.html</loc><changefreq>hourly</changefreq><priority>0.8</priority></url>
   <url><loc>https://dunelegacy.com/pipeline.html</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://dunelegacy.com/privacy.html</loc></url>
   <url><loc>https://dunelegacy.com/changelog.html</loc><lastmod>2026-10-16</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>

@@ -146,6 +146,8 @@ job = (
     f"/var/www/data/games.sqlite --write-cache /var/www/data/level9-leaderboard-v1.json >/dev/null 2>&1\n"
     f"5 * * * * /usr/bin/python3 {web_root}/metaserver/dunecity_leaderboard.py "
     f"/var/www/data/games.sqlite --write-cache /var/www/data/dunecity-leaderboard-v1.json >/dev/null 2>&1\n"
+    f"10 * * * * /usr/bin/python3 {web_root}/metaserver/popular_maps.py "
+    f"/var/www/data/games.sqlite --write-cache /var/www/data/popular-maps-v1.json >/dev/null 2>&1\n"
     f"{end}\n"
 )
 current = subprocess.run(["crontab", "-l"], capture_output=True, text=True)
@@ -169,6 +171,8 @@ PY
             /var/www/data/games.sqlite --write-cache /var/www/data/level9-leaderboard-v1.json || true
         /usr/bin/python3 "$WEB_ROOT/metaserver/dunecity_leaderboard.py" \
             /var/www/data/games.sqlite --write-cache /var/www/data/dunecity-leaderboard-v1.json || true
+        /usr/bin/python3 "$WEB_ROOT/metaserver/popular_maps.py" \
+            /var/www/data/games.sqlite --write-cache /var/www/data/popular-maps-v1.json || true
     fi
 fi
 if [[ "$DEPLOY_CHANNEL" = staging ]]; then

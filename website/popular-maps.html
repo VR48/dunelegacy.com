@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popular Custom Maps | Dune Legacy &amp; Dune City</title>
+    <meta name="description" content="The most played custom maps in Dune Legacy and Dune City, showing total plays, multiplayer plays and distinct players.">
+    <link rel="canonical" href="https://dunelegacy.com/popular-maps.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dunelegacy.com/popular-maps.html">
+    <meta property="og:title" content="Popular Custom Maps | Dune Legacy &amp; Dune City">
+    <meta property="og:description" content="The most played custom maps in Dune Legacy and Dune City, ranked by total plays and distinct players.">
+    <meta property="og:site_name" content="Dune Legacy">
+    <link rel="icon" href="img/favicon.ico">
+    <link rel="stylesheet" href="css/style.css?v=20261222-arrakis">
+    <link rel="stylesheet" href="css/level9-leaderboard.css?v=20261224-maps">
+    <script src="js/popular-maps.js?v=20261224-maps" defer></script>
+    <link rel="stylesheet" href="/css/site-navigation.css?v=20261222-arrakis">
+    <script src="/js/site-navigation.js?v=20261222-arrakis" defer></script>
+</head>
+<body class="site-page">
+<header class="site-header">
+    <a class="site-brand" href="/"><img src="/img/dune.svg" width="118" height="15" alt="Dune"> Legacy</a>
+    <details class="site-menu">
+        <summary aria-controls="site-navigation"><span class="site-menu-open">Menu</span><span class="site-menu-close">Close menu</span></summary>
+    </details>
+    <nav class="site-nav" id="site-navigation" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-0">
+            <h2 id="site-nav-group-0">Play</h2>
+            <ul>
+                <li><a href="/play/">Play Online</a></li>
+                <li><span class="site-nav-label">Play guide</span><ul class="site-nav-children">
+                    <li><a href="/how-to-play.html">Dune basics</a></li>
+                    <li><a href="/coop.html#ai-support">AI support</a></li>
+                    <li><a href="/ai-models.html">AI model players</a></li>
+                    <li><a href="/coop.html">Multiplayer co-op</a></li>
+                    <li><a href="/modding.html">Modding guide</a></li>
+                </ul></li>
+                <li><a href="/#download">Download</a></li>
+                <li><a href="/popular-maps.html" aria-current="page">Popular custom maps</a></li>
+                <li><a href="/level9-leaderboard.html">Level 9 leaderboard</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-1">
+            <h2 id="site-nav-group-1">Dune Bench</h2>
+            <ul>
+                <li><a href="/dune-bench.html">Scores</a></li>
+                <li><a href="/dune-bench-method.html">How it is scored</a></li>
+                <li><a href="/dune-bench-run.html">Run it yourself</a></li>
+                <li><a href="/dune-bench-harness.html">Set up a harness</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-2">
+            <h2 id="site-nav-group-2">DuneCity</h2>
+            <ul>
+                <li><a href="/dune-city.html">DuneCity</a></li>
+                <li><a href="/dune-city-guide.html">Play guide</a></li>
+                <li><a href="/dunecity-leaderboard.html">Campaign leaderboard</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-3">
+            <h2 id="site-nav-group-3">Tornie mod</h2>
+            <ul>
+                <li><a href="/tornie.html">Tornie mod</a></li>
+                <li><a href="/tornie.html#variants">Mod variants</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-4">
+            <h2 id="site-nav-group-4">Project</h2>
+            <ul>
+                <li><a href="/changelog.html">What&#x27;s new</a></li>
+                <li><a href="/usage.html">Usage stats</a></li>
+                <li><a href="/#download-statistics">Download stats</a></li>
+                <li><a href="/pipeline.html">How it&#x27;s built</a></li>
+                <li><a href="/support.html">Support</a></li>
+                <li><a href="/privacy.html">Privacy</a></li>
+            </ul>
+        </section>
+        <section class="site-nav-group" aria-labelledby="site-nav-group-5">
+            <h2 id="site-nav-group-5">Community</h2>
+            <ul>
+                <li><a href="https://discord.com/invite/6sAcZr6y3B" target="_blank" rel="noopener noreferrer">Discord</a></li>
+                <li><a href="https://github.com/dunecity-project/dunecity" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            </ul>
+        </section>
+    </nav>
+</header>
+<main class="container l9-page">
+    <div class="l9-intro">
+        <p class="eyebrow">Custom maps · Single-player &amp; multiplayer</p>
+        <h2>Popular custom maps</h2>
+        <p>The custom maps players launch most often in Dune Legacy and Dune City, with total plays and distinct players across single-player and network multiplayer.</p>
+    </div>
+
+    <div class="l9-status-row">
+        <p id="pm-status" class="l9-status" role="status">Loading custom map stats...</p>
+        <button type="button" id="pm-reset" class="l9-reset" hidden>Reset filters</button>
+    </div>
+
+    <noscript><p class="l9-note">Enable JavaScript to view and filter the popular custom maps list.</p></noscript>
+
+    <div id="pm-content" hidden>
+        <section class="l9-filters" aria-label="Custom map filters">
+            <fieldset id="pm-period">
+                <legend>Time period</legend>
+                <button type="button" data-period="all" aria-pressed="true">All time</button>
+                <button type="button" data-period="90d" aria-pressed="false">Last 90 days</button>
+                <button type="button" data-period="30d" aria-pressed="false">Last 30 days</button>
+            </fieldset>
+
+            <fieldset id="pm-mode">
+                <legend>Mode</legend>
+                <button type="button" data-mode="all" aria-pressed="true">All custom</button>
+                <button type="button" data-mode="multiplayer" aria-pressed="false">Multiplayer</button>
+                <button type="button" data-mode="single" aria-pressed="false">Single-player</button>
+            </fieldset>
+
+            <fieldset id="pm-sort">
+                <legend>Sort by</legend>
+                <button type="button" data-sort="plays" aria-pressed="true">Total plays</button>
+                <button type="button" data-sort="players" aria-pressed="false">Players</button>
+                <button type="button" data-sort="multiplayer" aria-pressed="false">Multiplayer plays</button>
+            </fieldset>
+
+            <div class="l9-select-wrap">
+                <label for="pm-search">Filter map name</label>
+                <input type="search" id="pm-search" class="l9-search" placeholder="e.g. Habbanya, Alkozeltser, Deserted" autocomplete="off">
+            </div>
+        </section>
+
+        <div class="l9-cards" id="pm-cards"></div>
+
+        <section class="l9-panel">
+            <div class="l9-panel-head">
+                <h3 id="pm-heading">Most played custom maps</h3>
+                <p id="pm-count" class="l9-count"></p>
+            </div>
+            <div id="pm-table-host"></div>
+            <details>
+                <summary>How plays and players are counted</summary>
+                <ul class="l9-rules">
+                    <li><strong>Total plays:</strong> Every recorded single-player custom map game and network multiplayer game on that map name. Identically named maps are grouped together.</li>
+                    <li><strong>Distinct players:</strong> Counted by anonymous game installation ID where reported, otherwise by a distinctive display name. Shared default names such as <code>Player</code> and <code>Mobile</code> do not identify anyone and are left out of player counts, though their games still count under total plays.</li>
+                    <li><strong>Custom maps only:</strong> Campaign scenarios and procedurally generated random skirmish or Civilization Wars map names are excluded.</li>
+                    <li><strong>Hourly refresh:</strong> Rebuilt every hour from recorded match telemetry. Games resumed from a save are not sent to match analytics.</li>
+                </ul>
+            </details>
+        </section>
+    </div>
+</main>
+<footer>
+    <div class="container">
+        <p><a href="/">Dune Legacy &amp; Dune City</a> · <a href="/usage.html">Usage statistics</a> · <a href="/level9-leaderboard.html">Level 9 leaderboard</a> · <a href="/dunecity-leaderboard.html">DuneCity leaderboard</a></p>
+    </div>
+</footer>
+</body>
+</html>

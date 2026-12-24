@@ -2,9 +2,9 @@ name: Match analytics compatibility
 on:
   push:
     branches: [main]
-    paths: ['metaserver/analytics*', 'metaserver/usage*', 'metaserver/level9*', 'metaserver/dunecity*', 'scripts/tests/test_dunecity_leaderboard.py', 'scripts/tests/test_usage_stats.py', 'scripts/tests/test_usage_endpoint.py', 'scripts/tests/test_level9_leaderboard.py', 'scripts/tests/test_level9_endpoint.py', 'metaserver/relay*', 'scripts/tests/test_analytics*', 'scripts/tests/test_relay*', 'scripts/tests/fixtures/relay*', '.github/workflows/analytics.yml']
+    paths: ['metaserver/analytics*', 'metaserver/usage*', 'metaserver/level9*', 'metaserver/dunecity*', 'metaserver/popular*', 'scripts/tests/test_dunecity_leaderboard.py', 'scripts/tests/test_popular_maps.py', 'scripts/tests/test_usage_stats.py', 'scripts/tests/test_usage_endpoint.py', 'scripts/tests/test_level9_leaderboard.py', 'scripts/tests/test_level9_endpoint.py', 'metaserver/relay*', 'scripts/tests/test_analytics*', 'scripts/tests/test_relay*', 'scripts/tests/fixtures/relay*', '.github/workflows/analytics.yml']
   pull_request:
-    paths: ['metaserver/analytics*', 'metaserver/usage*', 'metaserver/level9*', 'metaserver/dunecity*', 'scripts/tests/test_dunecity_leaderboard.py', 'scripts/tests/test_usage_stats.py', 'scripts/tests/test_usage_endpoint.py', 'scripts/tests/test_level9_leaderboard.py', 'scripts/tests/test_level9_endpoint.py', 'metaserver/relay*', 'scripts/tests/test_analytics*', 'scripts/tests/test_relay*', 'scripts/tests/fixtures/relay*', '.github/workflows/analytics.yml']
+    paths: ['metaserver/analytics*', 'metaserver/usage*', 'metaserver/level9*', 'metaserver/dunecity*', 'metaserver/popular*', 'scripts/tests/test_dunecity_leaderboard.py', 'scripts/tests/test_popular_maps.py', 'scripts/tests/test_usage_stats.py', 'scripts/tests/test_usage_endpoint.py', 'scripts/tests/test_level9_leaderboard.py', 'scripts/tests/test_level9_endpoint.py', 'metaserver/relay*', 'scripts/tests/test_analytics*', 'scripts/tests/test_relay*', 'scripts/tests/fixtures/relay*', '.github/workflows/analytics.yml']
 permissions:
   contents: read
 jobs:
@@ -19,6 +19,7 @@ jobs:
           python3 -m unittest discover -s scripts/tests -p 'test_usage_stats.py'
           python3 -m unittest discover -s scripts/tests -p 'test_level9_leaderboard.py'
           python3 -m unittest discover -s scripts/tests -p 'test_dunecity_leaderboard.py'
+          python3 -m unittest discover -s scripts/tests -p 'test_popular_maps.py'
       - name: Install PHP SQLite
         run: sudo apt-get update && sudo apt-get install -y php-cli php-sqlite3
       - name: Test PHP PDO and Python fallback
@@ -26,6 +27,8 @@ jobs:
           php -l metaserver/analytics.php
           php -l metaserver/usage.php
           php -l metaserver/level9.php
+          php -l metaserver/dunecity-leaderboard.php
+          php -l metaserver/popular-maps.php
           php -l metaserver/relay-events.php
           php -l metaserver/relay_analytics.php
           php -r 'if (!in_array("sqlite", PDO::getAvailableDrivers())) exit(1);'

@@ -6,8 +6,8 @@
 .l9-page :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 .l9-status-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; margin: 16px 0 18px; }
-#l9-status { font-size: .875rem; color: #bbb; margin: 0; }
-#l9-status.stale { color: #ffd18a; }
+#l9-status, .l9-status { font-size: .875rem; color: #bbb; margin: 0; }
+#l9-status.stale, .l9-status.stale { color: #ffd18a; }
 .l9-reset { font: inherit; font-size: .85rem; padding: 6px 12px; border-radius: 6px; border: 1px solid #6b5b27; background: transparent; color: #dfc565; cursor: pointer; }
 .l9-reset:hover { background: #2a2518; color: #fff; }
 
@@ -19,7 +19,9 @@
 .l9-filters button[aria-pressed="true"] { background: var(--primary); color: #16130a; border-color: var(--primary); font-weight: 700; }
 .l9-select-wrap { display: flex; flex-direction: column; gap: 6px; }
 .l9-select-wrap label { color: #cabd89; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
-.l9-select-wrap select { font: inherit; font-size: .88rem; padding: 7px 12px; border-radius: 6px; border: 1px solid #5c4f24; background: #222017; color: #eaeaea; min-width: 190px; }
+.l9-select-wrap select, .l9-search { font: inherit; font-size: .88rem; padding: 7px 12px; border-radius: 6px; border: 1px solid #5c4f24; background: #222017; color: #eaeaea; min-width: 190px; }
+.l9-search { min-width: 240px; }
+.l9-search::placeholder { color: #8c8675; }
 
 .l9-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
 .l9-card { padding: 16px 18px; background: #252219; border: 1px solid #55481c; border-radius: 8px; }
