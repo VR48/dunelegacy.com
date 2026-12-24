@@ -165,7 +165,7 @@ export async function gameplay(config, output) {
     await host.keyboard.press('Enter');
     await click(host, 958, 759, 1500); // Next
     await click(host, 1201, 132); // Mod
-    await click(host, 1109, 173, 1500); // Dune City
+    await click(host, 1109, 193, 1500); // Dune City (third entry below Vanilla and Razor)
     await click(host, 310, 167); // Visibility in game setup
     await click(host, 225, 192); // Private - invite code
     const hosting = host.waitForResponse(response => response.url().split('?')[0] === endpoint + '/v1/admission/host');
