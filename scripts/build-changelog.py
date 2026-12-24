@@ -223,15 +223,22 @@ def render(repo: Path, releases: list[tuple[str, str]], groups: list[dict] | Non
                 parts.append(render_notes(notes[key].read_text(encoding="utf-8")))
             body = "\n".join(parts)
         else:
-            summaries = commit_summaries(repo, previous, tag)
-            shown = summaries[:MAX_COMMITS]
-            if shown:
-                body = "<ul>" + "".join(f"<li>{inline(s)}</li>" for s in shown) + "</ul>"
+            tag_notes = subprocess.run(
+                ["git", "-C", str(repo), "show", f"{tag}:releases/desktop/{version}.md"],
+                capture_output=True, text=True,
+            )
+            if tag_notes.returncode == 0 and tag_notes.stdout.strip():
+                body = render_notes(tag_notes.stdout)
             else:
-                body = "<p>Maintenance release.</p>"
-            if len(summaries) > len(shown):
-                more = len(summaries) - len(shown)
-                body += f'<p class="release-more">and {more} more change{"s" if more != 1 else ""}.</p>'
+                summaries = commit_summaries(repo, previous, tag)
+                shown = summaries[:MAX_COMMITS]
+                if shown:
+                    body = "<ul>" + "".join(f"<li>{inline(s)}</li>" for s in shown) + "</ul>"
+                else:
+                    body = "<p>Maintenance release.</p>"
+                if len(summaries) > len(shown):
+                    more = len(summaries) - len(shown)
+                    body += f'<p class="release-more">and {more} more change{"s" if more != 1 else ""}.</p>'
         entries.append({"tag": tag, "version": version, "date": date, "body": body, "previous": previous})
         previous = tag
 
