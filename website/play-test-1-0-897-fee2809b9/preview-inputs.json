@@ -1,0 +1,16 @@
+{
+  "path": "play-test-1-0-897-fee2809b9",
+  "sourceCommit": "fee2809b9a4b3d4cb9fd9d1f042234e0a0711954",
+  "version": "1.0.897",
+  "gameProtocol": 265,
+  "publication": {
+    "repository": "dunecity-project/dunecity",
+    "sourceCommit": "fee2809b9a4b3d4cb9fd9d1f042234e0a0711954",
+    "releaseTag": "v1.0.897",
+    "publicationManifestSha256": "8112bb92e3ca949e965a284510dfe1232b8a81beaeba8c634dc6119a2e5e7554",
+    "browserArchiveSha256": "c5743fda752b112ef90186c6af5e89de04f0b444e33de5ee57f632ca701e0358",
+    "serviceArchiveSha256": "2d6c62fe9e9ff6de792fa9312d66f126648d275b4dd04b78e89b799f8831afc9",
+    "runId": 51702108567,
+    "runAttempt": 1
+  }
+}
