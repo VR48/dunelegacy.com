@@ -4,35 +4,35 @@
   "scope": "browser-browser",
   "publication": {
     "repository": "dunecity-project/dunecity",
-    "sourceCommit": "ebd93b9af5cd8c815075506df4c4802f0973eaad",
-    "releaseTag": "v1.0.898",
-    "publicationManifestSha256": "241fe98fde5d792edd1fc70ed20c4b8a8d671fae76bccf5217e6193a9bab4ace",
-    "browserArchiveSha256": "a4222e2c301ce3771ddd961dc8ada8a06ed951989b0df1ada4bd69834805ca6d",
-    "serviceArchiveSha256": "5c0afd28df0324b88c0806e9febb758280b1b29b04ff3d849a16d85e76e888a7",
-    "runId": 51789792455,
-    "runAttempt": 2
+    "sourceCommit": "8717b1f2185a632c5eef022cff73358785b7c4e9",
+    "releaseTag": "v1.0.899",
+    "publicationManifestSha256": "c270f2dae7411fd077395bb54c40990eaa1564d8a5ea8c6a5f97dd00c1111793",
+    "browserArchiveSha256": "10a29d93b73eb8dff6b54c6e727133a022c8d433f85070da9d5a389919f8aeac",
+    "serviceArchiveSha256": "5384f6be6acd861e3d28a5585f80fe9c268811e28cf66be955a4a1f3f9d9ab27",
+    "runId": 51855214195,
+    "runAttempt": 1
   },
   "preview": {
-    "path": "play-test-1-0-898-ebd93b9af",
-    "websiteCommit": "58c0566317a80cb1f9d15acdc27d659a2037f9b5",
-    "inputsSha256": "3794d52189dc570bfe7395731f1ba6441860d203668ec9e5cc44b41eba0bdaf1"
+    "path": "play-test-1-0-899-8717b1f21",
+    "websiteCommit": "23d1b6d7c7db4654355a4a05222f3258aa14e542",
+    "inputsSha256": "374fdeb12aead23c1f11dc648f5de127dea58fc598a1a269d513926b6310db39"
   },
   "runtimeSha256": {
-    "index.html": "c2966ed34100dff74716f24b9b612e875c464fc8f5522c6e827ebbb7515cac94",
-    "dunecity.js": "6d87ba9a63f228f588e46b475ca2b76c86ba7fb9120f920beb8afbe677c6301d",
-    "dunecity.wasm": "91ea9898bdeeca41a457026dab148d29adf1ddba4aad405949698d5e11e9fa8a",
-    "dunecity.data": "5e5ef1f8aa4a91b7954657d75e40ec34ec699483c185117e7da20c035f54a111",
+    "index.html": "b0ce224a1b1ebfb4cc9808d3a0ea6f20ef14b0b12e89bf683f0570a2ad3bcd0e",
+    "dunecity.js": "3341f38aa2ccb3e07ea0a6fef1e7bc563c28bd3df2c517c7030a03e0329f773d",
+    "dunecity.wasm": "fff7850838b7db65e5edf36cc4672bde7c0a8671e154e8c10cde2e8f72d07704",
+    "dunecity.data": "42407479924361a302f5002490688b8447edeed8e0bb83d7311d595bc1ccda0b",
     "p2p-direct.js": "2ba520aeb585db9123997e06d0bb5b61e26fdb651fee54d3ad5c04d286db3aa4",
     "shell.js": "807359aa7bff17d39c177d3353535c051c1e75468a96d038d5af0015b4d0cdf9",
     "shell.css": "819445a30ce3f58fbf08fa56870eb404dfc837c9f0338a02e2600d4950c375bc"
   },
-  "openedAtUtc": "2026-12-25T13:53:04.628Z",
-  "finishedAtUtc": "2026-12-25T13:56:17.995Z",
-  "commonDigestCycles": 8,
+  "openedAtUtc": "2026-12-25T22:47:53.131Z",
+  "finishedAtUtc": "2026-12-25T22:50:34.467Z",
+  "commonDigestCycles": 9,
   "mismatches": 0,
   "nonRelayIce": true,
   "turnConfigured": false,
-  "advancedCyclesWhileBlocked": 400,
+  "advancedCyclesWhileBlocked": 600,
   "recoveredHealthStatus": 200,
   "pageErrors": [],
   "normalQuitBoth": true
