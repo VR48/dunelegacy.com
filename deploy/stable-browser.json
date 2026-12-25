@@ -2,23 +2,23 @@
   "schema": 1,
   "publication": {
     "repository": "dunecity-project/dunecity",
-    "sourceCommit": "52ac1d8cc42b87d3fc1177624673dab788c4a46a",
-    "releaseTag": "v1.0.895",
-    "publicationManifestSha256": "768de581fb46aca283fa89efd275572aea4db6c6c37af57c932995e0fed6cbb3",
-    "browserArchiveSha256": "68eca5083f4aa748ab81a6aac118cbd2afc24e3a8f7b59e2f95f6181fba3a308",
-    "serviceArchiveSha256": "0b6b9e119776bd80da7743ad7886338fd44bacd6baccd7be6303876add2f7ae1",
-    "runId": 51598372906,
+    "sourceCommit": "fee2809b9a4b3d4cb9fd9d1f042234e0a0711954",
+    "releaseTag": "v1.0.897",
+    "publicationManifestSha256": "8112bb92e3ca949e965a284510dfe1232b8a81beaeba8c634dc6119a2e5e7554",
+    "browserArchiveSha256": "c5743fda752b112ef90186c6af5e89de04f0b444e33de5ee57f632ca701e0358",
+    "serviceArchiveSha256": "2d6c62fe9e9ff6de792fa9312d66f126648d275b4dd04b78e89b799f8831afc9",
+    "runId": 51702108567,
     "runAttempt": 1
   },
   "preview": {
-    "path": "play-test-1-0-895-52ac1d8cc",
-    "websiteCommit": "9a8695571dd2fe327c172b91229751a3d7bf4308",
-    "inputsSha256": "c04e17160416c072490f0079fb0b131b39c49049a506e38fb9e159cbe3d7751b"
+    "path": "play-test-1-0-897-fee2809b9",
+    "websiteCommit": "874806ecbd292d532ccf9b813add21f3119ece40",
+    "inputsSha256": "64e134ca9a30a4b6705a60a4a664de92758b8ac7cbd915c5193c701905358990"
   },
   "pages": {
-    "index.html": "666cab735626d2bd392966a0a4527ea277d506b3035d78bade04b134fe2d2664",
-    "dune-city.html": "ecfe1fbb9032535f7ccc9a02277da9e212fc33d3a652a9cd0232dfd6ad71051e",
-    "changelog.html": "f8057afef5c29d9acf9d852e9a2d9d1212d5c1e2beab5f34af8a655c6cec468f"
+    "index.html": "a0e810d5b548a9f35e5024f983ed25c19f254e9c319a1f553028797db5ee6b1d",
+    "dune-city.html": "0eed4f56cd3d4f33281dc2d3454909e1eecf441a6352b4afe1dff9984384732b",
+    "changelog.html": "1f18e48bb907a321d5a472f3021052236ebbd209c749b8b22ede4ed85198ffeb"
   },
-  "gameplaySha256": "3d5a580cfcd18a53027cb9ddb2fd6d0caf3d7b906d9aa4edfd4287bdf3b2d95a"
+  "gameplaySha256": "443b6c48701d7af505d4c31a6e4f9bb94828878c4994a80a5c355d43dc0e338e"
 }
