@@ -1,0 +1,39 @@
+{
+  "version": "1.0.898",
+  "sourceCommit": "ebd93b9af5cd8c815075506df4c4802f0973eaad",
+  "builtAtUtc": "2026-12-25T13:19:42.821340+00:00",
+  "channel": "stable",
+  "displayVersion": "1.0.898",
+  "cacheScope": "/play/",
+  "releaseBuild": "ON",
+  "artifacts": [
+    "index.html",
+    "dunecity.js",
+    "dunecity.wasm",
+    "dunecity.data",
+    "p2p-direct.js",
+    "shell.js",
+    "shell.css"
+  ],
+  "relayOrigins": [],
+  "signalingOrigins": [
+    "https://dunelegacy.com"
+  ],
+  "gameTransport": "direct-webrtc",
+  "sha256": {
+    "index.html": "c2966ed34100dff74716f24b9b612e875c464fc8f5522c6e827ebbb7515cac94",
+    "dunecity.js": "6d87ba9a63f228f588e46b475ca2b76c86ba7fb9120f920beb8afbe677c6301d",
+    "dunecity.wasm": "91ea9898bdeeca41a457026dab148d29adf1ddba4aad405949698d5e11e9fa8a",
+    "dunecity.data": "5e5ef1f8aa4a91b7954657d75e40ec34ec699483c185117e7da20c035f54a111",
+    "p2p-direct.js": "2ba520aeb585db9123997e06d0bb5b61e26fdb651fee54d3ad5c04d286db3aa4",
+    "shell.js": "807359aa7bff17d39c177d3353535c051c1e75468a96d038d5af0015b4d0cdf9",
+    "shell.css": "819445a30ce3f58fbf08fa56870eb404dfc837c9f0338a02e2600d4950c375bc"
+  },
+  "split": {
+    "dunecity.data": [
+      "dunecity.data.part-000",
+      "dunecity.data.part-001",
+      "dunecity.data.part-002"
+    ]
+  }
+}
