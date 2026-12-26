@@ -8,16 +8,27 @@ import re
 GROUPS = (
     ('Play', (
         ('Play Online', '/play/'),
-        ('Play guide', (
-            ('Dune basics', '/how-to-play.html'),
-            ('AI support', '/coop.html#ai-support'),
-            ('AI model players', '/ai-models.html'),
-            ('Multiplayer co-op', '/coop.html'),
-            ('Modding guide', '/modding.html'),
-        )),
         ('Download', '/#download'),
+        ('Multiplayer co-op', '/coop.html'),
+        ('AI support', '/coop.html#ai-support'),
+        ('AI model players', '/ai-models.html'),
         ('Popular custom maps', '/popular-maps.html'),
+        ('Modding guide', '/modding.html'),
+    )),
+    ('Dune Classic', (
+        ('Dune Classic', '/dune-classic.html'),
+        ('Play guide', '/how-to-play.html'),
         ('Level 9 leaderboard', '/level9-leaderboard.html'),
+    )),
+    ('Razor Missions', (
+        ('Razor Missions', '/razor.html'),
+        ('Play guide', '/razor-guide.html'),
+        ('Campaign leaderboard', '/razor-leaderboard.html'),
+    )),
+    ('DuneCity', (
+        ('DuneCity', '/dune-city.html'),
+        ('Play guide', '/dune-city-guide.html'),
+        ('Campaign leaderboard', '/dunecity-leaderboard.html'),
     )),
     ('Dune Bench', (
         ('Scores', '/dune-bench.html'),
@@ -25,13 +36,7 @@ GROUPS = (
         ('Run it yourself', '/dune-bench-run.html'),
         ('Set up a harness', '/dune-bench-harness.html'),
     )),
-    ('DuneCity', (
-        ('DuneCity', '/dune-city.html'),
-        ('Play guide', '/dune-city-guide.html'),
-        ('Campaign leaderboard', '/dunecity-leaderboard.html'),
-    )),
     ('Mods', (
-        ('Razor Missions', '/razor.html'),
         ('Tornie mod', '/tornie.html'),
         ('Mod variants', '/tornie.html#variants'),
     )),
@@ -48,9 +53,17 @@ GROUPS = (
         ('GitHub', 'https://github.com/dunecity-project/dunecity'),
     )),
 )
-ASSET_VERSION = '20261222-arrakis'
+ASSET_VERSION = '20261227-games'
 ASSETS = (f'    <link rel="stylesheet" href="/css/site-navigation.css?v={ASSET_VERSION}">\n'
           f'    <script src="/js/site-navigation.js?v={ASSET_VERSION}" defer></script>\n')
+LANGUAGE_LINK = re.compile(r'[ \t]*<link rel="alternate" hreflang=[^\n]*\n')
+
+
+def alternates(filename):
+    """Tell search engines about the Russian edition, which deploy/build_russian.py writes at deployment."""
+    path = '' if filename == 'index.html' else filename
+    return ''.join(f'    <link rel="alternate" hreflang="{language}" href="https://dunelegacy.com/{prefix}{path}">\n'
+                   for language, prefix in (('en', ''), ('ru', 'ru/'), ('x-default', '')))
 
 
 def header(filename):
@@ -66,6 +79,7 @@ def header(filename):
     if current != '/':
         lines.append('    <a class="site-brand" href="/"><img src="/img/dune.svg" width="118" height="15" alt="Dune"> Legacy</a>')
     lines.extend([
+        f'    <a class="site-language" href="/ru{current}" hreflang="ru" lang="ru">Русский</a>',
         '    <details class="site-menu">',
         '        <summary aria-controls="site-navigation"><span class="site-menu-open">Menu</span><span class="site-menu-close">Close menu</span></summary>',
         '    </details>',
@@ -78,13 +92,7 @@ def header(filename):
             f'            <h2 id="site-nav-group-{index}">{escape(group)}</h2>',
             '            <ul>',
         ])
-        for label, destination in entries:
-            if isinstance(destination, str):
-                lines.append('                <li>' + link(label, destination) + '</li>')
-            else:
-                lines.append(f'                <li><span class="site-nav-label">{escape(label)}</span><ul class="site-nav-children">')
-                lines.extend('                    <li>' + link(child, href) + '</li>' for child, href in destination)
-                lines.append('                </ul></li>')
+        lines.extend('                <li>' + link(label, href) + '</li>' for label, href in entries)
         lines.extend(['            </ul>', '        </section>'])
     lines.extend(['    </nav>', '</header>'])
     return '\n'.join(lines)
@@ -97,7 +105,8 @@ def render_page(source, filename):
     source = re.sub(r'[ \t]*<(?:link|script)\b[^\n]*(?:css/(?:play-guide-menu|site-navigation)\.css|js/(?:play-guide-menu|site-navigation)\.js)[^\n]*\n', '', source)
     source = re.sub(r'(css/(?:style|changelog|manual)\.css|js/main\.js)(?:\?v=[^"]*)?"',
                     rf'\g<1>?v={ASSET_VERSION}"', source)
-    source = source.replace('</head>', ASSETS + '</head>', 1)
+    source = LANGUAGE_LINK.sub('', source)
+    source = source.replace('</head>', alternates(filename) + ASSETS + '</head>', 1)
 
     def body(match):
         attributes = match.group(1)

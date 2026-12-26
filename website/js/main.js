@@ -4,7 +4,7 @@
 async function refreshDownloadStatistics() {
     const status = document.getElementById('stats-updated');
     try {
-        const response = await fetch('data/download-stats.json', {cache: 'no-store'});
+        const response = await fetch('/data/download-stats.json', {cache: 'no-store'});
         if (!response.ok) throw new Error('Statistics unavailable');
         const stats = await response.json();
         for (const key of ['total', 'year', 'month', 'day']) {

@@ -29,7 +29,19 @@
 }
 .site-brand { display: flex; gap: 16px; align-items: center; min-height: 44px; letter-spacing: .35em; }
 .site-brand img { width: clamp(76px, 17vw, 118px); height: auto; }
-.site-menu { position: relative; z-index: 2; margin-left: auto; }
+.site-language {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    color: var(--light);
+    font: .9rem/1.5 system-ui, sans-serif;
+    text-decoration: none;
+}
+.site-language:hover { color: var(--primary); text-decoration: underline; }
+.home .site-language { text-shadow: 0 1px 6px #000, 0 0 2px #000; }
+.site-menu { position: relative; z-index: 2; }
 .site-menu summary {
     display: flex;
     align-items: center;
@@ -91,13 +103,12 @@
     height: 68px;
 }
 .site-nav-group { padding: 16px 0; border-top: 1px solid var(--rule); }
-.site-nav-group:first-of-type { grid-row: span 3; }
+/* Play and Project are long: two short groups stack beside each. */
+.site-nav-group:first-of-type, .site-nav-group:nth-of-type(7) { grid-row: span 2; }
 .site-nav-group a { scroll-margin-top: 72px; }
 .site-nav-group h2 { color: var(--primary); margin-bottom: 10px; }
 .site-nav ul { list-style: none; padding: 0; margin: 0; }
-.site-nav-group a, .site-nav-label { display: block; padding: 7px 10px; font: .95rem/1.35 system-ui, sans-serif; }
-.site-nav-label { color: var(--gray); }
-.site-nav .site-nav-children { margin-left: 10px; border-left: 1px solid var(--rule); }
+.site-nav-group a { display: block; padding: 7px 10px; font: .95rem/1.35 system-ui, sans-serif; }
 .site-nav a[aria-current="page"], .site-nav a:hover { color: var(--primary); border: 0; }
 .site-nav-group a[aria-current="page"], .site-nav-group a:hover { background: #da8c3533; }
 .site-menu summary:focus-visible { outline-offset: -5px; outline-color: #211307; }
@@ -106,6 +117,7 @@
     .site-header:has(.site-menu[open]) .site-brand { visibility: hidden; }
     .site-nav-group a { min-height: 44px; padding-block: 12px; }
     .site-menu summary { padding-inline: 14px; gap: 10px; }
+    .site-language { padding-inline: 12px; }
     .site-brand { gap: 9px; font-size: .6rem; }
 }
 @media print { .site-header { display: none; } }

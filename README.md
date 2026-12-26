@@ -35,6 +35,16 @@ git push origin main
 Both website and metaserver are staged and auto-deployed on push through a
 restricted account. The production web root is not a Git checkout.
 
+### Menu and languages
+
+- The menu, footer links and language link come from `scripts/site_navigation.py`. Edit its `GROUPS`,
+  run it, and commit the pages it rewrites.
+- Edit only the English pages. Each deploy builds the Russian edition (`/ru/`) from them with
+  `deploy/build_russian.py` and the translations in `deploy/ru.json`. Text without a translation stays English.
+- After changing a page or adding release notes, run `python3 deploy/build_russian.py website --missing`
+  to list what still needs Russian, and add it to `deploy/ru.json`. `website/ru/` is not committed.
+- Text that page scripts write (tables, dates, messages) is translated in `website/js/ru.js`.
+
 ---
 
 ## 📂 Structure

@@ -1,0 +1,22 @@
+/* The Russian edition. Michroma has no Cyrillic, so headings use Unbounded, which is as wide and as light. */
+@font-face {
+    font-family: 'Unbounded RU';
+    src: url('/fonts/unbounded-ru.woff2') format('woff2');
+    font-display: swap;
+}
+:root { --display: 'Unbounded RU', 'Century Gothic', sans-serif; }
+/* Unbounded is a little larger and Russian words are longer. */
+main.container > h2, .manual h2, .usage-intro h2, .l9-intro h2, .pipeline-page h2,
+.hero h2, .section h2, .mod-section h2 { letter-spacing: .02em; font-size: clamp(1.2rem, 2.5vw, 2.2rem); hyphens: manual; }
+.section h2 { font-size: clamp(1.1rem, 2.1vw, 1.7rem); }
+.game-card h3 { letter-spacing: .02em; font-size: .98rem; }
+.button { letter-spacing: .04em; font-size: .7rem; }
+.site-brand { font-family: Michroma, sans-serif; }
+.site-menu summary, .site-nav > a, .site-nav-group h2 { letter-spacing: .08em; font-size: .7rem; }
+.poster h1 { font-family: Michroma, sans-serif; }
+.poster p { letter-spacing: .08em; }
+.poster-links a { letter-spacing: .06em; }
+.eyebrow, .l9-intro .eyebrow, .manual-kicker, .coop-eyebrow, .bench-eyebrow { letter-spacing: .08em; }
+.site-page { overflow-wrap: break-word; }
+/* Longer column names: the paired statistics tables need the full width. */
+.usage-pair { grid-template-columns: minmax(0, 1fr); }

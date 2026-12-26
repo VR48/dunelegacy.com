@@ -582,7 +582,7 @@ let staleRetry=false;
 async function refreshUsage() {
     const status=document.getElementById('usage-status');
     try {
-        const response=await fetch('metaserver/usage.php',{cache:'no-store'});
+        const response=await fetch('/metaserver/usage.php',{cache:'no-store'});
         if(!response.ok)throw new Error('unavailable');
         const report=await response.json(); if(report.schema!==1||!report.periods)throw new Error('invalid');
         usageReport=report;renderUsage();
@@ -633,7 +633,7 @@ async function loadHistory(page,corrected) {
     historyBusy=true;
     const status=document.getElementById('history-status');
     try {
-        const response=await fetch('metaserver/usage.php?history_page='+encodeURIComponent(page),{cache:'no-store'});
+        const response=await fetch('/metaserver/usage.php?history_page='+encodeURIComponent(page),{cache:'no-store'});
         if(!response.ok)throw new Error('unavailable');
         const data=await response.json();
         if(data.schema!==1||!Array.isArray(data.games))throw new Error('invalid');

@@ -30,3 +30,6 @@ temp/
 cache/
 
 .droplet-pw
+
+# Built at deploy by deploy/build_russian.py
+/website/ru/

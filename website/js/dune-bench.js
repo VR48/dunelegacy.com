@@ -196,7 +196,7 @@
     }
     async function render() {
         try {
-            const response = await fetch('data/dune-bench.json', {cache: 'no-store'});
+            const response = await fetch('/data/dune-bench.json', {cache: 'no-store'});
             if (!response.ok) throw new Error('Results unavailable');
             const data = await response.json();
             const legacy = {suite: data.models[0].suite, tier: 'core', game: {version: data.game_version},

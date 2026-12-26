@@ -13,12 +13,15 @@ class Menu(HTMLParser):
         self.inside = False
         self.links = set()
         self.current = []
+        self.language = None
         self.feed(source)
 
     def handle_starttag(self, tag, attributes):
         attributes = dict(attributes)
         if tag == 'header':
             self.inside = 'site-header' in attributes.get('class', '').split()
+        elif self.inside and tag == 'a' and attributes.get('class') == 'site-language':
+            self.language = attributes['href']
         elif self.inside and tag == 'a':
             self.links.add(attributes['href'])
             if attributes.get('aria-current') == 'page':
@@ -40,7 +43,9 @@ class NavigationTests(unittest.TestCase):
             with self.subTest(page=page.name):
                 menu = Menu(page.read_text())
                 self.assertEqual(menu.links, expected)
-                self.assertEqual(menu.current, ['/' if page.name == 'index.html' else '/' + page.name])
+                path = '/' if page.name == 'index.html' else '/' + page.name
+                self.assertEqual(menu.current, [path])
+                self.assertEqual(menu.language, '/ru' + path)
 
 
 if __name__ == '__main__':

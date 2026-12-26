@@ -113,6 +113,13 @@ elif [[ "$DEPLOY_CHANNEL" = preview ]]; then
 else
     python3 "$STAGING_ROOT/deploy/install-p2p-service.py" \
         --source "$STAGING_ROOT/p2p-service" --group www-data
+    # The Russian edition follows the English pages of this revision. It must never stop a release:
+    # without it, the pages from the last deploy stay up.
+    python3 "$STAGING_ROOT/deploy/build_russian.py" "$PUBLIC_ROOT" || {
+        echo '::warning::The Russian pages were not rebuilt' >&2
+        rm -rf "$PUBLIC_ROOT/ru"
+        WEB_SYNC_ARGS+=(--exclude='/ru/')
+    }
     mv "$STAGING_ROOT/metaserver" "$PUBLIC_ROOT/metaserver"
     rsync "${WEB_SYNC_ARGS[@]}" "$PUBLIC_ROOT/" "$WEB_ROOT/"
     PERMISSION_ROOT="$WEB_ROOT"
@@ -146,6 +153,8 @@ job = (
     f"/var/www/data/games.sqlite --write-cache /var/www/data/level9-leaderboard-v1.json >/dev/null 2>&1\n"
     f"5 * * * * /usr/bin/python3 {web_root}/metaserver/dunecity_leaderboard.py "
     f"/var/www/data/games.sqlite --write-cache /var/www/data/dunecity-leaderboard-v1.json >/dev/null 2>&1\n"
+    f"7 * * * * /usr/bin/python3 {web_root}/metaserver/razor_leaderboard.py "
+    f"/var/www/data/games.sqlite --write-cache /var/www/data/razor-leaderboard-v1.json >/dev/null 2>&1\n"
     f"10 * * * * /usr/bin/python3 {web_root}/metaserver/popular_maps.py "
     f"/var/www/data/games.sqlite --write-cache /var/www/data/popular-maps-v1.json >/dev/null 2>&1\n"
     f"{end}\n"
@@ -171,6 +180,8 @@ PY
             /var/www/data/games.sqlite --write-cache /var/www/data/level9-leaderboard-v1.json || true
         /usr/bin/python3 "$WEB_ROOT/metaserver/dunecity_leaderboard.py" \
             /var/www/data/games.sqlite --write-cache /var/www/data/dunecity-leaderboard-v1.json || true
+        /usr/bin/python3 "$WEB_ROOT/metaserver/razor_leaderboard.py" \
+            /var/www/data/games.sqlite --write-cache /var/www/data/razor-leaderboard-v1.json || true
         /usr/bin/python3 "$WEB_ROOT/metaserver/popular_maps.py" \
             /var/www/data/games.sqlite --write-cache /var/www/data/popular-maps-v1.json || true
     fi
