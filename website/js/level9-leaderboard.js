@@ -325,7 +325,7 @@ function render() {
 async function loadLeaderboard() {
     const status = document.getElementById('l9-status');
     try {
-        const response = await fetch('metaserver/level9.php', { cache: 'no-store' });
+        const response = await fetch('/metaserver/level9.php', { cache: 'no-store' });
         if (!response.ok) throw new Error('unavailable');
         const data = await response.json();
         if (data.schema !== 1 || !Array.isArray(data.entries)) throw new Error('invalid');

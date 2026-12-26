@@ -262,7 +262,7 @@ function setupControls() {
 async function loadPopularMaps() {
     const status = document.getElementById('pm-status');
     try {
-        const response = await fetch('metaserver/popular-maps.php', { cache: 'no-store' });
+        const response = await fetch('/metaserver/popular-maps.php', { cache: 'no-store' });
         if (!response.ok) throw new Error('unavailable');
         const data = await response.json();
         if (data.schema !== 1 || !Array.isArray(data.entries) || !data.periods) throw new Error('invalid');
