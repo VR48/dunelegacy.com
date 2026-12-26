@@ -11,7 +11,7 @@ build_russian = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build_russian)
 
 PAGE = '''<!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <title>Play</title>
     <link rel="stylesheet" href="css/style.css">
