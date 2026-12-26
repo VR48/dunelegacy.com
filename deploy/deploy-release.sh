@@ -113,6 +113,13 @@ elif [[ "$DEPLOY_CHANNEL" = preview ]]; then
 else
     python3 "$STAGING_ROOT/deploy/install-p2p-service.py" \
         --source "$STAGING_ROOT/p2p-service" --group www-data
+    # The Russian edition follows the English pages of this revision. It must never stop a release:
+    # without it, the pages from the last deploy stay up.
+    python3 "$STAGING_ROOT/deploy/build_russian.py" "$PUBLIC_ROOT" || {
+        echo '::warning::The Russian pages were not rebuilt' >&2
+        rm -rf "$PUBLIC_ROOT/ru"
+        WEB_SYNC_ARGS+=(--exclude='/ru/')
+    }
     mv "$STAGING_ROOT/metaserver" "$PUBLIC_ROOT/metaserver"
     rsync "${WEB_SYNC_ARGS[@]}" "$PUBLIC_ROOT/" "$WEB_ROOT/"
     PERMISSION_ROOT="$WEB_ROOT"
