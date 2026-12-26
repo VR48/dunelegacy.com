@@ -227,7 +227,7 @@ def russian_page(source, name, translator, pages):
     english = '/' if name == 'index.html' else '/' + name
     result = re.sub(r'<a class="site-language"[^>]*>.*?</a>',
                     f'<a class="site-language" href="{english}" hreflang="en" lang="en">English</a>', result, flags=re.S)
-    result = result.replace('<html lang="en">', '<html lang="ru">', 1)
+    result = re.sub(r'<html lang="[^"]*"', '<html lang="ru"', result, count=1)
     return re.sub(r'(?=[ \t]*</head>)', lambda _: RUSSIAN_HEAD.format(ASSET_VERSION), result, count=1)
 
 
