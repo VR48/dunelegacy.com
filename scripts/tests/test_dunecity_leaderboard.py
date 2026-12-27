@@ -29,18 +29,23 @@ board = load_module('dunecity_leaderboard', ROOT / 'metaserver/dunecity_leaderbo
 
 def record(connection, database, match_id, mission, name, *, result='winner', seconds=600,
            version='1.0.889', outcome='finished', install_id=None, game_type='campaign',
-           campaign='M', mission_name=None):
-    human = {'slot': 0, 'player_name': name, 'house_slot': 0, 'house_name': 'Atreides', 'team': 1,
+           campaign='M', mission_name=None, extra_players=()):
+    human = {'slot': 0, 'player_name': name, 'house_slot': 0, 'house_id': 0, 'house_name': 'Atreides', 'team': 1,
              'controller': 'human', 'player_class': 'HumanPlayer', 'result': result}
     if install_id:
         human['install_id'] = install_id
+    players = [
+        human,
+        *extra_players,
+        {'slot': 1 + len(extra_players), 'player_name': 'Harkonnen', 'house_slot': 1, 'house_id': 1,
+         'house_name': 'Harkonnen', 'team': 2, 'controller': 'qbot', 'player_class': 'qBotHard',
+         'ai_type': 'qbot', 'ai_difficulty': 'hard', 'result': 'defeated' if result == 'winner' else 'winner'},
+    ]
     payload = {
         'schema_version': 3, 'client_runtime': 'native', 'game_type': game_type, 'game_version': version,
         'map': {'name': f'DCITY_{campaign}{mission:02d}.INI'}, 'campaign': {'mission_name': mission_name}, 'mod': {'name': 'dunecity'}, 'outcome': outcome,
         'duration_seconds': seconds,
-        'players': [human, {'slot': 1, 'player_name': 'Harkonnen', 'house_slot': 1, 'house_name': 'Harkonnen',
-                            'team': 2, 'controller': 'qbot', 'player_class': 'qBotHard', 'ai_type': 'qbot',
-                            'ai_difficulty': 'hard', 'result': 'defeated' if result == 'winner' else 'winner'}],
+        'players': players,
     }
     for phase in ('start', 'end'):
         store.record(connection, {'phase': phase, 'match_id': match_id, 'database': database, 'payload': payload})
@@ -91,6 +96,42 @@ class DuneCityLeaderboardTests(unittest.TestCase):
         report = board.build_leaderboard(self.database, now=0)
         self.assertEqual((len(report['entries']), report['campaigns'][3]['players'], report['entries'][-1]['duration_seconds']),
                          (50, 55, 149))
+
+    def test_solo_vs_ai_support_and_version_records(self):
+        # Alice wins mission 5 with same-house AI support on 1.0.898, and mission 3 solo on 1.0.899
+        # (with a separate allied AI house on the same team, which must stay Solo).
+        support_bot = {'slot': 1, 'player_name': 'Atreides', 'house_slot': 0, 'house_id': 0,
+                       'house_name': 'Atreides', 'team': 1, 'controller': 'qbot',
+                       'player_class': 'qBotSupportHard', 'ai_type': 'qbot', 'ai_difficulty': 'hard',
+                       'ai_support': True, 'result': 'winner'}
+        allied_house = {'slot': 1, 'player_name': 'Fremen', 'house_slot': 3, 'house_id': 3,
+                        'house_name': 'Fremen', 'team': 1, 'controller': 'qbot',
+                        'player_class': 'qBotHard', 'ai_type': 'qbot', 'ai_difficulty': 'hard',
+                        'ai_support': False, 'result': 'winner'}
+        record(self.connection, self.database, 'a-ai', 5, 'Alice', seconds=900, campaign='D',
+               version='1.0.898', extra_players=(support_bot,))
+        record(self.connection, self.database, 'a-solo-1', 1, 'Alice', seconds=200, campaign='D',
+               version='1.0.899', extra_players=(allied_house,))
+        record(self.connection, self.database, 'a-solo-3', 3, 'Alice', seconds=500, campaign='D',
+               version='1.0.899', extra_players=(allied_house,))
+        record(self.connection, self.database, 'b-solo', 4, 'Bob', seconds=600, campaign='D',
+               version='1.0.898')
+        report = board.build_leaderboard(self.database, now=0)
+        self.assertEqual(report['versions'], ['1.0.899', '1.0.898'])
+        self.assertEqual(report['ai_types'], ['QuantBot Support Hard'])
+        # Overall entries: Alice (mission 5, AI support, 3 distinct missions won), Bob (mission 4, Solo)
+        self.assertEqual(
+            [(e['player'], e['mission'], e['ai_assisted'], e['ai_assist'], e['missions_won']) for e in report['entries']],
+            [('Alice', 5, True, ['QuantBot Support Hard'], 3), ('Bob', 4, False, [], 1)],
+        )
+        # Records keep Alice's Solo 1.0.899 bucket (missions 1 & 3) AND her AI-support 1.0.898 bucket (mission 5)
+        alice_records = [r for r in report['records'] if r['player'] == 'Alice']
+        self.assertEqual(len(alice_records), 2)
+        self.assertEqual(alice_records[0]['pid'], alice_records[1]['pid'])
+        self.assertEqual(
+            [(r['version'], r['ai_assisted'], r['mission'], r['missions']) for r in alice_records],
+            [('1.0.898', True, 5, ['5']), ('1.0.899', False, 3, ['1', '3'])],
+        )
 
     @unittest.skipUnless(shutil.which('php') and Path('/usr/bin/python3').exists(), 'needs php and /usr/bin/python3')
     def test_endpoint_builds_and_serves_the_cache(self):

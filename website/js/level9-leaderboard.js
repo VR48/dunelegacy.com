@@ -6,10 +6,28 @@ const state = {
     house: 'all',
     assist: 'all',
     ai: 'all',
+    version: 'all',
 };
 
 const DIFFICULTIES = ['brutal', 'hard', 'medium'];
 const RUNTIME_LABELS = { browser: 'Web', ios: 'iOS', android: 'Android' };
+
+function compareVersionsDesc(a, b) {
+    const parse = value => {
+        const match = /^(\d+)\.(\d+)\.(\d+)(.*)$/.exec(String(value || '').trim());
+        return match ? [1, Number(match[1]), Number(match[2]), Number(match[3]), match[4]] : [0, String(value || '')];
+    };
+    const pa = parse(a);
+    const pb = parse(b);
+    if (pa[0] !== pb[0]) return pb[0] - pa[0];
+    if (pa[0] === 1) {
+        for (let i = 1; i <= 3; i++) {
+            if (pa[i] !== pb[i]) return pb[i] - pa[i];
+        }
+        return pb[4].localeCompare(pa[4]);
+    }
+    return pb[1].localeCompare(pa[1]);
+}
 
 const count = n => Number(n || 0).toLocaleString();
 
@@ -54,6 +72,8 @@ function readParamsFromUrl() {
     if (assist === 'all' || assist === 'solo' || assist === 'ai') state.assist = assist;
     const ai = params.get('ai');
     if (ai) state.ai = ai;
+    const version = params.get('version');
+    if (version) state.version = version;
 }
 
 function syncUrl() {
@@ -62,6 +82,7 @@ function syncUrl() {
     if (state.house !== 'all') params.set('house', state.house);
     if (state.assist !== 'all') params.set('assist', state.assist);
     if (state.ai !== 'all' && state.assist !== 'solo') params.set('ai', state.ai);
+    if (state.version !== 'all') params.set('version', state.version);
     const qs = params.toString();
     const target = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
     window.history.replaceState(null, '', target);
@@ -101,6 +122,22 @@ function buildAiSelect(aiTypes) {
     wrap.hidden = !aiTypes.length || state.assist === 'solo';
 }
 
+function buildVersionSelect(versions, entries) {
+    const wrap = document.getElementById('filter-version-wrap');
+    const select = document.getElementById('filter-version');
+    const list = Array.isArray(versions) && versions.length
+        ? versions
+        : [...new Set((entries || []).map(entry => entry.version).filter(Boolean))].sort(compareVersionsDesc);
+    select.replaceChildren();
+    select.append(new Option('All versions', 'all'));
+    list.forEach(ver => select.append(new Option(ver, ver)));
+    if (state.version !== 'all' && !list.includes(state.version)) {
+        state.version = 'all';
+    }
+    select.value = state.version;
+    wrap.hidden = !list.length;
+}
+
 function filteredEntries() {
     if (!leaderboardData) return [];
     return leaderboardData.entries.filter(entry => {
@@ -111,6 +148,7 @@ function filteredEntries() {
         if (state.assist !== 'solo' && state.ai !== 'all') {
             if (!Array.isArray(entry.ai_assist) || !entry.ai_assist.includes(state.ai)) return false;
         }
+        if (state.version !== 'all' && entry.version !== state.version) return false;
         return true;
     });
 }
@@ -147,7 +185,7 @@ function renderSummary(rows) {
             rows.length ? 'In-game time (excludes pauses)' : '—',
         ],
         [
-            'Solo vs AI assisted',
+            'Solo vs AI support',
             `${count(soloCount)} / ${count(aiCount)}`,
             rows.length ? `${count(soloCount)} solo · ${count(aiCount)} with same-house AI` : '—',
         ],
@@ -184,7 +222,7 @@ function renderTable(rows) {
         ['Win time', false, 'In-game time taken to win (excludes pauses)'],
         ['House', true, 'Player house and scenario'],
         ['Enemies', true, 'Enemy QuantBot difficulty and opponent count'],
-        ['AI assist', true, 'AI sharing control of the player’s house'],
+        ['AI support', true, 'AI sharing control of the player’s house'],
         ['Units built', false, 'Units produced by player'],
         ['Units dest.', false, 'Enemy units destroyed by player'],
         ['Units lost', false, 'Player units lost'],
@@ -308,8 +346,10 @@ function updateFilterUi() {
         const aiSelect = document.getElementById('filter-ai');
         aiWrap.hidden = !leaderboardData.ai_types.length || state.assist === 'solo';
         aiSelect.value = state.ai;
+        const versionSelect = document.getElementById('filter-version');
+        versionSelect.value = state.version;
     }
-    const hasCustom = state.difficulty !== 'all' || state.house !== 'all' || state.assist !== 'all' || state.ai !== 'all';
+    const hasCustom = state.difficulty !== 'all' || state.house !== 'all' || state.assist !== 'all' || state.ai !== 'all' || state.version !== 'all';
     document.getElementById('l9-reset').hidden = !hasCustom;
 }
 
@@ -332,6 +372,7 @@ async function loadLeaderboard() {
         leaderboardData = data;
         buildHouseButtons(data.houses || []);
         buildAiSelect(data.ai_types || []);
+        buildVersionSelect(data.versions, data.entries);
         render();
 
         const ageMs = Date.now() - new Date(data.generated).getTime();
@@ -373,11 +414,18 @@ document.getElementById('filter-ai').addEventListener('change', event => {
     render();
 });
 
+document.getElementById('filter-version').addEventListener('change', event => {
+    state.version = event.target.value || 'all';
+    syncUrl();
+    render();
+});
+
 document.getElementById('l9-reset').addEventListener('click', () => {
     state.difficulty = 'all';
     state.house = 'all';
     state.assist = 'all';
     state.ai = 'all';
+    state.version = 'all';
     syncUrl();
     render();
 });

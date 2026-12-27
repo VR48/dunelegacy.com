@@ -9,7 +9,15 @@ from pathlib import Path
 import sys
 from typing import Any, Callable, Iterator, NamedTuple
 
-from level9_leaderboard import display_name, iso, open_readonly, write_cache_atomic
+from level9_leaderboard import (
+    display_name,
+    format_ai_label,
+    iso,
+    open_readonly,
+    same_house,
+    version_sort_key,
+    write_cache_atomic,
+)
 
 LIMIT = 50
 DIFFICULTIES = ('easiest', 'easy', 'normal', 'medium', 'hard', 'brutal', 'defend')
@@ -35,7 +43,7 @@ def identity(person, keyed: bool, match_id: str) -> str:
 def opponent_difficulty(people: list, humans: list) -> str | None:
     found = set()
     for bot in people:
-        if bot['controller'] == 'human':
+        if bot['controller'] in ('human', 'spectator'):
             continue
         if any(bot['team'] is not None and bot['team'] == h['team'] for h in humans):
             continue
@@ -74,7 +82,8 @@ def campaign_wins(database: str, file_pattern: str, mission_of: Callable) -> Ite
         for start in range(0, len(ids), 400):
             batch = ids[start:start + 400]
             for person in connection.execute(
-                    f"""SELECT match_id, player_name, house_name, team, controller, ai_difficulty,
+                    f"""SELECT match_id, player_name, house_slot, house_id, house_name, team,
+                               controller, player_class, ai_type, ai_difficulty, ai_support,
                                qbot_difficulty, result{', install_key' if keyed else ''}
                         FROM analytics_players WHERE match_id IN ({','.join('?' * len(batch))})
                         ORDER BY match_id, slot""", batch):
@@ -91,35 +100,85 @@ def _wins(games, people, keyed) -> Iterator[Win]:
         winners = [h for h in humans if h['result'] == 'winner']
         if not winners:
             continue
+        bots = [p for p in players if p['controller'] not in ('human', 'spectator')]
+        same_house_ai = [b for b in bots if same_house(b, humans)]
+        ai_labels = sorted({
+            format_ai_label(b['player_class'], b['ai_type'], b['ai_difficulty'], b['ai_support'])
+            for b in same_house_ai
+        })
         finished = row['ended_at'] or row['started_at'] or 0
         yield Win(row['match_id'], mission, row['mission_name'],
                   tuple(dict.fromkeys(identity(h, keyed, row['match_id']) for h in winners)),
                   {'player': ' + '.join(dict.fromkeys(display_name(h['player_name']) for h in winners)),
                    'duration_seconds': int(row['duration_seconds']),
                    'difficulty': opponent_difficulty(players, humans),
+                   'ai_assisted': bool(ai_labels),
+                   'ai_assist': ai_labels,
                    'date': iso(finished) if finished else None,
                    'version': (row['game_version'] or '').strip() or None,
                    'runtime': (row['client_runtime'] or 'unknown').strip() or 'unknown'}, finished)
 
 
+def _mission_id(number: int, mission: Any) -> str:
+    if mission is None:
+        return str(number)
+    if isinstance(mission, tuple):
+        return ':'.join(str(part) for part in mission)
+    return str(mission)
+
+
 class Board:
-    """One table: a row per player with the highest mission they won and their fastest win of it."""
+    """One table: a row per player with the highest mission they won and their fastest win of it.
+
+    Also tracks per-(player, ai_assisted, ai_assist, version) buckets so client-side Solo vs AI
+    support and game-version filters re-rank players accurately without losing a player's best run
+    in another mode or version.
+    """
 
     def __init__(self):
         self.best: dict[str, tuple] = {}
         self.won: dict[str, set] = collections.defaultdict(set)
+        self.pids: dict[str, int] = {}
+        self.bucket_best: dict[tuple, tuple] = {}
+        self.bucket_won: dict[tuple, set[str]] = collections.defaultdict(set)
 
     def add(self, win: Win, number: int, entry: dict, mission: Any = None) -> None:
         """mission tells apart missions with the same number (the same mission of two houses)."""
         order = (-number, win.row['duration_seconds'], win.finished, win.match_id)
+        mission_key = number if mission is None else mission
+        mission_tag = _mission_id(number, mission)
+        assist_key = (bool(win.row.get('ai_assisted')), tuple(win.row.get('ai_assist') or ()), win.row.get('version'))
         for key in win.players:
-            self.won[key].add(number if mission is None else mission)
+            if key not in self.pids:
+                self.pids[key] = len(self.pids)
+            self.won[key].add(mission_key)
             if key not in self.best or order < self.best[key][0]:
                 self.best[key] = (order, entry)
+            bucket = (key, *assist_key)
+            self.bucket_won[bucket].add(mission_tag)
+            if bucket not in self.bucket_best or order < self.bucket_best[bucket][0]:
+                self.bucket_best[bucket] = (order, entry)
 
     def rows(self) -> list[dict]:
         ranked = sorted(self.best.items(), key=lambda item: item[1][0])[:LIMIT]
         return [{**entry, 'missions_won': len(self.won[key])} for key, (_, entry) in ranked]
+
+    def records(self) -> list[dict]:
+        ranked = sorted(self.bucket_best.items(), key=lambda item: item[1][0])
+        return [{**entry, 'pid': self.pids[bucket[0]], 'missions': sorted(self.bucket_won[bucket])}
+                for bucket, (_, entry) in ranked]
+
+
+def collect_filters(boards) -> tuple[list[str], list[str]]:
+    versions: set[str] = set()
+    ais: set[str] = set()
+    for board in boards:
+        for _, entry in board.bucket_best.values():
+            if entry.get('version'):
+                versions.add(entry['version'])
+            for ai_name in entry.get('ai_assist') or ():
+                ais.add(ai_name)
+    return sorted(versions, key=version_sort_key, reverse=True), sorted(ais)
 
 
 def run(description: str, build: Callable[[str], dict], lock_name: str, argv: list[str] | None = None) -> int:

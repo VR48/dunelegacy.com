@@ -160,6 +160,25 @@ class Level9LeaderboardTests(unittest.TestCase):
         self.assertEqual(helper['enemy_units_built'], 95)
         self.assertEqual(report['ai_types'], ['QuantBot Fighter Hard'])
         self.assertEqual(report['houses'], ['Atreides', 'Harkonnen', 'Sardaukar'])
+        self.assertEqual(report['versions'], ['1.0.888', '1.0.874', '1.0.867', '1.0.737'])
+
+    def test_versions_sort_semantically_newest_first_and_spectators_ignored(self):
+        record_match(self.conn, self.db_path, 'm-v1000', map_name='SCENA022',
+                     duration_seconds=1000, version='1.0.1000', players=[
+                         human('Future', 'Atreides', house_slot=0),
+                         {'slot': 1, 'player_name': 'Watcher', 'house_slot': 0, 'house_id': 0, 'house_name': 'Atreides',
+                          'team': 1, 'controller': 'spectator', 'player_class': 'SpectatorPlayer', 'result': 'alive'},
+                         qbot('Harkonnen', 'brutal', slot=2, house_slot=1),
+                     ])
+        record_match(self.conn, self.db_path, 'm-v999', map_name='SCENA022',
+                     duration_seconds=1100, version='1.0.999', players=[
+                         human('Prev', 'Atreides', house_slot=0),
+                         qbot('Harkonnen', 'brutal', slot=1, house_slot=1),
+                     ])
+        report = board.build_leaderboard(self.db_path, now=1797638400)
+        self.assertEqual(report['versions'], ['1.0.1000', '1.0.999'])
+        self.assertFalse(report['entries'][0]['ai_assisted'])
+        self.assertEqual(report['entries'][0]['ai_assist'], [])
 
     def test_write_cache_atomic_writes_json_and_gzip(self):
         cache = Path(self.temp.name) / 'level9-leaderboard-v1.json'
