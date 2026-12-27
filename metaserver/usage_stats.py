@@ -66,6 +66,7 @@ MOD_NAME_ALIASES = {
     'community-93d3ab43ccc64ade': 'deo-t',
 }
 SNAPSHOT = re.compile(r'ws-([0-9a-f]{64})')
+COUNTRY_CODE = re.compile(r'[A-Z]{2}')
 # Players are counted by identity, never published: the keyed hash of a reporting installation's
 # random id (install_key) when the game sent one, otherwise the recorded display name. Display names
 # that many different people share identify nobody: the game's own defaults ("Player", and
@@ -121,6 +122,37 @@ def level(name):
 
 def runtime(value):
     return value if value in RUNTIMES else 'unknown'
+
+
+def country_code(value):
+    if not isinstance(value, str):
+        return None
+    code = value.strip().upper()
+    return code if COUNTRY_CODE.fullmatch(code) else None
+
+
+def country_stats(rows, identities):
+    """Per-country games and distinct identified players, plus per-platform game counts."""
+    located = [r for r in rows if r['country']]
+    groups = collections.defaultdict(lambda: {'players': set(), 'games': 0, 'unidentified_sessions': 0,
+                                              'runtimes': dict.fromkeys(RUNTIMES, 0)})
+    all_players = set()
+    for row in located:
+        g = groups[row['country']]
+        g['games'] += 1
+        g['runtimes'][runtime(row['client_runtime'])] += 1
+        found = identities.get(row['match_id'], frozenset())
+        if not found:
+            g['unidentified_sessions'] += 1
+        else:
+            g['players'].update(found)
+            all_players.update(found)
+    table = [dict(code=code, games=g['games'], players=len(g['players']),
+                  unidentified_sessions=g['unidentified_sessions'], **g['runtimes'])
+             for code, g in groups.items()]
+    table.sort(key=lambda r: (-r['games'], -r['players'], r['code']))
+    return {'games': len(located), 'unlocated_games': len(rows) - len(located),
+            'players': len(all_players), 'rows': table}
 
 
 def matrix(rows, key):
@@ -640,6 +672,7 @@ def build_report(connection, now=None, content_dir=CONTENT_DIR):
         CASE WHEN map_name LIKE '%DCITY_%' THEN json_extract(start_json, '$.campaign.mission_name') END
             AS mission_name, '''
         + ('duration_seconds' if 'duration_seconds' in match_columns else 'NULL AS duration_seconds')
+        + ', ' + ('country' if 'country' in match_columns else 'NULL AS country')
         + ''' FROM analytics_matches WHERE started_at IS NOT NULL AND started_at <= ?''', (now,))]
     for row in rows:   # UTC hour, day and month labels, formatted once for every chart and period
         stamp = iso(row['started_at'])
@@ -650,6 +683,7 @@ def build_report(connection, now=None, content_dir=CONTENT_DIR):
         row['mission'] = f'{mission[0]}{mission[1]}' if mission else None
         row['mode'] = 'dunecity_campaign' if campaign_mission(row['map_name']) else (row['game_type'] or 'unknown')
         row['mod'] = mod_label(row['mod_name'])
+        row['country'] = country_code(row['country'])
     columns = {row[1] for row in connection.execute('PRAGMA table_info(analytics_players)')}
     players = collections.defaultdict(list)
     for row in connection.execute('''SELECT match_id, house_slot, team, controller,
@@ -661,8 +695,10 @@ def build_report(connection, now=None, content_dir=CONTENT_DIR):
     identities = player_identities(players, columns)
     first = min((r['started_at'] for r in rows), default=None)
     known_first = min((r['started_at'] for r in rows if runtime(r['client_runtime']) != 'unknown'), default=None)
+    country_first = min((r['started_at'] for r in rows if r['country']), default=None)
     report = {'schema': 1, 'generated': iso(now), 'tracking_since': iso(first) if first else None,
-              'platform_since': iso(known_first) if known_first else None, 'periods': {}}
+              'platform_since': iso(known_first) if known_first else None,
+              'country_since': iso(country_first) if country_first else None, 'periods': {}}
     for name, cutoff in [('day', now-86400), ('month', now-30*86400), ('all', first or now)]:
         selected = [r for r in rows if r['started_at'] >= cutoff]
         period = {'since': iso(max(cutoff, first or now)), 'total': len(selected),
@@ -674,7 +710,8 @@ def build_report(connection, now=None, content_dir=CONTENT_DIR):
                   'daily': matrix(selected, lambda r: r['day']),
                   'monthly': matrix(selected, lambda r: r['month']),
                   'outcomes': [], 'lengths': [], 'bots': bot_stats(selected, players),
-                  'players': player_counts(selected, identities, lambda r: 'period').get('period', empty_player_count('period'))}
+                  'players': player_counts(selected, identities, lambda r: 'period').get('period', empty_player_count('period')),
+                  'countries': country_stats(selected, identities)}
         daily_players = player_counts(selected, identities, lambda r: r['day'])
         monthly_players = player_counts(selected, identities, lambda r: r['month'])
         # Include zero-activity days/months within the observed tracking period.

@@ -72,6 +72,28 @@ and the sessions without an identified player (`unidentified_sessions`).
   sessions are identified. Browser and iPhone/iPad games almost all use the
   default name, so those players are mostly missing from historical counts.
 
+## Countries
+
+Each period reports `countries`: located `games`, `unlocated_games`, total
+distinct identified `players` across located games, and `rows` (one entry per
+ISO 3166-1 alpha-2 `code`, with `games`, distinct identified `players`,
+`unidentified_sessions`, and per-platform game counts `browser`, `native`,
+`android`, `ios`, `unknown`). The top-level report includes `country_since`
+(the earliest match timestamp with a recorded country).
+
+- Country codes are resolved server-side from `REMOTE_ADDR` at ingest using an
+  offline MMDB file (`/var/www/data/geoip-country.mmdb`, DB-IP Country Lite via
+  `metaserver/update_geoip.py`) and pure-PHP reader `metaserver/geoip_country.php`.
+  The IP address is not stored with the match; client-supplied `country` fields are ignored.
+- Matches from 13 December 2026 until tracking went live on 27 December were
+  backfilled once from the Apache access logs (kept about two weeks), only where
+  the log pointed to a single country.
+- Matches recorded before that (or from unmapped/private IPs, or ambiguous)
+  have `country IS NULL` and count under `unlocated_games`.
+- A player who plays from more than one country counts once in each country row
+  and once in `countries.players`. In multiplayer, only the host reports, so the
+  game is counted under the host's country.
+
 ## What players play
 
 Each period has `players_by` and `player_mix`, built from the same player

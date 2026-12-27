@@ -977,7 +977,7 @@ function handleGameStart() {
     // own start/end pair, so recording this announcement too would duplicate
     // every multiplayer game.
     if ($version === '' || version_compare($version, '1.0.598', '<')) {
-        analyticsRecordLegacyStart($secret, $map, $modName, $version, $players);
+        analyticsRecordLegacyStart($secret, $map, $modName, $version, $players, analyticsRequestCountry());
     }
     
     // Send Discord notification

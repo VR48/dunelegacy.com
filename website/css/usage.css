@@ -18,6 +18,7 @@
 .usage-card h3 { font-size: 1rem; color: #ddd; }
 .usage-panel .usage-card h3 { font-size: 1rem; color: #ddd; margin: 0; }
 .usage-card strong { font-size: 2rem; color: var(--primary); display: block; font-variant-numeric: tabular-nums; }
+.usage-card-text strong { font-size: clamp(1.25rem, 2.2vw, 1.7rem); line-height: 1.25; margin: 4px 0; }
 .usage-card p { font-size: .875rem; color: #bebebe; }
 .usage-jump { gap: 12px 24px; padding: 14px 0; border-bottom: 1px solid #49412c; margin-bottom: 22px; }
 .usage-jump a { color: #dfc565; font-size: .9rem; }

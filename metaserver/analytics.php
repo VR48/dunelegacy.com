@@ -30,6 +30,12 @@ if (!defined('ANALYTICS_MAX_ITEM_ROWS_PER_PLAYER')) {
 if (!defined('ANALYTICS_INSTALL_SECRET_FILE')) {
     define('ANALYTICS_INSTALL_SECRET_FILE', dirname(ANALYTICS_DB_FILE) . '/analytics-install-key');
 }
+// Optional offline MaxMind/DB-IP country database beside games.sqlite. Used only to map the
+// connecting IP address to a two-letter country code on ingest; the IP address is never stored.
+if (!defined('ANALYTICS_GEOIP_DB')) {
+    define('ANALYTICS_GEOIP_DB', getenv('GEOIP_COUNTRY_DB') ?: (dirname(ANALYTICS_DB_FILE) . '/geoip-country.mmdb'));
+}
+require_once __DIR__ . '/geoip_country.php';
 
 function analyticsAvailable() {
     return class_exists('PDO') && in_array('sqlite', PDO::getAvailableDrivers(), true);
@@ -128,6 +134,7 @@ function analyticsMigrate(PDO $database) {
         mod_version TEXT,
         game_version TEXT,
         client_runtime TEXT NOT NULL DEFAULT "unknown",
+        country TEXT,
         player_count INTEGER,
         human_count INTEGER,
         qbot_count INTEGER,
@@ -201,6 +208,7 @@ function analyticsMigrate(PDO $database) {
     // Missing runtime remains unknown: older clients and historical records
     // cannot be reliably classified as native or browser.
     analyticsEnsureColumn($database, 'analytics_matches', 'client_runtime', "TEXT NOT NULL DEFAULT 'unknown'");
+    analyticsEnsureColumn($database, 'analytics_matches', 'country', 'TEXT');
     // CREATE TABLE IF NOT EXISTS does not add columns to existing deployments.
     analyticsEnsureColumn($database, 'analytics_players', 'player_id', 'INTEGER');
     analyticsEnsureColumn($database, 'analytics_players', 'player_name', 'TEXT');
@@ -260,6 +268,21 @@ function analyticsMatchId($value) {
 function analyticsClientRuntime($value) {
     // native is desktop; android and ios come from the phone builds (1.0.857+).
     return in_array($value, ['browser', 'native', 'android', 'ios'], true) ? $value : null;
+}
+
+function analyticsCountry($value) {
+    if (!is_string($value)) return null;
+    $value = strtoupper(trim($value));
+    return preg_match('/^[A-Z]{2}$/D', $value) ? $value : null;
+}
+
+/**
+ * Derive a two-letter ISO country code from the direct TCP peer address using the local MMDB
+ * database. Untrusted proxy headers are ignored because dunelegacy.com serves clients directly.
+ */
+function analyticsRequestCountry() {
+    $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+    return is_string($ip) && $ip !== '' ? geoipCountryCode($ip, ANALYTICS_GEOIP_DB) : null;
 }
 
 function analyticsMatchFields(array $payload) {
@@ -413,11 +436,13 @@ function analyticsStorePlayers(PDO $database, $matchId, array $players, $replace
     }
 }
 
-function analyticsRecordMatch($phase, $matchId, array $payload, $source = 'v1') {
+function analyticsRecordMatch($phase, $matchId, array $payload, $source = 'v1', $country = null) {
+    $countryCode = analyticsCountry($country);
     $database = analyticsDatabase();
     if ($database === null) {
         return analyticsPythonRequest('record', [
             'phase' => $phase, 'match_id' => $matchId, 'payload' => $payload, 'source' => $source,
+            'country' => $countryCode,
         ]) !== null;
     }
     [$payload, $installKeys] = analyticsWithoutInstallIds($payload);
@@ -468,6 +493,11 @@ function analyticsRecordMatch($phase, $matchId, array $payload, $source = 'v1') 
         // Preserve a known runtime if an older/retried event omits the field.
         $runtime = $database->prepare('UPDATE analytics_matches SET client_runtime = COALESCE(?, client_runtime) WHERE match_id = ?');
         $runtime->execute([$fields['client_runtime'], $matchId]);
+        // Keep the first recorded country for a match, or fill it in if an earlier event had none.
+        if ($countryCode !== null) {
+            $countryStmt = $database->prepare('UPDATE analytics_matches SET country = COALESCE(country, ?) WHERE match_id = ?');
+            $countryStmt->execute([$countryCode, $matchId]);
+        }
         $database->commit();
         return true;
     } catch (Throwable $error) {
@@ -477,7 +507,7 @@ function analyticsRecordMatch($phase, $matchId, array $payload, $source = 'v1') 
     }
 }
 
-function analyticsRecordLegacyStart($secret, $map, $modName, $version, $players) {
+function analyticsRecordLegacyStart($secret, $map, $modName, $version, $players, $country = null) {
     $matchId = 'legacy-' . substr(hash('sha256', 'dunelegacy:' . $secret), 0, 48);
     $playerRows = [];
     foreach (explode(',', $players) as $houseEntry) {
@@ -497,7 +527,7 @@ function analyticsRecordLegacyStart($secret, $map, $modName, $version, $players)
         'schema_version' => 0, 'game_type' => 'multiplayer', 'map' => ['name' => $map],
         'mod' => ['name' => $modName], 'game_version' => $version,
         'players' => $playerRows,
-    ], 'legacy_gamestart');
+    ], 'legacy_gamestart', $country);
 }
 
 function analyticsSummary() {
@@ -546,7 +576,7 @@ function handleGameStats() {
         echo "ERROR: Analytics storage unavailable\n";
         return;
     }
-    if (!analyticsRecordMatch($phase, $matchId, $payload)) {
+    if (!analyticsRecordMatch($phase, $matchId, $payload, 'v1', analyticsRequestCountry())) {
         http_response_code(500);
         echo "ERROR: Unable to save game stats\n";
         return;

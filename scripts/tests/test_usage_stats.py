@@ -418,4 +418,36 @@ class UsageTests(unittest.TestCase):
                                                  'vanilla','new - modded','new - modded','TornUge','deo-t',
                                                  'vanilla','ws-../../etc/passwd','Alternative Balance']))
 
+    def test_older_schema_without_country_column(self):
+        # Databases without a country column still report an empty countries block and None country_since.
+        self.match('no-col',rt='native',start=NOW-500);self.player('no-col',name='Alice')
+        r0=self.report()
+        self.assertIsNone(r0['country_since'])
+        self.assertEqual(r0['periods']['day']['countries'],{'games':0,'unlocated_games':1,'players':0,'rows':[]})
+
+    def test_country_breakdown_by_games_players_and_platform(self):
+        self.match('no-country',rt='native',start=NOW-500);self.player('no-country',name='Eve')
+        self.match('us1',rt='native',start=NOW-400);self.player('us1',name='Alice')
+        self.match('us2',rt='browser',start=NOW-300);self.player('us2',name='Player')  # unidentified
+        self.match('us3',rt='android',start=NOW-200);self.player('us3',name='Bob')
+        self.match('au1',rt='ios',start=NOW-150);self.player('au1',name='Alice')      # Alice in 2 countries
+        self.match('de1',rt='native',start=NOW-100);self.player('de1',name='Carol')
+        self.match('bad',rt='native',start=NOW-50);self.player('bad',name='Dan')
+        self.db.execute('ALTER TABLE analytics_matches ADD COLUMN country TEXT')
+        self.db.executemany('UPDATE analytics_matches SET country=? WHERE match_id=?', [
+            ('US','us1'),('us','us2'),('US','us3'),('AU','au1'),('DE','de1'),('INVALID','bad')
+        ])
+        r=self.report()
+        self.assertEqual(r['country_since'],usage.iso(NOW-400))
+        c=r['periods']['day']['countries']
+        self.assertEqual((c['games'],c['unlocated_games'],c['players']),(5,2,3))
+        self.assertEqual(c['rows'],[
+            {'code':'US','games':3,'players':2,'unidentified_sessions':1,'browser':1,'native':1,'android':1,'ios':0,'unknown':0},
+            {'code':'AU','games':1,'players':1,'unidentified_sessions':0,'browser':0,'native':0,'android':0,'ios':1,'unknown':0},
+            {'code':'DE','games':1,'players':1,'unidentified_sessions':0,'browser':0,'native':1,'android':0,'ios':0,'unknown':0},
+        ])
+        # Never leak player names or raw identifiers.
+        encoded=json.dumps(r)
+        for name in ('Alice','Bob','Carol','Dan','Eve'):self.assertNotIn(name,encoded)
+
 if __name__=='__main__':unittest.main()

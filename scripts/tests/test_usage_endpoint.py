@@ -27,6 +27,7 @@ class UsageEndpointTests(unittest.TestCase):
         database = str(self.data / 'games.sqlite')
         connection = store.open_database(database)
         store.record(connection, {'phase': 'start', 'match_id': 'endpoint-test-0001', 'database': database,
+                                  'country': 'AU',
                                   'payload': {'schema_version': 3, 'game_type': 'campaign', 'client_runtime': 'native',
                                               'map': {'name': 'DCITY_M01'},
                                               'players': [{'slot': 0, 'player_name': 'Tester', 'controller': 'human'}]}})
@@ -62,6 +63,10 @@ class UsageEndpointTests(unittest.TestCase):
         report = json.loads(body)
         self.assertEqual(report['schema'], 1)
         self.assertEqual(report['periods']['all']['dunecity_campaign']['games'], 1)
+        self.assertIsNotNone(report['country_since'])
+        self.assertEqual(report['periods']['all']['countries']['games'], 1)
+        self.assertEqual(report['periods']['all']['countries']['rows'][0]['code'], 'AU')
+        self.assertEqual(report['periods']['all']['countries']['rows'][0]['players'], 1)
         self.assertIsNone(headers['Content-Encoding'])
         headers, packed = self.get(gzip_ok=True)
         self.assertEqual(headers['Content-Encoding'], 'gzip')
