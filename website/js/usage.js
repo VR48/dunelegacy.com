@@ -479,7 +479,7 @@ function renderCountries(p){
     const date=s=>new Date(s).toLocaleString('en-GB',{timeZone:'UTC',dateStyle:'medium',timeStyle:'short'})+' UTC';
     const note=document.getElementById('countries-note');
     if(usageReport?.country_since){
-        note.textContent='Country tracking began '+date(usageReport.country_since)+'. '
+        note.textContent='Country data starts on '+date(usageReport.country_since)+'. '
             +(c.unlocated_games?count(c.unlocated_games)+' earlier or unlocated games in this view have no recorded country.':'All games in this view have a recorded country.');
     }else{
         note.textContent='Country tracking has not recorded any games yet.';

@@ -113,7 +113,7 @@ GROUP BY q.item_id, q.item_name;
 ```
 
 Display names are the same names already advertised when multiplayer begins.
-IP addresses, chat, and local decision logs are not stored. On receipt, the
+IP addresses, chat, and local decision logs are not stored with matches. On receipt, the
 server maps the connecting IP address to a two-letter ISO 3166-1 alpha-2 country
 code using an offline MMDB database (`$DATA_DIR/geoip-country.mmdb`, updated
 monthly by `update_geoip.py`) and stores only `analytics_matches.country`.

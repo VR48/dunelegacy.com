@@ -84,8 +84,11 @@ ISO 3166-1 alpha-2 `code`, with `games`, distinct identified `players`,
 - Country codes are resolved server-side from `REMOTE_ADDR` at ingest using an
   offline MMDB file (`/var/www/data/geoip-country.mmdb`, DB-IP Country Lite via
   `metaserver/update_geoip.py`) and pure-PHP reader `metaserver/geoip_country.php`.
-  IP addresses are never stored; client-supplied `country` fields are ignored.
-- Matches recorded before country tracking began (or from unmapped/private IPs)
+  The IP address is not stored with the match; client-supplied `country` fields are ignored.
+- Matches from 13 December 2026 until tracking went live on 27 December were
+  backfilled once from the Apache access logs (kept about two weeks), only where
+  the log pointed to a single country.
+- Matches recorded before that (or from unmapped/private IPs, or ambiguous)
   have `country IS NULL` and count under `unlocated_games`.
 - A player who plays from more than one country counts once in each country row
   and once in `countries.players`. In multiplayer, only the host reports, so the
