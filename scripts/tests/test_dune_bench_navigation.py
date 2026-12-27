@@ -1,35 +1,54 @@
-"""All static site pages must expose the complete menu to plain HTML readers."""
+"""All static site pages must expose the complete menu and language selector to plain HTML readers."""
 from html.parser import HTMLParser
 from pathlib import Path
 import unittest
 
 
 WEBSITE = Path(__file__).parents[2] / 'website'
+EXPECTED_LANGS = (
+    ('en', ''),
+    ('ru', 'ru/'),
+    ('ko', 'ko/'),
+    ('fr', 'fr/'),
+    ('de', 'de/'),
+    ('es', 'es/'),
+    ('zh-Hans', 'zh/'),
+)
 
 
 class Menu(HTMLParser):
     def __init__(self, source):
         super().__init__()
-        self.inside = False
+        self.in_header = False
+        self.in_language = False
         self.links = set()
         self.current = []
-        self.language = None
+        self.languages = {}
+        self.active_language = []
         self.feed(source)
 
     def handle_starttag(self, tag, attributes):
         attributes = dict(attributes)
         if tag == 'header':
-            self.inside = 'site-header' in attributes.get('class', '').split()
-        elif self.inside and tag == 'a' and attributes.get('class') == 'site-language':
-            self.language = attributes['href']
-        elif self.inside and tag == 'a':
+            self.in_header = 'site-header' in attributes.get('class', '').split()
+        elif self.in_header and tag == 'details' and 'site-language' in attributes.get('class', '').split():
+            self.in_language = True
+        elif self.in_language and tag == 'a':
+            hreflang = attributes.get('hreflang')
+            self.languages[hreflang] = attributes['href']
+            if attributes.get('aria-current') == 'true':
+                self.active_language.append(hreflang)
+        elif self.in_header and tag == 'a':
             self.links.add(attributes['href'])
             if attributes.get('aria-current') == 'page':
                 self.current.append(attributes['href'])
 
     def handle_endtag(self, tag):
         if tag == 'header':
-            self.inside = False
+            self.in_header = False
+            self.in_language = False
+        elif tag == 'details' and self.in_language:
+            self.in_language = False
 
 
 class NavigationTests(unittest.TestCase):
@@ -45,7 +64,10 @@ class NavigationTests(unittest.TestCase):
                 self.assertEqual(menu.links, expected)
                 path = '/' if page.name == 'index.html' else '/' + page.name
                 self.assertEqual(menu.current, [path])
-                self.assertEqual(menu.language, '/ru' + path)
+                suffix = '' if path == '/' else path.lstrip('/')
+                expected_languages = {hreflang: '/' + prefix + suffix for hreflang, prefix in EXPECTED_LANGS}
+                self.assertEqual(menu.languages, expected_languages)
+                self.assertEqual(menu.active_language, ['en'])
 
 
 if __name__ == '__main__':
