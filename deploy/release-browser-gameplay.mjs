@@ -175,8 +175,11 @@ export async function gameplay(config, output) {
     assert.equal(new URLSearchParams(room.request().postData()).get('visibility'), 'private');
     await host.waitForResponse(response => response.url().includes(endpoint + '/v1/p2p/poll') &&
       response.status() === 200, { timeout: 30000 });
-    await click(host, 1191, 98, 600); // Copy Code through the real UI
-    const invite = await host.evaluate(async () => await navigator.clipboard.readText());
+    let invite = '';
+    for (let attempt = 0; attempt < 4 && !/^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(invite); ++attempt) {
+      await click(host, 1191, 98, 700); // Copy Code through the real UI
+      invite = await host.evaluate(async () => await navigator.clipboard.readText());
+    }
     assert.match(invite, /^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/);
     await click(guest, 425, 167); // Private invite
     await click(guest, 425, 256); // Invite code
