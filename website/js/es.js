@@ -13,7 +13,7 @@ for (const type of [Date, Number]) {
 
 const EXACT = {
     // Leaderboards
-    'All houses': 'Todas las casas', 'House': 'Casa', 'Atreides': 'Atreides', 'Harkonnen': 'Harkonnen', 'Ordos': 'Ordos',
+    'All': 'Todos', 'All houses': 'Todas las casas', 'House': 'Casa', 'Atreides': 'Atreides', 'Harkonnen': 'Harkonnen', 'Ordos': 'Ordos',
     'Fremen': 'Fremen', 'Sardaukar': 'Sardaukar', 'Mercenary': 'Mercenarios', 'Rebels': 'Rebeldes',
     'Player': 'Jugador', 'Players': 'Jugadores', 'Highest mission': 'Misión más alta', 'Win time': 'Tiempo de victoria', 'Missions won': 'Misiones ganadas',
     'Enemies': 'Enemigos', 'Date': 'Fecha', 'Version': 'Versión', 'Final mission': 'Misión final',

@@ -64,10 +64,10 @@ def build_leaderboard(database: str, now: float | None = None) -> dict[str, Any]
             boards[prefix, board].add(win, number, {
                 'campaign': SETS[prefix].id, 'board': HOUSES[board].lower() if board else 'all',
                 'house': HOUSES[letter], 'mission': number, **win.row}, (letter, number))
-    versions, ai_types = collect_filters(boards.values())
+    versions, ai_types, difficulties = collect_filters(boards.values())
     return {'schema': SCHEMA_VERSION, 'generated': iso(time.time() if now is None else now),
             'available': wins is not None, 'limit': LIMIT,
-            'versions': versions, 'ai_types': ai_types,
+            'difficulties': difficulties, 'versions': versions, 'ai_types': ai_types,
             'campaigns': [{'id': found.id, 'name': found.name, 'missions': MISSIONS,
                            'boards': [{'id': 'all', 'missions': MISSIONS * len(found.houses),
                                        'players': len(boards[prefix, ''].best)}] +

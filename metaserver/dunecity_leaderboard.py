@@ -28,10 +28,10 @@ def build_leaderboard(database: str, now: float | None = None) -> dict[str, Any]
         letter, number = win.mission
         boards[letter].add(win, number, {'campaign': CAMPAIGNS[letter].id, 'mission': number,
                                          'mission_name': mission_name(win.reported_name, number), **win.row})
-    versions, ai_types = collect_filters(boards.values())
+    versions, ai_types, difficulties = collect_filters(boards.values())
     return {'schema': SCHEMA_VERSION, 'generated': iso(time.time() if now is None else now),
             'available': wins is not None, 'limit': LIMIT,
-            'versions': versions, 'ai_types': ai_types,
+            'difficulties': difficulties, 'versions': versions, 'ai_types': ai_types,
             'campaigns': [{'id': c.id, 'name': c.name, 'missions': c.missions, 'players': len(boards[letter].best)}
                           for letter, c in CAMPAIGNS.items()],
             'entries': [row for board in boards.values() for row in board.rows()],
