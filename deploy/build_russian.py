@@ -207,6 +207,10 @@ def russian_address(value, pages):
     if re.match(r'[a-z][a-z+.-]*:|//|#', value, re.I):
         return value
     path = value.lstrip('/')
+    if path == 'play/':
+        return '/play/?lang=ru'
+    if path.startswith('play/?') and 'lang=' not in path:
+        return '/' + path + '&lang=ru'
     return ('/ru/' if path.split('#')[0].split('?')[0] in pages else '/') + path
 
 

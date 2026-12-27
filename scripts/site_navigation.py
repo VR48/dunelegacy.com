@@ -20,10 +20,11 @@ GROUPS = (
         ('Play guide', '/how-to-play.html'),
         ('Level 9 leaderboard', '/level9-leaderboard.html'),
     )),
-    ('Razor Missions', (
+    ('Sega Campaigns', (
+        ('Sega Campaigns', '/sega-campaigns.html'),
         ('Razor Missions', '/razor.html'),
-        ('Play guide', '/razor-guide.html'),
-        ('Campaign leaderboard', '/razor-leaderboard.html'),
+        ('Razor play guide', '/razor-guide.html'),
+        ('Razor leaderboard', '/razor-leaderboard.html'),
     )),
     ('DuneCity', (
         ('DuneCity', '/dune-city.html'),
