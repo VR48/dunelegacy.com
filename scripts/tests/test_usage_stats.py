@@ -400,14 +400,22 @@ class UsageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             (Path(root)/'manifests').mkdir()
             copies={'Dune City copy':manifest(root,'dunecity'),'Vanilla copy':manifest(root,'vanilla'),
-                    'Tornie copy':manifest(root,'Tornie'),'player mod copy':manifest(root,'new')}
-            names=['vanilla',*copies.values(),'ws-'+'f'*64,'ws-../../etc/passwd','Alternative Balance']
+                    'Tornie copy':manifest(root,'Tornie'),'Razor copy':manifest(root,'Razor'),
+                    'CivWars copy':manifest(root,'CivWars'),'player mod copy':manifest(root,'my-custom')}
+            new_mod='ws-4a2905f3b397951725fc937185d3ad6cbcc0018f60c02db81aefd44031385bf7'
+            tornuge='ws-c8baed9d35d533150d088e304e674a372579c8c6efbaf95850d529fbc51e6a28'
+            deot='ws-93d3ab43ccc64ade50a3f8a75e934949611e5f36cf0979b5f4a96c43dcf22e57'
+            names=['vanilla',*copies.values(),new_mod,'new',tornuge,deot,'ws-'+'f'*64,'ws-../../etc/passwd','Alternative Balance']
             for i,name in enumerate(names):self.match('m%d'%i,mod=name,mode='multiplayer');self.player('m%d'%i);self.player('m%d'%i)
             self.db.commit()
             mods={r['label']:r['total'] for r in usage.build_report(self.db,NOW,root)['periods']['all']['mods']}
             history=[g['mod'] for g in usage.build_history_page(self.db,1,NOW,root)['games']]
         # Unknown bases and copies missing from the store count as vanilla; malformed names are not looked up.
-        self.assertEqual(mods,{'vanilla':4,'dunecity':1,'Tornie':1,'ws-../../etc/passwd':1,'Alternative Balance':1})
-        self.assertEqual(sorted(history),sorted(['vanilla','dunecity','vanilla','Tornie','vanilla','vanilla','ws-../../etc/passwd','Alternative Balance']))
+        self.assertEqual(mods,{'vanilla':4,'dunecity':1,'Tornie':1,'Razor':1,'CivWars':1,
+                               'new - modded':2,'TornUge':1,'deo-t':1,
+                               'ws-../../etc/passwd':1,'Alternative Balance':1})
+        self.assertEqual(sorted(history),sorted(['vanilla','dunecity','vanilla','Tornie','Razor','CivWars',
+                                                 'vanilla','new - modded','new - modded','TornUge','deo-t',
+                                                 'vanilla','ws-../../etc/passwd','Alternative Balance']))
 
 if __name__=='__main__':unittest.main()
