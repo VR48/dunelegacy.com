@@ -5,6 +5,20 @@
 const LOCALE = document.documentElement.lang === 'ru' ? 'ru' : 'en-GB';
 
 const RUNTIME_LABELS = { browser: 'Browser', native: 'Desktop', android: 'Android', ios: 'iOS' };
+const DIFFICULTY_ORDER = ['brutal', 'hard', 'medium', 'normal', 'easy', 'easiest', 'defend', 'mixed', 'unknown'];
+
+function compareDifficulties(a, b) {
+    const ia = DIFFICULTY_ORDER.indexOf(a);
+    const ib = DIFFICULTY_ORDER.indexOf(b);
+    const ra = ia === -1 ? DIFFICULTY_ORDER.length : ia;
+    const rb = ib === -1 ? DIFFICULTY_ORDER.length : ib;
+    return ra !== rb ? ra - rb : a.localeCompare(b);
+}
+
+function difficultyLabel(value) {
+    if (!value) return 'Unknown';
+    return value[0].toUpperCase() + value.slice(1);
+}
 
 function formatTime(seconds) {
     if (seconds === null || seconds === undefined) return '—';
@@ -50,6 +64,7 @@ let leaderboard = null;
 const state = {
     campaignId: null,
     boardId: 'all',
+    difficulty: 'all',
     assist: 'all',
     ai: 'all',
     version: 'all',
@@ -61,6 +76,8 @@ function readParamsFromUrl() {
     if (campaign) state.campaignId = campaign;
     const house = params.get('house');
     if (house) state.boardId = house.toLowerCase();
+    const difficulty = (params.get('difficulty') || 'all').toLowerCase();
+    if (difficulty) state.difficulty = difficulty;
     const assist = (params.get('assist') || 'all').toLowerCase();
     if (assist === 'all' || assist === 'solo' || assist === 'ai') state.assist = assist;
     const ai = params.get('ai');
@@ -78,6 +95,7 @@ function syncUrl() {
     if (currentCampaign()?.boards && state.boardId !== 'all') {
         params.set('house', state.boardId);
     }
+    if (state.difficulty !== 'all') params.set('difficulty', state.difficulty);
     if (state.assist !== 'all') params.set('assist', state.assist);
     if (state.ai !== 'all' && state.assist !== 'solo') params.set('ai', state.ai);
     if (state.version !== 'all') params.set('version', state.version);
@@ -130,6 +148,31 @@ function renderHouses() {
         state.boardId, id => { state.boardId = id; });
 }
 
+function buildDifficultyButtons(difficulties, entries) {
+    const host = document.getElementById('dc-difficulty');
+    if (!host) return;
+    const list = Array.isArray(difficulties) && difficulties.length
+        ? difficulties
+        : [...new Set((entries || []).map(entry => (entry.difficulty || 'unknown').toLowerCase()))].sort(compareDifficulties);
+    if (state.difficulty !== 'all' && !list.includes(state.difficulty)) {
+        state.difficulty = 'all';
+    }
+    host.hidden = !list.length;
+    host.querySelectorAll('button').forEach(button => button.remove());
+    ['all', ...list].forEach(diff => {
+        const button = el('button', diff === 'all' ? 'All' : difficultyLabel(diff));
+        button.type = 'button';
+        button.dataset.difficulty = diff;
+        button.setAttribute('aria-pressed', String(diff === state.difficulty));
+        button.addEventListener('click', () => {
+            state.difficulty = diff;
+            syncUrl();
+            render();
+        });
+        host.append(button);
+    });
+}
+
 function buildAiSelect(aiTypes) {
     const wrap = document.getElementById('dc-ai-wrap');
     const select = document.getElementById('dc-ai');
@@ -163,7 +206,7 @@ function buildVersionSelect(versions, entries) {
 }
 
 function isFiltered() {
-    return state.assist !== 'all' || state.ai !== 'all' || state.version !== 'all';
+    return state.difficulty !== 'all' || state.assist !== 'all' || state.ai !== 'all' || state.version !== 'all';
 }
 
 function filteredBoardData(campaign, board) {
@@ -172,6 +215,7 @@ function filteredBoardData(campaign, board) {
     const matching = source.filter(entry => {
         if (entry.campaign !== state.campaignId) return false;
         if (campaign.boards && entry.board !== state.boardId) return false;
+        if (state.difficulty !== 'all' && (entry.difficulty || 'unknown').toLowerCase() !== state.difficulty) return false;
         if (state.assist === 'solo' && entry.ai_assisted) return false;
         if (state.assist === 'ai' && !entry.ai_assisted) return false;
         if (state.assist !== 'solo' && state.ai !== 'all') {
@@ -207,6 +251,9 @@ function filteredBoardData(campaign, board) {
 }
 
 function updateFilterUi() {
+    document.querySelectorAll('#dc-difficulty [data-difficulty]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.difficulty === state.difficulty));
+    });
     document.querySelectorAll('#dc-assist [data-assist]').forEach(button => {
         button.setAttribute('aria-pressed', String(button.dataset.assist === state.assist));
     });
@@ -325,6 +372,7 @@ async function loadLeaderboard() {
         }
         renderCampaigns();
         renderHouses();
+        buildDifficultyButtons(data.difficulties, data.records || data.entries);
         buildAiSelect(data.ai_types || []);
         buildVersionSelect(data.versions, data.records || data.entries);
         syncUrl();
@@ -367,6 +415,7 @@ document.getElementById('dc-version')?.addEventListener('change', event => {
 
 document.getElementById('dc-reset')?.addEventListener('click', () => {
     state.boardId = 'all';
+    state.difficulty = 'all';
     state.assist = 'all';
     state.ai = 'all';
     state.version = 'all';

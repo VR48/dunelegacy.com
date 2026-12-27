@@ -22,7 +22,7 @@ import shutil
 
 SITE = 'https://dunelegacy.com/'
 DEPLOY_DIR = Path(__file__).resolve().parent
-ASSET_VERSION = '20261227-languages'
+ASSET_VERSION = '20261227-difficulty'
 
 LANGUAGES = (
     ('en', 'English', '', 'en'),

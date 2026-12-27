@@ -21,6 +21,12 @@ from level9_leaderboard import (
 
 LIMIT = 50
 DIFFICULTIES = ('easiest', 'easy', 'normal', 'medium', 'hard', 'brutal', 'defend')
+DIFFICULTY_ORDER = ('brutal', 'hard', 'medium', 'normal', 'easy', 'easiest', 'defend', 'mixed', 'unknown')
+_DIFFICULTY_RANK = {name: i for i, name in enumerate(DIFFICULTY_ORDER)}
+
+
+def difficulty_sort_key(value: str) -> tuple[int, str]:
+    return (_DIFFICULTY_RANK.get(value, len(_DIFFICULTY_RANK)), value)
 
 
 class Win(NamedTuple):
@@ -130,9 +136,9 @@ def _mission_id(number: int, mission: Any) -> str:
 class Board:
     """One table: a row per player with the highest mission they won and their fastest win of it.
 
-    Also tracks per-(player, ai_assisted, ai_assist, version) buckets so client-side Solo vs AI
-    support and game-version filters re-rank players accurately without losing a player's best run
-    in another mode or version.
+    Also tracks per-(player, ai_assisted, ai_assist, version, difficulty) buckets so client-side
+    enemy difficulty, Solo vs AI support, and game-version filters re-rank players accurately
+    without losing a player's best run in another difficulty, mode, or version.
     """
 
     def __init__(self):
@@ -147,14 +153,19 @@ class Board:
         order = (-number, win.row['duration_seconds'], win.finished, win.match_id)
         mission_key = number if mission is None else mission
         mission_tag = _mission_id(number, mission)
-        assist_key = (bool(win.row.get('ai_assisted')), tuple(win.row.get('ai_assist') or ()), win.row.get('version'))
+        filter_key = (
+            bool(win.row.get('ai_assisted')),
+            tuple(win.row.get('ai_assist') or ()),
+            win.row.get('version'),
+            win.row.get('difficulty') or 'unknown',
+        )
         for key in win.players:
             if key not in self.pids:
                 self.pids[key] = len(self.pids)
             self.won[key].add(mission_key)
             if key not in self.best or order < self.best[key][0]:
                 self.best[key] = (order, entry)
-            bucket = (key, *assist_key)
+            bucket = (key, *filter_key)
             self.bucket_won[bucket].add(mission_tag)
             if bucket not in self.bucket_best or order < self.bucket_best[bucket][0]:
                 self.bucket_best[bucket] = (order, entry)
@@ -169,16 +180,22 @@ class Board:
                 for bucket, (_, entry) in ranked]
 
 
-def collect_filters(boards) -> tuple[list[str], list[str]]:
+def collect_filters(boards) -> tuple[list[str], list[str], list[str]]:
     versions: set[str] = set()
     ais: set[str] = set()
+    difficulties: set[str] = set()
     for board in boards:
         for _, entry in board.bucket_best.values():
             if entry.get('version'):
                 versions.add(entry['version'])
             for ai_name in entry.get('ai_assist') or ():
                 ais.add(ai_name)
-    return sorted(versions, key=version_sort_key, reverse=True), sorted(ais)
+            difficulties.add(entry.get('difficulty') or 'unknown')
+    return (
+        sorted(versions, key=version_sort_key, reverse=True),
+        sorted(ais),
+        sorted(difficulties, key=difficulty_sort_key),
+    )
 
 
 def run(description: str, build: Callable[[str], dict], lock_name: str, argv: list[str] | None = None) -> int:

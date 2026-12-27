@@ -13,7 +13,7 @@ for (const type of [Date, Number]) {
 
 const EXACT = {
     // Leaderboards
-    'All houses': '모든 가문', 'House': '가문', 'Atreides': '아트레이디스', 'Harkonnen': '하코넨', 'Ordos': '오르도스',
+    'All': '전체', 'All houses': '모든 가문', 'House': '가문', 'Atreides': '아트레이디스', 'Harkonnen': '하코넨', 'Ordos': '오르도스',
     'Fremen': '프레멘', 'Sardaukar': '사다우카', 'Mercenary': '용병', 'Rebels': '반란군',
     'Player': '플레이어', 'Players': '플레이어', 'Highest mission': '최고 미션', 'Win time': '승리 시간', 'Missions won': '승리한 미션',
     'Enemies': '적', 'Date': '날짜', 'Version': '버전', 'Final mission': '최종 미션',

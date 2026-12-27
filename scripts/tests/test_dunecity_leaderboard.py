@@ -29,7 +29,7 @@ board = load_module('dunecity_leaderboard', ROOT / 'metaserver/dunecity_leaderbo
 
 def record(connection, database, match_id, mission, name, *, result='winner', seconds=600,
            version='1.0.889', outcome='finished', install_id=None, game_type='campaign',
-           campaign='M', mission_name=None, extra_players=()):
+           campaign='M', mission_name=None, extra_players=(), enemy_difficulty='hard'):
     human = {'slot': 0, 'player_name': name, 'house_slot': 0, 'house_id': 0, 'house_name': 'Atreides', 'team': 1,
              'controller': 'human', 'player_class': 'HumanPlayer', 'result': result}
     if install_id:
@@ -38,8 +38,8 @@ def record(connection, database, match_id, mission, name, *, result='winner', se
         human,
         *extra_players,
         {'slot': 1 + len(extra_players), 'player_name': 'Harkonnen', 'house_slot': 1, 'house_id': 1,
-         'house_name': 'Harkonnen', 'team': 2, 'controller': 'qbot', 'player_class': 'qBotHard',
-         'ai_type': 'qbot', 'ai_difficulty': 'hard', 'result': 'defeated' if result == 'winner' else 'winner'},
+         'house_name': 'Harkonnen', 'team': 2, 'controller': 'qbot', 'player_class': f'qBot{enemy_difficulty.capitalize()}',
+         'ai_type': 'qbot', 'ai_difficulty': enemy_difficulty, 'result': 'defeated' if result == 'winner' else 'winner'},
     ]
     payload = {
         'schema_version': 3, 'client_runtime': 'native', 'game_type': game_type, 'game_version': version,
@@ -131,6 +131,31 @@ class DuneCityLeaderboardTests(unittest.TestCase):
         self.assertEqual(
             [(r['version'], r['ai_assisted'], r['mission'], r['missions']) for r in alice_records],
             [('1.0.898', True, 5, ['5']), ('1.0.899', False, 3, ['1', '3'])],
+        )
+
+    def test_enemy_difficulty_filter_buckets_and_order(self):
+        # Alice beats mission 6 on easiest, plus missions 2 and 4 on brutal (same version, Solo).
+        # Bob beats mission 5 on medium. Difficulty buckets must keep Alice's brutal wins visible.
+        record(self.connection, self.database, 'a-easiest-6', 6, 'Alice', seconds=900, campaign='D',
+               version='1.0.900', enemy_difficulty='easiest')
+        record(self.connection, self.database, 'a-brutal-2', 2, 'Alice', seconds=300, campaign='D',
+               version='1.0.900', enemy_difficulty='brutal')
+        record(self.connection, self.database, 'a-brutal-4', 4, 'Alice', seconds=700, campaign='D',
+               version='1.0.900', enemy_difficulty='brutal')
+        record(self.connection, self.database, 'b-medium-5', 5, 'Bob', seconds=600, campaign='D',
+               version='1.0.900', enemy_difficulty='medium')
+        report = board.build_leaderboard(self.database, now=0)
+        self.assertEqual(report['difficulties'], ['brutal', 'medium', 'easiest'])
+        self.assertEqual(
+            [(e['player'], e['mission'], e['difficulty'], e['missions_won']) for e in report['entries']],
+            [('Alice', 6, 'easiest', 3), ('Bob', 5, 'medium', 1)],
+        )
+        alice_records = [r for r in report['records'] if r['player'] == 'Alice']
+        self.assertEqual(len(alice_records), 2)
+        self.assertEqual(alice_records[0]['pid'], alice_records[1]['pid'])
+        self.assertEqual(
+            [(r['difficulty'], r['mission'], r['missions']) for r in alice_records],
+            [('easiest', 6, ['6']), ('brutal', 4, ['2', '4'])],
         )
 
     @unittest.skipUnless(shutil.which('php') and Path('/usr/bin/python3').exists(), 'needs php and /usr/bin/python3')

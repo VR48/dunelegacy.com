@@ -14,7 +14,7 @@
     <link rel="icon" href="img/favicon.ico">
     <link rel="stylesheet" href="css/style.css?v=20261227-languages">
     <link rel="stylesheet" href="css/level9-leaderboard.css?v=20261227-razor">
-    <script src="js/campaign-leaderboard.js?v=20261227-filters" defer></script>
+    <script src="js/campaign-leaderboard.js?v=20261227-difficulty" defer></script>
     <link rel="alternate" hreflang="en" href="https://dunelegacy.com/razor-leaderboard.html">
     <link rel="alternate" hreflang="ru" href="https://dunelegacy.com/ru/razor-leaderboard.html">
     <link rel="alternate" hreflang="ko" href="https://dunelegacy.com/ko/razor-leaderboard.html">
@@ -137,6 +137,7 @@
         <section class="l9-filters" aria-label="Leaderboard filters">
             <fieldset id="dc-campaigns"><legend>Campaigns</legend></fieldset>
             <fieldset id="dc-houses"><legend>House</legend></fieldset>
+            <fieldset id="dc-difficulty" hidden><legend>Enemy difficulty</legend></fieldset>
             <fieldset id="dc-assist">
                 <legend>Solo vs AI support</legend>
                 <button type="button" data-assist="all" aria-pressed="true">All</button>
@@ -165,6 +166,7 @@
                     <li><strong>Ranking:</strong> highest mission first; players on the same mission are sorted by client-reported in-game time (<code>duration_seconds</code>, which excludes pauses), fastest first.</li>
                     <li><strong>All houses:</strong> every house has its own nine missions. This board shows the best mission a player won with any house, and counts all the missions they won in the set.</li>
                     <li><strong>Campaign games only:</strong> a Custom or Skirmish game played on a mission map does not count.</li>
+                    <li><strong>Enemy difficulty:</strong> filters by the difficulty of the enemy computer opponents in each winning mission. Switching difficulty re-ranks players using only their wins at that difficulty.</li>
                     <li><strong>Solo vs AI support:</strong> lists every AI sharing control of the player’s house (such as QuantBot Support or Fighter). Allied AI houses in a mission do not count as AI support; games with no same-house AI are marked <em>Solo</em>.</li>
                     <li><strong>Versions:</strong> wins of the Razor Missions set count from <code>1.0.895</code>. The four other sets arrived in <code>1.0.899</code>.</li>
                     <li><strong>Hourly refresh:</strong> rebuilt every hour from recorded match telemetry. Games resumed from a save are not sent to match analytics.</li>

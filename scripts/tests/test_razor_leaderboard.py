@@ -21,15 +21,16 @@ class RazorLeaderboardTests(unittest.TestCase):
         self.connection.close()
         self.temp.cleanup()
 
-    def win(self, name, mission_map, seconds, version='1.0.899', game_type='campaign', result='winner', extra_players=()):
+    def win(self, name, mission_map, seconds, version='1.0.899', game_type='campaign', result='winner',
+            extra_players=(), enemy_difficulty='normal'):
         self.count = getattr(self, 'count', 0) + 1
         players = [
             {'slot': 0, 'player_name': name, 'house_slot': 0, 'house_id': 0, 'house_name': 'Atreides', 'team': 1,
              'controller': 'human', 'player_class': 'HumanPlayer', 'result': result},
             *extra_players,
             {'slot': 1 + len(extra_players), 'player_name': 'Ordos', 'house_slot': 1, 'house_id': 1,
-             'house_name': 'Ordos', 'team': 2, 'controller': 'ai', 'player_class': 'razorNormal',
-             'ai_type': 'razor', 'ai_difficulty': 'normal', 'result': 'defeated'},
+             'house_name': 'Ordos', 'team': 2, 'controller': 'ai', 'player_class': f'razor{enemy_difficulty.capitalize()}',
+             'ai_type': 'razor', 'ai_difficulty': enemy_difficulty, 'result': 'defeated'},
         ]
         payload = {
             'schema_version': 3, 'client_runtime': 'native', 'game_type': game_type, 'game_version': version,
@@ -78,6 +79,28 @@ class RazorLeaderboardTests(unittest.TestCase):
             [(r['version'], r['ai_assisted'], r['ai_assist'], r['mission'], r['missions']) for r in all_records],
             [('1.0.899', True, ['QuantBot Support Medium'], 5, ['A:5']),
              ('1.0.895', False, [], 2, ['A:2'])],
+        )
+
+    def test_enemy_difficulty_filter_buckets_and_order(self):
+        self.win('Alice', 'RAZOR_A05', 800, enemy_difficulty='easiest')
+        self.win('Alice', 'RAZOR_H03', 600, enemy_difficulty='brutal')
+        self.win('Alice', 'RAZOR_A01', 200, enemy_difficulty='brutal')
+        self.win('Bob', 'RAZOR_A04', 500, enemy_difficulty='hard')
+        report = board.build_leaderboard(self.database, now=0)
+        self.assertEqual(report['difficulties'], ['brutal', 'hard', 'easiest'])
+        all_alice = [r for r in report['records']
+                     if (r['campaign'], r['board'], r['player']) == ('razor', 'all', 'Alice')]
+        self.assertEqual(len(all_alice), 2)
+        self.assertEqual(all_alice[0]['pid'], all_alice[1]['pid'])
+        self.assertEqual(
+            [(r['difficulty'], r['house'], r['mission'], r['missions']) for r in all_alice],
+            [('easiest', 'Atreides', 5, ['A:5']), ('brutal', 'Harkonnen', 3, ['A:1', 'H:3'])],
+        )
+        atreides_alice = [r for r in report['records']
+                          if (r['campaign'], r['board'], r['player']) == ('razor', 'atreides', 'Alice')]
+        self.assertEqual(
+            [(r['difficulty'], r['mission'], r['missions']) for r in atreides_alice],
+            [('easiest', 5, ['A:5']), ('brutal', 1, ['A:1'])],
         )
 
 
