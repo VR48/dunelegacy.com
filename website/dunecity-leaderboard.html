@@ -14,7 +14,7 @@
     <link rel="icon" href="img/favicon.ico">
     <link rel="stylesheet" href="css/style.css?v=20261227-games">
     <link rel="stylesheet" href="css/level9-leaderboard.css?v=20261227-razor">
-    <script src="js/campaign-leaderboard.js?v=20261227-razor" defer></script>
+    <script src="js/campaign-leaderboard.js?v=20261227-filters" defer></script>
     <link rel="alternate" hreflang="en" href="https://dunelegacy.com/dunecity-leaderboard.html">
     <link rel="alternate" hreflang="ru" href="https://dunelegacy.com/ru/dunecity-leaderboard.html">
     <link rel="alternate" hreflang="x-default" href="https://dunelegacy.com/dunecity-leaderboard.html">
@@ -110,14 +110,29 @@
     </div>
 
     <div class="l9-status-row">
-        <p id="dc-status" role="status">Loading DuneCity leaderboard…</p>
+        <p id="dc-status" class="l9-status" role="status">Loading DuneCity leaderboard…</p>
+        <button type="button" id="dc-reset" class="l9-reset" hidden>Reset filters</button>
     </div>
 
     <noscript><p class="l9-note">Enable JavaScript to view the DuneCity leaderboard.</p></noscript>
 
     <div id="dc-content" data-source="/metaserver/dunecity-leaderboard.php" hidden>
-        <section class="l9-filters" aria-label="Leaderboard campaign">
+        <section class="l9-filters" aria-label="Leaderboard filters">
             <fieldset id="dc-campaigns"><legend>Campaign</legend></fieldset>
+            <fieldset id="dc-assist">
+                <legend>Solo vs AI support</legend>
+                <button type="button" data-assist="all" aria-pressed="true">All</button>
+                <button type="button" data-assist="solo" aria-pressed="false">Solo (no AI)</button>
+                <button type="button" data-assist="ai" aria-pressed="false">AI support</button>
+            </fieldset>
+            <div class="l9-select-wrap" id="dc-ai-wrap" hidden>
+                <label for="dc-ai">Assistant AI</label>
+                <select id="dc-ai"></select>
+            </div>
+            <div class="l9-select-wrap" id="dc-version-wrap" hidden>
+                <label for="dc-version">Game version</label>
+                <select id="dc-version"></select>
+            </div>
         </section>
         <section class="l9-panel">
             <div class="l9-panel-head">
@@ -131,6 +146,7 @@
                     <li><strong>One row per player and campaign:</strong> each player’s highest won mission and their fastest win of it. A player is their game installation where the game reported one, otherwise their display name.</li>
                     <li><strong>Ranking:</strong> highest mission first; players on the same mission are sorted by client-reported in-game time (<code>duration_seconds</code>, which excludes pauses), fastest first.</li>
                     <li><strong>Campaign games only:</strong> a Custom or Skirmish game played on a mission map does not count.</li>
+                    <li><strong>Solo vs AI support:</strong> lists every AI sharing control of the player’s house (such as QuantBot Support or Fighter). Allied AI houses in a mission do not count as AI support; games with no same-house AI are marked <em>Solo</em>.</li>
                     <li><strong>Separate boards:</strong> mission numbers only compare within one campaign. The three nine-mission campaigns shipped in <code>1.0.890</code>; the sixteen-mission campaign of <code>1.0.889</code> keeps its own board. Wins from earlier builds do not count.</li>
                     <li><strong>Hourly refresh:</strong> rebuilt every hour from recorded match telemetry. Games resumed from a save are not sent to match analytics.</li>
                 </ul>

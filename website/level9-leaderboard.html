@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Level 9 Campaign Leaderboard — Dune Legacy &amp; Dune City</title>
-    <meta name="description" content="Vanilla Campaign Level 9 leaderboard ranked by win time against Brutal, Hard and Medium QuantBot opponents, with house, difficulty and AI-assist filters plus combat and spice stats.">
+    <meta name="description" content="Vanilla Campaign Level 9 leaderboard ranked by win time against Brutal, Hard and Medium QuantBot opponents, with house, difficulty, Solo vs AI support and game version filters plus combat and spice stats.">
     <link rel="canonical" href="https://dunelegacy.com/level9-leaderboard.html">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dunelegacy.com/level9-leaderboard.html">
@@ -14,7 +14,7 @@
     <link rel="icon" href="img/favicon.ico">
     <link rel="stylesheet" href="css/style.css?v=20261227-games">
     <link rel="stylesheet" href="css/level9-leaderboard.css?v=20261219-l9">
-    <script src="js/level9-leaderboard.js?v=20261219-l9" defer></script>
+    <script src="js/level9-leaderboard.js?v=20261227-filters" defer></script>
     <link rel="alternate" hreflang="en" href="https://dunelegacy.com/level9-leaderboard.html">
     <link rel="alternate" hreflang="ru" href="https://dunelegacy.com/ru/level9-leaderboard.html">
     <link rel="alternate" hreflang="x-default" href="https://dunelegacy.com/level9-leaderboard.html">
@@ -131,15 +131,20 @@
             </fieldset>
 
             <fieldset id="filter-assist">
-                <legend>AI assisted</legend>
+                <legend>Solo vs AI support</legend>
                 <button type="button" data-assist="all" aria-pressed="true">All</button>
                 <button type="button" data-assist="solo" aria-pressed="false">Solo (no AI)</button>
-                <button type="button" data-assist="ai" aria-pressed="false">AI assisted</button>
+                <button type="button" data-assist="ai" aria-pressed="false">AI support</button>
             </fieldset>
 
             <div class="l9-select-wrap" id="filter-ai-wrap" hidden>
                 <label for="filter-ai">Assistant AI</label>
                 <select id="filter-ai"></select>
+            </div>
+
+            <div class="l9-select-wrap" id="filter-version-wrap" hidden>
+                <label for="filter-version">Game version</label>
+                <select id="filter-version"></select>
             </div>
         </section>
 
@@ -158,7 +163,7 @@
                     <li><strong>Level 9 scenarios:</strong> Includes mission 22 (<code>SCEN*022</code>) and Reworked campaign Level 9 (<code>RWRK_SCEN*022</code>, marked with a <em>Reworked</em> badge).</li>
                     <li><strong>Ranking:</strong> Sorted by client-reported in-game time (<code>duration_seconds</code>, which excludes pauses), fastest first. Hover a win time to see real elapsed wall time where recorded.</li>
                     <li><strong>Verified victories:</strong> Requires Brutal, Hard or Medium enemy opponents and either every enemy house defeated or at least 100 enemy structures destroyed (building-wipe endings), filtering out instant-win skips.</li>
-                    <li><strong>AI assisted:</strong> Lists every AI sharing control of the player’s house (such as QuantBot Brutal, Fighter or Support). Games with no same-house AI are marked <em>Solo</em>.</li>
+                    <li><strong>Solo vs AI support:</strong> Lists every AI sharing control of the player’s house (such as QuantBot Brutal, Fighter or Support). Games with no same-house AI are marked <em>Solo</em>.</li>
                     <li><strong>Daily refresh:</strong> A scheduled job on the metaserver rebuilds the leaderboard daily at 00:15 UTC from recorded match telemetry. Games resumed from a save are not sent to match analytics, and builds before <code>1.0.865</code> often omitted campaign end reports.</li>
                 </ul>
             </details>

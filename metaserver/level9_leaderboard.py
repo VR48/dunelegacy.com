@@ -86,6 +86,13 @@ def open_readonly(database: str) -> sqlite3.Connection:
     return connection
 
 
+def version_sort_key(value: str) -> tuple:
+    match = re.fullmatch(r'(\d+)\.(\d+)\.(\d+)(.*)', value)
+    if match:
+        return (1, int(match.group(1)), int(match.group(2)), int(match.group(3)), match.group(4))
+    return (0, value)
+
+
 def empty_report(generated: str, available: bool = True) -> dict[str, Any]:
     return {
         'schema': SCHEMA_VERSION,
@@ -95,16 +102,23 @@ def empty_report(generated: str, available: bool = True) -> dict[str, Any]:
         'difficulties': list(QUALIFYING_DIFFICULTIES),
         'houses': [],
         'ai_types': [],
+        'versions': [],
         'entries': [],
     }
 
 
-def _same_house(bot: sqlite3.Row, humans: list[sqlite3.Row]) -> bool:
-    return any(
-        bot['house_slot'] is not None and h['house_slot'] is not None
-        and bot['house_slot'] == h['house_slot']
-        for h in humans
-    )
+def same_house(bot: sqlite3.Row, humans: list[sqlite3.Row]) -> bool:
+    for h in humans:
+        if bot['house_slot'] is not None and h['house_slot'] is not None:
+            if bot['house_slot'] == h['house_slot']:
+                return True
+        elif bot['house_id'] is not None and h['house_id'] is not None:
+            if bot['house_id'] == h['house_id']:
+                return True
+    return False
+
+
+_same_house = same_house
 
 
 def _same_team(bot: sqlite3.Row, humans: list[sqlite3.Row]) -> bool:
@@ -180,6 +194,7 @@ def build_leaderboard(database: str, now: float | None = None) -> dict[str, Any]
     entries: list[dict[str, Any]] = []
     seen_houses: set[str] = set()
     seen_ais: set[str] = set()
+    seen_versions: set[str] = set()
 
     for row, map_name, is_reworked in level9_matches:
         people = players_by_match.get(row['match_id'], [])
@@ -187,7 +202,7 @@ def build_leaderboard(database: str, now: float | None = None) -> dict[str, Any]
         if not humans or not any(h['result'] == 'winner' for h in humans):
             continue
 
-        bots = [p for p in people if p['controller'] != 'human']
+        bots = [p for p in people if p['controller'] not in ('human', 'spectator')]
         same_house_ai: list[sqlite3.Row] = []
         allied_ai: list[sqlite3.Row] = []
         opponents: list[sqlite3.Row] = []
@@ -257,6 +272,10 @@ def build_leaderboard(database: str, now: float | None = None) -> dict[str, Any]
                 and row['ended_at'] is not None and row['ended_at'] >= row['started_at']):
             wall_seconds = int(row['ended_at'] - row['started_at'])
 
+        version = (row['game_version'] or '').strip() or None
+        if version:
+            seen_versions.add(version)
+
         entries.append({
             'player': ' + '.join(player_names),
             'house': house_name,
@@ -281,7 +300,7 @@ def build_leaderboard(database: str, now: float | None = None) -> dict[str, Any]
             'enemy_units_lost': enemy_units_lost,
             'enemy_structures_lost': enemy_structures_lost,
             'date': iso(finished_ts) if finished_ts is not None else None,
-            'version': (row['game_version'] or '').strip() or None,
+            'version': version,
             'runtime': (row['client_runtime'] or 'unknown').strip() or 'unknown',
             '_sort_ts': finished_ts or 0,
             '_sort_id': row['match_id'],
@@ -303,6 +322,7 @@ def build_leaderboard(database: str, now: float | None = None) -> dict[str, Any]
         'difficulties': list(QUALIFYING_DIFFICULTIES),
         'houses': houses,
         'ai_types': sorted(seen_ais),
+        'versions': sorted(seen_versions, key=version_sort_key, reverse=True),
         'entries': entries,
     }
 

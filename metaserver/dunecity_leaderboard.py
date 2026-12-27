@@ -14,7 +14,7 @@ from __future__ import annotations
 import time
 from typing import Any
 
-from campaign_leaderboard import LIMIT, Board, campaign_wins, run
+from campaign_leaderboard import LIMIT, Board, campaign_wins, collect_filters, run
 from dunecity_campaigns import CAMPAIGNS, current_mission, mission_name
 from level9_leaderboard import iso
 
@@ -28,11 +28,14 @@ def build_leaderboard(database: str, now: float | None = None) -> dict[str, Any]
         letter, number = win.mission
         boards[letter].add(win, number, {'campaign': CAMPAIGNS[letter].id, 'mission': number,
                                          'mission_name': mission_name(win.reported_name, number), **win.row})
+    versions, ai_types = collect_filters(boards.values())
     return {'schema': SCHEMA_VERSION, 'generated': iso(time.time() if now is None else now),
             'available': wins is not None, 'limit': LIMIT,
+            'versions': versions, 'ai_types': ai_types,
             'campaigns': [{'id': c.id, 'name': c.name, 'missions': c.missions, 'players': len(boards[letter].best)}
                           for letter, c in CAMPAIGNS.items()],
-            'entries': [row for board in boards.values() for row in board.rows()]}
+            'entries': [row for board in boards.values() for row in board.rows()],
+            'records': [record for board in boards.values() for record in board.records()]}
 
 
 if __name__ == '__main__':

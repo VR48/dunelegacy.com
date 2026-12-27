@@ -21,16 +21,20 @@ class RazorLeaderboardTests(unittest.TestCase):
         self.connection.close()
         self.temp.cleanup()
 
-    def win(self, name, mission_map, seconds, version='1.0.899', game_type='campaign', result='winner'):
+    def win(self, name, mission_map, seconds, version='1.0.899', game_type='campaign', result='winner', extra_players=()):
         self.count = getattr(self, 'count', 0) + 1
+        players = [
+            {'slot': 0, 'player_name': name, 'house_slot': 0, 'house_id': 0, 'house_name': 'Atreides', 'team': 1,
+             'controller': 'human', 'player_class': 'HumanPlayer', 'result': result},
+            *extra_players,
+            {'slot': 1 + len(extra_players), 'player_name': 'Ordos', 'house_slot': 1, 'house_id': 1,
+             'house_name': 'Ordos', 'team': 2, 'controller': 'ai', 'player_class': 'razorNormal',
+             'ai_type': 'razor', 'ai_difficulty': 'normal', 'result': 'defeated'},
+        ]
         payload = {
             'schema_version': 3, 'client_runtime': 'native', 'game_type': game_type, 'game_version': version,
             'map': {'name': mission_map}, 'mod': {'name': 'Razor'}, 'outcome': 'finished', 'duration_seconds': seconds,
-            'players': [{'slot': 0, 'player_name': name, 'house_slot': 0, 'house_name': 'Atreides', 'team': 1,
-                         'controller': 'human', 'player_class': 'HumanPlayer', 'result': result},
-                        {'slot': 1, 'player_name': 'Ordos', 'house_slot': 1, 'house_name': 'Ordos', 'team': 2,
-                         'controller': 'ai', 'player_class': 'razorNormal', 'ai_type': 'razor',
-                         'ai_difficulty': 'normal', 'result': 'defeated'}]}
+            'players': players}
         for phase in ('start', 'end'):
             store.record(self.connection, {'phase': phase, 'match_id': f'm{self.count}', 'database': self.database,
                                            'payload': payload})
@@ -59,6 +63,22 @@ class RazorLeaderboardTests(unittest.TestCase):
         self.assertEqual({e['player'] for e in report['entries']}, {'Dee'})
         self.assertEqual(report['entries'][0]['difficulty'], 'normal')
         self.assertEqual(sum(b['missions'] for c in report['campaigns'] for b in c['boards'][:1]), 153)
+
+    def test_solo_vs_ai_support_and_versions(self):
+        support = {'slot': 1, 'player_name': 'Atreides', 'house_slot': 0, 'house_id': 0, 'house_name': 'Atreides',
+                   'team': 1, 'controller': 'qbot', 'player_class': 'qBotSupportMedium', 'ai_type': 'qbot',
+                   'ai_difficulty': 'medium', 'ai_support': True, 'result': 'winner'}
+        self.win('Alice', 'RAZOR_A05', 800, version='1.0.899', extra_players=(support,))
+        self.win('Alice', 'RAZOR_A02', 300, version='1.0.895')
+        report = board.build_leaderboard(self.database, now=0)
+        self.assertEqual(report['versions'], ['1.0.899', '1.0.895'])
+        self.assertEqual(report['ai_types'], ['QuantBot Support Medium'])
+        all_records = [r for r in report['records'] if (r['campaign'], r['board']) == ('razor', 'all')]
+        self.assertEqual(
+            [(r['version'], r['ai_assisted'], r['ai_assist'], r['mission'], r['missions']) for r in all_records],
+            [('1.0.899', True, ['QuantBot Support Medium'], 5, ['A:5']),
+             ('1.0.895', False, [], 2, ['A:2'])],
+        )
 
 
 if __name__ == '__main__':
