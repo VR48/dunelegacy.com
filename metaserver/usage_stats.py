@@ -50,8 +50,21 @@ HISTORY_PLAYER_COLUMNS = {'match_id', 'slot', 'player_name', 'house_name', 'cont
 # anything else, or missing from the store, count as vanilla. Mod names come from clients, so
 # only a well-formed digest is ever used as a file name.
 CONTENT_DIR = '/var/www/data/dunecity-p2p/run/state/content'
-SHIPPED_MODS = ('vanilla', 'dunecity', 'Tornie', 'Dune2R', 'TornieLite', 'Jericho', 'JerichoLite',
-                'ArcaKev', 'ArcaKevLite')
+SHIPPED_MODS = ('vanilla', 'dunecity', 'Razor', 'Tornie', 'CivWars', 'Dune2R',
+                'Jericho', 'ArcaKev', 'new - modded',
+                'TornieLite', 'JerichoLite', 'ArcaKevLite')
+# Bundled/retired community mod revisions that report under their own public name
+# instead of rolling into vanilla or Tornie.
+PINNED_MOD_REVISIONS = {
+    '4a2905f3b397951725fc937185d3ad6cbcc0018f60c02db81aefd44031385bf7': 'new - modded',
+    'c8baed9d35d533150d088e304e674a372579c8c6efbaf95850d529fbc51e6a28': 'TornUge',
+    '93d3ab43ccc64ade50a3f8a75e934949611e5f36cf0979b5f4a96c43dcf22e57': 'deo-t',
+}
+MOD_NAME_ALIASES = {
+    'new': 'new - modded',
+    'community-c8baed9d35d53315': 'TornUge',
+    'community-93d3ab43ccc64ade': 'deo-t',
+}
 SNAPSHOT = re.compile(r'ws-([0-9a-f]{64})')
 # Players are counted by identity, never published: the keyed hash of a reporting installation's
 # random id (install_key) when the game sent one, otherwise the recorded display name. Display names
@@ -83,12 +96,16 @@ def mod_labeller(content_dir):
     """Public mod label for a recorded mod name; looks each snapshot up once."""
     bases = {}
     def label(name):
-        match = SNAPSHOT.fullmatch(name or '')
+        raw = name or ''
+        match = SNAPSHOT.fullmatch(raw)
         if not match:
-            return (name or 'unknown')[:80]
-        if match[1] not in bases:
-            bases[match[1]] = snapshot_base(match[1], content_dir)
-        return bases[match[1]]
+            return MOD_NAME_ALIASES.get(raw, (raw or 'unknown')[:80])
+        digest = match[1]
+        if digest in PINNED_MOD_REVISIONS:
+            return PINNED_MOD_REVISIONS[digest]
+        if digest not in bases:
+            bases[digest] = snapshot_base(digest, content_dir)
+        return bases[digest]
     return label
 
 
