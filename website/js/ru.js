@@ -1,4 +1,4 @@
-// The Russian edition only (deploy/build_russian.py loads this first). The page scripts write English
+// The Russian edition only (deploy/build_languages.py loads this first). The page scripts write English
 // text; this puts it into Russian as it appears. Text without a translation stays English.
 (() => {
 'use strict';

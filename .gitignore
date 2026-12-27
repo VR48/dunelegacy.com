@@ -31,5 +31,10 @@ cache/
 
 .droplet-pw
 
-# Built at deploy by deploy/build_russian.py
+# Built at deploy by deploy/build_languages.py
 /website/ru/
+/website/ko/
+/website/fr/
+/website/de/
+/website/es/
+/website/zh/

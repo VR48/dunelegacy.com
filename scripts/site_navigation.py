@@ -5,6 +5,16 @@ from pathlib import Path
 import re
 
 
+LANGUAGES = (
+    ('en', 'English', '', 'en'),
+    ('ru', 'Русский', 'ru/', 'ru'),
+    ('ko', '한국어', 'ko/', 'ko'),
+    ('fr', 'Français', 'fr/', 'fr'),
+    ('de', 'Deutsch', 'de/', 'de'),
+    ('es', 'Español', 'es/', 'es'),
+    ('zh', '中文', 'zh/', 'zh-Hans'),
+)
+
 GROUPS = (
     ('Play', (
         ('Play Online', '/play/'),
@@ -54,17 +64,41 @@ GROUPS = (
         ('GitHub', 'https://github.com/dunecity-project/dunecity'),
     )),
 )
-ASSET_VERSION = '20261227-games'
+ASSET_VERSION = '20261227-languages'
 ASSETS = (f'    <link rel="stylesheet" href="/css/site-navigation.css?v={ASSET_VERSION}">\n'
           f'    <script src="/js/site-navigation.js?v={ASSET_VERSION}" defer></script>\n')
 LANGUAGE_LINK = re.compile(r'[ \t]*<link rel="alternate" hreflang=[^\n]*\n')
 
 
 def alternates(filename):
-    """Tell search engines about the Russian edition, which deploy/build_russian.py writes at deployment."""
+    """Tell search engines about all language editions, which deploy/build_languages.py writes at deployment."""
     path = '' if filename == 'index.html' else filename
-    return ''.join(f'    <link rel="alternate" hreflang="{language}" href="https://dunelegacy.com/{prefix}{path}">\n'
-                   for language, prefix in (('en', ''), ('ru', 'ru/'), ('x-default', '')))
+    links = [f'    <link rel="alternate" hreflang="{hreflang}" href="https://dunelegacy.com/{prefix}{path}">\n'
+             for _code, _label, prefix, hreflang in LANGUAGES]
+    links.append(f'    <link rel="alternate" hreflang="x-default" href="https://dunelegacy.com/{path}">\n')
+    return ''.join(links)
+
+
+def language_menu(current, active='en', aria_label='Language'):
+    """Render the native <details> language picker with all supported site editions."""
+    active_entry = next((entry for entry in LANGUAGES if entry[0] == active), LANGUAGES[0])
+    _code, active_label, _prefix, active_lang = active_entry
+    lines = [
+        '    <details class="site-language">',
+        f'        <summary aria-label="{escape(aria_label, quote=True)}"><span lang="{active_lang}">{escape(active_label)}</span></summary>',
+        '        <ul class="site-language-list">',
+    ]
+    for code, label, prefix, hreflang in LANGUAGES:
+        href = '/' + prefix + ('' if current == '/' else current.lstrip('/'))
+        aria_current = ' aria-current="true"' if code == active else ''
+        lines.append(
+            f'            <li><a href="{escape(href, quote=True)}" hreflang="{hreflang}" lang="{hreflang}"{aria_current}>{escape(label)}</a></li>'
+        )
+    lines.extend([
+        '        </ul>',
+        '    </details>',
+    ])
+    return '\n'.join(lines)
 
 
 def header(filename):
@@ -80,7 +114,7 @@ def header(filename):
     if current != '/':
         lines.append('    <a class="site-brand" href="/"><img src="/img/dune.svg" width="118" height="15" alt="Dune"> Legacy</a>')
     lines.extend([
-        f'    <a class="site-language" href="/ru{current}" hreflang="ru" lang="ru">Русский</a>',
+        language_menu(current),
         '    <details class="site-menu">',
         '        <summary aria-controls="site-navigation"><span class="site-menu-open">Menu</span><span class="site-menu-close">Close menu</span></summary>',
         '    </details>',
