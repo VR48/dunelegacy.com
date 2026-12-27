@@ -108,6 +108,39 @@ class RuntimeAnalyticsTests(unittest.TestCase):
         columns = {row[1] for row in self.db.execute('PRAGMA table_info(analytics_players)')}
         self.assertIn('install_key', columns)
 
+    def test_country_is_server_derived_normalized_and_preserved(self):
+        # Client-supplied payload.country is never trusted; only top-level request.country is stored.
+        store.record(self.db, {'phase': 'start', 'match_id': 'country-0001', 'country': 'au',
+                               'payload': {'schema_version': 3, 'game_type': 'skirmish', 'country': 'ZZ', 'players': []}})
+        store.record(self.db, {'phase': 'end', 'match_id': 'country-0001', 'country': 'DE',
+                               'payload': {'schema_version': 3, 'game_type': 'skirmish', 'players': []}})
+        # End event fills in country if start had none.
+        store.record(self.db, {'phase': 'start', 'match_id': 'country-0002', 'country': None,
+                               'payload': {'schema_version': 3, 'game_type': 'skirmish', 'players': []}})
+        store.record(self.db, {'phase': 'end', 'match_id': 'country-0002', 'country': 'us',
+                               'payload': {'schema_version': 3, 'game_type': 'skirmish', 'players': []}})
+        # Invalid country codes and spoofed payload country store NULL.
+        store.record(self.db, {'phase': 'start', 'match_id': 'country-0003', 'country': 'USA',
+                               'payload': {'schema_version': 3, 'game_type': 'skirmish', 'country': 'GB', 'players': []}})
+        rows = self.db.execute(
+            "SELECT match_id, country FROM analytics_matches WHERE match_id LIKE 'country-%' ORDER BY match_id"
+        ).fetchall()
+        self.assertEqual(rows, [('country-0001', 'AU'), ('country-0002', 'US'), ('country-0003', None)])
+
+    def test_migrates_old_database_without_country_column(self):
+        self.db.close()
+        Path(self.path).unlink()
+        old = sqlite3.connect(self.path)
+        old.executescript(store.SCHEMA.replace("    country TEXT,\n", ''))
+        old.execute("INSERT INTO analytics_matches(match_id,source,updated_at,start_json) VALUES ('pre-country','v1',1,'{}')")
+        old.commit()
+        old.close()
+        self.db = store.open_database(self.path)
+        self.assertEqual(self.db.execute("SELECT country FROM analytics_matches WHERE match_id='pre-country'").fetchone(), (None,))
+        store.record(self.db, {'phase': 'start', 'match_id': 'post-country', 'country': 'NL',
+                               'payload': {'schema_version': 3, 'game_type': 'skirmish', 'players': []}})
+        self.assertEqual(self.db.execute("SELECT country FROM analytics_matches WHERE match_id='post-country'").fetchone(), ('NL',))
+
 
 if __name__ == '__main__':
     unittest.main()

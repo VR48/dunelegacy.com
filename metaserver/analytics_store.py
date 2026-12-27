@@ -33,6 +33,7 @@ CLIENT_RUNTIMES = ("browser", "native", "android", "ios")
 # stored JSON.  The key is a random server secret beside the database, created on first use.
 INSTALL_ID = re.compile(r"[0-9a-f]{32}")
 INSTALL_SECRET_FILE = "analytics-install-key"
+COUNTRY_CODE = re.compile(r"[A-Z]{2}")
 
 
 SCHEMA = """
@@ -53,6 +54,7 @@ CREATE TABLE IF NOT EXISTS analytics_matches (
     mod_version TEXT,
     game_version TEXT,
     client_runtime TEXT NOT NULL DEFAULT 'unknown',
+    country TEXT,
     player_count INTEGER,
     human_count INTEGER,
     qbot_count INTEGER,
@@ -191,6 +193,13 @@ def fields(payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def country_code(value: Any) -> str | None:
+    if not isinstance(value, str):
+        return None
+    normalized = value.strip().upper()
+    return normalized if COUNTRY_CODE.fullmatch(normalized) else None
+
+
 def open_database(database_path: str) -> sqlite3.Connection:
     path = Path(database_path)
     os.umask(0o007)
@@ -210,6 +219,8 @@ def open_database(database_path: str) -> sqlite3.Connection:
     match_columns = {row[1] for row in connection.execute("PRAGMA table_info(analytics_matches)")}
     if "client_runtime" not in match_columns:
         connection.execute("ALTER TABLE analytics_matches ADD COLUMN client_runtime TEXT NOT NULL DEFAULT 'unknown'")
+    if "country" not in match_columns:
+        connection.execute("ALTER TABLE analytics_matches ADD COLUMN country TEXT")
     existing_columns = {row[1] for row in connection.execute("PRAGMA table_info(analytics_players)")}
     for column, definition in (
         ("player_id", "INTEGER"), ("player_name", "TEXT"), ("house_slot", "INTEGER"),
@@ -365,6 +376,7 @@ def record(connection: sqlite3.Connection, request: dict[str, Any]) -> None:
     match_id = text(request.get("match_id"), 96)
     payload = request.get("payload")
     source = text(request.get("source", "v1"), 32) or "v1"
+    country = country_code(request.get("country"))
     if phase not in {"start", "end"} or not match_id or not isinstance(payload, dict):
         raise ValueError("invalid record request")
     payload, install_keys = without_install_ids(payload, Path(str(request.get("database") or ".")).parent)
@@ -412,6 +424,9 @@ def record(connection: sqlite3.Connection, request: dict[str, Any]) -> None:
         # A missing/invalid field from an older event must not erase a known runtime.
         connection.execute("UPDATE analytics_matches SET client_runtime = COALESCE(?, client_runtime) WHERE match_id = ?",
                            (data["client_runtime"], match_id))
+        if country is not None:
+            connection.execute("UPDATE analytics_matches SET country = COALESCE(country, ?) WHERE match_id = ?",
+                               (country, match_id))
         store_players(connection, match_id, payload, install_keys)
 
 

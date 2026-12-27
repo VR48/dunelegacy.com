@@ -157,6 +157,8 @@ job = (
     f"/var/www/data/games.sqlite --write-cache /var/www/data/razor-leaderboard-v1.json >/dev/null 2>&1\n"
     f"10 * * * * /usr/bin/python3 {web_root}/metaserver/popular_maps.py "
     f"/var/www/data/games.sqlite --write-cache /var/www/data/popular-maps-v1.json >/dev/null 2>&1\n"
+    f"25 2 3 * * /usr/bin/python3 {web_root}/metaserver/update_geoip.py "
+    f"/var/www/data/geoip-country.mmdb >/dev/null 2>&1\n"
     f"{end}\n"
 )
 current = subprocess.run(["crontab", "-l"], capture_output=True, text=True)
@@ -184,6 +186,10 @@ PY
             /var/www/data/games.sqlite --write-cache /var/www/data/razor-leaderboard-v1.json || true
         /usr/bin/python3 "$WEB_ROOT/metaserver/popular_maps.py" \
             /var/www/data/games.sqlite --write-cache /var/www/data/popular-maps-v1.json || true
+    fi
+    if [[ ! -f /var/www/data/geoip-country.mmdb ]]; then
+        /usr/bin/python3 "$WEB_ROOT/metaserver/update_geoip.py" \
+            /var/www/data/geoip-country.mmdb || true
     fi
 fi
 if [[ "$DEPLOY_CHANNEL" = staging ]]; then

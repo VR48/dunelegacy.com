@@ -9,12 +9,18 @@ foreach ([null, 'unknown', 'bad', 1, ['browser']] as $invalid) {
 foreach (['browser', 'native', 'android', 'ios'] as $runtime) {
     if (analyticsClientRuntime($runtime) !== $runtime) throw new RuntimeException('Valid runtime lost');
 }
-foreach ([['start', 'php-browser-test', 'browser'], ['end', 'php-browser-test', null],
-          ['end', 'php-native-test', 'native'], ['start', 'php-ios-test', 'ios'],
-          ['start', 'php-legacy-test', null]] as [$phase, $match, $runtime]) {
-    $payload = ['schema_version' => 3, 'game_type' => 'skirmish', 'players' => []];
+foreach ([null, '', 'USA', '12', 'U1', ['AU']] as $invalidCountry) {
+    if (analyticsCountry($invalidCountry) !== null) throw new RuntimeException('Invalid country accepted');
+}
+if (analyticsCountry('au') !== 'AU' || analyticsCountry(' US ') !== 'US') {
+    throw new RuntimeException('Valid country not normalized');
+}
+foreach ([['start', 'php-browser-test', 'browser', 'AU'], ['end', 'php-browser-test', null, 'DE'],
+          ['end', 'php-native-test', 'native', 'us'], ['start', 'php-ios-test', 'ios', 'bad'],
+          ['start', 'php-legacy-test', null, null]] as [$phase, $match, $runtime, $country]) {
+    $payload = ['schema_version' => 3, 'game_type' => 'skirmish', 'country' => 'ZZ', 'players' => []];
     if ($runtime !== null) $payload['client_runtime'] = $runtime;
-    if (!analyticsRecordMatch($phase, $match, $payload)) throw new RuntimeException('Match write failed');
+    if (!analyticsRecordMatch($phase, $match, $payload, 'v1', $country)) throw new RuntimeException('Match write failed');
 }
 // Reads through PDO, or through Python's sqlite3 when PHP runs without it (php -n fallback).
 function testRows($sql) {
@@ -45,6 +51,10 @@ if ($keys !== [[0, $expected], [1, null], [2, null]]) throw new RuntimeException
 $stored = json_encode(testRows("SELECT start_json, end_json FROM analytics_matches"));
 foreach ([$raw, str_repeat('f', 32), 'NOT-HEX', 'install_id'] as $private) {
     if (strpos($stored, $private) !== false) throw new RuntimeException('Raw install id stored');
+}
+$countries = testRows("SELECT match_id, country FROM analytics_matches WHERE match_id IN ('php-browser-test','php-native-test','php-ios-test','php-legacy-test') ORDER BY match_id");
+if ($countries !== [['php-browser-test', 'AU'], ['php-ios-test', null], ['php-legacy-test', null], ['php-native-test', 'US']]) {
+    throw new RuntimeException('Unexpected country rows: ' . json_encode($countries));
 }
 $summary = analyticsSummary();
 if (!$summary['available'] || $summary['started'] < 3) throw new RuntimeException('Summary failed');

@@ -2,9 +2,9 @@ name: Match analytics compatibility
 on:
   push:
     branches: [main]
-    paths: ['metaserver/analytics*', 'metaserver/usage*', 'metaserver/level9*', 'metaserver/campaign_leaderboard.py', 'metaserver/dunecity*', 'metaserver/razor*', 'metaserver/popular*', 'scripts/tests/test_dunecity_leaderboard.py', 'scripts/tests/test_razor_leaderboard.py', 'scripts/tests/test_popular_maps.py', 'scripts/tests/test_usage_stats.py', 'scripts/tests/test_usage_endpoint.py', 'scripts/tests/test_level9_leaderboard.py', 'scripts/tests/test_level9_endpoint.py', 'metaserver/relay*', 'scripts/tests/test_analytics*', 'scripts/tests/test_relay*', 'scripts/tests/fixtures/relay*', '.github/workflows/analytics.yml']
+    paths: ['metaserver/analytics*', 'metaserver/geoip*', 'metaserver/update_geoip.py', 'metaserver/usage*', 'metaserver/level9*', 'metaserver/campaign_leaderboard.py', 'metaserver/dunecity*', 'metaserver/razor*', 'metaserver/popular*', 'scripts/tests/test_dunecity_leaderboard.py', 'scripts/tests/test_razor_leaderboard.py', 'scripts/tests/test_popular_maps.py', 'scripts/tests/test_usage_stats.py', 'scripts/tests/test_usage_endpoint.py', 'scripts/tests/test_level9_leaderboard.py', 'scripts/tests/test_level9_endpoint.py', 'scripts/tests/test_geoip_country.php', 'metaserver/relay*', 'scripts/tests/test_analytics*', 'scripts/tests/test_relay*', 'scripts/tests/fixtures/relay*', '.github/workflows/analytics.yml']
   pull_request:
-    paths: ['metaserver/analytics*', 'metaserver/usage*', 'metaserver/level9*', 'metaserver/campaign_leaderboard.py', 'metaserver/dunecity*', 'metaserver/razor*', 'metaserver/popular*', 'scripts/tests/test_dunecity_leaderboard.py', 'scripts/tests/test_razor_leaderboard.py', 'scripts/tests/test_popular_maps.py', 'scripts/tests/test_usage_stats.py', 'scripts/tests/test_usage_endpoint.py', 'scripts/tests/test_level9_leaderboard.py', 'scripts/tests/test_level9_endpoint.py', 'metaserver/relay*', 'scripts/tests/test_analytics*', 'scripts/tests/test_relay*', 'scripts/tests/fixtures/relay*', '.github/workflows/analytics.yml']
+    paths: ['metaserver/analytics*', 'metaserver/geoip*', 'metaserver/update_geoip.py', 'metaserver/usage*', 'metaserver/level9*', 'metaserver/campaign_leaderboard.py', 'metaserver/dunecity*', 'metaserver/razor*', 'metaserver/popular*', 'scripts/tests/test_dunecity_leaderboard.py', 'scripts/tests/test_razor_leaderboard.py', 'scripts/tests/test_popular_maps.py', 'scripts/tests/test_usage_stats.py', 'scripts/tests/test_usage_endpoint.py', 'scripts/tests/test_level9_leaderboard.py', 'scripts/tests/test_level9_endpoint.py', 'scripts/tests/test_geoip_country.php', 'metaserver/relay*', 'scripts/tests/test_analytics*', 'scripts/tests/test_relay*', 'scripts/tests/fixtures/relay*', '.github/workflows/analytics.yml']
 permissions:
   contents: read
 jobs:
@@ -26,7 +26,9 @@ jobs:
       - name: Test PHP PDO and Python fallback
         run: |
           php -l metaserver/analytics.php
+          php -l metaserver/geoip_country.php
           php -l metaserver/usage.php
+          python3 -m py_compile metaserver/update_geoip.py
           php -l metaserver/level9.php
           php -l metaserver/dunecity-leaderboard.php
           php -l metaserver/razor-leaderboard.php
@@ -34,6 +36,7 @@ jobs:
           php -l metaserver/relay-events.php
           php -l metaserver/relay_analytics.php
           php -r 'if (!in_array("sqlite", PDO::getAvailableDrivers())) exit(1);'
+          php scripts/tests/test_geoip_country.php
           mkdir -p /tmp/analytics-pdo /tmp/analytics-fallback
           php scripts/tests/test_analytics_runtime.php /tmp/analytics-pdo/games.sqlite
           php -n scripts/tests/test_analytics_runtime.php /tmp/analytics-fallback/games.sqlite

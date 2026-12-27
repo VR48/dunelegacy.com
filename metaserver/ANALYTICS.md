@@ -113,8 +113,11 @@ GROUP BY q.item_id, q.item_name;
 ```
 
 Display names are the same names already advertised when multiplayer begins.
-IP addresses, chat, and local decision logs are not stored. An optional
-installation id is stored only as a keyed hash (see below).
+IP addresses, chat, and local decision logs are not stored. On receipt, the
+server maps the connecting IP address to a two-letter ISO 3166-1 alpha-2 country
+code using an offline MMDB database (`$DATA_DIR/geoip-country.mmdb`, updated
+monthly by `update_geoip.py`) and stores only `analytics_matches.country`.
+An optional installation id is stored only as a keyed hash (see below).
 
 PHP's SQLite PDO driver (`php-sqlite3`) is preferred. Existing restricted hosts
 without it use the bundled Python `sqlite3` helper with the same schema and

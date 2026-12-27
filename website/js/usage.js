@@ -436,6 +436,7 @@ function renderUsage() {
         document.getElementById('players-coverage').textContent=count(p.players.unidentified_sessions)+' of '+count(p.players.sessions)+' sessions in this view have no identified player and are left out of player counts. Players by platform: '+byPlatform.map(([rt,n])=>label(rt)+' '+count(n)).join(' · ')+'.'
             +(p.players.install_ids?' '+count(p.players.install_ids)+' players counted by anonymous installation ID.':'');
     }
+    renderCountries(p);
     comparison('modes-table',p.modes,'Mode');comparison('mods-table',p.mods,'Mod');
     const online=p.modes.find(r=>r.label==='multiplayer')?.total||0;
     const offline=p.modes.filter(r=>['campaign','dunecity_campaign','single_custom','skirmish'].includes(r.label)).reduce((n,r)=>n+r.total,0);
@@ -455,6 +456,81 @@ function renderUsage() {
     table('quick-table',['Platform','Level-1 starts','Measured','Exits ≤60s','Share of starts','No end report'],p.lengths.filter(r=>r.label==='Campaign level 1').map(r=>[label(r.runtime),count(r.sessions),count(r.measured),count(r.quick_exits),pct(r.quick_exits,r.sessions),count(r.missing_end)]));
     document.getElementById('coverage-note').textContent=usageReport.tracking_since?'Tracking began '+date(usageReport.tracking_since)+'. Statistics cover games reported to the metaserver. Multiplayer history below lists games with at least two recorded human players.':'';
 }
+// Players and games by country (usage_stats.country_stats).
+let countrySort='games';
+let countryShowAll=false;
+const COUNTRY_PREVIEW_LIMIT=20;
+const regionDisplay=(()=>{try{return new Intl.DisplayNames([document.documentElement.lang||'en'],{type:'region'});}catch(_e){return null;}})();
+function countryName(code){
+    if(!code)return 'Unknown';
+    try{return regionDisplay?.of(code)||code;}catch(_e){return code;}
+}
+function renderCountries(p){
+    const panel=document.getElementById('countries');
+    if(!panel)return;
+    const c=p.countries;
+    panel.hidden=!c;
+    if(!c)return;
+    const rows=Array.isArray(c.rows)?c.rows:[];
+    const body=document.getElementById('countries-body');
+    const empty=document.getElementById('countries-empty');
+    body.hidden=!rows.length;
+    empty.hidden=!!rows.length;
+    const date=s=>new Date(s).toLocaleString('en-GB',{timeZone:'UTC',dateStyle:'medium',timeStyle:'short'})+' UTC';
+    const note=document.getElementById('countries-note');
+    if(usageReport?.country_since){
+        note.textContent='Country tracking began '+date(usageReport.country_since)+'. '
+            +(c.unlocated_games?count(c.unlocated_games)+' earlier or unlocated games in this view have no recorded country.':'All games in this view have a recorded country.');
+    }else{
+        note.textContent='Country tracking has not recorded any games yet.';
+    }
+    if(!rows.length)return;
+    const topGames=[...rows].sort((a,b)=>b.games-a.games||b.players-a.players||a.code.localeCompare(b.code))[0];
+    const topPlayers=[...rows].sort((a,b)=>b.players-a.players||b.games-a.games||a.code.localeCompare(b.code))[0];
+    const totalGames=c.games+c.unlocated_games;
+    const cards=document.getElementById('countries-cards');cards.replaceChildren();
+    [['Countries',count(rows.length),'Located in '+pct(c.games,totalGames)+' of games',false],
+     ['Top country by games',countryName(topGames.code),count(topGames.games)+' games · '+pct(topGames.games,c.games)+' of located games',true],
+     ['Top country by players',topPlayers.players?countryName(topPlayers.code):'—',topPlayers.players?count(topPlayers.players)+' players · '+count(topPlayers.games)+' games':'No identified players yet',true]]
+    .forEach(([title,value,sub,isText])=>{
+        const card=element('article',undefined,isText?'usage-card usage-card-text':'usage-card');
+        card.append(element('h3',title),element('strong',value),element('p',sub));
+        cards.append(card);
+    });
+    const sorted=[...rows].sort((a,b)=>{
+        const primary=countrySort==='players'?(b.players-a.players||b.games-a.games)
+            :countrySort==='games'?(b.games-a.games||b.players-a.players)
+            :((b[countrySort]||0)-(a[countrySort]||0)||b.games-a.games);
+        return primary||countryName(a.code).localeCompare(countryName(b.code));
+    });
+    const shown=countryShowAll?sorted:sorted.slice(0,COUNTRY_PREVIEW_LIMIT);
+    const headers=['Country','Players','Games','Share of games',...platformHeaders];
+    table('countries-table',headers,shown.map(r=>[
+        countryName(r.code),count(r.players),count(r.games),pct(r.games,c.games),...platformCounts(r)
+    ]),'Players and games by country');
+    const ths=document.getElementById('countries-table').querySelectorAll('thead th');
+    const sortCols=[[1,'players'],[2,'games'],...PLATFORMS.map((rt,i)=>[4+i,rt])];
+    sortCols.forEach(([colIdx,key])=>{
+        const th=ths[colIdx];if(!th)return;
+        const text=th.textContent;
+        const button=element('button',text+(countrySort===key?' ↓':''));button.type='button';
+        button.setAttribute('aria-label','Sort countries by '+text.toLowerCase());
+        button.addEventListener('click',()=>{countrySort=key;renderCountries(p);});
+        th.replaceChildren(button);
+        th.setAttribute('aria-sort',countrySort===key?'descending':'none');
+    });
+    const moreWrap=document.getElementById('countries-more-wrap');
+    const toggle=document.getElementById('countries-toggle');
+    if(sorted.length>COUNTRY_PREVIEW_LIMIT){
+        moreWrap.hidden=false;
+        toggle.textContent=countryShowAll?'Show top '+COUNTRY_PREVIEW_LIMIT+' countries':'Show all '+count(sorted.length)+' countries';
+    }else{
+        moreWrap.hidden=true;
+    }
+}
+document.getElementById('countries-toggle')?.addEventListener('click',()=>{
+    countryShowAll=!countryShowAll;if(usageReport)renderCountries(usageReport.periods[usagePeriod]);
+});
 // Distinct identified players per mode, mod and campaign level, and the combinations each player plays.
 function playerRows(rows, transform=label) {
     return rows.map(r=>{const identified=r.sessions-r.unidentified_sessions;
