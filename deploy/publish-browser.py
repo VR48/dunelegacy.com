@@ -168,9 +168,12 @@ def prepare_preview(repository, browser, service, record, protocol):
     return descriptor
 
 
+def raw_request(url):
+    return urllib.request.Request(url, headers={'Accept': '*/*', 'Cache-Control': 'no-cache'})
+
+
 def get_json(url):
-    request = urllib.request.Request(url, headers={'Cache-Control': 'no-cache'})
-    with urllib.request.urlopen(request, timeout=30) as response:
+    with urllib.request.urlopen(raw_request(url), timeout=30) as response:
         return json.load(response)
 
 
@@ -178,14 +181,17 @@ def wait_preview(descriptor, build, timeout=900):
     base = 'https://dunelegacy.com/' + descriptor['path'] + '/'
     deadline = time.monotonic() + timeout
     while True:
+        cb = f'?cb={time.time_ns()}'
         try:
-            observed = get_json(base + 'preview-inputs.json')
-            actual = get_json(base + 'build.json')
+            observed = get_json(base + 'preview-inputs.json' + cb)
+            actual = get_json(base + 'build.json' + cb)
             if observed == descriptor and actual == build:
                 # Independently read every advertised byte from the live isolated surface.
+                # Accept: */* and ?cb= bypass Cloudflare's HTML beacon injection and edge cache.
                 for name, expected in build['sha256'].items():
                     checksum = hashlib.sha256()
-                    with urllib.request.urlopen(base + name, timeout=180) as response:
+                    url = base + name + (cb if name == 'index.html' else '')
+                    with urllib.request.urlopen(raw_request(url), timeout=180) as response:
                         for chunk in iter(lambda: response.read(1 << 20), b''):
                             checksum.update(chunk)
                     if checksum.hexdigest() != expected:

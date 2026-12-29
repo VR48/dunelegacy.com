@@ -332,13 +332,18 @@ jobs:
       - name: Verify observed browser versions and advertised hashes
         run: |
           python3 - <<'PY'
-          import hashlib, json, os, urllib.request
+          import hashlib, json, os, time, urllib.request
           from pathlib import Path
           expected = json.loads((Path(os.environ['RUNNER_TEMP']) / 'deployment-inputs.json').read_text())
           observed = {}
+          # Send Accept: */* and a cache-buster on mutable HTML/JSON so Cloudflare does not
+          # inject its Web Analytics beacon or return a stale edge-cached index.html.
+          cb = str(time.time_ns())
+          def raw_request(url):
+              return urllib.request.Request(url, headers={'Accept': '*/*', 'Cache-Control': 'no-cache'})
           for channel, desired in expected['browsers'].items():
               origin = 'https://dunelegacy.com/' + channel
-              with urllib.request.urlopen(origin + '/build.json', timeout=60) as response:
+              with urllib.request.urlopen(raw_request(origin + '/build.json?cb=' + cb), timeout=60) as response:
                   actual = json.load(response)
               observed[channel] = actual
               (Path(os.environ['RUNNER_TEMP']) / 'observed-live.json').write_text(json.dumps(observed, indent=2) + '\n')
@@ -351,7 +356,8 @@ jobs:
                   if Path(name).name != name:
                       raise SystemExit('Unsafe live browser artifact name')
                   checksum = hashlib.sha256()
-                  with urllib.request.urlopen(origin + '/' + name, timeout=180) as response:
+                  url = origin + '/' + name + ('?cb=' + cb if name == 'index.html' else '')
+                  with urllib.request.urlopen(raw_request(url), timeout=180) as response:
                       for chunk in iter(lambda: response.read(1024 * 1024), b''):
                           checksum.update(chunk)
                   if checksum.hexdigest() != digest:

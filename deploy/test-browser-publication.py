@@ -201,6 +201,29 @@ class PublicationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Expected one'):
             publication.reviewed_news('missing news slot', notes, '1.0.883', html.escape)
 
+    def test_wait_preview_bypasses_edge_html_rewrites_and_negative_cache(self):
+        descriptor = dict(path='play-test-1-0-883-' + 'a' * 9, sourceCommit='a' * 40, version='1.0.883')
+        seen = []
+
+        def fake_open(req, timeout=None):
+            seen.append((req.full_url, {k.lower(): v for k, v in req.header_items()}))
+            path = req.full_url.split('?', 1)[0].rsplit('/', 1)[-1]
+            if path == 'preview-inputs.json':
+                return io.BytesIO(json.dumps(descriptor).encode())
+            if path == 'build.json':
+                return io.BytesIO(json.dumps(self.build).encode())
+            return io.BytesIO((self.browser / path).read_bytes())
+
+        with patch.object(publication.urllib.request, 'urlopen', side_effect=fake_open):
+            publication.wait_preview(descriptor, self.build, timeout=5)
+
+        urls = {u.split('?', 1)[0].rsplit('/', 1)[-1]: (u, hdrs) for u, hdrs in seen}
+        for name in ('preview-inputs.json', 'build.json', 'index.html'):
+            self.assertIn('?cb=', urls[name][0])
+        for url, hdrs in seen:
+            self.assertEqual(hdrs.get('accept'), '*/*', url)
+            self.assertEqual(hdrs.get('cache-control'), 'no-cache', url)
+
 
 
 if __name__ == '__main__':
