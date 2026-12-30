@@ -247,6 +247,11 @@ def import_suite(repo, source, sha):
         'tools/dune-bench/result.schema.json': 'bench-results/schemas/result.schema.json',
         'docs/dune-bench/AGENTS.md': 'website/dune-bench/AGENTS.md',
     })
+    bootstrap_check = subprocess.run(['git', '-C', str(source), 'cat-file', '-e', f'{sha}:tools/dune-bench/bootstrap.py'],
+                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    has_bootstrap = bootstrap_check.returncode == 0
+    if has_bootstrap:
+        files['tools/dune-bench/bootstrap.py'] = 'website/dune-bench/bootstrap.py'
     contents = {origin: subprocess.check_output(['git', '-C', str(source), 'show', f'{sha}:{origin}'])
                 for origin in files}
     manifest = contents[f'benchmarks/dune-bench/{version}.json']
@@ -268,6 +273,9 @@ def import_suite(repo, source, sha):
                suite_schema_sha256=digest(contents['tools/dune-bench/suite.schema.json']),
                results_inventory_sha256=digest((repo / RESULTS_INVENTORY).read_bytes()),
                historical_results={})
+    if has_bootstrap:
+        pin['bootstrap_url'] = f'{RESULTS_ORIGIN}/dune-bench/bootstrap.py'
+        pin['bootstrap_sha256'] = digest(contents['tools/dune-bench/bootstrap.py'])
     inventory, payload, _ = read_results_home(repo / 'website', repo / RESULTS_INVENTORY,
                                               pin['results_inventory_sha256'])
     pin['controls_source_sha'] = inventory['recording_source_sha']

@@ -1,5 +1,5 @@
 {
-  "compact_index_sha256": "61c72c8bde2be05101617ca301a0d43b1d9fb571fbccb6f4fcb1347a7796929a",
+  "compact_index_sha256": "96beab74de7bb51f9135e3d4db89cf3109a6f2fe31f243dda500a00e5e692030",
   "counts": {
     "archive_files": 11,
     "control_records": 159,
@@ -1968,6 +1968,69 @@
       "sha256": "05041014d76ec70478e1bd1d3cd4eb74e59b2f3c5508e5c95822066be2d8a355"
     },
     {
+      "bytes": 9023,
+      "kind": "sanitized_native_observer_reference",
+      "path": "bench-results/controls/dune-bench/1.10.0/records/lite-r1-habbanya-penny-revised-medium-harkonnen-g42-p0.json",
+      "recording_source_sha": "a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a",
+      "sha256": "d8594bedaa7c571aab2d5087ea5fbe24058b01d815a2b0aab3bbd29d56aeda67"
+    },
+    {
+      "bytes": 7972,
+      "kind": "sanitized_native_observer_reference",
+      "path": "bench-results/controls/dune-bench/1.10.0/records/lite-r6-tuono-orac-brutal-atreides-g43-p0.json",
+      "recording_source_sha": "a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a",
+      "sha256": "c10028d3503e777be95f30b5a5cc8e145b0f0e1b1f5165036952190bf199f5b9"
+    },
+    {
+      "bytes": 9198,
+      "kind": "sanitized_native_observer_reference",
+      "path": "bench-results/controls/dune-bench/1.10.0/records/lite-r8-all-against-atreides-hard-atreides.json",
+      "recording_source_sha": "a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a",
+      "sha256": "8f51097274f70b497dc5245f25f2f86b12f06c97424eb70530172796ad9901f8"
+    },
+    {
+      "bytes": 61474,
+      "kind": "sanitized_native_observer_reference",
+      "path": "bench-results/controls/dune-bench/1.11.0/index.json",
+      "recording_source_sha": "6a454ae9db98609e520fcad26ff772c27178e2fc",
+      "sha256": "96beab74de7bb51f9135e3d4db89cf3109a6f2fe31f243dda500a00e5e692030"
+    },
+    {
+      "bytes": 8701,
+      "kind": "sanitized_native_observer_reference",
+      "path": "bench-results/controls/dune-bench/1.11.0/records/lite-r2-moshpit-with-garbages-medium-atreides-g43.json",
+      "recording_source_sha": "a38fd89ccfbcc37f867dc62384dcbefbc39a317b",
+      "sha256": "7b3ae8473b1e25c0ea374189ff4436f2c99fef49c5bb8510b4d29b0ec0c9ccee"
+    },
+    {
+      "bytes": 8590,
+      "kind": "sanitized_native_observer_reference",
+      "path": "bench-results/controls/dune-bench/1.11.0/records/lite-r3-ergsun-fwiffo-hard-harkonnen-g42.json",
+      "recording_source_sha": "a38fd89ccfbcc37f867dc62384dcbefbc39a317b",
+      "sha256": "9844c90b8eb71b9035535c4f86133021a4c14c36bbfdae403ec38bc357ff496e"
+    },
+    {
+      "bytes": 9418,
+      "kind": "sanitized_native_observer_reference",
+      "path": "bench-results/controls/dune-bench/1.11.0/records/lite-r4-ergsun-prometh-hard-atreides-g43.json",
+      "recording_source_sha": "a38fd89ccfbcc37f867dc62384dcbefbc39a317b",
+      "sha256": "0b530925d830a6df1448eb94a96fcf3605b1c481895119f52a5ec978b360b401"
+    },
+    {
+      "bytes": 9683,
+      "kind": "sanitized_native_observer_reference",
+      "path": "bench-results/controls/dune-bench/1.11.0/records/lite-r5-alkozeltser-4-hard-harkonnen-g42.json",
+      "recording_source_sha": "a38fd89ccfbcc37f867dc62384dcbefbc39a317b",
+      "sha256": "476469002a4945254de67880b9dfef20ed19eee53c52511696834da0c59d817e"
+    },
+    {
+      "bytes": 8901,
+      "kind": "sanitized_native_observer_reference",
+      "path": "bench-results/controls/dune-bench/1.11.0/records/lite-r7-sardaukar-base-brutal-harkonnen-g42.json",
+      "recording_source_sha": "a38fd89ccfbcc37f867dc62384dcbefbc39a317b",
+      "sha256": "45219c446b77515ddd64a3965f95206a0e23000a2c5c1ba810afbd3881cd8c3a"
+    },
+    {
       "bytes": 57667,
       "kind": "sanitized_native_observer_reference",
       "path": "bench-results/controls/dune-bench/1.2.0/index.json",
@@ -2022,69 +2085,6 @@
       "path": "bench-results/controls/dune-bench/1.6.0/index.json",
       "recording_source_sha": "1d93d972ff956aec437bc7ec47aeace5fdcb956b",
       "sha256": "5a68e690e653163686d25c436e9ab16134b39a1f3322a64648521efbc1412999"
-    },
-    {
-      "bytes": 61437,
-      "kind": "sanitized_native_observer_reference",
-      "path": "bench-results/controls/dune-bench/1.9.0/index.json",
-      "recording_source_sha": "a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a",
-      "sha256": "61c72c8bde2be05101617ca301a0d43b1d9fb571fbccb6f4fcb1347a7796929a"
-    },
-    {
-      "bytes": 8188,
-      "kind": "sanitized_native_observer_reference",
-      "path": "bench-results/controls/dune-bench/1.9.0/records/lite-r1-habbanya-penny-revised-hard-harkonnen-g42-p0.json",
-      "recording_source_sha": "cff9a488481a9746b1f91bce214b1b2ee1ecf956",
-      "sha256": "a1d083bd4195b0df793f18a2fec94e514f9572fa365e7a608a223bd04490d781"
-    },
-    {
-      "bytes": 7900,
-      "kind": "sanitized_native_observer_reference",
-      "path": "bench-results/controls/dune-bench/1.9.0/records/lite-r2-bottle-neck-hard-atreides-g43-p1.json",
-      "recording_source_sha": "cff9a488481a9746b1f91bce214b1b2ee1ecf956",
-      "sha256": "7012aa2cd49cf9c2a173bde1936b2d21b8b0e7495c2872280aea5041b392c0b7"
-    },
-    {
-      "bytes": 8793,
-      "kind": "sanitized_native_observer_reference",
-      "path": "bench-results/controls/dune-bench/1.9.0/records/lite-r3-habbanya-sammy-hard-harkonnen-g42-p0.json",
-      "recording_source_sha": "cff9a488481a9746b1f91bce214b1b2ee1ecf956",
-      "sha256": "cb078e2aaf0d2967c742c3022c2058d347714d9d34a5269fa7e58e713634bd4b"
-    },
-    {
-      "bytes": 8130,
-      "kind": "sanitized_native_observer_reference",
-      "path": "bench-results/controls/dune-bench/1.9.0/records/lite-r4-canyon-brutal-atreides-g43-p1.json",
-      "recording_source_sha": "cff9a488481a9746b1f91bce214b1b2ee1ecf956",
-      "sha256": "5106cb7d336d701fd16daf1c2ef547537c5e597d80ab7c38583445fd158806f1"
-    },
-    {
-      "bytes": 8780,
-      "kind": "sanitized_native_observer_reference",
-      "path": "bench-results/controls/dune-bench/1.9.0/records/lite-r5-sihaya-chvrches-brutal-harkonnen-g42-p0.json",
-      "recording_source_sha": "cff9a488481a9746b1f91bce214b1b2ee1ecf956",
-      "sha256": "75075a76eea69e12d9daebedf0a3666111ce005f218b7c26f26fa91f5c1c22bf"
-    },
-    {
-      "bytes": 7957,
-      "kind": "sanitized_native_observer_reference",
-      "path": "bench-results/controls/dune-bench/1.9.0/records/lite-r6-tuono-restal-hard-atreides-g43-p1.json",
-      "recording_source_sha": "cff9a488481a9746b1f91bce214b1b2ee1ecf956",
-      "sha256": "2286bc3346f9f90b099321da2a74ee98c3d8d2c5bbd9101b03f17177b43b6fe4"
-    },
-    {
-      "bytes": 7965,
-      "kind": "sanitized_native_observer_reference",
-      "path": "bench-results/controls/dune-bench/1.9.0/records/lite-r7-tuono-orac-brutal-atreides-g43-p0.json",
-      "recording_source_sha": "cff9a488481a9746b1f91bce214b1b2ee1ecf956",
-      "sha256": "2d6b19dd7f75d4cba872c0450d498529343b8f0bb2be558054a548e1c17eb866"
-    },
-    {
-      "bytes": 8801,
-      "kind": "sanitized_native_observer_reference",
-      "path": "bench-results/controls/dune-bench/1.9.0/records/lite-r8-four-quadrants-brutal-harkonnen-g42-p1.json",
-      "recording_source_sha": "cff9a488481a9746b1f91bce214b1b2ee1ecf956",
-      "sha256": "0ec160fb27de48e19a577046cf08b85313189aa306271025a8bbc2cebdc56ef4"
     },
     {
       "bytes": 18385,
@@ -5148,7 +5148,7 @@
       "url": "https://dunelegacy.com/bench-results/history/20261204/omp-openai-codex-gpt-6-luna-low-core/result.json"
     }
   ],
-  "game_manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48",
+  "game_manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618",
   "previous_inventory": {
     "path": "evidence://prior-website-package/inventory-final.json",
     "sha256": "02b690c5592d0982854015301a7e94dbe503eb6d68bb4b1fa661bf77146ef8fe"
@@ -5170,5 +5170,5 @@
   },
   "schema_version": 1,
   "suite_id": "dune-bench",
-  "suite_version": "1.9.0"
+  "suite_version": "1.11.0"
 }

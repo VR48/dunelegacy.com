@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "suite_id": "dune-bench",
-  "suite_version": "1.9.0",
+  "suite_version": "1.11.0",
   "seat_route": "observer",
   "status": "recorded",
-  "description": "Compact references to native QuantBot observer controls for suite 1.9.0: 151 unchanged cells carry their 1.8.0 records; 8 new cells were recorded from source cff9a488481a9746b1f91bce214b1b2ee1ecf956 (seat-none observer, 0 model calls).",
+  "description": "Compact references to native QuantBot observer controls for suite 1.11.0: 154 unchanged cells carry their 1.10.0 records; 5 new cells were recorded from source a38fd89ccfbcc37f867dc62384dcbefbc39a317b (seat-none observer, 0 model calls).",
   "controls": [
     {
       "cell_id": "g64-s7301-medium-a0-medium-harkonnen-g42-p0",
@@ -1215,68 +1215,68 @@
       "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.2.0/records/all-against-atreides-90m-r1.json"
     },
     {
-      "cell_id": "lite-r1-habbanya-penny-revised-hard-harkonnen-g42-p0",
-      "outcome": "won",
-      "digest": "13650932715149620671",
-      "cycle": 91583,
-      "sha256": "a1d083bd4195b0df793f18a2fec94e514f9572fa365e7a608a223bd04490d781",
-      "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/records/lite-r1-habbanya-penny-revised-hard-harkonnen-g42-p0.json"
+      "cell_id": "lite-r1-habbanya-penny-revised-medium-harkonnen-g42-p0",
+      "outcome": "time_limit",
+      "digest": "17646417968154391941",
+      "cycle": 168750,
+      "sha256": "d8594bedaa7c571aab2d5087ea5fbe24058b01d815a2b0aab3bbd29d56aeda67",
+      "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.10.0/records/lite-r1-habbanya-penny-revised-medium-harkonnen-g42-p0.json"
     },
     {
-      "cell_id": "lite-r2-bottle-neck-hard-atreides-g43-p1",
-      "outcome": "won",
-      "digest": "15860980352378882057",
-      "cycle": 88458,
-      "sha256": "7012aa2cd49cf9c2a173bde1936b2d21b8b0e7495c2872280aea5041b392c0b7",
-      "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/records/lite-r2-bottle-neck-hard-atreides-g43-p1.json"
-    },
-    {
-      "cell_id": "lite-r3-habbanya-sammy-hard-harkonnen-g42-p0",
-      "outcome": "won",
-      "digest": "7256209325810683970",
-      "cycle": 151144,
-      "sha256": "cb078e2aaf0d2967c742c3022c2058d347714d9d34a5269fa7e58e713634bd4b",
-      "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/records/lite-r3-habbanya-sammy-hard-harkonnen-g42-p0.json"
-    },
-    {
-      "cell_id": "lite-r4-canyon-brutal-atreides-g43-p1",
+      "cell_id": "lite-r2-moshpit-with-garbages-medium-atreides-g43",
       "outcome": "lost",
-      "digest": "1121829009088026933",
-      "cycle": 109979,
-      "sha256": "5106cb7d336d701fd16daf1c2ef547537c5e597d80ab7c38583445fd158806f1",
-      "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/records/lite-r4-canyon-brutal-atreides-g43-p1.json"
+      "digest": "16634877378686864450",
+      "cycle": 111811,
+      "sha256": "7b3ae8473b1e25c0ea374189ff4436f2c99fef49c5bb8510b4d29b0ec0c9ccee",
+      "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.11.0/records/lite-r2-moshpit-with-garbages-medium-atreides-g43.json"
     },
     {
-      "cell_id": "lite-r5-sihaya-chvrches-brutal-harkonnen-g42-p0",
+      "cell_id": "lite-r3-ergsun-fwiffo-hard-harkonnen-g42",
       "outcome": "lost",
-      "digest": "2789549664125661944",
-      "cycle": 147295,
-      "sha256": "75075a76eea69e12d9daebedf0a3666111ce005f218b7c26f26fa91f5c1c22bf",
-      "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/records/lite-r5-sihaya-chvrches-brutal-harkonnen-g42-p0.json"
+      "digest": "5371837913092484628",
+      "cycle": 100670,
+      "sha256": "9844c90b8eb71b9035535c4f86133021a4c14c36bbfdae403ec38bc357ff496e",
+      "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.11.0/records/lite-r3-ergsun-fwiffo-hard-harkonnen-g42.json"
     },
     {
-      "cell_id": "lite-r6-tuono-restal-hard-atreides-g43-p1",
-      "outcome": "lost",
-      "digest": "16692960862050620846",
-      "cycle": 73616,
-      "sha256": "2286bc3346f9f90b099321da2a74ee98c3d8d2c5bbd9101b03f17177b43b6fe4",
-      "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/records/lite-r6-tuono-restal-hard-atreides-g43-p1.json"
+      "cell_id": "lite-r4-ergsun-prometh-hard-atreides-g43",
+      "outcome": "time_limit",
+      "digest": "640913550658972552",
+      "cycle": 168750,
+      "sha256": "0b530925d830a6df1448eb94a96fcf3605b1c481895119f52a5ec978b360b401",
+      "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.11.0/records/lite-r4-ergsun-prometh-hard-atreides-g43.json"
     },
     {
-      "cell_id": "lite-r7-tuono-orac-brutal-atreides-g43-p0",
+      "cell_id": "lite-r5-alkozeltser-4-hard-harkonnen-g42",
+      "outcome": "time_limit",
+      "digest": "12467667037374385412",
+      "cycle": 168750,
+      "sha256": "476469002a4945254de67880b9dfef20ed19eee53c52511696834da0c59d817e",
+      "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.11.0/records/lite-r5-alkozeltser-4-hard-harkonnen-g42.json"
+    },
+    {
+      "cell_id": "lite-r6-tuono-orac-brutal-atreides-g43-p0",
       "outcome": "won",
       "digest": "11278254955279117791",
       "cycle": 71642,
-      "sha256": "2d6b19dd7f75d4cba872c0450d498529343b8f0bb2be558054a548e1c17eb866",
-      "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/records/lite-r7-tuono-orac-brutal-atreides-g43-p0.json"
+      "sha256": "c10028d3503e777be95f30b5a5cc8e145b0f0e1b1f5165036952190bf199f5b9",
+      "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.10.0/records/lite-r6-tuono-orac-brutal-atreides-g43-p0.json"
     },
     {
-      "cell_id": "lite-r8-four-quadrants-brutal-harkonnen-g42-p1",
+      "cell_id": "lite-r7-sardaukar-base-brutal-harkonnen-g42",
       "outcome": "lost",
-      "digest": "6562191773195520948",
-      "cycle": 152558,
-      "sha256": "0ec160fb27de48e19a577046cf08b85313189aa306271025a8bbc2cebdc56ef4",
-      "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/records/lite-r8-four-quadrants-brutal-harkonnen-g42-p1.json"
+      "digest": "10522254779539381687",
+      "cycle": 116637,
+      "sha256": "45219c446b77515ddd64a3965f95206a0e23000a2c5c1ba810afbd3881cd8c3a",
+      "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.11.0/records/lite-r7-sardaukar-base-brutal-harkonnen-g42.json"
+    },
+    {
+      "cell_id": "lite-r8-all-against-atreides-hard-atreides",
+      "outcome": "won",
+      "digest": "10289226122758292576",
+      "cycle": 117444,
+      "sha256": "8f51097274f70b497dc5245f25f2f86b12f06c97424eb70530172796ad9901f8",
+      "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.10.0/records/lite-r8-all-against-atreides-hard-atreides.json"
     }
   ]
 }
