@@ -1,16 +1,16 @@
 {
-  "path": "play-test-1-0-907-b14edeeef",
-  "sourceCommit": "b14edeeeff7236d523e65ee82767d79907619a40",
-  "version": "1.0.907",
-  "gameProtocol": 272,
+  "path": "play-test-1-0-908-988101a60",
+  "sourceCommit": "988101a6014a874ebc61779c1b547ffea68a3cac",
+  "version": "1.0.908",
+  "gameProtocol": 273,
   "publication": {
     "repository": "dunecity-project/dunecity",
-    "sourceCommit": "b14edeeeff7236d523e65ee82767d79907619a40",
-    "releaseTag": "v1.0.907",
-    "publicationManifestSha256": "f5580da04e3729a84db4b399851d4fd83d9cba7d9e6599b69ea7f832853cec67",
-    "browserArchiveSha256": "07d7f197f1ca191aef1f93d1d0e373d4d095222c61ec554caef8d2902efa4b6a",
-    "serviceArchiveSha256": "fbd80f4dfb09c10f3c4c7d43262a76248c7be754994cb452ffe50c2800488bd2",
-    "runId": 52529651462,
-    "runAttempt": 1
+    "sourceCommit": "988101a6014a874ebc61779c1b547ffea68a3cac",
+    "releaseTag": "v1.0.908",
+    "publicationManifestSha256": "b40c8846a2d4ba6c9006c65e8a2a0911513037b1637e849a358a6bd54ee42725",
+    "browserArchiveSha256": "8592e6320d3699eb24222f23919497bd7cf080f076a7dd036bff56fae04fd5cc",
+    "serviceArchiveSha256": "4f5fbe99617babb10b8f81e06e3c7b590e65851756e3d6701778221b53188183",
+    "runId": 52750844931,
+    "runAttempt": 6
   }
 }
