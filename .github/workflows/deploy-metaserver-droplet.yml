@@ -403,6 +403,7 @@ jobs:
           php -l metaserver/geoip_country.php
           php -l metaserver/usage.php
           php -l metaserver/popular-maps.php
+          php -l metaserver/dune-bench.php
           python3 -m py_compile metaserver/update_geoip.py
           python3 -m unittest discover -s scripts/tests -p 'test_usage_stats.py'
           python3 -m unittest discover -s scripts/tests -p 'test_popular_maps.py'

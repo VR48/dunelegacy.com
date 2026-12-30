@@ -56,7 +56,7 @@ class NavigationTests(unittest.TestCase):
         pages = sorted(WEBSITE.glob('*.html'))
         expected = Menu((WEBSITE / 'index.html').read_text()).links
         required = {'/' if page.name == 'index.html' else '/' + page.name for page in pages}
-        self.assertIn('/dune-bench-harness.html', expected)
+        self.assertIn('/dune-bench-run.html', expected)
         self.assertTrue(required <= expected, required - expected)
         for page in pages:
             with self.subTest(page=page.name):

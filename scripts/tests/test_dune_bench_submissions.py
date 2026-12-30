@@ -23,7 +23,7 @@ class SubmissionTests(unittest.TestCase):
         for relative in ['website/dune-bench/source.json', 'website/dune-bench/AGENTS.md',
                          *(f'bench-results/suites/{version}.json' for version in pin.get('suites', [pin['suite_version']])),
                          'bench-results/schemas/suite.schema.json', 'bench-results/schemas/result.schema.json',
-                         'bench-results/inventory-final.json',
+                         'bench-results/inventory-final.json', 'metaserver/dune-bench-suites.json',
                          f'website/bench-results/controls/dune-bench/{pin["suite_version"]}/index.json']:
             destination = self.root / relative
             destination.parent.mkdir(parents=True, exist_ok=True)
@@ -390,9 +390,9 @@ class SurvivalSeriesTests(unittest.TestCase):
             results.survival_rank_key('won', 2, 2400),
             results.survival_rank_key('won', 3, 2000),
             results.survival_rank_key('time_limit', 3, 5400),
+            results.survival_rank_key('reply_failure', 1, 5000),
             results.survival_rank_key('lost', 3, 3200),
             results.survival_rank_key('lost', 1, 1200),
-            results.survival_rank_key('reply_failure', 1, 5000),
         ]
         self.assertEqual(keys, sorted(keys, reverse=True))
 

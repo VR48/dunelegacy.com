@@ -1,171 +1,75 @@
-# Run Dune Bench: an end-to-end agent quick-start
+# Dune Bench: guide for coding agents
 
-New here? [Set up your own harness](https://dunelegacy.com/dune-bench-harness.html) starts with a free working script, without an AI account or API key.
+Dune Bench measures how well an AI builds a base in Dune City. The model chooses buildings, production, upgrades and research; the game's own QuantBot moves the army and harvesters. The game pauses while the model thinks. It runs without a window, on the copy of Dune City installed on this computer: Windows, macOS or Linux, with nothing else to download.
 
-**Goal:** fetch the exact public DuneCity source, build its headless runtime, play two setup cells, then run a versioned benchmark. Measure your **harness + model + effort**, not just the model. Read this entire file before spending on model calls. Follow the commands in one Bash session.
+**In the game:** main menu, **Connect Your AI**, select a model, **Dune Bench**, **Run**. Everything below does the same from a terminal.
 
-Vanilla, fog off; QuantBot commands armies/harvesters, the agent owns building/production. Each suite version keeps earlier cells unchanged and may add tests as new cells and tiers; the pinned manifest lists them. Simulation pauses during model calls. Smoke is not ranked. `standard` is the default leaderboard tier; core is the legacy eight-cell column. City/fog and authored-map admission limitations are in SUITE.md/CITY-GAP.md, not supported private toggles.
+## Run it
 
-## 1. Dependencies
+Install [Dune City](https://dunelegacy.com/#download), a version after 1.0.907. Its command is:
 
-Python3.9+, Git, Node20+ with npm, CMake3.15+, Ninja and a C++17 toolchain are needed. The game data is already in the repository. No original-game download or display server is needed.
+- Windows: `agent\dunecity-agent.cmd` in the folder Dune City is installed in
+- macOS: `/Applications/dunecity.app/Contents/Resources/agent/dunecity-agent`
+- Linux: `/usr/share/DuneCity/agent/dunecity-agent`
 
-### macOS (Apple silicon)
-
-Install Apple's Command Line Tools if `clang++` is missing, and Homebrew if absent. Then:
-
-```bash
-brew install cmake ninja ccache node sdl2_mixer sdl2_ttf miniupnpc
-python3 --version
-node --version
+```sh
+dunecity-agent bench --provider claude --model haiku --tier smoke      # about a minute; checks the setup, not sent
+dunecity-agent bench --provider claude --model haiku --name "My name"  # the benchmark: 8 games, a few hours
 ```
 
-The preparer detects the Homebrew prefix and uses it in CMake; do not reuse or relocate a CMake cache from another checkout.
+- `dunecity-agent providers` lists the providers. Claude and ChatGPT plans sign in with `login claude` or `login chatgpt`.
+- API keys: let the user run `dunecity-agent key PROVIDER --api-key-stdin` in their own terminal. Never ask for a key in the chat or put one on a command line.
+- Run the same command again to continue a stopped run. Finished games are never replayed.
+- **Ask the user before you start the full benchmark.** It makes hundreds of requests on their plan or API credit.
+- `--name` is shown on the public [leaderboard](https://dunelegacy.com/dune-bench.html) when the last game ends. Ask the user which name they want. `--name ""` does not send the result.
 
-### Linux (Debian/Ubuntu, arm64 or x86-64)
+`dunecity-agent bench --help` lists the options, such as `--tier standard` for the 40-game test.
 
-```bash
-sudo apt-get update
-sudo apt-get install -y git python3 cmake ninja-build ccache g++ pkg-config \
-  curl ca-certificates xz-utils libsdl2-dev libsdl2-mixer-dev libsdl2-ttf-dev \
-  libcurl4-openssl-dev zlib1g-dev libminiupnpc-dev
+## Test your own program
+
+Any program can play: it reads the game state as JSON on standard input and prints its orders as JSON. [PROTOCOL.md](PROTOCOL.md) describes both. This one sets up its Construction Yard, builds a small base and keeps its factories busy:
+
+```python
+import json, sys
+state = json.load(sys.stdin)
+orders = [dict(op='deploy', unit=mcv['id']) for mcv in state.get('mcvs', []) if mcv['can_deploy']]
+owned = [building['name'] for building in state.get('buildings', [])]
+base = ['Windtrap', 'Refinery', 'Light Fctry', 'Windtrap', 'Heavy Fctry', 'Refinery', 'Windtrap']
+missing = [name for index, name in enumerate(base) if owned.count(name) <= base[:index].count(name)]
+credits = state.get('economy', {}).get('credits', 0)
+for builder in state.get('builders', []):
+    offers = [offer for offer in builder['options'] if builder['idle'] and offer['cost'] <= credits]
+    sites = {offer['name']: offer for offer in offers if offer.get('sites')}
+    choice = next((sites[name] for name in missing if name in sites), None)
+    if choice:
+        orders.append(dict(op='plan', builder=builder['id'], item=choice['item'], at=choice['sites'][0]))
+    elif offers and not any('sites' in offer for offer in builder['options']):
+        choice = max(offers, key=lambda offer: offer['cost'])
+        orders.append(dict(op='queue', builder=builder['id'], item=choice['item']))
+    credits -= choice['cost'] if choice else 0
+print(json.dumps(dict(game_id=state.get('game_id'), turn_id=state.get('turn_id'), orders=orders)))
 ```
 
-Install a pinned Node22 LTS without an unsigned shell installer (skip this block only if Node20+ and npm already work):
-
-```bash
-case "$(uname -m)" in
-  aarch64|arm64) node_arch=arm64
-    node_sha=2babb9eb5264860d540849f4b064a6fbdebcdc323657d9d382ce23d313fd5e09 ;;
-  x86_64) node_arch=x64
-    node_sha=cdeb8670a0c81f51b4dc4ac61919f9b1ad917b304bf8221eb939570663d240f8 ;;
-  *) echo "Unsupported Node binary architecture" >&2; exit 1 ;;
-esac
-node_archive="node-v22.23.5-linux-$node_arch.tar.xz"
-node_download="$(mktemp -d)"
-curl --fail --location --proto '=https' --tlsv1.2 \
-  "https://nodejs.org/dist/v22.23.5/$node_archive" -o "$node_download/$node_archive"
-printf '%s  %s\n' "$node_sha" "$node_download/$node_archive" | sha256sum --check -
-mkdir -p "$HOME/.local/opt"
-tar -xJf "$node_download/$node_archive" -C "$HOME/.local/opt"
-export PATH="$HOME/.local/opt/node-v22.23.5-linux-$node_arch/bin:$PATH"
-node --version
-npm --version
-rm -r "$node_download"
+```sh
+dunecity-agent add --provider command --command "python3 '/path/to/player.py'" --label "My player"
+dunecity-agent bench --agent ID   # the ID that add printed
 ```
 
-Hashes: https://nodejs.org/dist/v22.23.5/SHASUMS256.txt . Keep that PATH export for the build session. The native build uses the locked `platform/web/package-lock.json` SDK dependency; it does not build the browser game or require libdatachannel/online play.
+Between games it also gets the last game to review (`phase` is `post_game_review`). Answering is optional.
 
-## 2. Fetch the published source pin, clone and verify the suite
+Do not change the game or its data, and do not read its hidden state.
 
-Run from a directory that does **not** already contain `dune-bench-source`. This bootstrap fetches the website's release pin, refuses malformed identities, checks out the full source SHA and verifies the checked-in manifest digest. It does not execute text from the website as shell code.
+## Fair results
 
-```bash
-python3 - <<'PY'
-import hashlib, json, os, pathlib, re, subprocess, urllib.request
-pin_url = os.environ.get('DUNE_BENCH_PIN_URL', 'https://dunelegacy.com/dune-bench/source.json')
-with urllib.request.urlopen(pin_url, timeout=30) as response:
-    pin = json.load(response)
-source_sha, manifest_sha = pin['source_sha'], pin['manifest_sha256']
-if not re.fullmatch(r'[0-9a-f]{40}', source_sha) or not re.fullmatch(r'[0-9a-f]{64}', manifest_sha):
-    raise SystemExit('Invalid published source/manifest identity')
-repository = os.environ.get('DUNE_BENCH_REPOSITORY', 'https://github.com/dunecity-project/dunecity.git')
-subprocess.run(['git', 'clone', repository, 'dune-bench-source'], check=True)
-subprocess.run(['git', '-C', 'dune-bench-source', 'checkout', '--detach', source_sha], check=True)
-suite_version = pin.get('suite_version', '1.0.0')
-if not re.fullmatch(r'\d+\.\d+\.\d+', suite_version):
-    raise SystemExit('Invalid published suite version')
-manifest = pathlib.Path(f'dune-bench-source/benchmarks/dune-bench/{suite_version}.json')
-if hashlib.sha256(manifest.read_bytes()).hexdigest() != manifest_sha:
-    raise SystemExit('Published manifest digest does not match this checkout')
-print('Pinned source:', source_sha)
-print('Suite manifest:', manifest_sha)
-PY
-cd dune-bench-source
+- The first finished attempt of each game counts. Losing the connection or running out of credit is not a loss: that game is played again when you continue.
+- A game without a winner at its time limit is a draw.
+- Runs sent from the game are self-reported and shown as such.
+- Compare only runs of the same suite version and test. [SUITE.md](SUITE.md) lists the games and versions.
+
+## Developers
+
+`tools/dune-bench/run.py` is the program that `dunecity-agent bench` runs. In a source checkout, point it at a built game:
+
+```sh
+python3 tools/dune-bench/run.py --game build/bin/dunecity.app --tier smoke --engine claude --model haiku --results ../bench-smoke
 ```
-
-If the pin or source commit is not public yet, stop: do not pretend the existing public main already contains the seat/runner. Release-candidate verifiers may set `DUNE_BENCH_PIN_URL` to a `file://` candidate pin and `DUNE_BENCH_REPOSITORY` to its local Git bundle/clone. They must still use the exact source SHA and manifest hash; that is unpublished acceptance evidence, not a public-download claim.
-
-## 3. Build once, without a display
-
-The one-command runner below automatically configures/builds on its first use. To separate the free native preparation from paid play, run this explicit preparation first:
-
-```bash
-python3 tools/dune-bench/prepare.py \
-  --build-dir "$PWD/../dune-bench-build" \
-  --runtime-dir "$PWD/../dune-bench-runtime" --jobs 4 \
-  > ../dune-bench-prepared.json
-```
-
-This builds only the real `dunecity` target in Release, audits native dependencies, and uses the existing test harness to prepare the private headless builder-seat probe and bundled rules. It never edits game behavior, protocol or saves. Both output directories are outside source. The runtime is an independent, read-only binary/data copy, not a relocated CMake cache. Keep all three directories at their original paths; the receipt records source/compiler/preparer/binary/data identities. The exercised executable is the private seat probe; the unchanged ordinary executable is retained and hashed separately.
-
-Alternatively, omit explicit preparation and omit `--runtime` from the next command: the runner prepares a verified per-source/platform runtime in your cache. A new source/preparer identity needs a new runtime. The runner rejects modified/untracked build inputs and arbitrary mutable binaries; commit your **harness** separately rather than patching this game checkout.
-
-On a shared machine, obtain a resource allocation from its operator. Build once in that allocation; run immutable games under the machine's existing concurrency/admission limits. An operator-authorized isolated worker lane still preserves other users' holds and jobs. These public instructions require no private workspace or queue tools.
-
-## 4. Configure an engine and play smoke
-
-Reference adapters: `minimax`, `omp`, `claude`, `codex`; a third-party harness uses `command` (PROTOCOL.md). Install/authenticate coding-agent CLIs separately; the benchmark does not alter accounts or install engines. There is no automatic model fallback or post-game reviewer.
-
-For the subscription reference run, install/authenticate Claude Code with your own account and confirm that the requested model is included. No MiniMax/API key is needed:
-
-```bash
-python3 tools/dune-bench/run.py --suite dune-bench --tier smoke \
-  --engine claude --model claude-haiku-5-5 --effort low --billing subscription \
-  --runtime "$PWD/../dune-bench-runtime" \
-  --results "$PWD/../dune-bench-smoke"
-```
-
-The runner forces the real houseless observer route for every1.0 cell: no idle human shares the controlled house. It verifies a free one-minute native integrity fixture (detached ordinary all-AI execution and observer seat-`none` must have equal world digests at0,30and60seconds), then plays two one-minute model setup cells and matched free native controls. It prints one line per cell and the final `result.json` path. Smoke proves setup/decision/native progress, **not strategic strength**. A reply failure means fix your model/harness integration; do not erase its evidence or count an automatic retry as the first result.
-
-Other reference examples, using your real authenticated models:
-
-```bash
-python3 tools/dune-bench/run.py --tier smoke --engine omp \
-  --model openai-codex/gpt-6.1-sol --effort low --billing subscription \
-  --runtime "$PWD/../dune-bench-runtime" --results "$PWD/../dune-bench-smoke-omp"
-```
-
-For an optional direct MiniMax run on your own funded account, read your API key silently into `MINIMAX_API_KEY`; never put it in a command line, source file, submission or public log. Select `--engine minimax --model MiniMax-M4` explicitly and use a different results directory. Keep credentials available for each new/resumed paid run. Direct MiniMax removes its key before native game/reviewer subprocesses; its ledger records actual charges, not spending authorization or a price guarantee. No reference run silently substitutes a paid model.
-
-Declare `--billing subscription`, `pay_per_use` or `unreported` honestly. Direct MiniMax defaults to `pay_per_use`; other adapters default to `unreported`, not an assumption about your account. Subscription/unreported cash cost is null. Token-price estimates in raw provider receipts are not cash charges.
-
-## 5. Run a versioned tier
-
-Read game counts, estimated calls and historical M4 costs from the `tiers` object in the pinned manifest (`benchmarks/dune-bench/VERSION.json`, the `suite_version` in the pin). The [website tier table](https://dunelegacy.com/dune-bench-harness.html#tiers) is generated from that manifest, rather than a copied set of planning ranges.
-
-Call and dollar ranges are broad historical estimates, not spending caps or provider quotes. Longer games, corrections and other harnesses or models can exceed them. Native controls have no model charges. Check your account and choose a tier before starting.
-
-```bash
-python3 tools/dune-bench/run.py --suite dune-bench --tier standard \
-  --engine claude --model claude-haiku-5-5 --effort low --billing subscription \
-  --runtime "$PWD/../dune-bench-runtime" \
-  --results "$PWD/../dune-bench-standard"
-```
-
-Use any tier the manifest lists, for example `--tier core` for the legacy eight cell settings or `--tier full` for all admitted cells; each tier's `description` says what it plays. Canonical1.0 always uses observer seats; published human-seat rows remain pre-release and are not silently pooled. Repeating **the exact same command/result directory** resumes; a changed suite, game or harness identity is rejected. Resolved cells are never replayed. Infrastructure cut-offs/provider overload are retained as censored attempts and retried on the same cell; broken credentials/configuration stop the invocation for correction, not a cascade of paid retries. A reply failure of any kind (empty completion or malformed/invalid decision) gets exactly one correction/retry; a second failure resolves the cell as `reply_failure`. A simulated time limit is not a win. The first resolved attempt counts, not the best attempt. The default is serial; non-learning harnesses may use `--jobs 2` if their machine/provider can support it. Learning across games requires serial declared game order. Do not use concurrency to bypass a host's resource/admission policy.
-
-**Fill the gaps.** New tests are added as new cells in a new suite version; unchanged cells keep their definitions. To add only the new cells to a model you already ran, pass its earlier result files: `--fill-gaps ../dune-bench-standard/result.json [more result.json ...]`. The runner plays only the tier's cells those runs did not resolve (same harness, model and effort; identical cell definition), records the others under `filled_elsewhere`, and the leaderboard combines the runs cell by cell. A gap-fill run alone has no ranked win rate.
-
-Per-cell primary metrics describe the scored first resolved game. All earlier infrastructure attempts remain in evidence; the summary's calls/cost include all retained attempts, including unfinished cells. A missing charge is null, not a free call. Results, native caches and spend ledgers must live outside the checkout so resuming does not dirty build inputs; by default results land in `../dune-bench-results/RUN_ID/`.
-
-Result layout:
-
-- `result.json`: validated public envelope: suite/tier, game version/source/binary/data identities, native integrity receipt, harness/model/effort/configuration, per-cell controls/attempts/costs and summary.
-- `cells/CELL_ID/attempt-NNNN/`: scores, turn/receipt logs, report, exact command and failures. Do not feed private native evidence back to a decision-making harness.
-- `controls/`: current-build native yardstick scores, reusable only with identical cell/binary/data/seat identity.
-- `integrity/`: ordinary/seat-none digest proof and evidence.
-- `spend.json`: direct-MiniMax accounting without credentials.
-
-Incomplete tiers are marked partial, with pending/censored attempts and **no ranked win rate**. Exit0 means every cell resolved, not every cell won; reply failures remain failed cells. Smoke additionally requires a valid reply and an actual completed building or produced army item in each cell, otherwise it exits1. Exit2 means cells remain infrastructure-censored. A fatal build/schema/integrity error exits1. Preserve all evidence when diagnosing it.
-
-## 6. Validate and submit
-
-```bash
-python3 tools/dune-bench/run.py --validate-result "$PWD/../dune-bench-standard/result.json"
-```
-
-The published JSON Schema is `tools/dune-bench/result.schema.json`; independent Draft2020-12 validators can validate it too. The runner needs only the Python standard library. Publish the result's hashed per-game evidence and open a PR to https://github.com/VR48/dunelegacy.com adding the result JSON under `website/bench-results/submissions/` relative to that repository; include the harness repository/version and evidence URL. See SUBMITTING.md. All third-party submissions are self-reported until independently rerun. The leaderboard combines a harness/model/effort's runs cell by cell (the first resolved game of each cell counts) and ranks complete **standard** coverage; core is shown as legacy. Every model row drills down to win / loss / draw per map. Always name suite version, game version/source, **harness version**, model and effort.
-
-The game repository does not store result archives. The local compact native index pins complete per-cell references in the website's `bench-results/` layout; historical controls/research are not current-build qualification. See CONTRACT.md for URL/checksum semantics and publication status. Publish only named-root relative provenance (`evidence://LABEL/relative/path` when a string is needed), never original absolute locations, including in provenance metadata.
-

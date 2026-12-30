@@ -1,5 +1,10 @@
 Options -Indexes
 
+# Merged into the one page about running Dune Bench.
+<IfModule mod_alias.c>
+  RedirectMatch 301 ^/((?:ru|ko|fr|de|es|zh)/)?dune-bench-harness\.html$ /$1dune-bench-run.html
+</IfModule>
+
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=31536000"
   Header always set X-Content-Type-Options "nosniff"

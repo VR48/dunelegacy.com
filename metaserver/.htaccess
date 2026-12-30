@@ -10,6 +10,13 @@ RewriteRule ^geoip_country\.php$ - [F,L,NC]
 RewriteCond %{HTTPS} !=on
 RewriteRule ^relay-events\.php$ - [F,L]
 
+# A finished benchmark, sent by the game.
+<Files "dune-bench.php">
+  LimitRequestBody 1048576
+</Files>
+RewriteCond %{HTTPS} !=on
+RewriteRule ^dune-bench\.php$ - [F,L]
+
 # Feedback uses a bounded POST over HTTPS, never a GET containing private draft text.
 <Files "feedback.php">
   LimitRequestBody 65536

@@ -44,8 +44,7 @@ GROUPS = (
     ('Dune Bench', (
         ('Scores', '/dune-bench.html'),
         ('How it is scored', '/dune-bench-method.html'),
-        ('Run it yourself', '/dune-bench-run.html'),
-        ('Set up a harness', '/dune-bench-harness.html'),
+        ('Test your AI', '/dune-bench-run.html'),
     )),
     ('Mods', (
         ('Tornie mod', '/tornie.html'),
