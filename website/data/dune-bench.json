@@ -1,6 +1,6 @@
 {
   "schema": 6,
-  "generated_at": "2026-12-30T03:13:20+00:00",
+  "generated_at": "2026-12-30T09:16:07+00:00",
   "provisional": true,
   "game_version": "1.0.881dev",
   "date_start": "2026-12-04",
@@ -13107,10 +13107,10 @@
     "source": {
       "schema_version": 1,
       "repository": "https://github.com/dunecity-project/dunecity",
-      "source_sha": "a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a",
+      "source_sha": "6a454ae9db98609e520fcad26ff772c27178e2fc",
       "suite_id": "dune-bench",
-      "suite_version": "1.9.0",
-      "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48",
+      "suite_version": "1.11.0",
+      "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618",
       "suites": {
         "1.0.0": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667",
         "1.1.0": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791",
@@ -13121,16 +13121,18 @@
         "1.6.0": "4956e838ea2b3c8f81d434763b21fc76bb567d671ac7e386371bd33b045dbd08",
         "1.7.0": "ab8a22b764c604df25b8599539e6598fd20581c310b8aca91a0780e592dc6d9e",
         "1.8.0": "0f4c00b741049d945abd76799d61a4e0d8a9e08f36088608fa98dafc9c0b95c9",
-        "1.9.0": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+        "1.9.0": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48",
+        "1.10.0": "002866dd73847b6e88dc7674513985c1830b5fce69de1c80ba454ecca0c45130",
+        "1.11.0": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
       },
-      "manifest_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a/benchmarks/dune-bench/1.9.0.json",
-      "protocol_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a/docs/dune-bench/PROTOCOL.md",
-      "agents_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a/docs/dune-bench/AGENTS.md",
-      "agents_sha256": "8efbc9815123424c044e21f6cbf3838c2c86ca0a0e5b26a4abe50e91633cbef5",
-      "result_schema_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a/tools/dune-bench/result.schema.json",
+      "manifest_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/6a454ae9db98609e520fcad26ff772c27178e2fc/benchmarks/dune-bench/1.11.0.json",
+      "protocol_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/6a454ae9db98609e520fcad26ff772c27178e2fc/docs/dune-bench/PROTOCOL.md",
+      "agents_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/6a454ae9db98609e520fcad26ff772c27178e2fc/docs/dune-bench/AGENTS.md",
+      "agents_sha256": "4993a9e0bc1989db3ab5f03d5c8143510940ccd821a2c493861ea3a619450f8c",
+      "result_schema_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/6a454ae9db98609e520fcad26ff772c27178e2fc/tools/dune-bench/result.schema.json",
       "result_schema_sha256": "bd7b031150e9aec8434bf96efd6573a083cf80dbecf7b8bb8050f902c5bc64cc",
       "suite_schema_sha256": "ac619d630032dae6638547299416405ac3d4ba933b72d13a8eeaa41fe646540a",
-      "results_inventory_sha256": "e3b37c19b73197fceff29f5b6e7bdecb430b53b0cc9a6e76d7deb3c2561909a6",
+      "results_inventory_sha256": "75a3a652eef36d26f6e4820ec67d026fe7c2bd1265d7fd3c63a1329027671d41",
       "historical_results": {
         "website/bench-results/history/20261204/claude-claude-fable-5-2-low-core/result.json": "8aae7308f0dda1c772d7b52443a512baa0bb8b5336aad19b4312ecbf008df116",
         "website/bench-results/history/20261204/claude-claude-haiku-5-5-low-core/result.json": "96c5ecbed6cf0544a2d662182aef5e6f54e5a961cf688a591882f3cdbabf4760",
@@ -13150,6 +13152,8 @@
         "website/bench-results/history/20261204/omp-openai-codex-gpt-6-astra-low-core/result.json": "59c078d103b25ff612b004050defa941e8ba335eea8bb733095f3b88beb970a3",
         "website/bench-results/history/20261204/omp-openai-codex-gpt-6-luna-low-core/result.json": "e80c6c7959cd3b72c3ce9691d7e58640d27ed46e0491d53502e38593c5873989"
       },
+      "bootstrap_url": "https://dunelegacy.com/dune-bench/bootstrap.py",
+      "bootstrap_sha256": "e0e1434049ced2ae24a8ae9366db8be6741f18c3a78899c549ea5f0beab8593d",
       "controls_source_sha": "a3f1003ac81bc9b52c6e95e357b23b36a070dac9",
       "tiers": {
         "smoke": {
@@ -13221,7 +13225,7 @@
           ]
         },
         "lite": {
-          "description": "Dune Bench Lite (8 popular 2P maps, informed-v2 adaptive learning, 45-minute draw limit): eight popular real community maps chosen from metaserver play telemetry (Habbanya-Penny Revised, Bottle Neck, Habbanya-Sammy, Canyon, Sihaya-Chvrches, Tuono-Restal, Tuono-Orac, Four Quadrants; no random generated maps). Balanced 4 Hard / 4 Brutal, 4 Harkonnen / 4 Atreides, 4 normal / 4 swapped starts, vanilla, fog off, concrete-first and loss-on-last-building enabled. Plays sequentially with the informed-v2 seat; between every game the same model reviews its game logs, combat record, losses and native benchmark and carries an updated transferable strategy memory into the next map. Ranked by win rate across all 8 games.",
+          "description": "Dune Bench Lite (8 popular community maps — 2 Medium, 3 Hard, 2 Brutal + All against Atreides 1v4 vs Hard AI Players, informed-v2 adaptive learning, 45-minute draw limit): Habbanya-Penny Revised (1v1 Medium), Moshpit with Garbages (4P FFA Medium), Ergsun-Fwiffo (3P FFA Hard), Ergsun-Prometh (4P FFA Hard), Alkozeltser 4 (6P FFA Hard), Tuono-Orac (1v1 Brutal), Sardaukar Base (5P FFA Brutal), and All against Atreides (1v4 vs four AI Player Hard opponents, QuantBot Brutal fighter). No random generated maps. Balanced 4 Harkonnen / 4 Atreides, vanilla, fog off, concrete-first and loss-on-last-building enabled. Plays sequentially with informed-v2; between every game the same model reviews its visible logs, combat record, losses and native benchmark and carries an updated transferable strategy memory into the next map. Ranked by win rate across all 8 games.",
           "cell_count": 8,
           "ranked": true,
           "scoring": "win_rate",
@@ -13238,8 +13242,8 @@
         }
       },
       "quantbot": {
-        "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a/benchmarks/dune-bench/1.9.0-controls.json",
-        "index_sha256": "61c72c8bde2be05101617ca301a0d43b1d9fb571fbccb6f4fcb1347a7796929a",
+        "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/6a454ae9db98609e520fcad26ff772c27178e2fc/benchmarks/dune-bench/1.11.0-controls.json",
+        "index_sha256": "96beab74de7bb51f9135e3d4db89cf3109a6f2fe31f243dda500a00e5e692030",
         "tiers": {
           "smoke": {
             "total": 2,
@@ -13273,9 +13277,9 @@
           },
           "lite": {
             "total": 8,
-            "wins": 4,
-            "losses": 4,
-            "time_limits": 0
+            "wins": 2,
+            "losses": 3,
+            "time_limits": 3
           }
         }
       }
@@ -13283,9 +13287,9 @@
     "manifest": {
       "schema_version": 1,
       "suite_id": "dune-bench",
-      "suite_version": "1.9.0",
+      "suite_version": "1.11.0",
       "seat_route": "observer",
-      "description": "Dune Bench 1.9.0: keeps every 1.0.0 cell unchanged and the 1.8.0 All against Atreides survival series, and adds the 8-game `lite` tier: popular 2P community maps selected from player analytics, played sequentially with the informed-v2 seat, concrete-first building plans, last-building loss rule, and cross-game reflection memory between every game.",
+      "description": "Dune Bench 1.11.0: keeps every 1.0.0 cell unchanged and the 1.8.0 All against Atreides survival series, and updates the 8-game `lite` tier to mix popular 1v1 duels, multi-house FFAs, and asymmetric sieges from player analytics (Habbanya-Penny Revised, Moshpit with Garbages, Ergsun-Fwiffo, Ergsun-Prometh, Alkozeltser 4, Tuono-Orac, Sardaukar Base, All against Atreides; zero random maps), played sequentially with the informed-v2 seat, concrete-first building plans, last-building loss rule, and cross-game reflection memory between every game.",
       "tiers": {
         "smoke": {
           "description": "Two separate one-minute Medium setup checks, one per house; no ranking.",
@@ -13356,7 +13360,7 @@
           ]
         },
         "lite": {
-          "description": "Dune Bench Lite (8 popular 2P maps, informed-v2 adaptive learning, 45-minute draw limit): eight popular real community maps chosen from metaserver play telemetry (Habbanya-Penny Revised, Bottle Neck, Habbanya-Sammy, Canyon, Sihaya-Chvrches, Tuono-Restal, Tuono-Orac, Four Quadrants; no random generated maps). Balanced 4 Hard / 4 Brutal, 4 Harkonnen / 4 Atreides, 4 normal / 4 swapped starts, vanilla, fog off, concrete-first and loss-on-last-building enabled. Plays sequentially with the informed-v2 seat; between every game the same model reviews its game logs, combat record, losses and native benchmark and carries an updated transferable strategy memory into the next map. Ranked by win rate across all 8 games.",
+          "description": "Dune Bench Lite (8 popular community maps — 2 Medium, 3 Hard, 2 Brutal + All against Atreides 1v4 vs Hard AI Players, informed-v2 adaptive learning, 45-minute draw limit): Habbanya-Penny Revised (1v1 Medium), Moshpit with Garbages (4P FFA Medium), Ergsun-Fwiffo (3P FFA Hard), Ergsun-Prometh (4P FFA Hard), Alkozeltser 4 (6P FFA Hard), Tuono-Orac (1v1 Brutal), Sardaukar Base (5P FFA Brutal), and All against Atreides (1v4 vs four AI Player Hard opponents, QuantBot Brutal fighter). No random generated maps. Balanced 4 Harkonnen / 4 Atreides, vanilla, fog off, concrete-first and loss-on-last-building enabled. Plays sequentially with informed-v2; between every game the same model reviews its visible logs, combat record, losses and native benchmark and carries an updated transferable strategy memory into the next map. Ranked by win rate across all 8 games.",
           "cell_count": 8,
           "ranked": true,
           "scoring": "win_rate",
@@ -18821,7 +18825,7 @@
           "concrete_first": true
         },
         {
-          "id": "lite-r1-habbanya-penny-revised-hard-harkonnen-g42-p0",
+          "id": "lite-r1-habbanya-penny-revised-medium-harkonnen-g42-p0",
           "tiers": [
             "lite"
           ],
@@ -18841,7 +18845,7 @@
           "tech": 8,
           "fog": false,
           "time_limit_seconds": 2700,
-          "difficulty": "hard",
+          "difficulty": "medium",
           "house": "harkonnen",
           "game_seed": 42,
           "start_slot": 0,
@@ -18852,21 +18856,21 @@
           "round": 1,
           "total_rounds": 8,
           "expected_control": {
-            "reference": "native-82d0822fb9d6457ca993237939485ae5",
-            "outcome": "won",
-            "digest": "13650932715149620671",
-            "simulated_seconds": 1465.328
+            "reference": "native-bbf4565278a2468cbd9e147c187073cf",
+            "outcome": "time_limit",
+            "digest": "17646417968154391941",
+            "simulated_seconds": 2700
           }
         },
         {
-          "id": "lite-r2-bottle-neck-hard-atreides-g43-p1",
+          "id": "lite-r2-moshpit-with-garbages-medium-atreides-g43",
           "tiers": [
             "lite"
           ],
           "map": {
-            "source": "data/maps/multiplayer/2P - 64x64 - Bottle Neck.ini",
-            "name": "2P - 64x64 - Bottle Neck",
-            "sha256": "0e9a31124f8d26d753b0868b95f8d76b49b8ee8c2be2e3a775616a1676eb20af"
+            "source": "data/maps/multiplayer/4P - 128x128 - Moshpit with Garbages.ini",
+            "name": "4P - 128x128 - Moshpit with Garbages",
+            "sha256": "5f85cba0ef86da0a34eaed5154376275d321e48a996f6d984adba13dfabd400b"
           },
           "mode": "vanilla",
           "starting_kit": {
@@ -18875,36 +18879,61 @@
             "army_budget": 0,
             "city_selector": 0
           },
-          "credits": 1500,
+          "credits": 2000,
           "tech": 8,
           "fog": false,
           "time_limit_seconds": 2700,
-          "difficulty": "hard",
+          "difficulty": "medium",
           "house": "atreides",
           "game_seed": 43,
-          "start_slot": 1,
+          "start_slot": 0,
           "cadence": "informed-v2",
+          "roster": [
+            {
+              "house": "atreides",
+              "team": 1,
+              "controller": "seat"
+            },
+            {
+              "house": "harkonnen",
+              "team": 2,
+              "controller": "quantbot",
+              "difficulty": "medium"
+            },
+            {
+              "house": "ordos",
+              "team": 3,
+              "controller": "quantbot",
+              "difficulty": "medium"
+            },
+            {
+              "house": "fremen",
+              "team": 4,
+              "controller": "quantbot",
+              "difficulty": "medium"
+            }
+          ],
           "loss_on_last_building": true,
           "concrete_first": true,
           "series_id": "lite",
           "round": 2,
           "total_rounds": 8,
           "expected_control": {
-            "reference": "native-8b84ff20ea5645b4b1f623b5c22b485d",
-            "outcome": "won",
-            "digest": "15860980352378882057",
-            "simulated_seconds": 1415.328
+            "reference": "native-528719ba6a7a4d4db887f890fc264541",
+            "outcome": "lost",
+            "digest": "16634877378686864450",
+            "simulated_seconds": 1788.976
           }
         },
         {
-          "id": "lite-r3-habbanya-sammy-hard-harkonnen-g42-p0",
+          "id": "lite-r3-ergsun-fwiffo-hard-harkonnen-g42",
           "tiers": [
             "lite"
           ],
           "map": {
-            "source": "data/maps/multiplayer/2P - 128x31 - 1v1 - Habbanya-Sammy.ini",
-            "name": "2P - 128x31 - 1v1 - Habbanya-Sammy",
-            "sha256": "ce58d63e3d69c87793c8334bb8488eff48914a7f58834ac0eef8949747d2d74c"
+            "source": "data/maps/multiplayer/3P - 128x128 - FFA - Ergsun-Fwiffo.ini",
+            "name": "3P - 128x128 - FFA - Ergsun-Fwiffo",
+            "sha256": "ff3a7819d3ecdc924bc53b25c32dc1c0dff7a0d2075d46f6d2b422760c77380f"
           },
           "mode": "vanilla",
           "starting_kit": {
@@ -18914,7 +18943,7 @@
             "city_selector": 0
           },
           "credits": 2000,
-          "tech": 8,
+          "tech": 6,
           "fog": false,
           "time_limit_seconds": 2700,
           "difficulty": "hard",
@@ -18922,103 +18951,46 @@
           "game_seed": 42,
           "start_slot": 0,
           "cadence": "informed-v2",
+          "roster": [
+            {
+              "house": "harkonnen",
+              "team": 1,
+              "controller": "seat"
+            },
+            {
+              "house": "atreides",
+              "team": 2,
+              "controller": "quantbot",
+              "difficulty": "hard"
+            },
+            {
+              "house": "ordos",
+              "team": 3,
+              "controller": "quantbot",
+              "difficulty": "hard"
+            }
+          ],
           "loss_on_last_building": true,
           "concrete_first": true,
           "series_id": "lite",
           "round": 3,
           "total_rounds": 8,
           "expected_control": {
-            "reference": "native-83523dd0bc4c48eb9d9d3113f90a5aa1",
-            "outcome": "won",
-            "digest": "7256209325810683970",
-            "simulated_seconds": 2418.304
-          }
-        },
-        {
-          "id": "lite-r4-canyon-brutal-atreides-g43-p1",
-          "tiers": [
-            "lite"
-          ],
-          "map": {
-            "source": "data/maps/singleplayer/2P - 32x128 - Canyon.ini",
-            "name": "2P - 32x128 - Canyon",
-            "sha256": "092064205c9fa91e135fdea30f29d5626efeabb73d1c04220a87d48a57a68d3b"
-          },
-          "mode": "vanilla",
-          "starting_kit": {
-            "base": "authored",
-            "army_selector": 0,
-            "army_budget": 0,
-            "city_selector": 0
-          },
-          "credits": 1500,
-          "tech": 8,
-          "fog": false,
-          "time_limit_seconds": 2700,
-          "difficulty": "brutal",
-          "house": "atreides",
-          "game_seed": 43,
-          "start_slot": 1,
-          "cadence": "informed-v2",
-          "loss_on_last_building": true,
-          "concrete_first": true,
-          "series_id": "lite",
-          "round": 4,
-          "total_rounds": 8,
-          "expected_control": {
-            "reference": "native-c3eaed08a8d6405988fe5bfa08cc1279",
+            "reference": "native-76cf2eeaafef4c2497bbbac9f1d84181",
             "outcome": "lost",
-            "digest": "1121829009088026933",
-            "simulated_seconds": 1759.664
+            "digest": "5371837913092484628",
+            "simulated_seconds": 1610.72
           }
         },
         {
-          "id": "lite-r5-sihaya-chvrches-brutal-harkonnen-g42-p0",
+          "id": "lite-r4-ergsun-prometh-hard-atreides-g43",
           "tiers": [
             "lite"
           ],
           "map": {
-            "source": "data/maps/multiplayer/2P - 128x128 - 1v1 - Sihaya-Chvrches.ini",
-            "name": "2P - 128x128 - 1v1 - Sihaya-Chvrches",
-            "sha256": "53e8e14edd5549986f8f72f4824456a4327b341a71a492ed11e9b8ad13d2fd2d"
-          },
-          "mode": "vanilla",
-          "starting_kit": {
-            "base": "authored",
-            "army_selector": 0,
-            "army_budget": 0,
-            "city_selector": 0
-          },
-          "credits": 2000,
-          "tech": 8,
-          "fog": false,
-          "time_limit_seconds": 2700,
-          "difficulty": "brutal",
-          "house": "harkonnen",
-          "game_seed": 42,
-          "start_slot": 0,
-          "cadence": "informed-v2",
-          "loss_on_last_building": true,
-          "concrete_first": true,
-          "series_id": "lite",
-          "round": 5,
-          "total_rounds": 8,
-          "expected_control": {
-            "reference": "native-1732259a95f64f5fa24c90a93e27cee5",
-            "outcome": "lost",
-            "digest": "2789549664125661944",
-            "simulated_seconds": 2356.72
-          }
-        },
-        {
-          "id": "lite-r6-tuono-restal-hard-atreides-g43-p1",
-          "tiers": [
-            "lite"
-          ],
-          "map": {
-            "source": "data/maps/multiplayer/2P - 128x31 - 1v1 - Tuono-Restal.ini",
-            "name": "2P - 128x31 - 1v1 - Tuono-Restal",
-            "sha256": "9fe3782643cc400d2f5e9283a6f67877c89df807ee946ff09aaadd28d7488ba0"
+            "source": "data/maps/multiplayer/4P - 128x128 - Ergsun-Prometh.ini",
+            "name": "4P - 128x128 - Ergsun-Prometh",
+            "sha256": "371aa3bc309decdceadc46bf6b9bb021b9ba2dcc2d286f3674fec911bdda00f3"
           },
           "mode": "vanilla",
           "starting_kit": {
@@ -19034,22 +19006,122 @@
           "difficulty": "hard",
           "house": "atreides",
           "game_seed": 43,
-          "start_slot": 1,
+          "start_slot": 0,
           "cadence": "informed-v2",
+          "roster": [
+            {
+              "house": "atreides",
+              "team": 1,
+              "controller": "seat"
+            },
+            {
+              "house": "harkonnen",
+              "team": 2,
+              "controller": "quantbot",
+              "difficulty": "hard"
+            },
+            {
+              "house": "ordos",
+              "team": 3,
+              "controller": "quantbot",
+              "difficulty": "hard"
+            },
+            {
+              "house": "fremen",
+              "team": 4,
+              "controller": "quantbot",
+              "difficulty": "hard"
+            }
+          ],
           "loss_on_last_building": true,
           "concrete_first": true,
           "series_id": "lite",
-          "round": 6,
+          "round": 4,
           "total_rounds": 8,
           "expected_control": {
-            "reference": "native-322da150963245a69d74cab8cbfc6b31",
-            "outcome": "lost",
-            "digest": "16692960862050620846",
-            "simulated_seconds": 1177.856
+            "reference": "native-9799c525e797491c9e0396b892f152a4",
+            "outcome": "time_limit",
+            "digest": "640913550658972552",
+            "simulated_seconds": 2700
           }
         },
         {
-          "id": "lite-r7-tuono-orac-brutal-atreides-g43-p0",
+          "id": "lite-r5-alkozeltser-4-hard-harkonnen-g42",
+          "tiers": [
+            "lite"
+          ],
+          "map": {
+            "source": "data/maps/multiplayer/6P - 256x256 - Alkozeltser 4.ini",
+            "name": "6P - 256x256 - Alkozeltser 4",
+            "sha256": "1785b7eb80fe153c718697056af4718c06f426f77c3c626510e3aefde79c4329"
+          },
+          "mode": "vanilla",
+          "starting_kit": {
+            "base": "authored",
+            "army_selector": 0,
+            "army_budget": 0,
+            "city_selector": 0
+          },
+          "credits": 2000,
+          "tech": 8,
+          "fog": false,
+          "time_limit_seconds": 2700,
+          "difficulty": "hard",
+          "house": "harkonnen",
+          "game_seed": 42,
+          "start_slot": 0,
+          "cadence": "informed-v2",
+          "roster": [
+            {
+              "house": "harkonnen",
+              "team": 1,
+              "controller": "seat"
+            },
+            {
+              "house": "atreides",
+              "team": 2,
+              "controller": "quantbot",
+              "difficulty": "hard"
+            },
+            {
+              "house": "ordos",
+              "team": 3,
+              "controller": "quantbot",
+              "difficulty": "hard"
+            },
+            {
+              "house": "fremen",
+              "team": 4,
+              "controller": "quantbot",
+              "difficulty": "hard"
+            },
+            {
+              "house": "sardaukar",
+              "team": 5,
+              "controller": "quantbot",
+              "difficulty": "hard"
+            },
+            {
+              "house": "mercenary",
+              "team": 6,
+              "controller": "quantbot",
+              "difficulty": "hard"
+            }
+          ],
+          "loss_on_last_building": true,
+          "concrete_first": true,
+          "series_id": "lite",
+          "round": 5,
+          "total_rounds": 8,
+          "expected_control": {
+            "reference": "native-bb1a47c46b3e44e5a593af4eba953128",
+            "outcome": "time_limit",
+            "digest": "12467667037374385412",
+            "simulated_seconds": 2700
+          }
+        },
+        {
+          "id": "lite-r6-tuono-orac-brutal-atreides-g43-p0",
           "tiers": [
             "lite"
           ],
@@ -19077,24 +19149,24 @@
           "loss_on_last_building": true,
           "concrete_first": true,
           "series_id": "lite",
-          "round": 7,
+          "round": 6,
           "total_rounds": 8,
           "expected_control": {
-            "reference": "native-96946466cde540a392cddd9e1c357e0d",
+            "reference": "native-fd11f6fbea6947409fcbeb9f6edd4d1b",
             "outcome": "won",
             "digest": "11278254955279117791",
             "simulated_seconds": 1146.272
           }
         },
         {
-          "id": "lite-r8-four-quadrants-brutal-harkonnen-g42-p1",
+          "id": "lite-r7-sardaukar-base-brutal-harkonnen-g42",
           "tiers": [
             "lite"
           ],
           "map": {
-            "source": "data/maps/singleplayer/2P - 128x128 Four Quadrants.ini",
-            "name": "2P - 128x128 Four Quadrants",
-            "sha256": "88fe6f3703c38fb7f32050cf164ba96e32dbaa5e6a939f9cead143106bc47d76"
+            "source": "data/maps/singleplayer/5P - 128x128 - Sardaukar Base.ini",
+            "name": "5P - 128x128 - Sardaukar Base",
+            "sha256": "bb2e1e03a984be5d00253fc7c7bd56377bebe628e4228884dcdb719ad9ab3faa"
           },
           "mode": "vanilla",
           "starting_kit": {
@@ -19110,26 +19182,134 @@
           "difficulty": "brutal",
           "house": "harkonnen",
           "game_seed": 42,
-          "start_slot": 1,
+          "start_slot": 0,
           "cadence": "informed-v2",
+          "roster": [
+            {
+              "house": "harkonnen",
+              "team": 1,
+              "controller": "seat"
+            },
+            {
+              "house": "atreides",
+              "team": 2,
+              "controller": "quantbot",
+              "difficulty": "brutal"
+            },
+            {
+              "house": "ordos",
+              "team": 3,
+              "controller": "quantbot",
+              "difficulty": "brutal"
+            },
+            {
+              "house": "fremen",
+              "team": 4,
+              "controller": "quantbot",
+              "difficulty": "brutal"
+            },
+            {
+              "house": "sardaukar",
+              "team": 5,
+              "controller": "quantbot",
+              "difficulty": "brutal"
+            }
+          ],
           "loss_on_last_building": true,
           "concrete_first": true,
           "series_id": "lite",
-          "round": 8,
+          "round": 7,
           "total_rounds": 8,
           "expected_control": {
-            "reference": "native-91746c8e52124040bc4f37a4b2955122",
+            "reference": "native-d437b579c27744afa23671fdba2acfa0",
             "outcome": "lost",
-            "digest": "6562191773195520948",
-            "simulated_seconds": 2440.928
+            "digest": "10522254779539381687",
+            "simulated_seconds": 1866.192
           }
+        },
+        {
+          "id": "lite-r8-all-against-atreides-hard-atreides",
+          "tiers": [
+            "lite"
+          ],
+          "map": {
+            "source": "data/maps/singleplayer/5P - 128x128 - All against Atreides.ini",
+            "name": "5P - 128x128 - All against Atreides",
+            "sha256": "40179c370eb94cf794d028719e28139a7151737a1af3e18acc93690fa1cf747d"
+          },
+          "mode": "vanilla",
+          "starting_kit": {
+            "base": "authored",
+            "army_selector": 0,
+            "army_budget": 0,
+            "city_selector": 0
+          },
+          "credits": {
+            "harkonnen": 500,
+            "atreides": 100000
+          },
+          "tech": 8,
+          "fog": false,
+          "time_limit_seconds": 2700,
+          "difficulty": "hard",
+          "fighter_difficulty": "brutal",
+          "house": "atreides",
+          "game_seed": 1756374161,
+          "start_slot": 0,
+          "cadence": "informed-v2",
+          "roster": [
+            {
+              "house": "harkonnen",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "atreides",
+              "team": 2,
+              "controller": "seat"
+            },
+            {
+              "house": "ordos",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "fremen",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            },
+            {
+              "house": "sardaukar",
+              "team": 1,
+              "controller": "ai-player",
+              "difficulty": "hard"
+            }
+          ],
+          "game_options": {
+            "path": "benchmarks/dune-bench/options/all-against-atreides.ini",
+            "sha256": "6c51750ebcbd4dccf6ef2352cc20bf9761df0de8f07c6145fe7930bbd4a23887"
+          },
+          "expected_control": {
+            "reference": "native-3c2bff8c5600469bbc8a220ab87e4f62",
+            "outcome": "won",
+            "digest": "10289226122758292576",
+            "simulated_seconds": 1879.104
+          },
+          "series_id": "lite",
+          "round": 8,
+          "total_rounds": 8,
+          "loss_on_last_building": true,
+          "concrete_first": true
         }
       ],
       "control_reference": {
-        "path": "benchmarks/dune-bench/1.9.0-controls.json",
-        "sha256": "61c72c8bde2be05101617ca301a0d43b1d9fb571fbccb6f4fcb1347a7796929a",
-        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/index.json",
-        "description": "Compact references to native QuantBot observer controls for suite 1.9.0: 151 unchanged cells carry their 1.8.0 records; 8 new cells were recorded from source cff9a488481a9746b1f91bce214b1b2ee1ecf956 (seat-none observer, 0 model calls)."
+        "path": "benchmarks/dune-bench/1.11.0-controls.json",
+        "sha256": "96beab74de7bb51f9135e3d4db89cf3109a6f2fe31f243dda500a00e5e692030",
+        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.11.0/index.json",
+        "description": "Compact references to native QuantBot observer controls for suite 1.11.0: 154 unchanged cells carry their 1.10.0 records; 5 new cells were recorded from source a38fd89ccfbcc37f867dc62384dcbefbc39a317b (seat-none observer, 0 model calls)."
       },
       "exclusions": [
         {
@@ -20408,76 +20588,76 @@
         "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.2.0/records/all-against-atreides-90m-r1.json"
       },
       {
-        "cell_id": "lite-r1-habbanya-penny-revised-hard-harkonnen-g42-p0",
-        "outcome": "won",
-        "digest": "13650932715149620671",
-        "cycle": 91583,
-        "sha256": "a1d083bd4195b0df793f18a2fec94e514f9572fa365e7a608a223bd04490d781",
-        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/records/lite-r1-habbanya-penny-revised-hard-harkonnen-g42-p0.json"
+        "cell_id": "lite-r1-habbanya-penny-revised-medium-harkonnen-g42-p0",
+        "outcome": "time_limit",
+        "digest": "17646417968154391941",
+        "cycle": 168750,
+        "sha256": "d8594bedaa7c571aab2d5087ea5fbe24058b01d815a2b0aab3bbd29d56aeda67",
+        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.10.0/records/lite-r1-habbanya-penny-revised-medium-harkonnen-g42-p0.json"
       },
       {
-        "cell_id": "lite-r2-bottle-neck-hard-atreides-g43-p1",
-        "outcome": "won",
-        "digest": "15860980352378882057",
-        "cycle": 88458,
-        "sha256": "7012aa2cd49cf9c2a173bde1936b2d21b8b0e7495c2872280aea5041b392c0b7",
-        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/records/lite-r2-bottle-neck-hard-atreides-g43-p1.json"
-      },
-      {
-        "cell_id": "lite-r3-habbanya-sammy-hard-harkonnen-g42-p0",
-        "outcome": "won",
-        "digest": "7256209325810683970",
-        "cycle": 151144,
-        "sha256": "cb078e2aaf0d2967c742c3022c2058d347714d9d34a5269fa7e58e713634bd4b",
-        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/records/lite-r3-habbanya-sammy-hard-harkonnen-g42-p0.json"
-      },
-      {
-        "cell_id": "lite-r4-canyon-brutal-atreides-g43-p1",
+        "cell_id": "lite-r2-moshpit-with-garbages-medium-atreides-g43",
         "outcome": "lost",
-        "digest": "1121829009088026933",
-        "cycle": 109979,
-        "sha256": "5106cb7d336d701fd16daf1c2ef547537c5e597d80ab7c38583445fd158806f1",
-        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/records/lite-r4-canyon-brutal-atreides-g43-p1.json"
+        "digest": "16634877378686864450",
+        "cycle": 111811,
+        "sha256": "7b3ae8473b1e25c0ea374189ff4436f2c99fef49c5bb8510b4d29b0ec0c9ccee",
+        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.11.0/records/lite-r2-moshpit-with-garbages-medium-atreides-g43.json"
       },
       {
-        "cell_id": "lite-r5-sihaya-chvrches-brutal-harkonnen-g42-p0",
+        "cell_id": "lite-r3-ergsun-fwiffo-hard-harkonnen-g42",
         "outcome": "lost",
-        "digest": "2789549664125661944",
-        "cycle": 147295,
-        "sha256": "75075a76eea69e12d9daebedf0a3666111ce005f218b7c26f26fa91f5c1c22bf",
-        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/records/lite-r5-sihaya-chvrches-brutal-harkonnen-g42-p0.json"
+        "digest": "5371837913092484628",
+        "cycle": 100670,
+        "sha256": "9844c90b8eb71b9035535c4f86133021a4c14c36bbfdae403ec38bc357ff496e",
+        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.11.0/records/lite-r3-ergsun-fwiffo-hard-harkonnen-g42.json"
       },
       {
-        "cell_id": "lite-r6-tuono-restal-hard-atreides-g43-p1",
-        "outcome": "lost",
-        "digest": "16692960862050620846",
-        "cycle": 73616,
-        "sha256": "2286bc3346f9f90b099321da2a74ee98c3d8d2c5bbd9101b03f17177b43b6fe4",
-        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/records/lite-r6-tuono-restal-hard-atreides-g43-p1.json"
+        "cell_id": "lite-r4-ergsun-prometh-hard-atreides-g43",
+        "outcome": "time_limit",
+        "digest": "640913550658972552",
+        "cycle": 168750,
+        "sha256": "0b530925d830a6df1448eb94a96fcf3605b1c481895119f52a5ec978b360b401",
+        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.11.0/records/lite-r4-ergsun-prometh-hard-atreides-g43.json"
       },
       {
-        "cell_id": "lite-r7-tuono-orac-brutal-atreides-g43-p0",
+        "cell_id": "lite-r5-alkozeltser-4-hard-harkonnen-g42",
+        "outcome": "time_limit",
+        "digest": "12467667037374385412",
+        "cycle": 168750,
+        "sha256": "476469002a4945254de67880b9dfef20ed19eee53c52511696834da0c59d817e",
+        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.11.0/records/lite-r5-alkozeltser-4-hard-harkonnen-g42.json"
+      },
+      {
+        "cell_id": "lite-r6-tuono-orac-brutal-atreides-g43-p0",
         "outcome": "won",
         "digest": "11278254955279117791",
         "cycle": 71642,
-        "sha256": "2d6b19dd7f75d4cba872c0450d498529343b8f0bb2be558054a548e1c17eb866",
-        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/records/lite-r7-tuono-orac-brutal-atreides-g43-p0.json"
+        "sha256": "c10028d3503e777be95f30b5a5cc8e145b0f0e1b1f5165036952190bf199f5b9",
+        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.10.0/records/lite-r6-tuono-orac-brutal-atreides-g43-p0.json"
       },
       {
-        "cell_id": "lite-r8-four-quadrants-brutal-harkonnen-g42-p1",
+        "cell_id": "lite-r7-sardaukar-base-brutal-harkonnen-g42",
         "outcome": "lost",
-        "digest": "6562191773195520948",
-        "cycle": 152558,
-        "sha256": "0ec160fb27de48e19a577046cf08b85313189aa306271025a8bbc2cebdc56ef4",
-        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/records/lite-r8-four-quadrants-brutal-harkonnen-g42-p1.json"
+        "digest": "10522254779539381687",
+        "cycle": 116637,
+        "sha256": "45219c446b77515ddd64a3965f95206a0e23000a2c5c1ba810afbd3881cd8c3a",
+        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.11.0/records/lite-r7-sardaukar-base-brutal-harkonnen-g42.json"
+      },
+      {
+        "cell_id": "lite-r8-all-against-atreides-hard-atreides",
+        "outcome": "won",
+        "digest": "10289226122758292576",
+        "cycle": 117444,
+        "sha256": "8f51097274f70b497dc5245f25f2f86b12f06c97424eb70530172796ad9901f8",
+        "url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.10.0/records/lite-r8-all-against-atreides-hard-atreides.json"
       }
     ],
     "groups": [
       {
         "suite": {
           "id": "dune-bench",
-          "version": "1.9.0",
-          "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+          "version": "1.11.0",
+          "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
         },
         "tier": "standard",
         "scoring": "win_rate",
@@ -20707,8 +20887,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "standard",
             "game_version": "1.0.884dev",
@@ -21022,8 +21202,8 @@
             "billing": "unreported",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "standard",
             "game_version": "1.0.884dev",
@@ -21338,8 +21518,8 @@
             "billing": "unreported",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "standard",
             "game_version": "1.0.884dev",
@@ -21654,8 +21834,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "standard",
             "game_version": "1.0.884dev",
@@ -21969,8 +22149,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "standard",
             "game_version": "1.0.884dev",
@@ -22284,8 +22464,8 @@
             "billing": "unreported",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "standard",
             "game_version": "1.0.884dev",
@@ -22600,8 +22780,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "standard",
             "game_version": "1.0.884dev",
@@ -22916,8 +23096,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "standard",
             "game_version": "1.0.884dev",
@@ -23232,8 +23412,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "standard",
             "game_version": "1.0.884dev",
@@ -23548,8 +23728,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "standard",
             "game_version": "1.0.884dev",
@@ -23863,8 +24043,8 @@
             "billing": "unreported",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "standard",
             "game_version": "1.0.884dev",
@@ -24085,8 +24265,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "standard",
             "game_version": "1.0.881dev",
@@ -24346,8 +24526,8 @@
             "billing": "pay_per_use",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "standard",
             "game_version": "1.0.881dev",
@@ -24709,27 +24889,27 @@
           "billing": "built_in",
           "suite": {
             "id": "dune-bench",
-            "version": "1.9.0",
-            "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+            "version": "1.11.0",
+            "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
           },
           "tier": "standard",
           "game_version": "reference controls",
           "harness": {
             "name": "Native QuantBot",
-            "version": "1.9.0",
+            "version": "1.11.0",
             "seat_route": "observer",
             "url": "dune-bench-method.html#how-it-works"
           },
           "run_before_release": false,
           "self_reported": false,
-          "evidence_url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/index.json"
+          "evidence_url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.11.0/index.json"
         }
       },
       {
         "suite": {
           "id": "dune-bench",
-          "version": "1.9.0",
-          "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+          "version": "1.11.0",
+          "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
         },
         "tier": "lite",
         "scoring": "win_rate",
@@ -24741,20 +24921,20 @@
         "models": [],
         "yardstick": {
           "games": 8,
-          "ladder_wins": 4,
+          "ladder_wins": 2,
           "planned_cells": 8,
           "resolved_cells": 8,
           "cells_remaining": 0,
           "reliability_attempts": 8,
-          "wins": 4,
-          "losses": 4,
+          "wins": 2,
+          "losses": 3,
           "draws": 0,
-          "time_limits": 0,
+          "time_limits": 3,
           "reply_failures": 0,
-          "win_rate": 0.5,
+          "win_rate": 0.25,
           "win_seconds": {
-            "median": 1440.328,
-            "n": 4
+            "median": 1512.688,
+            "n": 2
           },
           "calls": {
             "median": 0,
@@ -24772,21 +24952,10 @@
             {
               "map": "2P - 128x128 - 1v1 - Habbanya-Penny Revised",
               "cells": 1,
-              "wins": 1,
+              "wins": 0,
               "losses": 0,
               "draws": 0,
-              "time_limits": 0,
-              "reply_failures": 0,
-              "native": null,
-              "game_versions": []
-            },
-            {
-              "map": "2P - 128x128 - 1v1 - Sihaya-Chvrches",
-              "cells": 1,
-              "wins": 0,
-              "losses": 1,
-              "draws": 0,
-              "time_limits": 0,
+              "time_limits": 1,
               "reply_failures": 0,
               "native": null,
               "game_versions": []
@@ -24803,7 +24972,7 @@
               "game_versions": []
             },
             {
-              "map": "2P - 128x128 Four Quadrants",
+              "map": "3P - 128x128 - FFA - Ergsun-Fwiffo",
               "cells": 1,
               "wins": 0,
               "losses": 1,
@@ -24814,7 +24983,29 @@
               "game_versions": []
             },
             {
-              "map": "2P - 128x31 - 1v1 - Habbanya-Sammy",
+              "map": "4P - 128x128 - Ergsun-Prometh",
+              "cells": 1,
+              "wins": 0,
+              "losses": 0,
+              "draws": 0,
+              "time_limits": 1,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            },
+            {
+              "map": "4P - 128x128 - Moshpit with Garbages",
+              "cells": 1,
+              "wins": 0,
+              "losses": 1,
+              "draws": 0,
+              "time_limits": 0,
+              "reply_failures": 0,
+              "native": null,
+              "game_versions": []
+            },
+            {
+              "map": "5P - 128x128 - All against Atreides",
               "cells": 1,
               "wins": 1,
               "losses": 0,
@@ -24825,7 +25016,7 @@
               "game_versions": []
             },
             {
-              "map": "2P - 128x31 - 1v1 - Tuono-Restal",
+              "map": "5P - 128x128 - Sardaukar Base",
               "cells": 1,
               "wins": 0,
               "losses": 1,
@@ -24836,23 +25027,12 @@
               "game_versions": []
             },
             {
-              "map": "2P - 32x128 - Canyon",
+              "map": "6P - 256x256 - Alkozeltser 4",
               "cells": 1,
               "wins": 0,
-              "losses": 1,
-              "draws": 0,
-              "time_limits": 0,
-              "reply_failures": 0,
-              "native": null,
-              "game_versions": []
-            },
-            {
-              "map": "2P - 64x64 - Bottle Neck",
-              "cells": 1,
-              "wins": 1,
               "losses": 0,
               "draws": 0,
-              "time_limits": 0,
+              "time_limits": 1,
               "reply_failures": 0,
               "native": null,
               "game_versions": []
@@ -24860,31 +25040,31 @@
           ],
           "rank": null,
           "medium": {
-            "games": 0,
-            "resolved_cells": 0,
-            "planned_cells": 0,
+            "games": 2,
+            "resolved_cells": 2,
+            "planned_cells": 2,
             "wins": 0,
-            "losses": 0,
+            "losses": 1,
             "draws": 0,
-            "time_limits": 0,
+            "time_limits": 1,
             "reply_failures": 0
           },
           "hard": {
             "games": 4,
             "resolved_cells": 4,
             "planned_cells": 4,
-            "wins": 3,
+            "wins": 1,
             "losses": 1,
             "draws": 0,
-            "time_limits": 0,
+            "time_limits": 2,
             "reply_failures": 0
           },
           "brutal": {
-            "games": 4,
-            "resolved_cells": 4,
-            "planned_cells": 4,
+            "games": 2,
+            "resolved_cells": 2,
+            "planned_cells": 2,
             "wins": 1,
-            "losses": 3,
+            "losses": 1,
             "draws": 0,
             "time_limits": 0,
             "reply_failures": 0
@@ -24895,27 +25075,27 @@
           "billing": "built_in",
           "suite": {
             "id": "dune-bench",
-            "version": "1.9.0",
-            "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+            "version": "1.11.0",
+            "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
           },
           "tier": "lite",
           "game_version": "reference controls",
           "harness": {
             "name": "Native QuantBot",
-            "version": "1.9.0",
+            "version": "1.11.0",
             "seat_route": "observer",
             "url": "dune-bench-method.html#how-it-works"
           },
           "run_before_release": false,
           "self_reported": false,
-          "evidence_url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/index.json"
+          "evidence_url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.11.0/index.json"
         }
       },
       {
         "suite": {
           "id": "dune-bench",
-          "version": "1.9.0",
-          "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+          "version": "1.11.0",
+          "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
         },
         "tier": "all-against-atreides",
         "scoring": "survival_series",
@@ -25050,27 +25230,27 @@
           "billing": "built_in",
           "suite": {
             "id": "dune-bench",
-            "version": "1.9.0",
-            "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+            "version": "1.11.0",
+            "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
           },
           "tier": "all-against-atreides",
           "game_version": "reference controls",
           "harness": {
             "name": "Native QuantBot",
-            "version": "1.9.0",
+            "version": "1.11.0",
             "seat_route": "observer",
             "url": "dune-bench-method.html#how-it-works"
           },
           "run_before_release": false,
           "self_reported": false,
-          "evidence_url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/index.json"
+          "evidence_url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.11.0/index.json"
         }
       },
       {
         "suite": {
           "id": "dune-bench",
-          "version": "1.9.0",
-          "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+          "version": "1.11.0",
+          "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
         },
         "tier": "core",
         "scoring": "win_rate",
@@ -25167,8 +25347,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "core",
             "game_version": "1.0.884dev",
@@ -25349,8 +25529,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "core",
             "game_version": "1.0.884dev",
@@ -25531,8 +25711,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "core",
             "game_version": "1.0.884dev",
@@ -25714,8 +25894,8 @@
             "billing": "unreported",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "core",
             "game_version": "1.0.884dev",
@@ -25897,8 +26077,8 @@
             "billing": "unreported",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "core",
             "game_version": "1.0.884dev",
@@ -26080,8 +26260,8 @@
             "billing": "unreported",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "core",
             "game_version": "1.0.884dev",
@@ -26263,8 +26443,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "core",
             "game_version": "1.0.884dev",
@@ -26445,8 +26625,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "core",
             "game_version": "1.0.884dev",
@@ -26628,8 +26808,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "core",
             "game_version": "1.0.884dev",
@@ -26811,8 +26991,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "core",
             "game_version": "1.0.884dev",
@@ -26993,8 +27173,8 @@
             "billing": "unreported",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "core",
             "game_version": "1.0.884dev",
@@ -27176,8 +27356,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "core",
             "game_version": "1.0.881dev",
@@ -27385,8 +27565,8 @@
             "billing": "pay_per_use",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "core",
             "game_version": "1.0.881dev",
@@ -27671,27 +27851,27 @@
           "billing": "built_in",
           "suite": {
             "id": "dune-bench",
-            "version": "1.9.0",
-            "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+            "version": "1.11.0",
+            "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
           },
           "tier": "core",
           "game_version": "reference controls",
           "harness": {
             "name": "Native QuantBot",
-            "version": "1.9.0",
+            "version": "1.11.0",
             "seat_route": "observer",
             "url": "dune-bench-method.html#how-it-works"
           },
           "run_before_release": false,
           "self_reported": false,
-          "evidence_url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/index.json"
+          "evidence_url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.11.0/index.json"
         }
       },
       {
         "suite": {
           "id": "dune-bench",
-          "version": "1.9.0",
-          "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+          "version": "1.11.0",
+          "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
         },
         "tier": "full",
         "scoring": "win_rate",
@@ -27827,8 +28007,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "full",
             "game_version": "1.0.881dev",
@@ -28088,8 +28268,8 @@
             "billing": "pay_per_use",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "full",
             "game_version": "1.0.881dev",
@@ -28514,8 +28694,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "full",
             "game_version": "1.0.884dev",
@@ -28829,8 +29009,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "full",
             "game_version": "1.0.884dev",
@@ -29144,8 +29324,8 @@
             "billing": "unreported",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "full",
             "game_version": "1.0.884dev",
@@ -29460,8 +29640,8 @@
             "billing": "unreported",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "full",
             "game_version": "1.0.884dev",
@@ -29776,8 +29956,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "full",
             "game_version": "1.0.884dev",
@@ -30091,8 +30271,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "full",
             "game_version": "1.0.884dev",
@@ -30407,8 +30587,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "full",
             "game_version": "1.0.884dev",
@@ -30723,8 +30903,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "full",
             "game_version": "1.0.884dev",
@@ -31039,8 +31219,8 @@
             "billing": "unreported",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "full",
             "game_version": "1.0.884dev",
@@ -31355,8 +31535,8 @@
             "billing": "subscription",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "full",
             "game_version": "1.0.884dev",
@@ -31670,8 +31850,8 @@
             "billing": "unreported",
             "suite": {
               "id": "dune-bench",
-              "version": "1.9.0",
-              "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+              "version": "1.11.0",
+              "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
             },
             "tier": "full",
             "game_version": "1.0.884dev",
@@ -31923,20 +32103,20 @@
           "billing": "built_in",
           "suite": {
             "id": "dune-bench",
-            "version": "1.9.0",
-            "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+            "version": "1.11.0",
+            "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
           },
           "tier": "full",
           "game_version": "reference controls",
           "harness": {
             "name": "Native QuantBot",
-            "version": "1.9.0",
+            "version": "1.11.0",
             "seat_route": "observer",
             "url": "dune-bench-method.html#how-it-works"
           },
           "run_before_release": false,
           "self_reported": false,
-          "evidence_url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.9.0/index.json"
+          "evidence_url": "https://dunelegacy.com/bench-results/controls/dune-bench/1.11.0/index.json"
         }
       }
     ]

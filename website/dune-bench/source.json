@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/dunecity-project/dunecity",
-  "source_sha": "a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a",
+  "source_sha": "6a454ae9db98609e520fcad26ff772c27178e2fc",
   "suite_id": "dune-bench",
-  "suite_version": "1.9.0",
-  "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48",
+  "suite_version": "1.11.0",
+  "manifest_sha256": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618",
   "suites": {
     "1.0.0": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667",
     "1.1.0": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791",
@@ -15,16 +15,18 @@
     "1.6.0": "4956e838ea2b3c8f81d434763b21fc76bb567d671ac7e386371bd33b045dbd08",
     "1.7.0": "ab8a22b764c604df25b8599539e6598fd20581c310b8aca91a0780e592dc6d9e",
     "1.8.0": "0f4c00b741049d945abd76799d61a4e0d8a9e08f36088608fa98dafc9c0b95c9",
-    "1.9.0": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
+    "1.9.0": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48",
+    "1.10.0": "002866dd73847b6e88dc7674513985c1830b5fce69de1c80ba454ecca0c45130",
+    "1.11.0": "751ab6c336cb1a62945f60589fdae2ec74ae8f227741e5dcf2987be05a15e618"
   },
-  "manifest_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a/benchmarks/dune-bench/1.9.0.json",
-  "protocol_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a/docs/dune-bench/PROTOCOL.md",
-  "agents_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a/docs/dune-bench/AGENTS.md",
-  "agents_sha256": "8efbc9815123424c044e21f6cbf3838c2c86ca0a0e5b26a4abe50e91633cbef5",
-  "result_schema_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a/tools/dune-bench/result.schema.json",
+  "manifest_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/6a454ae9db98609e520fcad26ff772c27178e2fc/benchmarks/dune-bench/1.11.0.json",
+  "protocol_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/6a454ae9db98609e520fcad26ff772c27178e2fc/docs/dune-bench/PROTOCOL.md",
+  "agents_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/6a454ae9db98609e520fcad26ff772c27178e2fc/docs/dune-bench/AGENTS.md",
+  "agents_sha256": "4993a9e0bc1989db3ab5f03d5c8143510940ccd821a2c493861ea3a619450f8c",
+  "result_schema_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/6a454ae9db98609e520fcad26ff772c27178e2fc/tools/dune-bench/result.schema.json",
   "result_schema_sha256": "bd7b031150e9aec8434bf96efd6573a083cf80dbecf7b8bb8050f902c5bc64cc",
   "suite_schema_sha256": "ac619d630032dae6638547299416405ac3d4ba933b72d13a8eeaa41fe646540a",
-  "results_inventory_sha256": "e3b37c19b73197fceff29f5b6e7bdecb430b53b0cc9a6e76d7deb3c2561909a6",
+  "results_inventory_sha256": "75a3a652eef36d26f6e4820ec67d026fe7c2bd1265d7fd3c63a1329027671d41",
   "historical_results": {
     "website/bench-results/history/20261204/claude-claude-fable-5-2-low-core/result.json": "8aae7308f0dda1c772d7b52443a512baa0bb8b5336aad19b4312ecbf008df116",
     "website/bench-results/history/20261204/claude-claude-haiku-5-5-low-core/result.json": "96c5ecbed6cf0544a2d662182aef5e6f54e5a961cf688a591882f3cdbabf4760",
@@ -44,6 +46,8 @@
     "website/bench-results/history/20261204/omp-openai-codex-gpt-6-astra-low-core/result.json": "59c078d103b25ff612b004050defa941e8ba335eea8bb733095f3b88beb970a3",
     "website/bench-results/history/20261204/omp-openai-codex-gpt-6-luna-low-core/result.json": "e80c6c7959cd3b72c3ce9691d7e58640d27ed46e0491d53502e38593c5873989"
   },
+  "bootstrap_url": "https://dunelegacy.com/dune-bench/bootstrap.py",
+  "bootstrap_sha256": "e0e1434049ced2ae24a8ae9366db8be6741f18c3a78899c549ea5f0beab8593d",
   "controls_source_sha": "a3f1003ac81bc9b52c6e95e357b23b36a070dac9",
   "tiers": {
     "smoke": {
@@ -115,7 +119,7 @@
       ]
     },
     "lite": {
-      "description": "Dune Bench Lite (8 popular 2P maps, informed-v2 adaptive learning, 45-minute draw limit): eight popular real community maps chosen from metaserver play telemetry (Habbanya-Penny Revised, Bottle Neck, Habbanya-Sammy, Canyon, Sihaya-Chvrches, Tuono-Restal, Tuono-Orac, Four Quadrants; no random generated maps). Balanced 4 Hard / 4 Brutal, 4 Harkonnen / 4 Atreides, 4 normal / 4 swapped starts, vanilla, fog off, concrete-first and loss-on-last-building enabled. Plays sequentially with the informed-v2 seat; between every game the same model reviews its game logs, combat record, losses and native benchmark and carries an updated transferable strategy memory into the next map. Ranked by win rate across all 8 games.",
+      "description": "Dune Bench Lite (8 popular community maps \u2014 2 Medium, 3 Hard, 2 Brutal + All against Atreides 1v4 vs Hard AI Players, informed-v2 adaptive learning, 45-minute draw limit): Habbanya-Penny Revised (1v1 Medium), Moshpit with Garbages (4P FFA Medium), Ergsun-Fwiffo (3P FFA Hard), Ergsun-Prometh (4P FFA Hard), Alkozeltser 4 (6P FFA Hard), Tuono-Orac (1v1 Brutal), Sardaukar Base (5P FFA Brutal), and All against Atreides (1v4 vs four AI Player Hard opponents, QuantBot Brutal fighter). No random generated maps. Balanced 4 Harkonnen / 4 Atreides, vanilla, fog off, concrete-first and loss-on-last-building enabled. Plays sequentially with informed-v2; between every game the same model reviews its visible logs, combat record, losses and native benchmark and carries an updated transferable strategy memory into the next map. Ranked by win rate across all 8 games.",
       "cell_count": 8,
       "ranked": true,
       "scoring": "win_rate",
@@ -132,8 +136,8 @@
     }
   },
   "quantbot": {
-    "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a/benchmarks/dune-bench/1.9.0-controls.json",
-    "index_sha256": "61c72c8bde2be05101617ca301a0d43b1d9fb571fbccb6f4fcb1347a7796929a",
+    "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/6a454ae9db98609e520fcad26ff772c27178e2fc/benchmarks/dune-bench/1.11.0-controls.json",
+    "index_sha256": "96beab74de7bb51f9135e3d4db89cf3109a6f2fe31f243dda500a00e5e692030",
     "tiers": {
       "smoke": {
         "total": 2,
@@ -167,9 +171,9 @@
       },
       "lite": {
         "total": 8,
-        "wins": 4,
-        "losses": 4,
-        "time_limits": 0
+        "wins": 2,
+        "losses": 3,
+        "time_limits": 3
       }
     }
   }
