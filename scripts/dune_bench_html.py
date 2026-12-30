@@ -216,7 +216,12 @@ def harness_cell(model):
     url = harness['url']
     if url.startswith('#'):
         url = 'dune-bench-method.html' + url
-    return cell(link(f'{harness["name"]} {harness["version"]}', url), markup=True)
+    flags = [flag for cond, flag in ((harness.get('human_in_the_loop'), 'Human-assisted'),
+                                     (harness.get('learns_across_games'), 'Learns between games')) if cond]
+    markup = link(f'{harness["name"]} {harness["version"]}', url)
+    if flags:
+        markup += f'<small>{text("; ".join(flags))}</small>'
+    return cell(markup, markup=True)
 
 
 def survival_rounds_text(model):

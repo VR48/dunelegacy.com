@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "suite_id": "dune-bench",
+  "suite_version": "1.9.0",
+  "seat_route": "observer",
+  "status": "recorded",
+  "record_kind": "native_control_record",
+  "id": "native-96946466cde540a392cddd9e1c357e0d",
+  "cell_id": "lite-r7-tuono-orac-brutal-atreides-g43-p0",
+  "game_id": "96946466cde540a392cddd9e1c357e0d",
+  "outcome": "won",
+  "cycle": 71642,
+  "digest": "11278254955279117791",
+  "simulated_seconds": 1146.272,
+  "wall_seconds": 5.290600084000005,
+  "model_calls": 0,
+  "model_cost_usd": 0,
+  "house": "atreides",
+  "difficulty": "brutal",
+  "game_seed": 43,
+  "start_slot": 0,
+  "cell": {
+    "id": "lite-r7-tuono-orac-brutal-atreides-g43-p0",
+    "tiers": [
+      "lite"
+    ],
+    "map": {
+      "source": "data/maps/multiplayer/2P - 128x128 - 1v1 - Tuono-Orac.ini",
+      "name": "2P - 128x128 - 1v1 - Tuono-Orac",
+      "sha256": "1515efd140b3dbb7c5b38329e30998a53bd7991f7bbe6cdfa86873620c1982a1"
+    },
+    "mode": "vanilla",
+    "starting_kit": {
+      "base": "authored",
+      "army_selector": 0,
+      "army_budget": 0,
+      "city_selector": 0
+    },
+    "credits": 2000,
+    "tech": 8,
+    "fog": false,
+    "time_limit_seconds": 2700,
+    "difficulty": "brutal",
+    "house": "atreides",
+    "game_seed": 43,
+    "start_slot": 0,
+    "cadence": "informed-v2",
+    "loss_on_last_building": true,
+    "concrete_first": true,
+    "series_id": "lite",
+    "round": 7,
+    "total_rounds": 8,
+    "expected_control": {
+      "reference": null,
+      "outcome": null,
+      "digest": null,
+      "simulated_seconds": null
+    }
+  },
+  "recording": {
+    "repository": "https://github.com/dunecity-project/dunecity",
+    "source_sha": "cff9a488481a9746b1f91bce214b1b2ee1ecf956",
+    "collector_source_sha": "cff9a488481a9746b1f91bce214b1b2ee1ecf956",
+    "recipe": "dune-bench-native-observer-release-v1",
+    "build_recipe": "dune-bench-native-release-v1",
+    "build_inputs_sha256": "f05676c37e155c31f14bde97d18a5c0f6a3f810db74cc970e119222f3a5021a3",
+    "binary_sha256": "3b3a9599863356b98b287adb55d9895ba0f119d7ef9373a0044bbfcd149b70c9",
+    "data_sha256": "65a5464459e8b12132abe990d25eca50dcb20900bc7f4b58b78c26062c21a1d0",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "build_description": "Detached observer; Ninja Release; direct P2P OFF; sanitizers OFF; Apple clang version 21.0.0 (clang-2100.1.1.101)"
+  },
+  "native_control": {
+    "schema_version": 1,
+    "cell_id": "lite-r7-tuono-orac-brutal-atreides-g43-p0",
+    "mode": "seat-none",
+    "seat_route": "observer",
+    "provenance": {
+      "source_sha": "cff9a488481a9746b1f91bce214b1b2ee1ecf956",
+      "binary_sha256": "3b3a9599863356b98b287adb55d9895ba0f119d7ef9373a0044bbfcd149b70c9",
+      "data_sha256": "65a5464459e8b12132abe990d25eca50dcb20900bc7f4b58b78c26062c21a1d0",
+      "runtime_receipt": "evidence://native-control/lite-190-runtime.json",
+      "runtime_receipt_sha256": "3d166c5a098caa37f6a3fb477e4ac57a6c1524c9f6fa6f718f66d5925c84ebe3",
+      "driver_sha256": "de14abd424288f3ba6e0bcea33aa569311f4cd3844eb2b91f275d660f2e0e19c",
+      "manifest_sha256": "2c3c74687e5685f97ca7b51d9ebd3fb9df4f3998c4fc8654afbecd3b66d9a894",
+      "source_root": "evidence://native-control/dune-bench-lite",
+      "collector_source_sha": "cff9a488481a9746b1f91bce214b1b2ee1ecf956",
+      "seat_route": "observer"
+    },
+    "native_summary_source_sha": "cff9a488481a9746b1f91bce214b1b2ee1ecf956",
+    "native_source_fingerprint_sha256": "6f6239189d79f821961fb1cfc0097f815a8b17cbd8f4d91ff463c762a1a95b26",
+    "native_summary_sha256": "aaaaa3f714c8c6e4d89296737fd0c145f9c0a0711dbacc42db485f93d6b82967",
+    "native_log_sha256": "1339c3a5b504e0475e4d879ff044eae2cc82f49b505d1dfcf228cfc4b99b053c",
+    "income_counter": "state_snapshot.economy.harvested_spice_total",
+    "model_calls": 0,
+    "cost_usd": 0,
+    "houses": {},
+    "outcome": "won",
+    "cycle": 71642,
+    "simulated_seconds": 1146.272,
+    "digest": "11278254955279117791",
+    "checkpoints": {
+      "3750": "4732595358283326712",
+      "7500": "3775948510738289668",
+      "11250": "12727373772149016634",
+      "15000": "2323350939269361469",
+      "18750": "10043753996768609338",
+      "22500": "7011523767137555294",
+      "26250": "2121911862660230154",
+      "30000": "15428027734525380300",
+      "33750": "12634423502794826463",
+      "37500": "4609585261990745836",
+      "41250": "11559596935827203524",
+      "45000": "14254161757855190292",
+      "48750": "15680840743006121756",
+      "52500": "6289817470225488450",
+      "56250": "12081594997043669952",
+      "60000": "9263121924706132197",
+      "63750": "13349035119754190394",
+      "67500": "3774581319416731530",
+      "71250": "6757939637672809308",
+      "71642": "11278254955279117791"
+    },
+    "game_id": "96946466cde540a392cddd9e1c357e0d",
+    "first_yards": [
+      [
+        63,
+        34
+      ]
+    ],
+    "initial_positions": {
+      "construction_yards": [],
+      "mcvs": [
+        {
+          "at": [
+            63,
+            34
+          ],
+          "can_deploy": true,
+          "hp": 150,
+          "id": 1,
+          "item": 34,
+          "max_hp": 150,
+          "name": "MCV"
+        }
+      ]
+    },
+    "final_houses": {},
+    "capabilities": {
+      "plan_building_sites": true,
+      "quantbot_ai_plan_building": false
+    },
+    "native_evidence": {
+      "observer_roster": [
+        {
+          "match_id": "96946466cde540a392cddd9e1c357e0d",
+          "game_id": "96946466cde540a392cddd9e1c357e0d",
+          "house": "1",
+          "team": "1",
+          "player_id": "17",
+          "class": "qBotBrutal",
+          "preset": "none",
+          "registered_humans": "0",
+          "observing": "1",
+          "plan_building_sites": "1",
+          "plain_control": "0"
+        }
+      ],
+      "observing": [],
+      "roster": [],
+      "finals": [
+        {
+          "cycle": 71642,
+          "digest": "11278254955279117791"
+        }
+      ],
+      "termination": {
+        "level": "4",
+        "seed": "43",
+        "partner": "brutal",
+        "enemy": "brutal",
+        "cycle": "71642",
+        "outcome": "won"
+      }
+    },
+    "wall_seconds": 5.290600084000005
+  },
+  "original_evidence": {
+    "capabilities.json": {
+      "sha256": "7fd4a104794c94d2c8cb7725e8a4f2fa7397bca4370dd6719f9c8c15ee84020b",
+      "bytes": 72,
+      "exported": false
+    },
+    "cell.json": {
+      "sha256": "a5d168a36d61b43e6eecc764d3c1fd0c4ae9d9d1f010569d982bab0b94f424f4",
+      "bytes": 876,
+      "exported": false
+    },
+    "final-state.json": {
+      "sha256": "09e1e1121b19fdd471c6d23d6fa4551aa2f560d9c1e8c83d04a07edae14514cf",
+      "bytes": 199563,
+      "exported": false
+    },
+    "game/dunecity-crash.log": {
+      "sha256": "1339c3a5b504e0475e4d879ff044eae2cc82f49b505d1dfcf228cfc4b99b053c",
+      "bytes": 179540,
+      "exported": false
+    },
+    "game/run.log": {
+      "sha256": "1339c3a5b504e0475e4d879ff044eae2cc82f49b505d1dfcf228cfc4b99b053c",
+      "bytes": 179540,
+      "exported": false
+    },
+    "game/summary.json": {
+      "sha256": "aaaaa3f714c8c6e4d89296737fd0c145f9c0a0711dbacc42db485f93d6b82967",
+      "bytes": 469,
+      "exported": false
+    },
+    "initial-state.json": {
+      "sha256": "74c9efc04ddc65b4af1d72b7150a822a9ec9fe977f2c83be601f76ab37d8f270",
+      "bytes": 7587,
+      "exported": false
+    },
+    "launcher.log": {
+      "sha256": "27d93e88e3a3201cd4d7156207a0328e334e4dec588c006670a857c4f0cddb62",
+      "bytes": 203,
+      "exported": false
+    },
+    "native-control.json": {
+      "sha256": "445aba8101dfee725fc6fe92a636249c1b6a1b438a17268ba74aa116d2c734aa",
+      "bytes": 4535,
+      "exported": false
+    },
+    "native-outcome.json": {
+      "sha256": "4653facee20b98aef7f289e44b04201b9a68d2b24380b6874074d8f5d1616ece",
+      "bytes": 2148,
+      "exported": false
+    },
+    "turns.jsonl": {
+      "sha256": "97da5b7d501eef919f7f10ab1ef268ca9fb8f58de9fa3dc3edcbe982bb9ab2a4",
+      "bytes": 1397146,
+      "exported": false
+    }
+  }
+}

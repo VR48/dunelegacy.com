@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "repository": "https://github.com/dunecity-project/dunecity",
-  "source_sha": "1d93d972ff956aec437bc7ec47aeace5fdcb956b",
+  "source_sha": "a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a",
   "suite_id": "dune-bench",
-  "suite_version": "1.6.0",
-  "manifest_sha256": "4956e838ea2b3c8f81d434763b21fc76bb567d671ac7e386371bd33b045dbd08",
+  "suite_version": "1.9.0",
+  "manifest_sha256": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48",
   "suites": {
     "1.0.0": "5190075d55eda0fc9588fe81dccdcfd748c76522a215a994dced9af2de4ec667",
     "1.1.0": "e571d4eabf951d183d1e6fb43d779f638462c412f4e24fd9834f61d099027791",
@@ -12,16 +12,19 @@
     "1.3.0": "c4fa7aeff5a58febc4cf27aa58ec89c58eee37e32acebcd8143938d8ff02871a",
     "1.4.0": "45266aa516354522591de6142aabef3b981ab472721a2bdbd2415a58bad88458",
     "1.5.0": "38ae9ee2de72ad7ab5033dd287ed212ec675a6029d4b48532cee990b856449d5",
-    "1.6.0": "4956e838ea2b3c8f81d434763b21fc76bb567d671ac7e386371bd33b045dbd08"
+    "1.6.0": "4956e838ea2b3c8f81d434763b21fc76bb567d671ac7e386371bd33b045dbd08",
+    "1.7.0": "ab8a22b764c604df25b8599539e6598fd20581c310b8aca91a0780e592dc6d9e",
+    "1.8.0": "0f4c00b741049d945abd76799d61a4e0d8a9e08f36088608fa98dafc9c0b95c9",
+    "1.9.0": "7fc0a2b969cf4eafbcf4dad222d085227b04fe757ea5b3d743dad0941ecadc48"
   },
-  "manifest_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/1d93d972ff956aec437bc7ec47aeace5fdcb956b/benchmarks/dune-bench/1.6.0.json",
-  "protocol_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/1d93d972ff956aec437bc7ec47aeace5fdcb956b/docs/dune-bench/PROTOCOL.md",
-  "agents_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/1d93d972ff956aec437bc7ec47aeace5fdcb956b/docs/dune-bench/AGENTS.md",
+  "manifest_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a/benchmarks/dune-bench/1.9.0.json",
+  "protocol_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a/docs/dune-bench/PROTOCOL.md",
+  "agents_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a/docs/dune-bench/AGENTS.md",
   "agents_sha256": "8efbc9815123424c044e21f6cbf3838c2c86ca0a0e5b26a4abe50e91633cbef5",
-  "result_schema_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/1d93d972ff956aec437bc7ec47aeace5fdcb956b/tools/dune-bench/result.schema.json",
+  "result_schema_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a/tools/dune-bench/result.schema.json",
   "result_schema_sha256": "bd7b031150e9aec8434bf96efd6573a083cf80dbecf7b8bb8050f902c5bc64cc",
-  "suite_schema_sha256": "65d8f7c0a7b72e94085f033a00f2cd44c40c8634acfb2762afae9686789baf86",
-  "results_inventory_sha256": "ac05e1a4332c0bc8d33bc58308c084922e83355a830cc85f64cf5bbfc7b6f700",
+  "suite_schema_sha256": "ac619d630032dae6638547299416405ac3d4ba933b72d13a8eeaa41fe646540a",
+  "results_inventory_sha256": "e3b37c19b73197fceff29f5b6e7bdecb430b53b0cc9a6e76d7deb3c2561909a6",
   "historical_results": {
     "website/bench-results/history/20261204/claude-claude-fable-5-2-low-core/result.json": "8aae7308f0dda1c772d7b52443a512baa0bb8b5336aad19b4312ecbf008df116",
     "website/bench-results/history/20261204/claude-claude-haiku-5-5-low-core/result.json": "96c5ecbed6cf0544a2d662182aef5e6f54e5a961cf688a591882f3cdbabf4760",
@@ -96,7 +99,7 @@
       ]
     },
     "all-against-atreides": {
-      "description": "All against Atreides (5-round informed adaptive, 90-minute draw limit): the bundled 5P 128x128 custom map, vanilla, frozen game options, no fog of war (total map visibility). Atreides (100,000 credits, tech 8) with QuantBot Brutal commanding its army vs four AI Player Hard houses (Harkonnen, Ordos, Fremen, Sardaukar). The informed-v2 seat gives the model a written manual of the rules, tech tree, initial conditions, enemy and terrain; an exact per-turn intelligence section (enemy forces and buildings, harvesters and projected income per house, army positions and threats, QuantBot posture, and its own army's kills, losses, K/D and damage per turn, over time and per wave beside the native game); an early-attack order that QuantBot applies (no retreat; QuantBot still launches its own waves, and each one wakes the model); a decision journal it keeps and reviews; and same-turn correction of rejected orders. Plays up to 5 sequential rounds on the same map; between rounds the model reviews its decisions, QuantBot's log, its army's combat record and its losses and updates its strategy memory. Stops early on first win (earlier round = better score); otherwise graded by longest survival time up to the 90-minute draw. Native benchmark: QuantBot Brutal wins 1-shot in ~32 minutes. Not comparable with 1.5.0 scores.",
+      "description": "All against Atreides (5-round informed adaptive, 90-minute draw limit): the bundled 5P 128x128 custom map, vanilla, frozen game options, no fog of war (total map visibility). Atreides (100,000 credits, tech 8) with QuantBot Brutal commanding its army vs four AI Player Hard houses (Harkonnen, Ordos, Fremen, Sardaukar). The informed-v2 seat gives the model a written manual of the rules, tech tree, initial conditions, enemy and terrain; an exact per-turn intelligence section (enemy forces and buildings, harvesters and projected income per house, army positions and threats, QuantBot posture, and its own army's kills, losses, K/D and damage per turn, over time and per wave beside the native game); an early-attack order that QuantBot applies (no retreat; QuantBot still launches its own waves, and each one wakes the model); a decision journal it keeps and reviews; and same-turn correction of rejected orders. Plays up to 5 sequential rounds on the same map; between rounds the model reviews its decisions, QuantBot's log, its army's combat record and its losses and updates its strategy memory. Stops early on first win (earlier round = better score); otherwise graded by longest survival time up to the 90-minute draw. Native benchmark: QuantBot Brutal wins 1-shot in ~32 minutes. From 1.7.0 the seat loses as soon as its last building other than walls and parks is destroyed, even with units left, so a loss's survival time ends when that building fell. From 1.8.0 the seat's Construction Yard Concrete first switch is on: each building the seat plans gets the slabs its footprint lacks planned ahead of it and stands at full health; the combat record and benchmark page show native QuantBot's results and army share per unit type beside the seat's. Not comparable with 1.7.0 scores.",
       "cell_count": 5,
       "ranked": true,
       "scoring": "survival_series",
@@ -110,11 +113,27 @@
         2,
         40
       ]
+    },
+    "lite": {
+      "description": "Dune Bench Lite (8 popular 2P maps, informed-v2 adaptive learning, 45-minute draw limit): eight popular real community maps chosen from metaserver play telemetry (Habbanya-Penny Revised, Bottle Neck, Habbanya-Sammy, Canyon, Sihaya-Chvrches, Tuono-Restal, Tuono-Orac, Four Quadrants; no random generated maps). Balanced 4 Hard / 4 Brutal, 4 Harkonnen / 4 Atreides, 4 normal / 4 swapped starts, vanilla, fog off, concrete-first and loss-on-last-building enabled. Plays sequentially with the informed-v2 seat; between every game the same model reviews its game logs, combat record, losses and native benchmark and carries an updated transferable strategy memory into the next map. Ranked by win rate across all 8 games.",
+      "cell_count": 8,
+      "ranked": true,
+      "scoring": "win_rate",
+      "adaptive_rounds": true,
+      "stop_on_win": false,
+      "estimated_calls": [
+        180,
+        900
+      ],
+      "estimated_m4_cost_usd": [
+        2,
+        12
+      ]
     }
   },
   "quantbot": {
-    "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/1d93d972ff956aec437bc7ec47aeace5fdcb956b/benchmarks/dune-bench/1.6.0-controls.json",
-    "index_sha256": "5a68e690e653163686d25c436e9ab16134b39a1f3322a64648521efbc1412999",
+    "index_url": "https://raw.githubusercontent.com/dunecity-project/dunecity/a3b2948bb7bbf34e1aa3e874ba3b7f644a13c63a/benchmarks/dune-bench/1.9.0-controls.json",
+    "index_sha256": "61c72c8bde2be05101617ca301a0d43b1d9fb571fbccb6f4fcb1347a7796929a",
     "tiers": {
       "smoke": {
         "total": 2,
@@ -144,6 +163,12 @@
         "total": 5,
         "wins": 5,
         "losses": 0,
+        "time_limits": 0
+      },
+      "lite": {
+        "total": 8,
+        "wins": 4,
+        "losses": 4,
         "time_limits": 0
       }
     }
