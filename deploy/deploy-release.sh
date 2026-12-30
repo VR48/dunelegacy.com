@@ -18,7 +18,8 @@ if [[ ! -d "$REPOSITORY_ROOT/.git" ]]; then
     git clone --filter=blob:none "$REPOSITORY_URL" "$REPOSITORY_ROOT"
 fi
 git -C "$REPOSITORY_ROOT" remote set-url origin "$REPOSITORY_URL"
-git -C "$REPOSITORY_ROOT" fetch --quiet --no-tags origin main "$DEPLOY_REVISION"
+# Without the lock: the background "git gc" a fetch may start would hold it long after this deployment.
+git -C "$REPOSITORY_ROOT" fetch --quiet --no-tags origin main "$DEPLOY_REVISION" 9>&-
 git -C "$REPOSITORY_ROOT" merge-base --is-ancestor "$DEPLOY_REVISION" origin/main || {
     echo 'Refusing website source outside trusted main history' >&2; exit 1;
 }
