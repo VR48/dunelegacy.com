@@ -278,5 +278,31 @@
             console.error(error);
         }
     }
+    async function playerRuns() {
+        const response = await fetch('/metaserver/dune-bench.php', {cache: 'no-store'});
+        if (!response.ok) throw new Error('Player runs unavailable');
+        const {runs} = await response.json();
+        if (!runs.length) return;
+        // By test, newest version first, then the best score, then the newest run.
+        runs.sort((a, b) => a.tier.localeCompare(b.tier) || b.suite.localeCompare(a.suite, undefined, {numeric: true})
+            || b.wins / b.games - a.wins / a.games || b.submitted_at.localeCompare(a.submitted_at));
+        byId('bench-player-runs').replaceChildren(...runs.map(run => {
+            const row = document.createElement('tr');
+            add(row, run.model, null, true);
+            add(row, run.name);
+            add(row, run.tier, run.suite);
+            add(row, `${run.wins}/${run.games} (${number(run.wins / run.games * 100)}%)`);
+            add(row, wld(run));
+            add(row, `${run.quantbot_wins}/${run.games}`);
+            add(row, run.effort);
+            add(row, run.game);
+            add(row, new Date(run.submitted_at).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}));
+            return row;
+        }));
+    }
     render();
+    playerRuns().catch(error => {
+        byId('bench-player-runs').querySelector('td').textContent = 'Player runs could not be loaded.';
+        console.error(error);
+    });
 })();

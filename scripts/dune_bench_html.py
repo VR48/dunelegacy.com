@@ -27,10 +27,6 @@ class Elements(HTMLParser):
     def handle_starttag(self, tag, attributes):
         attributes = dict(attributes)
         key = attributes.get('id')
-        if 'data-bench-instructions' in attributes:
-            key = '@instructions'
-        if 'data-bench-core-budgets' in attributes:
-            key = '@budgets'
         start = self._position()
         if tag not in VOID:
             self.stack.append((tag, key, start, start + len(self.get_starttag_text()), attributes))
@@ -83,16 +79,6 @@ def clock(seconds):
     return f'{seconds // 60}:{seconds % 60:02d}'
 
 
-def duration(seconds):
-    if seconds >= 3600:
-        amount, unit = round(seconds / 3600, 1), 'hour'
-    elif seconds >= 60:
-        amount, unit = int(seconds / 60 + .5), 'minute'
-    else:
-        amount, unit = seconds, 'second'
-    return f'{number(amount)} {unit}{"" if amount == 1 else "s"}'
-
-
 def stamp(value):
     date = datetime.fromisoformat(value.replace('Z', '+00:00')).astimezone(ZoneInfo('Australia/Melbourne'))
     return f'{date.day} {date:%B %Y at %H:%M} {date.tzname()}'
@@ -111,62 +97,6 @@ def cell(value, detail=None, *, heading=False, markup=False):
 
 def row(values):
     return '<tr>' + ''.join(values) + '</tr>'
-
-
-def table(headers, rows, caption):
-    return ('<div class="bench-table-wrap" tabindex="0" role="region" aria-label="' + text(caption) + '">'
-            '<table class="bench-table"><caption>' + text(caption) + '</caption><thead><tr>'
-            + ''.join(f'<th scope="col">{text(header)}</th>' for header in headers)
-            + '</tr></thead><tbody>' + ''.join(row([cell(value, heading=index == 0) for index, value in enumerate(values)]) for values in rows)
-            + '</tbody></table></div>')
-
-
-def instructions(pin, mode):
-    rows = []
-    for tier, settings in pin['tiers'].items():
-        reference = pin['quantbot']['tiers'][tier]
-        score = f'{reference["wins"]}/{reference["total"]}'
-        if reference['time_limits']:
-            score += f'; {reference["time_limits"]} draws'
-        minimum, maximum = settings['estimated_calls']
-        costs = settings['estimated_m4_cost_usd']
-        rows.append([tier, settings['cell_count'], score, f'{number(minimum)} to {number(maximum)}',
-                     f'{duration(minimum * 5)} to {duration(maximum * 5)}', f'${costs[0]} to ${costs[1]}'])
-    result = table(['Tier', 'Games', 'QuantBot reference', 'Decision calls, estimate', 'Model-wait time, estimate', 'M4 cost/tier, estimate (USD)'], rows,
-                   f'Suite {pin["suite_version"]} · dune-bench-1.0.0 · standard is the default ranked tier; smoke is not ranked.')
-    result += paragraph('Verified from clean clones: macOS build, 10 controls and model run; Linux build and 10 controls.')
-    result += paragraph('Planning estimates use historical M4 ranges and assume five seconds per decision, not measured wall times, provider quotes or spending caps. Add simulation, startup and build time; larger models can cost more.')
-    if mode == 'tiers':
-        return result
-    opened = ' open' if mode == 'full' else ''
-    result += f'<details class="bench-details" id="harness-example"{opened}><summary>Set up your own harness</summary><p class="bench-fine">'
-    result += link('Set up your own harness', 'dune-bench-harness.html') + '. Start with a working script, without an AI account or API key. Includes downloads, installation, the connection to the game and troubleshooting.</p></details>'
-    rules = [
-        ['Model identity', 'Name the model actually called. Do not label scripted policies as an AI model.'],
-        ['Provider errors', 'Void infrastructure attempts, not losses. Keep evidence; stop on HTTP 402, restore balance and resume the same directory.'],
-        ['Reply errors', 'Exactly one correction; a second reply failure costs the cell. First resolved attempt counts.'],
-        ['Human help and learning', 'Declare assistance, prompts, tools, memory, playbooks, learning and game order. External submissions are self-reported.'],
-        ['Game boundary', 'Do not change game/data/cells, native permissions or pause rules. Do not read hidden state, private logs or native pipes.'],
-        ['Suite version', 'Major: protocol/scoring/authority. Minor: cells or settings. Patch: compatible fixes or clarification. Keep tier, build, route and harness labels separate.'],
-    ]
-    docs = 'https://github.com/dunecity-project/dunecity/blob/dune-bench-1.0.0/docs/dune-bench/'
-    result += f'<details class="bench-details" id="submission-rules"{opened}><summary>Valid runs, submissions and versions</summary>'
-    result += table(['Rule', 'Requirement'], rules, 'Suite 1.0.0 · vanilla, fog off, real observer route. Historical human-seat rows remain pre-release.')
-    result += '<p class="bench-fine">Validate result.json, preserve its hashed evidence and ' + link('open a result PR', 'https://github.com/VR48/dunelegacy.com/compare?template=bench-result.md')
-    result += ' adding website/bench-results/submissions/RUN_ID.json. Include model/effort, harness version/configuration, game source SHA and evidence URL. ' + link('Submission rules', docs + 'SUBMITTING.md') + '.</p>'
-    return result + link('Suite settings, map caveats and version history', docs + 'SUITE.md') + '</details>'
-
-
-def budgets(data):
-    rows = []
-    for model in sorted((model for model in data['models'] if model['model'] == 'MiniMax-M4'), key=lambda model: model['effort'] != 'low'):
-        budget = model['budget']
-        wall = budget['wall_seconds']
-        timing = f'Not fully recorded (n={wall["n"]})' if wall['total'] is None else f'{duration(wall["total"])} summed; {int(wall["minimum"] / 60 + .5)} to {int(wall["maximum"] / 60 + .5)} min/cell (n={wall["n"]})'
-        cost = 'Unknown' if budget['cost_usd'] is None else f'${budget["cost_usd"]:.2f}'
-        rows.append([model['name'], model['effort'], f'{model["resolved_cells"]}/{model["planned_cells"]}', number(budget['model_calls']), cost, timing])
-    return table(['Model', 'Thinking', 'Resolved cells', 'Total calls', 'Total cost (USD)', 'Recorded cell wall time'], rows,
-                 'Observed pre-release core runs, not current price quotes: one complete eight-cell ladder per row.')
 
 
 def model_name(model):
@@ -433,20 +363,10 @@ def method(data):
 def render_pages(repo, data, *, check=False):
     from site_navigation import render_page
     website = repo / 'website'
-    for filename in ('dune-bench.html', 'dune-bench-run.html', 'dune-bench-method.html', 'dune-bench-harness.html'):
+    for filename, content in (('dune-bench.html', board), ('dune-bench-method.html', method)):
         path = website / filename
         source = path.read_text()
-        elements = Elements(source).elements
-        mode = elements['@instructions'][3]['data-bench-instructions']
-        values, visibility = {'@instructions': instructions(data['public_suite']['source'], mode)}, {}
-        if filename == 'dune-bench.html':
-            more, visibility = board(data)
-            values.update(more)
-        elif filename == 'dune-bench-method.html':
-            more, visibility = method(data)
-            values.update(more)
-        elif filename == 'dune-bench-harness.html':
-            values['@budgets'] = budgets(data)
+        values, visibility = content(data)
         result = render_page(rewrite(source, values, visibility), filename)
         if result != source:
             if check:

@@ -171,13 +171,16 @@ the old request or replace its manifest/assets.
 
 ## Refresh Dune Bench
 
-The score tables at `/dune-bench.html`, method at `/dune-bench-method.html` and
-run instructions at `/dune-bench-run.html` read one checked-in snapshot:
-`website/data/dune-bench.json`. The newcomer walkthrough is `/dune-bench-harness.html`.
-Refreshing the snapshot never calls a model or runs a game.
+Players' runs need no refresh: the game posts them to `/metaserver/dune-bench.php`, which
+checks and counts them and lists them under **Player runs** on `/dune-bench.html`. They are
+kept in `dune-bench/` in the metaserver's data folder. To take one down, delete its entry
+from `runs.json` there.
 
-All four benchmark pages contain their instructions, rules and tables in the
-served HTML. `python3 scripts/build-dune-bench.py --refresh-metadata` regenerates
+The other score tables at `/dune-bench.html` and the method at `/dune-bench-method.html` read
+one checked-in snapshot: `website/data/dune-bench.json`. `/dune-bench-run.html`, the page for
+players, is written by hand. Refreshing the snapshot never calls a model or runs a game.
+
+The score and method pages contain their tables in the served HTML. `python3 scripts/build-dune-bench.py --refresh-metadata` regenerates
 that content from the snapshot without running games. `--validate-submissions`
 also rejects stale static pages. JavaScript only enhances leaderboard sorting
 and the setup selector; it is not needed to read the benchmark.
@@ -198,7 +201,7 @@ python3 deploy/test-web-sync.py
 python3 -m http.server 8765 --directory website
 ```
 
-Submissions live at `website/bench-results/submissions/RUN_ID.json`. The vendored
+Our own runs live at `website/bench-results/submissions/RUN_ID.json`. The vendored
 Draft 2020-12 schema and semantic checks reject invalid envelopes, duplicate
 cells, inconsistent summaries, resolved-cell replays and mismatched manifests.
 Every external submission is labelled self-reported, regardless of its own
@@ -216,6 +219,8 @@ python3 scripts/build-dune-bench.py \
 python3 scripts/build-dune-bench.py --refresh-submissions
 python3 scripts/build-dune-bench.py --validate-submissions
 ```
+
+Import a new suite version before the game release that ships it, or its players' runs are refused.
 
 The suite importer reads immutable Git blobs for the manifest, schemas and
 `docs/dune-bench/AGENTS.md`. The public agent guide stays byte-for-byte identical.

@@ -13,7 +13,7 @@ on:
       - 'website/dune-bench.html'
       - 'website/dune-bench-run.html'
       - 'website/dune-bench-method.html'
-      - 'website/dune-bench-harness.html'
+      - 'metaserver/dune-bench*'
       - 'website/dune-bench/**'
       - 'website/js/dune-bench.js'
       - 'website/css/dune-bench.css'

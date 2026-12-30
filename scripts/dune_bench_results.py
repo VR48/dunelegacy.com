@@ -16,6 +16,7 @@ REPOSITORY = 'https://github.com/dunecity-project/dunecity'
 RAW = 'https://raw.githubusercontent.com/dunecity-project/dunecity'
 RESULTS_ORIGIN = 'https://dunelegacy.com'
 RESULTS_INVENTORY = Path('bench-results/inventory-final.json')
+PLAYER_SUITES = 'metaserver/dune-bench-suites.json'
 PRIVATE = re.compile(r'/Users/|/home/|/private/|/tmp/|\b[A-Za-z]:[\\/]|\bsk-[A-Za-z0-9]|"(?:api_key|authorization|password|access_token|refresh_token|session_id)"\s*:', re.I)
 
 
@@ -44,7 +45,7 @@ def write_changed(path, content):
 
 
 def result_evidence(result):
-    yield from result['integrity']['evidence']
+    yield from result.get('integrity', {}).get('evidence', [])
     for collection in (result['cells'], result['pending_attempts']):
         for cell in collection:
             yield from cell.get('evidence', ())
@@ -236,6 +237,21 @@ def register_controls(repo, source, sha):
     return inventory
 
 
+def player_suites(repo, pin):
+    """What metaserver/dune-bench.php needs to check a run sent from the game: each win-rate test's games."""
+    suites = {}
+    for version, sha in pin['suites'].items():
+        manifest = load(repo / f'bench-results/suites/{version}.json')
+        tiers = {}
+        for tier, settings in manifest['tiers'].items():
+            if settings['ranked'] and settings.get('scoring', 'win_rate') == 'win_rate':
+                cells = [cell for cell in manifest['cells'] if tier in cell['tiers']]
+                tiers[tier] = dict(quantbot_wins=sum(cell['expected_control']['outcome'] == 'won' for cell in cells),
+                                   cells=[cell['id'] for cell in cells])
+        suites[version] = dict(sha256=sha, tiers=tiers)
+    return (json.dumps(suites, separators=(',', ':')) + '\n').encode()
+
+
 def import_suite(repo, source, sha):
     if not re.fullmatch('[a-f0-9]{40}', sha):
         raise ValueError('The suite source pin must be a full commit SHA')
@@ -247,11 +263,6 @@ def import_suite(repo, source, sha):
         'tools/dune-bench/result.schema.json': 'bench-results/schemas/result.schema.json',
         'docs/dune-bench/AGENTS.md': 'website/dune-bench/AGENTS.md',
     })
-    bootstrap_check = subprocess.run(['git', '-C', str(source), 'cat-file', '-e', f'{sha}:tools/dune-bench/bootstrap.py'],
-                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    has_bootstrap = bootstrap_check.returncode == 0
-    if has_bootstrap:
-        files['tools/dune-bench/bootstrap.py'] = 'website/dune-bench/bootstrap.py'
     contents = {origin: subprocess.check_output(['git', '-C', str(source), 'show', f'{sha}:{origin}'])
                 for origin in files}
     manifest = contents[f'benchmarks/dune-bench/{version}.json']
@@ -273,9 +284,6 @@ def import_suite(repo, source, sha):
                suite_schema_sha256=digest(contents['tools/dune-bench/suite.schema.json']),
                results_inventory_sha256=digest((repo / RESULTS_INVENTORY).read_bytes()),
                historical_results={})
-    if has_bootstrap:
-        pin['bootstrap_url'] = f'{RESULTS_ORIGIN}/dune-bench/bootstrap.py'
-        pin['bootstrap_sha256'] = digest(contents['tools/dune-bench/bootstrap.py'])
     inventory, payload, _ = read_results_home(repo / 'website', repo / RESULTS_INVENTORY,
                                               pin['results_inventory_sha256'])
     pin['controls_source_sha'] = inventory['recording_source_sha']
@@ -293,6 +301,7 @@ def import_suite(repo, source, sha):
     for origin, target in files.items():
         write_changed(repo / target, contents[origin])
     write_changed(repo / 'website/dune-bench/source.json', (json.dumps(pin, indent=2) + '\n').encode())
+    write_changed(repo / PLAYER_SUITES, player_suites(repo, pin))
 
 
 def public_url(value):
@@ -413,12 +422,13 @@ def public_evidence(items):
 
 def validate_result(result, manifest, manifest_hash, validator):
     validator.validate(result)
-    if result['harness']['seat_route'] != result['integrity']['seat_route']:
+    integrity = result.get('integrity')  # Runs of an installed game have none.
+    if integrity and result['harness']['seat_route'] != integrity['seat_route']:
         raise ValueError('Harness and integrity seat routes disagree')
     if result['harness']['seat_route'] != manifest['seat_route'] and not result['run_before_release']:
         raise ValueError('New suite runs must use the canonical observer route')
     if not result['run_before_release']:
-        if not result['integrity']['verified'] or not result['integrity']['match']:
+        if integrity and not (integrity['verified'] and integrity['match']):
             raise ValueError('New runs require a recorded ordinary-native integrity match')
         if any(result['game'][key] is None for key in ('version', 'source_sha', 'binary_sha256', 'data_sha256')):
             raise ValueError('New runs require the actual game build identity')
@@ -584,6 +594,8 @@ def load_suite(repo):
         raise ValueError('Results inventory differs from the pinned source')
     manifest = load(path)
     Draft202012Validator(load(repo / 'bench-results/schemas/suite.schema.json')).validate(manifest)
+    if (repo / PLAYER_SUITES).read_bytes() != player_suites(repo, pin):
+        raise ValueError('The suites that player runs are checked against differ from the pinned manifests')
     if pin['tiers'] != manifest['tiers']:
         raise ValueError('Published planning estimates differ from the pinned manifest')
     ids = [cell['id'] for cell in manifest['cells']]
@@ -661,7 +673,7 @@ def enrich(data, repo, name):
                         if existing[difficulty][key] != row[difficulty][key]:
                             raise ValueError(f'Historical export disagrees with published {row["name"]}: {difficulty}/{key}')
                 existing.update(suite=row['suite'], tier='core', game=result['game'],
-                                integrity=result['integrity'], evidence_url=evidence,
+                                integrity=result.get('integrity'), evidence_url=evidence,
                                 self_reported=row['self_reported'], verification=row['verification'],
                                 budget=row['budget'],
                                 run_before_release=row['run_before_release'])
