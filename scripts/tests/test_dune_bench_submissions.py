@@ -390,9 +390,9 @@ class SurvivalSeriesTests(unittest.TestCase):
             results.survival_rank_key('won', 2, 2400),
             results.survival_rank_key('won', 3, 2000),
             results.survival_rank_key('time_limit', 3, 5400),
+            results.survival_rank_key('reply_failure', 1, 5000),
             results.survival_rank_key('lost', 3, 3200),
             results.survival_rank_key('lost', 1, 1200),
-            results.survival_rank_key('reply_failure', 1, 5000),
         ]
         self.assertEqual(keys, sorted(keys, reverse=True))
 

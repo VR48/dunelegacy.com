@@ -65,7 +65,7 @@
             if (r.outcome === 'pending') return [`R${r.round} …`];
             if (r.outcome === 'won') return [`R${r.round} Win ${time(r.simulated_seconds)}`];
             if (r.outcome === 'time_limit') return [`R${r.round} Draw`];
-            if (r.outcome === 'reply_failure') return [`R${r.round} fail`];
+            if (r.outcome === 'reply_failure') return [`R${r.round} ${time(r.simulated_seconds)} (reply failed)`];
             return [`R${r.round} ${time(r.simulated_seconds)}`];
         }).join(' → ') || '—';
     }
@@ -76,7 +76,7 @@
         if (s.best_outcome === 'won') main = `Win R${s.won_round} (${time(s.best_simulated_seconds)})`;
         else if (s.best_outcome === 'time_limit') main = `Draw ${deadline} (R${s.best_round})`;
         else if (s.best_outcome === 'lost') main = `Lost ${time(s.best_simulated_seconds)} / ${deadline}`;
-        else if (s.best_outcome === 'reply_failure') main = 'Reply failed';
+        else if (s.best_outcome === 'reply_failure') main = `Reply failed ${time(s.best_simulated_seconds)} / ${deadline}`;
         return [main, model.model === 'quantbot' ? '1-shot benchmark' : survivalRoundsText(model)];
     }
     function survivalRow(model) {
@@ -112,8 +112,7 @@
         if (!s || !s.best_outcome) return null;
         if (s.best_outcome === 'won') return 3e9 - (s.won_round || 99) * 1e6 - (s.best_simulated_seconds || 0);
         if (s.best_outcome === 'time_limit') return 2e9 + (s.best_simulated_seconds || 0);
-        if (s.best_outcome === 'lost') return 1e9 + (s.best_simulated_seconds || 0);
-        return 0;
+        return 1e9 + (s.best_simulated_seconds || 0);
     }
     function leaderRow(model) {
         const row = document.createElement('tr');
@@ -147,7 +146,7 @@
             const [main, detail] = survivalScore(model);
             add(row, main, detail);
         } else {
-            add(row, `${model.ladder_wins}/${model.planned_cells} (${number(model.win_rate * 100)}%)`, `${model.games} games${model.reply_failures ? `; ${model.reply_failures} reply failures` : ''}`);
+            add(row, `${model.ladder_wins}/${model.planned_cells} (${number(model.win_rate * 100)}%)`, `${model.games} games${model.reply_failures ? `; ${model.reply_failures} reply failures` : ''}${model.survived ? `; survived ${time(model.survived.seconds)} of ${time(model.survived.limit_seconds)}` : ''}`);
         }
         add(row, wld(model), `${model.games} games`);
         add(row, model.effort);
@@ -283,9 +282,10 @@
         if (!response.ok) throw new Error('Player runs unavailable');
         const {runs} = await response.json();
         if (!runs.length) return;
-        // By test, newest version first, then the best score, then the newest run.
+        // By test, newest version first, then most wins, then the longest survival, then the newest run.
         runs.sort((a, b) => a.tier.localeCompare(b.tier) || b.suite.localeCompare(a.suite, undefined, {numeric: true})
-            || b.wins / b.games - a.wins / a.games || b.submitted_at.localeCompare(a.submitted_at));
+            || b.wins / b.games - a.wins / a.games || b.survived_seconds / b.limit_seconds - a.survived_seconds / a.limit_seconds
+            || b.submitted_at.localeCompare(a.submitted_at));
         byId('bench-player-runs').replaceChildren(...runs.map(run => {
             const row = document.createElement('tr');
             add(row, run.model, null, true);
@@ -293,6 +293,7 @@
             add(row, run.tier, run.suite);
             add(row, `${run.wins}/${run.games} (${number(run.wins / run.games * 100)}%)`);
             add(row, wld(run));
+            add(row, time(run.survived_seconds), `of ${time(run.limit_seconds)}`);
             add(row, `${run.quantbot_wins}/${run.games}`);
             add(row, run.effort);
             add(row, run.game);

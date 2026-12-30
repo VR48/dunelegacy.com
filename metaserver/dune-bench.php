@@ -38,16 +38,22 @@ function benchRow(string $body, array $suites): array {
         throw new BenchRefusal('The benchmark has not finished yet.', 422);
     }
     $played = [];
+    $survived = 0.0;
+    $limits = $suite['tiers'][$tier]['cells'];
     $count = ['won' => 0, 'lost' => 0, 'time_limit' => 0, 'reply_failure' => 0];
     foreach ($result['cells'] as $cell) {
         $outcome = is_array($cell) ? ($cell['outcome'] ?? null) : null;
         if (!is_string($outcome) || !isset($count[$outcome]) || !is_string($cell['cell_id'] ?? null)) {
             throw new BenchRefusal('A game in the result has no valid outcome.', 422);
         }
+        $seconds = $cell['simulated_seconds'] ?? null;
+        if ((!is_int($seconds) && !is_float($seconds)) || $seconds < 0) throw new BenchRefusal('A game in the result has no valid time.', 422);
+        $limit = $limits[$cell['cell_id']] ?? 0;
+        $survived += $outcome === 'won' ? $limit : min($seconds, $limit); // A win counts as the whole time.
         $played[] = $cell['cell_id'];
         $count[$outcome]++;
     }
-    $expected = $suite['tiers'][$tier]['cells'];
+    $expected = array_keys($limits);
     sort($played);
     sort($expected);
     if ($played !== $expected) throw new BenchRefusal('The result does not have every game of this test.', 422);
@@ -67,6 +73,8 @@ function benchRow(string $body, array $suites): array {
         'wins' => $count['won'],
         'losses' => $count['lost'] + $count['reply_failure'],
         'draws' => $count['time_limit'],
+        'survived_seconds' => round($survived / count($played), 1), // Average per game.
+        'limit_seconds' => round(array_sum($limits) / count($limits), 1),
         'quantbot_wins' => $suite['tiers'][$tier]['quantbot_wins'],
         'submitted_at' => gmdate('Y-m-d\TH:i:s\Z'),
     ];

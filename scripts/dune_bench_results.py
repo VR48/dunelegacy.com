@@ -7,7 +7,7 @@ from pathlib import Path, PurePosixPath
 import posixpath
 import re
 import subprocess
-from statistics import median
+from statistics import mean, median
 from urllib.parse import urlparse
 
 from jsonschema import Draft202012Validator
@@ -238,7 +238,8 @@ def register_controls(repo, source, sha):
 
 
 def player_suites(repo, pin):
-    """What metaserver/dune-bench.php needs to check a run sent from the game: each win-rate test's games."""
+    """What metaserver/dune-bench.php needs to check a run sent from the game: each win-rate test's games
+    and their time limits."""
     suites = {}
     for version, sha in pin['suites'].items():
         manifest = load(repo / f'bench-results/suites/{version}.json')
@@ -247,7 +248,7 @@ def player_suites(repo, pin):
             if settings['ranked'] and settings.get('scoring', 'win_rate') == 'win_rate':
                 cells = [cell for cell in manifest['cells'] if tier in cell['tiers']]
                 tiers[tier] = dict(quantbot_wins=sum(cell['expected_control']['outcome'] == 'won' for cell in cells),
-                                   cells=[cell['id'] for cell in cells])
+                                   cells={cell['id']: cell['time_limit_seconds'] for cell in cells})
         suites[version] = dict(sha256=sha, tiers=tiers)
     return (json.dumps(suites, separators=(',', ':')) + '\n').encode()
 
@@ -312,14 +313,19 @@ def public_url(value):
 
 
 def survival_rank_key(outcome, round_num, simulated_seconds):
-    """Order survival-series rounds: earlier win > faster win > draw > longer loss > reply failure."""
+    """Order survival-series rounds: earlier win > faster win > draw > longer survival.
+
+    A game that ended on unusable replies counts as a loss at the time it ended."""
     if outcome == 'won':
         return (3, -round_num, -float(simulated_seconds))
     if outcome == 'time_limit':
         return (2, 0, float(simulated_seconds))
-    if outcome == 'lost':
-        return (1, 0, float(simulated_seconds))
-    return (0, 0, 0.0)
+    return (1, 0, float(simulated_seconds))
+
+
+def survived_seconds(outcome, simulated_seconds, limit):
+    """How long the model stayed in a game; a win counts as the whole time limit."""
+    return limit if outcome == 'won' else min(simulated_seconds, limit)
 
 
 def survival_summary(cells, tier_cells, skipped_after_win=()):
@@ -337,7 +343,7 @@ def survival_summary(cells, tier_cells, skipped_after_win=()):
         if cid in resolved_map:
             row = resolved_map[cid]
             outcome = row['outcome']
-            secs = 0.0 if outcome == 'reply_failure' else row['simulated_seconds']
+            secs = row['simulated_seconds']
             rounds.append(dict(round=rnum, cell_id=cid, outcome=outcome, simulated_seconds=row['simulated_seconds']))
             key = survival_rank_key(outcome, rnum, secs)
             if best_key is None or key > best_key:
@@ -367,7 +373,7 @@ def survival_summary(cells, tier_cells, skipped_after_win=()):
         best_simulated_seconds=best[2] if best else None,
         won_round=won_round,
         r1_outcome=r1['outcome'] if r1 else None,
-        r1_simulated_seconds=(0.0 if r1['outcome'] == 'reply_failure' else r1['simulated_seconds']) if r1 else None,
+        r1_simulated_seconds=r1['simulated_seconds'] if r1 else None,
         control_best_outcome=control_best[0] if control_best else None,
         control_best_round=control_best[1] if control_best else None,
         control_best_simulated_seconds=control_best[2] if control_best else None,
@@ -740,6 +746,11 @@ def aggregate_row(chosen, tier, tier_cells, definitions, *, tier_definition=None
                maps=map_breakdown(chosen, definitions), rank=None)
     if tier_definition and tier_definition.get('scoring') == 'survival_series':
         row['survival'] = survival_summary(cells, tier_cells, skipped_after_win)
+    elif tier_definition and tier_definition.get('adaptive_rounds') and cells and all(cell['simulated_seconds'] is not None for cell in cells):
+        limits = [definitions[cell['cell_id']]['time_limit_seconds'] for cell in cells]
+        row['survived'] = dict(seconds=round(mean(survived_seconds(cell['outcome'], cell['simulated_seconds'], limit)
+                                                             for cell, limit in zip(cells, limits)), 1),
+                               limit_seconds=mean(limits))
     for difficulty in ('medium', 'hard', 'brutal'):
         row[difficulty] = record([cell for cell in cells if definitions[cell['cell_id']]['difficulty'] == difficulty],
                                  sum(cell['difficulty'] == difficulty for cell in tier_cells))
@@ -831,11 +842,15 @@ def ledger_groups(entries, manifest, pin, name):
                 previous = ranked[index - 2] if index > 1 else None
                 row['rank'] = previous['rank'] if previous and _surv_key(row) == _surv_key(previous) else index
         else:
-            ranked = sorted((row for row in rows if row['win_rate'] is not None),
-                            key=lambda row: (-row['win_rate'], row['win_seconds']['median'] if row['win_seconds']['median'] is not None else float('inf'), row['name']))
+            def _win_key(row):
+                # Equal wins: Lite ranks the longer survival first, the other tests the faster wins.
+                if 'survived' in row:
+                    return -row['win_rate'], -row['survived']['seconds']
+                return -row['win_rate'], row['win_seconds']['median'] if row['win_seconds']['median'] is not None else float('inf')
+            ranked = sorted((row for row in rows if row['win_rate'] is not None), key=lambda row: (*_win_key(row), row['name']))
             for index, row in enumerate(ranked, 1):
                 previous = ranked[index - 2] if index > 1 else None
-                row['rank'] = previous['rank'] if previous and (row['win_rate'], row['win_seconds']['median']) == (previous['win_rate'], previous['win_seconds']['median']) else index
+                row['rank'] = previous['rank'] if previous and _win_key(row) == _win_key(previous) else index
         reference = [dict(cell=dict(cell_id=cell['id'], outcome=cell['expected_control']['outcome'],
                                     simulated_seconds=cell['expected_control'].get('simulated_seconds'),
                                     model_calls=0, cost_usd=None), game_version=None) for cell in tier_cells]

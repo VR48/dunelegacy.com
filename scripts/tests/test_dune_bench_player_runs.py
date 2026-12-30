@@ -41,7 +41,8 @@ class PlayerRunTests(unittest.TestCase):
             suite=dict(id='dune-bench', version=VERSION, manifest_sha256=SUITES[VERSION]['sha256']),
             game=dict(version='1.0.908', platform='Windows-11-10.0.26100-SP0'),
             harness=dict(model_id='openai/gpt-5', thinking_effort='low', repository='https://github.com/x/y'),
-            cells=[dict(cell_id=cell, outcome=outcomes[index % 4]) for index, cell in enumerate(cells)],
+            cells=[dict(cell_id=cell, outcome=outcomes[index % 4],
+                        simulated_seconds=[900, 1200.5, 2700, 600][index % 4]) for index, cell in enumerate(cells)],
             summary=dict(wins=8))  # The server counts for itself.
 
     def tearDown(self):
@@ -73,8 +74,10 @@ class PlayerRunTests(unittest.TestCase):
         self.assertEqual(self.send()[0], 200)
         runs = self.request()[1]['runs']
         self.assertEqual(len(runs), 1)
-        row = {key: runs[0][key] for key in ('name', 'model', 'wins', 'losses', 'draws', 'games', 'quantbot_wins')}
+        row = {key: runs[0][key] for key in ('name', 'model', 'wins', 'losses', 'draws', 'games', 'quantbot_wins',
+                                              'survived_seconds', 'limit_seconds')}
         self.assertEqual(row, dict(name='Paul Muad\u2019Dib', model='openai/gpt-5', wins=2, losses=4, draws=2, games=8,
+                                   survived_seconds=1800.1, limit_seconds=2700,
                                    quantbot_wins=SUITES[VERSION]['tiers']['lite']['quantbot_wins']))
         self.assertTrue((self.data / f"{'a' * 32}.json").is_file())
 
@@ -83,6 +86,7 @@ class PlayerRunTests(unittest.TestCase):
             'finished': lambda r: r.update(status='partial'),
             'every game': lambda r: r['cells'].pop(),
             'outcome': lambda r: r['cells'][0].update(outcome='victory'),
+            'valid time': lambda r: r['cells'][1].update(simulated_seconds='long'),
             'version': lambda r: r['suite'].update(version='9.9.9'),
             'does not know': lambda r: r['suite'].update(manifest_sha256='0' * 64),
             'leaderboard': lambda r: r.update(tier='smoke'),

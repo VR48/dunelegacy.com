@@ -169,7 +169,7 @@ def survival_rounds_text(model):
         elif r['outcome'] == 'time_limit':
             parts.append(f"R{r['round']} Draw")
         elif r['outcome'] == 'reply_failure':
-            parts.append(f"R{r['round']} fail")
+            parts.append(f"R{r['round']} {clock(r['simulated_seconds'])} (reply failed)")
         else:
             parts.append(f"R{r['round']} {clock(r['simulated_seconds'])}")
     return ' → '.join(parts) or '—'
@@ -186,7 +186,7 @@ def survival_score(model):
     elif best == 'lost':
         main = f"Lost {clock(s['best_simulated_seconds'])} / {deadline}"
     elif best == 'reply_failure':
-        main = 'Reply failed'
+        main = f"Reply failed {clock(s['best_simulated_seconds'])} / {deadline}"
     else:
         main = 'Pending'
     detail = '1-shot benchmark' if model.get('model') == 'quantbot' else survival_rounds_text(model)
@@ -236,7 +236,8 @@ def leader_cells(model):
         score_main, score_detail = survival_score(model)
         score_cell = cell(score_main, score_detail)
     else:
-        score_cell = cell(f'{model["ladder_wins"]}/{model["planned_cells"]} ({number(model["win_rate"] * 100)}%)', f'{model["games"]} games' + (f'; {model["reply_failures"]} reply failures' if model['reply_failures'] else ''))
+        score_cell = cell(f'{model["ladder_wins"]}/{model["planned_cells"]} ({number(model["win_rate"] * 100)}%)', f'{model["games"]} games' + (f'; {model["reply_failures"]} reply failures' if model['reply_failures'] else '')
+                          + (f'; survived {clock(model["survived"]["seconds"])} of {clock(model["survived"]["limit_seconds"])}' if model.get('survived') else ''))
     cells = [cell(model.get('rank') or ''), cell(name, heading=True, markup=True),
              score_cell,
              cell(wld(model), f'{model["games"]} games'),

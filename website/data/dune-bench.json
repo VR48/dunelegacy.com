@@ -1,6 +1,6 @@
 {
   "schema": 6,
-  "generated_at": "2026-12-30T09:16:07+00:00",
+  "generated_at": "2026-12-30T11:41:37+00:00",
   "provisional": true,
   "game_version": "1.0.881dev",
   "date_start": "2026-12-04",
@@ -25039,6 +25039,10 @@
             }
           ],
           "rank": null,
+          "survived": {
+            "seconds": 2345.7,
+            "limit_seconds": 2700
+          },
           "medium": {
             "games": 2,
             "resolved_cells": 2,
