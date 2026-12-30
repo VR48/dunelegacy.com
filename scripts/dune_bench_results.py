@@ -762,8 +762,8 @@ def ledger_groups(entries, manifest, pin, name):
             candidates.sort(key=lambda pair: (-len(pair[1]), pair[0]['result']['created_at']))
             chosen = {}
             skipped_after_win = []
-            if is_survival:
-                # Survival series runs are self-contained sequential series; use the earliest complete/best-covered run.
+            if is_survival or tier_definition.get('adaptive_rounds'):
+                # Sequential adaptive/learning series are self-contained; use the earliest complete/best-covered run.
                 primary_entry, usable = candidates[0]
                 for cell in usable:
                     chosen[cell['cell_id']] = dict(cell=cell, entry=primary_entry,
@@ -841,4 +841,5 @@ def ledger_groups(entries, manifest, pin, name):
                            seat_route=manifest['seat_route'],
                            game=dict(version=', '.join(versions), source_sha=None),
                            models=[*ranked, *(row for row in rows if row['rank'] is None)], yardstick=yardstick))
-    return sorted(groups, key=lambda group: (group['tier'] != 'standard', group['tier']))
+    order = {'standard': 0, 'lite': 1, 'all-against-atreides': 2, 'core': 3, 'full': 4}
+    return sorted(groups, key=lambda group: (order.get(group['tier'], 99), group['tier']))

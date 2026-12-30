@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "suite_id": "dune-bench",
+  "suite_version": "1.9.0",
+  "seat_route": "observer",
+  "status": "recorded",
+  "record_kind": "native_control_record",
+  "id": "native-322da150963245a69d74cab8cbfc6b31",
+  "cell_id": "lite-r6-tuono-restal-hard-atreides-g43-p1",
+  "game_id": "322da150963245a69d74cab8cbfc6b31",
+  "outcome": "lost",
+  "cycle": 73616,
+  "digest": "16692960862050620846",
+  "simulated_seconds": 1177.856,
+  "wall_seconds": 6.247299499999997,
+  "model_calls": 0,
+  "model_cost_usd": 0,
+  "house": "atreides",
+  "difficulty": "hard",
+  "game_seed": 43,
+  "start_slot": 1,
+  "cell": {
+    "id": "lite-r6-tuono-restal-hard-atreides-g43-p1",
+    "tiers": [
+      "lite"
+    ],
+    "map": {
+      "source": "data/maps/multiplayer/2P - 128x31 - 1v1 - Tuono-Restal.ini",
+      "name": "2P - 128x31 - 1v1 - Tuono-Restal",
+      "sha256": "9fe3782643cc400d2f5e9283a6f67877c89df807ee946ff09aaadd28d7488ba0"
+    },
+    "mode": "vanilla",
+    "starting_kit": {
+      "base": "authored",
+      "army_selector": 0,
+      "army_budget": 0,
+      "city_selector": 0
+    },
+    "credits": 2000,
+    "tech": 8,
+    "fog": false,
+    "time_limit_seconds": 2700,
+    "difficulty": "hard",
+    "house": "atreides",
+    "game_seed": 43,
+    "start_slot": 1,
+    "cadence": "informed-v2",
+    "loss_on_last_building": true,
+    "concrete_first": true,
+    "series_id": "lite",
+    "round": 6,
+    "total_rounds": 8,
+    "expected_control": {
+      "reference": null,
+      "outcome": null,
+      "digest": null,
+      "simulated_seconds": null
+    }
+  },
+  "recording": {
+    "repository": "https://github.com/dunecity-project/dunecity",
+    "source_sha": "cff9a488481a9746b1f91bce214b1b2ee1ecf956",
+    "collector_source_sha": "cff9a488481a9746b1f91bce214b1b2ee1ecf956",
+    "recipe": "dune-bench-native-observer-release-v1",
+    "build_recipe": "dune-bench-native-release-v1",
+    "build_inputs_sha256": "f05676c37e155c31f14bde97d18a5c0f6a3f810db74cc970e119222f3a5021a3",
+    "binary_sha256": "3b3a9599863356b98b287adb55d9895ba0f119d7ef9373a0044bbfcd149b70c9",
+    "data_sha256": "65a5464459e8b12132abe990d25eca50dcb20900bc7f4b58b78c26062c21a1d0",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "build_description": "Detached observer; Ninja Release; direct P2P OFF; sanitizers OFF; Apple clang version 21.0.0 (clang-2100.1.1.101)"
+  },
+  "native_control": {
+    "schema_version": 1,
+    "cell_id": "lite-r6-tuono-restal-hard-atreides-g43-p1",
+    "mode": "seat-none",
+    "seat_route": "observer",
+    "provenance": {
+      "source_sha": "cff9a488481a9746b1f91bce214b1b2ee1ecf956",
+      "binary_sha256": "3b3a9599863356b98b287adb55d9895ba0f119d7ef9373a0044bbfcd149b70c9",
+      "data_sha256": "65a5464459e8b12132abe990d25eca50dcb20900bc7f4b58b78c26062c21a1d0",
+      "runtime_receipt": "evidence://native-control/lite-190-runtime.json",
+      "runtime_receipt_sha256": "3d166c5a098caa37f6a3fb477e4ac57a6c1524c9f6fa6f718f66d5925c84ebe3",
+      "driver_sha256": "de14abd424288f3ba6e0bcea33aa569311f4cd3844eb2b91f275d660f2e0e19c",
+      "manifest_sha256": "2c3c74687e5685f97ca7b51d9ebd3fb9df4f3998c4fc8654afbecd3b66d9a894",
+      "source_root": "evidence://native-control/dune-bench-lite",
+      "collector_source_sha": "cff9a488481a9746b1f91bce214b1b2ee1ecf956",
+      "seat_route": "observer"
+    },
+    "native_summary_source_sha": "cff9a488481a9746b1f91bce214b1b2ee1ecf956",
+    "native_source_fingerprint_sha256": "6f6239189d79f821961fb1cfc0097f815a8b17cbd8f4d91ff463c762a1a95b26",
+    "native_summary_sha256": "82a793fb73d03eeefbeba0f88b89c2af5adbbd679b0fc781fef5889d4eacf183",
+    "native_log_sha256": "7dc512a19e72de8a6a0040898d38be4a77338ab067afa5e45e4c6f988a0c9427",
+    "income_counter": "state_snapshot.economy.harvested_spice_total",
+    "model_calls": 0,
+    "cost_usd": 0,
+    "houses": {},
+    "outcome": "lost",
+    "cycle": 73616,
+    "simulated_seconds": 1177.856,
+    "digest": "16692960862050620846",
+    "checkpoints": {
+      "3750": "4917864362543547221",
+      "7500": "1105133848716200642",
+      "11250": "1850090095015299576",
+      "15000": "1612827250263756541",
+      "18750": "531575046129454754",
+      "22500": "14106512787292849511",
+      "26250": "1231900199061282577",
+      "30000": "627437337556545257",
+      "33750": "11770426653488672784",
+      "37500": "17231196161768578489",
+      "41250": "2528303776669307571",
+      "45000": "9879044130347423070",
+      "48750": "13917441045221974978",
+      "52500": "1327687613281038582",
+      "56250": "11832633258444854975",
+      "60000": "10752923073104145870",
+      "63750": "4747163336052806091",
+      "67500": "11407029647772474874",
+      "71250": "16171821062948959735",
+      "73616": "16692960862050620846"
+    },
+    "game_id": "322da150963245a69d74cab8cbfc6b31",
+    "first_yards": [
+      [
+        122,
+        26
+      ]
+    ],
+    "initial_positions": {
+      "construction_yards": [],
+      "mcvs": [
+        {
+          "at": [
+            122,
+            26
+          ],
+          "can_deploy": true,
+          "hp": 150,
+          "id": 1,
+          "item": 34,
+          "max_hp": 150,
+          "name": "MCV"
+        }
+      ]
+    },
+    "final_houses": {},
+    "capabilities": {
+      "plan_building_sites": true,
+      "quantbot_ai_plan_building": false
+    },
+    "native_evidence": {
+      "observer_roster": [
+        {
+          "match_id": "322da150963245a69d74cab8cbfc6b31",
+          "game_id": "322da150963245a69d74cab8cbfc6b31",
+          "house": "1",
+          "team": "1",
+          "player_id": "17",
+          "class": "qBotHard",
+          "preset": "none",
+          "registered_humans": "0",
+          "observing": "1",
+          "plan_building_sites": "1",
+          "plain_control": "0"
+        }
+      ],
+      "observing": [],
+      "roster": [],
+      "finals": [
+        {
+          "cycle": 73616,
+          "digest": "16692960862050620846"
+        }
+      ],
+      "termination": {
+        "level": "4",
+        "seed": "43",
+        "partner": "hard",
+        "enemy": "hard",
+        "cycle": "73616",
+        "outcome": "lost"
+      }
+    },
+    "wall_seconds": 6.247299499999997
+  },
+  "original_evidence": {
+    "capabilities.json": {
+      "sha256": "7fd4a104794c94d2c8cb7725e8a4f2fa7397bca4370dd6719f9c8c15ee84020b",
+      "bytes": 72,
+      "exported": false
+    },
+    "cell.json": {
+      "sha256": "bbf5d9d6a1060b0b4007bd015c9999b1c6dbcf2f81ccb51144c2a7282abf1f3b",
+      "bytes": 876,
+      "exported": false
+    },
+    "final-state.json": {
+      "sha256": "6ec3b9e5f75ca981fd1a74839f6c18487ec0d18d48abbecd248b4af4f6693e09",
+      "bytes": 80813,
+      "exported": false
+    },
+    "game/dunecity-crash.log": {
+      "sha256": "7dc512a19e72de8a6a0040898d38be4a77338ab067afa5e45e4c6f988a0c9427",
+      "bytes": 167139,
+      "exported": false
+    },
+    "game/run.log": {
+      "sha256": "7dc512a19e72de8a6a0040898d38be4a77338ab067afa5e45e4c6f988a0c9427",
+      "bytes": 167139,
+      "exported": false
+    },
+    "game/summary.json": {
+      "sha256": "82a793fb73d03eeefbeba0f88b89c2af5adbbd679b0fc781fef5889d4eacf183",
+      "bytes": 466,
+      "exported": false
+    },
+    "initial-state.json": {
+      "sha256": "fc88ca4a76eb480a07c9015798ee748d19467d42e872a5c8e867d15880d29203",
+      "bytes": 7579,
+      "exported": false
+    },
+    "launcher.log": {
+      "sha256": "3a0cc62c53901123979529fff90b083fe80a7014f3e72fc8ce3b34da97617e90",
+      "bytes": 200,
+      "exported": false
+    },
+    "native-control.json": {
+      "sha256": "0e9db51e0fea50de9d6042aa1484420004177a0c36fc13eb8c6857dcfb3522b3",
+      "bytes": 4530,
+      "exported": false
+    },
+    "native-outcome.json": {
+      "sha256": "6201732479597feb136c5ee850dd29b40afa3f1071a4a5685386de3e604c6458",
+      "bytes": 2143,
+      "exported": false
+    },
+    "turns.jsonl": {
+      "sha256": "6297fc2f92cf1c14f32e57624f67c54cfe3235f01814cbdb1a92362ec63726dd",
+      "bytes": 943820,
+      "exported": false
+    }
+  }
+}
