@@ -13,6 +13,12 @@
         return words.map(word => word === 'gpt' ? 'GPT' : capital(word)).join(' ').replace(/^GPT /, 'GPT-');
     }
 
+    /** Model and thinking level of a player. Google's IDs end in the level, whose own setting then says "auto". */
+    function thinking({model, effort}) {
+        const [, plain, level] = effort === 'auto' && /^(.+)-(low|medium|high)$/.exec(model) || [, model, effort];
+        return {plain, level};
+    }
+
     function add(parent, tag, text, detail, className) {
         const node = document.createElement(tag);
         if (tag === 'th') node.scope = parent.parentElement?.tagName === 'THEAD' ? 'col' : 'row';
@@ -62,7 +68,7 @@
         function playerRow(player, rank, details) {
             const row = document.createElement('tr');
             add(row, 'td', rank);
-            const model = add(row, 'th', name(modelName(player.model)), details);
+            const model = add(row, 'th', name(modelName(thinking(player).plain)), details);
             if (player.model) model.title = player.model;
             if (player.name) add(model, 'small', name(player.name));
             for (const [, games] of sets) {
@@ -78,7 +84,7 @@
             const order = players.map(player => ({player, ...standing(player, games)}))
                 .sort((a, b) => b.score - a.score || b.held - a.held || a.player.model.localeCompare(b.player.model));
             body.replaceChildren(...order.map(({player}, index) => playerRow(player, String(index + 1),
-                player.program ? 'Own program' : `${capital(player.effort)} thinking`)));
+                player.program ? 'Own program' : `${capital(thinking(player).level)} thinking`)));
             if (!players.length) add(body.insertRow(), 'td', 'No results yet.').colSpan = head.children.length;
             head.querySelectorAll('button').forEach((button, index) => {
                 if (index === chosen) button.parentElement.setAttribute('aria-sort', 'descending');
