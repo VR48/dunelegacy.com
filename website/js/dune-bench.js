@@ -292,7 +292,7 @@
             add(row, run.name);
             add(row, run.tier, run.suite);
             add(row, `${run.wins}/${run.games} (${number(run.wins / run.games * 100)}%)`);
-            add(row, wld(run));
+            add(row, wld(run), run.reply_failures ? `${run.reply_failures} reply failed` : null);
             add(row, time(run.survived_seconds), `of ${time(run.limit_seconds)}`);
             add(row, `${run.quantbot_wins}/${run.games}`);
             add(row, run.effort);

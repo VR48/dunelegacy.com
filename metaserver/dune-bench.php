@@ -57,6 +57,9 @@ function benchRow(string $body, array $suites): array {
     sort($played);
     sort($expected);
     if ($played !== $expected) throw new BenchRefusal('The result does not have every game of this test.', 422);
+    if ($count['reply_failure'] === count($played)) {
+        throw new BenchRefusal('Every game ended in a reply failure — the AI did not return valid JSON orders, so this run was not published.', 422);
+    }
     $name = $sent['name'] ?? '';
     if (!is_string($name) || !preg_match('/^[^\p{C}<>]{0,64}$/u', $name)) throw new BenchRefusal('Please choose another name.', 422);
     $name = trim((string)preg_replace('/\s+/u', ' ', $name));
@@ -73,6 +76,7 @@ function benchRow(string $body, array $suites): array {
         'wins' => $count['won'],
         'losses' => $count['lost'] + $count['reply_failure'],
         'draws' => $count['time_limit'],
+        'reply_failures' => $count['reply_failure'],
         'survived_seconds' => round($survived / count($played), 1), // Average per game.
         'limit_seconds' => round(array_sum($limits) / count($limits), 1),
         'quantbot_wins' => $suite['tiers'][$tier]['quantbot_wins'],
@@ -106,6 +110,20 @@ function benchAllow(string $directory, string $address): void {
     benchWrite("$directory/limits.json", json_encode(['salt' => $limits['salt'], 'attempts' => $attempts], JSON_THROW_ON_ERROR));
 }
 
+function benchRunKey(array $run): string {
+    $name = (string)($run['name'] ?? '');
+    $lower = function_exists('mb_strtolower') ? mb_strtolower($name, 'UTF-8') : strtolower($name);
+    return implode("\0", [$lower, $run['model'] ?? '', $run['effort'] ?? '', $run['suite'] ?? '', $run['tier'] ?? '']);
+}
+
+/** True when candidate ranks at least as high as existing (more wins, longer survival, else newer). */
+function benchBetterOrEqual(array $candidate, array $existing): bool {
+    $wins = ($candidate['wins'] * $existing['games']) <=> ($existing['wins'] * $candidate['games']);
+    if ($wins !== 0) return $wins > 0;
+    $survived = ($candidate['survived_seconds'] * $existing['limit_seconds']) <=> ($existing['survived_seconds'] * $candidate['limit_seconds']);
+    return $survived >= 0;
+}
+
 function benchSubmit(string $directory, string $body, string $address): array {
     $lock = fopen("$directory/lock", 'c');
     if ($lock === false || !flock($lock, LOCK_EX)) throw new RuntimeException('Cannot lock the runs');
@@ -114,9 +132,22 @@ function benchSubmit(string $directory, string $body, string $address): array {
         $row = benchRow($body, benchRead(__DIR__ . '/dune-bench-suites.json', []));
         $list = benchRead("$directory/runs.json", ['schema' => 1, 'runs' => []]);
         foreach ($list['runs'] as $run) if ($run['run_id'] === $row['run_id']) return $run; // Sent twice.
-        if (count($list['runs']) >= BENCH_MAX_RUNS) throw new RuntimeException('The run list is full');
+        $key = benchRunKey($row);
+        $kept = [];
+        $bestExisting = null;
+        foreach ($list['runs'] as $run) {
+            if (benchRunKey($run) === $key) {
+                if ($bestExisting === null || benchBetterOrEqual($run, $bestExisting)) {
+                    $bestExisting = $run;
+                }
+            } else {
+                $kept[] = $run;
+            }
+        }
+        if ($bestExisting === null && count($kept) >= BENCH_MAX_RUNS) throw new RuntimeException('The run list is full');
         benchWrite("$directory/{$row['run_id']}.json", $body);
-        $list['runs'][] = $row;
+        $kept[] = ($bestExisting === null || benchBetterOrEqual($row, $bestExisting)) ? $row : $bestExisting;
+        $list['runs'] = $kept;
         benchWrite("$directory/runs.json", json_encode($list, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
         return $row;
     } finally {
