@@ -74,12 +74,67 @@ class PlayerRunTests(unittest.TestCase):
         self.assertEqual(self.send()[0], 200)
         runs = self.request()[1]['runs']
         self.assertEqual(len(runs), 1)
-        row = {key: runs[0][key] for key in ('name', 'model', 'wins', 'losses', 'draws', 'games', 'quantbot_wins',
-                                              'survived_seconds', 'limit_seconds')}
-        self.assertEqual(row, dict(name='Paul Muad\u2019Dib', model='openai/gpt-5', wins=2, losses=4, draws=2, games=8,
-                                   survived_seconds=1800.1, limit_seconds=2700,
+        row = {key: runs[0][key] for key in ('name', 'model', 'wins', 'losses', 'draws', 'reply_failures', 'games',
+                                              'quantbot_wins', 'survived_seconds', 'limit_seconds')}
+        self.assertEqual(row, dict(name='Paul Muad\u2019Dib', model='openai/gpt-5', wins=2, losses=4, draws=2,
+                                   reply_failures=2, games=8, survived_seconds=1800.1, limit_seconds=2700,
                                    quantbot_wins=SUITES[VERSION]['tiers']['lite']['quantbot_wins']))
         self.assertTrue((self.data / f"{'a' * 32}.json").is_file())
+
+    def test_all_reply_failure_run_is_refused(self):
+        broken = self.changed(lambda r: [c.update(outcome='reply_failure', simulated_seconds=60) for c in r['cells']])
+        status, answer = self.send(broken)
+        self.assertEqual(status, 422)
+        self.assertIn('reply failure', answer['error'])
+        self.assertEqual(self.request()[1]['runs'], [])
+
+    def test_repeat_submissions_keep_single_best_row_per_player_and_model(self):
+        # First run: 0 wins, 1000s survival
+        r1 = self.changed(lambda r: (
+            r.update(run_id='1' * 32),
+            [c.update(outcome='lost', simulated_seconds=1000) for c in r['cells']],
+        ))
+        # Second run (same player, different casing): 0 wins, 1500s survival -> replaces r1
+        r2 = self.changed(lambda r: (
+            r.update(run_id='2' * 32),
+            [c.update(outcome='lost', simulated_seconds=1500) for c in r['cells']],
+        ))
+        # Third run: worse survival (800s) -> keeps r2 on the leaderboard
+        r3 = self.changed(lambda r: (
+            r.update(run_id='3' * 32),
+            [c.update(outcome='lost', simulated_seconds=800) for c in r['cells']],
+        ))
+        # Fourth run: 1 win -> replaces r2
+        r4 = self.changed(lambda r: (
+            r.update(run_id='4' * 32),
+            [c.update(outcome='won' if i == 0 else 'lost', simulated_seconds=900) for i, c in enumerate(r['cells'])],
+        ))
+        # Different model by same player -> kept as a separate row
+        r5 = self.changed(lambda r: (
+            r.update(run_id='5' * 32),
+            r['harness'].update(model_id='anthropic/claude-opus'),
+        ))
+        self.assertEqual(self.send(r1, name='Vyndejsi')[0], 200)
+        self.assertEqual(self.send(r2, name='vyndejsi')[0], 200)
+        runs = self.request()[1]['runs']
+        self.assertEqual(len(runs), 1)
+        self.assertEqual(runs[0]['run_id'], '2' * 32)
+        self.assertEqual(runs[0]['survived_seconds'], 1500)
+
+        self.assertEqual(self.send(r3, name='Vyndejsi')[0], 200)
+        runs = self.request()[1]['runs']
+        self.assertEqual(len(runs), 1)
+        self.assertEqual(runs[0]['run_id'], '2' * 32)
+
+        self.assertEqual(self.send(r4, name='Vyndejsi')[0], 200)
+        runs = self.request()[1]['runs']
+        self.assertEqual(len(runs), 1)
+        self.assertEqual(runs[0]['run_id'], '4' * 32)
+        self.assertEqual(runs[0]['wins'], 1)
+
+        self.assertEqual(self.send(r5, name='Vyndejsi')[0], 200)
+        runs = self.request()[1]['runs']
+        self.assertEqual(len(runs), 2)
 
     def test_unusable_results_are_refused_with_a_reason(self):
         cases = {
