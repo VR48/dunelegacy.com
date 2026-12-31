@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "suite_id": "dune-bench",
+  "suite_version": "1.12.0",
+  "seat_route": "observer",
+  "status": "recorded",
+  "record_kind": "native_control_record",
+  "id": "native-59200dad15ea45c297be2da984a17f55",
+  "cell_id": "tuono-orac-medium",
+  "game_id": "59200dad15ea45c297be2da984a17f55",
+  "outcome": "won",
+  "cycle": 100058,
+  "digest": "12540848346151233428",
+  "simulated_seconds": 1600.928,
+  "model_calls": 0,
+  "model_cost_usd": 0,
+  "cell": {
+    "id": "tuono-orac-medium",
+    "map": {
+      "source": "data/maps/multiplayer/2P - 128x128 - 1v1 - Tuono-Orac.ini",
+      "name": "2P - 128x128 - 1v1 - Tuono-Orac",
+      "sha256": "1515efd140b3dbb7c5b38329e30998a53bd7991f7bbe6cdfa86873620c1982a1"
+    },
+    "mode": "vanilla",
+    "starting_kit": {
+      "base": "authored",
+      "army_selector": 0,
+      "army_budget": 0,
+      "city_selector": 0
+    },
+    "credits": 2000,
+    "tech": 8,
+    "fog": false,
+    "time_limit_seconds": 5400,
+    "difficulty": "medium",
+    "house": "atreides",
+    "game_seed": 43,
+    "start_slot": 0,
+    "cadence": "informed-v2",
+    "loss_on_last_building": true,
+    "concrete_first": true,
+    "fighter_difficulty": "brutal",
+    "roster": [
+      {
+        "house": "atreides",
+        "team": 1,
+        "controller": "seat"
+      },
+      {
+        "house": "harkonnen",
+        "team": 2,
+        "controller": "quantbot",
+        "difficulty": "medium"
+      }
+    ]
+  },
+  "cell_sha256": "2d886480e3b3ecf591e3426aaffe973a0edd7a84bd177361685c3b5b9277b4ac",
+  "recording": {
+    "repository": "https://github.com/dunecity-project/dunecity",
+    "version": "1.0.908dev",
+    "source_sha": "0b6e72ffe02a068bd8c30a4106ddaa1826827246",
+    "binary_sha256": "e6b45d0864b53b33c8b0c018eb045016142fd37b4f6f96090409919681926c4b",
+    "data_sha256": "d54fb0cb26fea58a26015f6c8c8e4c08ca0911b86546f1b14e452e5be6a70c9e",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "build_description": "Installed game"
+  },
+  "final": {
+    "economy": {
+      "army_value_built": 96200,
+      "army_value_lost": 15070,
+      "capacity": 69170,
+      "city_net_applied": 0,
+      "credits": 30883,
+      "harvester_seconds": 55482.08,
+      "harvesters": 100,
+      "mean_income_per_minute": 9176.32825476,
+      "military_spent": 95248.9564506,
+      "overflow_headroom": 38296,
+      "per_minute": {
+        "city_tax": 0,
+        "military_spend": 28233.001375,
+        "other_sales": 0,
+        "spend": 34326.7513742,
+        "spice": 23437.5
+      },
+      "power": [
+        1799,
+        2620
+      ],
+      "refineries": 34,
+      "sale_received": 0,
+      "spent_total": 215981.081537,
+      "spice_delivered": 244844.014004,
+      "spice_per_harvester_minute": 264.781724842,
+      "starting": 9,
+      "storage_full": false,
+      "storage_lost": 0,
+      "stored": 30874,
+      "tax_received": 0
+    },
+    "army": {
+      "27": {
+        "count": 25,
+        "lost": 0,
+        "name": "Carryall",
+        "value": 20000
+      },
+      "33": {
+        "count": 40,
+        "lost": 0,
+        "name": "Launcher",
+        "value": 18000
+      },
+      "35": {
+        "count": 21,
+        "lost": 0,
+        "name": "'Thopter",
+        "value": 12600
+      },
+      "36": {
+        "count": 60,
+        "lost": 0,
+        "name": "Quad",
+        "value": 12000
+      },
+      "39": {
+        "count": 24,
+        "lost": 0,
+        "name": "Siege Tank",
+        "value": 14400
+      },
+      "40": {
+        "count": 26,
+        "lost": 0,
+        "name": "Sonic Tank",
+        "value": 15600
+      },
+      "41": {
+        "count": 16,
+        "lost": 0,
+        "name": "Tank",
+        "value": 4800
+      },
+      "42": {
+        "count": 31,
+        "lost": 0,
+        "name": "Trike",
+        "value": 4650
+      },
+      "44": {
+        "count": 8,
+        "lost": 0,
+        "name": "Trooper",
+        "value": 800
+      }
+    },
+    "enemy_army": {
+      "27": {
+        "count": 5,
+        "name": "Carryall",
+        "value": 4000
+      }
+    }
+  }
+}

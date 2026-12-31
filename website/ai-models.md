@@ -1,12 +1,12 @@
 # AI model players in Dune City
 
-A language model can play a house in Dune City. It plans the house's buildings, production and research as the game runs. QuantBot, the game's own AI, commands the house's army and harvesters. The model runs on your own plan or account: a Claude or ChatGPT subscription, an API key or a free model on your own computer.
+A language model can play a house in Dune City. It plans the house's buildings, production and upgrades as the game runs. QuantBot, the game's own AI, commands the house's army and harvesters. As Fighter it's the model that decides about the attacks, and you build. The model runs on your own plan or account: a Claude, ChatGPT or Google Antigravity subscription, an API key or a free model on your own computer.
 
 This guide is for players and for the AI assistants that help them. AI assistants: read [Instructions for AI assistants](#instructions-for-ai-assistants) first.
 
 - Web page: https://dunelegacy.com/ai-models.html
 - Plain text, for AI assistants: https://dunelegacy.com/ai-models.md
-- In the game: **Setup guide** on the **AI MODELS** screen opens the web page.
+- In the game: **Connect Your AI** on the main menu opens the setup screen, which explains the steps; its **Setup guide** button opens the web page.
 
 ## Get help from an AI assistant
 
@@ -22,21 +22,23 @@ Never paste an API key or a password into the chat. Keys go into the game only.
 
 ## What you need
 
-- **Dune City 1.0.885 or newer on macOS or Linux.** AI model players are not in the Windows version, the browser game or the mobile apps yet.
-- **Python 3.9 or newer.** The game uses it to talk to the model.
+- **Desktop Dune City 1.0.886 or newer on Windows (64-bit), macOS or Linux.** AI model players are not in the browser game or mobile apps yet.
+- **Python.** The game uses it to talk to the model.
+  - Windows: included with the game. Nothing to install.
   - Mac: install Apple's Command Line Tools once. Open Terminal, run `xcode-select --install` and follow the window that opens.
   - Linux: most systems have it already. If yours does not, install your distribution's `python3` package.
 - **A way to reach a model.** Any one of these:
   - a Claude plan, through Claude Code, Anthropic's command-line app;
   - a ChatGPT plan;
+  - a Google plan, through Google Antigravity (`agy`);
   - an API key from Anthropic, OpenAI, Google Gemini, OpenRouter, xAI, Groq, DeepSeek or Mistral;
   - Ollama or LM Studio, which run free models on your own computer;
   - any other server with an OpenAI-compatible API.
 
 ## Set up a model
 
-1. On the main menu, click **Settings**.
-2. On the **General** tab, find **AI Models** and click **Set up...**. The **AI MODELS** screen opens.
+1. On the main menu, click **Connect Your AI**. The **CONNECT YOUR AI** screen opens. (**Settings**, **General**, **AI Models**, **Set up...** opens the same screen.)
+2. Read the two steps at the top of the screen: connect a model, then play.
 3. On the right, under **Add a model**, choose a **Provider**. The line below it says what that provider needs.
 4. Connect the provider as [Providers](#providers) describes: sign in, paste an API key or check the server address.
 5. In **Model**, pick a model from the list below it or type the model's name. Where there is a **List** button, click it first to fetch the provider's models.
@@ -45,7 +47,7 @@ Never paste an API key or a password into the chat. Keys go into the game only.
 
 If the status line turns red, see [Troubleshooting](#troubleshooting).
 
-Your models are listed on the left, under **Your models**. **Test** asks the selected model again. **Remove** deletes it.
+Your models are listed on the left, under **Your models**. **Test** asks the selected model again. **Remove** deletes it. **Play** starts a game with it: see [Play a game with a model](#play-a-game-with-a-model).
 
 ## Providers
 
@@ -53,7 +55,7 @@ Your models are listed on the left, under **Your models**. **Test** asks the sel
 
 Plays on your Claude plan through Claude Code. Your plan must include Claude Code.
 
-1. Install Claude Code. If it is missing, the screen shows **Get Claude Code**, which opens Anthropic's install instructions. When it is installed, click **Back** and open **Set up...** again.
+1. Install Claude Code. If it is missing, the screen shows **Get Claude Code**, which opens Anthropic's install instructions. When it is installed, click **Back** and open **Connect Your AI** again.
 2. Click **Sign in**. Claude's sign-in opens in your browser. Finish it there within 5 minutes.
 3. Pick **haiku**, **sonnet** or **opus**. Haiku answers fastest. Opus thinks longest.
 
@@ -69,6 +71,16 @@ Plays on your ChatGPT plan. You do not need to install anything else.
 
 **Manage usage** opens your ChatGPT usage settings. **Sign out** ends the sign-in. **Other account** signs in to a different ChatGPT account.
 
+### Google Antigravity
+
+Plays on your Google plan through Antigravity (`agy`).
+
+1. Install Antigravity. If it is missing, the screen shows **Get Antigravity**, which opens Google's install instructions. When it is installed, click **Back** and open **Connect Your AI** again.
+2. Click **Sign in**. Google's sign-in opens in your browser. Finish it there within 5 minutes.
+3. Pick a model from the list (or click **List** to refresh it).
+
+Antigravity keeps its own sign-in. Dune City never sees your Google password.
+
 ### API keys
 
 For Anthropic, OpenAI, Google Gemini, OpenRouter, xAI (Grok), Groq, DeepSeek and Mistral.
@@ -79,6 +91,8 @@ For Anthropic, OpenAI, Google Gemini, OpenRouter, xAI (Grok), Groq, DeepSeek and
 4. Click **Test and add**. The game saves the key on your computer for that provider, so your next model from it needs no key.
 
 The provider bills API use for each request. This is separate from chat subscriptions: a ChatGPT or Claude subscription does not pay for API use. Many providers need credit or a payment method before a key works. Some have a free tier with low limits. Set a spending limit in your account with the provider.
+
+For Google Gemini without Antigravity, make a key in Google AI Studio; it has a free tier.
 
 | Provider in the game | Where to make a key | Key variable |
 |---|---|---|
@@ -114,8 +128,11 @@ If Codex or OMP is installed, the list offers it too. It plays on the account it
 
 ## Play a game with a model
 
-Pick the model by its name wherever the game lets you choose an AI:
+The quickest way: on the **CONNECT YOUR AI** screen, select the model under **Your models** and click **Play**. Choose **Watch it** to watch the model play your house, or **Play against it** to play against it yourself. **Random Skirmish** opens with the model in place and one enemy; change anything there, then start.
 
+Or pick the model by its name wherever the game lets you choose an AI:
+
+- **Campaigns** (offline only): under **AI partner**, with the role next to it. As **Both** the model builds in your own house. As **Fighter** you build and the model decides when and where the army attacks. The **AI** button in the sidebar switches between the two at any time, **AI: None** stops the model.
 - **Custom Game**: in a house's player list.
 - **Random Skirmish**: in **AI** under **Allies start with** or **Enemies start with**. With **Spectate** ticked, the list beside it sets the AI of the house you watch.
 - **Civilization Wars**: in **Allies** or **Enemies**, or in **Watched AI** with **Spectate** ticked.
@@ -125,6 +142,7 @@ Online games and the **Campaign AI** option do not offer models.
 During the game:
 
 - The game never waits for the model. Each decision applies when it arrives, and the next request starts at once.
+- A **Fighter** is asked at most every 30 game seconds, and only while some of the army is free to attack. It says nothing in the chat when it decides to wait.
 - If the model stops answering, QuantBot plays on for that house.
 - Teammates and spectators see the model's decisions in the chat.
 - **Plan building sites when ordering** is switched on, and no replay is recorded.
@@ -136,7 +154,7 @@ The real-time harness is the part of Dune City that plays for the model. It is i
 
 ### How it decides
 
-1. The harness sends the model a fresh view of the game: the house's buildings, credits and power, what it can build and what it can see of the enemy.
+1. The harness sends the model a fresh view of the game: the house's buildings, credits and power, what it can build and what it can see of the enemy. The model also has a brief read from the game being played: the rules, what every building and unit is for, what each factory upgrade level unlocks and the tech tree.
 2. The model replies with orders and notes. The orders apply when the reply arrives, a few game seconds after the view the model saw.
 3. The next request starts at once, with a new view.
 
@@ -170,18 +188,37 @@ Each model has these settings in `Dune City Agents.ini`:
 | `poll_seconds` | how often standing plans are checked, 0.2 to 10 seconds | `1` |
 | `effort` | how hard the model thinks: `auto`, `low`, `medium` or `high` | `auto` for API keys and servers, `low` for subscriptions, Codex and OMP |
 
-The **AI MODELS** screen adds models with these defaults. To change a model, edit its lines in `Dune City Agents.ini` and restart Dune City. Or replace it with `dunecity-agent`, set up as in [Set up from a terminal or with a coding agent](#set-up-from-a-terminal-or-with-a-coding-agent):
+The **CONNECT YOUR AI** screen adds models with these defaults. To change a model, edit its lines in `Dune City Agents.ini` and restart Dune City. Or replace it with `dunecity-agent`, set up as in [Set up from a terminal or with a coding agent](#set-up-from-a-terminal-or-with-a-coding-agent):
 
 ```sh
 "$A" list                                  # each model's ID
 "$A" add --provider openai --model MODEL --id ID --replace --mode relay
 ```
 
+### Test your model with Dune Bench
+
+On the **CONNECT YOUR AI** screen, click **Dune Bench** and choose your model and a test:
+
+- **Lite**: six games from easy to brutal opponents, one to two hours.
+- **Medium**: Lite and three big games against several Hard opponents.
+- One of the nine games by itself, from about 10 minutes.
+
+Then choose how it plays and click **Run**:
+
+- **In the background**: no window opens. The game waits while the model thinks, and up to three games run at once.
+- **Live, in a window**: you watch the games one after another, at normal speed. The game does not wait for the model, so a slow model is at a disadvantage. Live games have their own leaderboard.
+
+Both use your plan or API credit. You can stop at any time and continue later; the game that was being played then starts again.
+
+Every finished game goes to the public [leaderboard](https://dunelegacy.com/dune-bench.html) under your player name. Leave the name empty to keep the results to yourself.
+
+From a terminal, `dunecity-agent bench` does the same.
+
 ### Watch a whole game in your browser
 
 The harness can also run a game by itself, from the game's source code, while you watch in a web browser. The page shows the game, the requests that are running and each decision with the model's notes. It needs a source build on macOS or Linux, so it suits developers.
 
-First install the build tools listed under **Dependencies** in https://dunelegacy.com/dune-bench/AGENTS.md. Then install Pillow, which draws the page: `python3 -m pip install --user Pillow`, or your Linux distribution's `python3-pil` package.
+First install the build tools listed under **Dependencies** in https://github.com/dunecity-project/dunecity/blob/main/docs/dune-bench/BUILD.md. Then install Pillow, which draws the page: `python3 -m pip install --user Pillow`, or your Linux distribution's `python3-pil` package.
 
 Get the source and build it. The first build takes a while:
 
@@ -202,7 +239,7 @@ Open http://localhost:8765/ to watch.
 
 The game runs for 20 minutes at normal speed. Other options:
 
-- `--engine` takes `claude`, `codex` or `omp`, which use that program and its sign-in, or `anthropic` or `openai`, which use `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` and need `--model`.
+- `--engine` takes `claude`, `codex`, `antigravity` or `omp`, which use that program and its sign-in, or `anthropic` or `openai`, which use `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` and need `--model`.
 - `--mode relay`, `--think-seconds 60`, `--speed 2` (0.25 to 8) and `--minutes 10` change the harness and the game.
 - `--port 8766` moves the page. `--no-spectate` plays without it.
 - `--help` lists every option.
@@ -213,6 +250,7 @@ The results folder holds `report.md`, `live-turns.jsonl` and `score.json`, as in
 
 - **Every decision is a request to your provider, all game long.** A 20 minute game makes a few dozen requests with a slow model and a few hundred with a fast one.
 - **On a subscription,** this counts against your plan's usage limits like any other use.
+- **On a Google plan,** the AI stops when the plan is used up. Dune City never spends paid Google credits.
 - **On an API key,** the provider bills each request. Check its prices before a long game.
 - **Ollama and LM Studio** cost nothing per request.
 - **What the model receives:** a description of the game and its rules. Dune City never sends your files or other data.
@@ -220,10 +258,11 @@ The results folder holds `report.md`, `live-turns.jsonl` and `score.json`, as in
 
 ## Set up from a terminal or with a coding agent
 
-The `dunecity-agent` command does everything the **AI MODELS** screen does. Coding agents that run commands on your computer, such as Claude Code or Codex, can use it to set up a model for you.
+The `dunecity-agent` command does everything the **CONNECT YOUR AI** screen does. Coding agents that run commands on your computer, such as Claude Code or Codex, can use it to set up a model for you.
 
 Where it is:
 
+- Windows: `agent\dunecity-agent.cmd` in the folder Dune City is installed in. In PowerShell, run `& "C:\path\to\DuneCity\agent\dunecity-agent.cmd" providers`, replacing the path with yours.
 - macOS: `/Applications/dunecity.app/Contents/Resources/agent/dunecity-agent`
 - Linux .deb and .rpm packages: `/usr/share/DuneCity/agent/dunecity-agent`
 - Other Linux installs: `share/DuneCity/agent/dunecity-agent` in the folder Dune City is installed in.
@@ -235,7 +274,7 @@ The `README.md` beside it is this guide.
 A=/Applications/dunecity.app/Contents/Resources/agent/dunecity-agent
 
 "$A" providers                         # every provider, its saved key and its sign-in
-"$A" login chatgpt                     # or: login claude. Opens your browser.
+"$A" login chatgpt                     # or: login claude, login antigravity. Opens your browser.
 "$A" key openai --api-key-stdin        # asks for the key without showing it, checks it and saves it
 "$A" models openai                     # the models your key can use
 "$A" add --provider openai --model MODEL --label "My model"
@@ -254,13 +293,15 @@ A=/Applications/dunecity.app/Contents/Resources/agent/dunecity-agent
 
 Everything is in your user folder:
 
+- Windows: `%APPDATA%\dunecity\`
 - macOS: `~/Library/Application Support/Dune City/`
 - Linux: `~/.config/DuneCity/`, or `$XDG_CONFIG_HOME/DuneCity/` where that is set
+- In [portable mode](../HOWTOPLAY.md#keep-everything-in-one-folder): `UserData` beside the game
 
 | File | What it holds |
 |---|---|
 | `Dune City Agents.ini` | Your models. Each `[Agent ID]` section is one entry in the game's AI lists. |
-| `Dune City Agent Keys.json` | Saved API keys, readable only by you. Change them on the AI MODELS screen or with `dunecity-agent key`, never by hand. |
+| `Dune City Agent Keys.json` | Saved API keys, readable only by you. Change them on the CONNECT YOUR AI screen or with `dunecity-agent key`, never by hand. |
 | `Dune City ChatGPT Sign-in.json` | The ChatGPT sign-in, readable only by you. |
 | `agent-games/` | A log and score for each of the last 20 games with a model. |
 
@@ -278,40 +319,44 @@ think_seconds = 60
 
 An optional `[General]` section takes two settings:
 
-- `python =` the Python 3.9 or newer the game runs. Empty means `/usr/bin/python3`.
-- `path =` the folders, separated by `:`, where the game looks for Claude Code, Codex and OMP. Empty means the game's own search path and the usual places.
+- `python =` the Python the game runs. Empty means the included Python on Windows, or `/usr/bin/python3` on macOS and Linux (3.9 or newer).
+- `path =` the folders where the game looks for Claude Code, Codex and OMP, separated by `;` on Windows or `:` elsewhere. Empty means the game's own search path and the usual places.
 
 ## Troubleshooting
 
 | What you see | What to do |
 |---|---|
-| **Could not run the AI setup:** with a message about developer tools or `xcrun` (Mac) | Install the Command Line Tools: run `xcode-select --install` in Terminal. Then click **Back** and open **Set up...** again. |
+| **Could not run the AI setup:** with a message about developer tools or `xcrun` (Mac) | Install the Command Line Tools: run `xcode-select --install` in Terminal. Then click **Back** and open **Connect Your AI** again. |
 | **Could not run the AI setup:** (Linux) | Install Python 3.9 or newer. If it is not `/usr/bin/python3`, set `python =` under `[General]` in `Dune City Agents.ini`. |
+| **Could not run the AI setup:** (Windows) | Check that `agent\python\python.exe` is beside the game. Reinstall the game if that folder is missing. |
 | **dunecity-agent needs Python 3.9 or newer** | Install a newer Python and set `python =` to it, as above. |
-| **Get Claude Code**, or **Claude Code is not installed** | Install Claude Code, then click **Back** and open **Set up...** again. |
+| **Get Claude Code**, or **Claude Code is not installed** | Install Claude Code, then click **Back** and open **Connect Your AI** again. |
 | **Claude Code is not signed in** | Choose **Claude subscription** and click **Sign in**. |
+| **Get Antigravity**, or **Antigravity is not installed** | Install Antigravity, then click **Back** and open **Connect Your AI** again. |
+| **Antigravity is not signed in** | Choose **Google Antigravity** and click **Sign in**. |
 | **not signed in with ChatGPT**, or **Dune City may not use your ChatGPT plan** | Choose **ChatGPT subscription**, click **Continue with ChatGPT** and allow Dune City to use your plan. |
 | **Paste your ... API key first.** | Paste the key into **API key**, or click **Get key** to make one. |
 | A model under **Your models** shows **(problem: no ... API key saved)** | Choose its provider, paste the key and add the model again. |
 | **NAME did not answer:** and a reason | The reason says what went wrong: a wrong key, no credit on the account, a model name the provider does not know or a server that is not running, such as **nothing answers at http://localhost:11434/v1 ... is Ollama running?** Fix it and click **Test**. |
 | **No models listed: type the model's name.** | Type the model's name exactly as the provider writes it. |
-| The model is missing from a game's AI list | Models are offered in Custom Game, Random Skirmish and Civilization Wars only. After a change made with `dunecity-agent`, restart Dune City. |
-| The model plays slowly or badly | Try a faster model, or a stronger one. QuantBot keeps the army fighting either way. |
+| The model is missing from a game's AI list | Models are offered in offline campaigns, Custom Game, Random Skirmish and Civilization Wars only. After a change made with `dunecity-agent`, restart Dune City. |
+| The model plays slowly or badly | Try a faster model, or a stronger one. QuantBot keeps the army fighting either way, unless the model is the Fighter. |
 
 ## Instructions for AI assistants
 
 You are helping a player set up an AI model player in Dune City. Follow these rules.
 
-1. **Check the platform first.** Ask which computer the player uses. AI model players need Dune City 1.0.885 or newer on macOS or Linux. On Windows, in the browser game or on a phone or tablet, tell the player they are not available there yet, and stop.
+1. **Check the platform first.** AI model players need desktop Dune City 1.0.886 or newer on Windows (64-bit), macOS or Linux. They are not in the browser game or mobile apps yet. Windows includes Python; macOS and Linux need Python 3.9 or newer.
 2. **Find the easiest route.** Ask what the player already has, then suggest one:
    - a ChatGPT plan: **ChatGPT subscription**, with nothing to install;
    - a Claude plan: **Claude subscription**, which needs Claude Code;
+   - a Google plan: **Google Antigravity**, which needs Antigravity (`agy`);
    - an account with an API provider: that provider, with an API key;
    - none of these: explain the three choices, which are a paid plan, an API key billed per request or a free local model with Ollama or LM Studio that plays less well, and let the player choose.
 3. **Keep keys out of the chat.** Never ask for an API key, password or sign-in code, and never repeat one. Keys go only into the game's **API key** box or the hidden prompt of `dunecity-agent key`. If the player pastes a key into the chat, tell them to delete that key at the provider and make a new one.
 4. **On a Mac, start with Python.** Unless the player knows Python 3.9 or newer works, have them run `xcode-select --install` in Terminal first.
 5. **Give one step at a time.** Follow [Set up a model](#set-up-a-model) and [Providers](#providers). Use the labels exactly as they appear in bold here. After each step, ask what the screen shows.
-6. **Read errors from the screen.** The status line near the bottom of the AI MODELS screen explains every problem, in red. Ask for its exact words and use [Troubleshooting](#troubleshooting).
+6. **Read errors from the screen.** The status line near the bottom of the CONNECT YOUR AI screen explains every problem, in red. Ask for its exact words and use [Troubleshooting](#troubleshooting).
 7. **Finish in a game.** Setup is done when the status line says **Added NAME**. Then show the player where to pick the model, from [Play a game with a model](#play-a-game-with-a-model).
 8. **Stay within this guide.** Do not invent buttons, providers or settings. If something is not covered here, say so and point the player to https://github.com/dunecity-project/dunecity/issues.
 
@@ -322,7 +367,7 @@ For coding agents such as Claude Code, Codex or OMP:
 - Use `dunecity-agent` from [Set up from a terminal or with a coding agent](#set-up-from-a-terminal-or-with-a-coding-agent), with `--json`. Read its answers rather than guessing.
 - Start with `providers --json`. It gives every provider's id, whether a key is saved (`stored`, `environment` or `none`) and each subscription's sign-in state.
 - For an API key, ask the player to run `dunecity-agent key PROVIDER --api-key-stdin` in their own terminal, or to set the key variable and let you use `--api-key-env VARIABLE`. Never put a key in a command line, a file or your messages.
-- `login claude` and `login chatgpt` open the player's browser. Ask the player to finish the sign-in there within 5 minutes.
+- `login claude`, `login chatgpt` and `login antigravity` open the player's browser. Ask the player to finish the sign-in there within 5 minutes.
 - `add` asks the model one test question and saves the model only when it answers. Exit status 0 means it was added.
 - Never edit `Dune City Agent Keys.json` or `Dune City ChatGPT Sign-in.json`. Prefer the commands to editing `Dune City Agents.ini`.
 - To change how a model plays, run `add` with `--id ID --replace` and the settings in [Change how it plays](#change-how-it-plays).

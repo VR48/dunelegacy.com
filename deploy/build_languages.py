@@ -22,7 +22,7 @@ import shutil
 
 SITE = 'https://dunelegacy.com/'
 DEPLOY_DIR = Path(__file__).resolve().parent
-ASSET_VERSION = '20261227-difficulty'
+ASSET_VERSION = '20270101-dune-bench'
 
 LANGUAGES = (
     ('en', 'English', '', 'en'),

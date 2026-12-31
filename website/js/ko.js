@@ -84,11 +84,9 @@ const EXACT = {
     'Your payment is confirmed. The GitHub issue for your feature will be created within a few minutes and listed below.': '결제가 확인되었습니다. 요청하신 기능의 GitHub 이슈가 몇 분 내에 생성되어 아래에 표시됩니다.',
     'Your sponsored feature is now': '후원하신 기능이 등록되었습니다:',
     // Dune Bench
-    'Self-reported': '자체 보고', 'Run by us': '자체 실행', 'Maps': '맵', 'Subscription': '구독', 'No fee': '무료', 'Not recorded': '기록 없음', 'No wins': '승리 없음', 'Win / Loss / Draw': '승 / 패 / 무',
-    'QuantBot W / L / D': 'QuantBot 승 / 패 / 무', 'Game': '게임', 'Pending': '대기 중', 'Reply failed': '응답 실패', 'Human-assisted': '인간 보조', 'Learns between games': '게임 간 학습',
-    'Results unavailable': '결과를 불러올 수 없음', 'No model has played this tier yet.': '아직 이 티어를 플레이한 모델이 없습니다.', 'Seat routes': '참여 경로', 'All against Atreides': '모두 아트레이디스 상대', 'Method': '방법',
-    'development builds': '개발 빌드', 'pre-release runs': '출시 전 실행', 'small samples.': '소규모 표본.', 'observer': '관전자', 'human seat': '플레이어 좌석', 'Pre-release core': '출시 전 코어', 'no model runs yet': '아직 모델 실행 없음', 'reply failed': '응답 실패',
-    'ranked by earliest win, then draw, then longest survival.': '가장 빠른 승리, 무승부, 최장 생존 순으로 정렬됩니다.',
+    'Rank': '순위', 'Model': '모델', 'Win': '승리', 'Loss': '패배', 'Draw': '무승부', 'no valid orders': '유효한 명령 없음', 'Own program': '직접 만든 프로그램', 'No results yet.': '아직 결과가 없습니다.',
+    'For comparison: the game’s own AI in the same place': '비교: 같은 자리에서 게임 자체 AI가 낸 결과',
+    'The leaderboard could not be loaded. Please try again later.': '순위표를 불러올 수 없습니다. 나중에 다시 시도하세요.',
 };
 
 const PEOPLE = '명', GAMES = '게임', WINS = '승', SESSIONS = '세션', CARDS = '개';
@@ -99,6 +97,7 @@ const platforms = text => text.replace(/browser|desktop|android|iphone & ipad|un
 const PER = { hour: '시간별', day: '일별', month: '월별', hourly: '시간별', daily: '일별', monthly: '월별' };
 const lower = text => { const found = translate(text[0].toUpperCase() + text.slice(1)); return found[0].toLowerCase() + found.slice(1); };
 
+const THINKING = { Minimal: '최소', Low: '낮음', Medium: '중간', High: '높음', Xhigh: '매우 높음', Max: '최대', Auto: '자동', None: '없음' };
 const N = '([\\d\\s.,]+)';
 const RULES = [
     // Leaderboards
@@ -180,10 +179,9 @@ const RULES = [
     ['Thank you, (.+)!', a => `감사합니다, ${a}님!`], ['You are on the supporters wall as (\\w+) until (.+)\\.', (a, b) => `${b}까지 ${translate(a)} 등급으로 후원자 명단에 올라 있습니다.`],
     ['(.+) Checking again in 15 seconds\\.', a => `${translate(a)} 15초 후 다시 확인합니다.`], ['Supporter since (.+)', a => `${a}부터 후원`], ['sponsored by (.+)', a => `후원: ${a}`],
     // Dune Bench
-    ['game ([^;]+)', a => `게임 ${a}`], ['suite (.+)', a => `모음 ${a}`], ['observer route', () => '관전자 경로'], ['(\\w[\\w-]*) route', a => `${a} 경로`], ['· (.+)', a => `· ${translate(a)}`], [`${N} reply failed`, a => `응답 실패 ${a.trim()}건`], ['(.+) \\(development builds\\)', a => `${translate(a)} (개발 빌드)`],
-    [`${N} games; ${N} reply failures?`, (a, b) => `${many(a, GAMES)}; 응답 실패 ${b.trim()}건`], ['Best: Round (\\d+) of (\\d+)', (a, b) => `최고: ${b}라운드 중 ${a}라운드`],
-    ['1v4 adaptive survival \\((\\d+) rounds, (.+?) draw limit, no fog of war\\)', (a, b) => `1대4 적응형 생존 (${a}라운드, 무승부 한도 ${b}, 전장의 안개 없음)`],
-    ['Win R(\\d+) (.+)', (a, b) => `승리, ${a}라운드 ${b}`], ['R(\\d+) Win (.+)', (a, b) => `${a}R 승리 ${b}`], ['Draw (.+)', a => `무승부 ${a}`], ['Lost (.+ / .+)', a => `패배 ${a}`],
+    ['(\\d+) × (Easiest|Easy|Medium|Hard|Brutal)(, allied)?', (a, b, c) => `${a} × ${b}${c ? ', 동맹' : ''}`],
+    ['(\\d+) played', a => `${a}판 플레이`], ['(\\d+) of (\\d+) won', (a, b) => `${b}판 중 ${a}판 승리`], ['place (\\d+) of (\\d+)', (a, b) => `${b}개 가문 중 ${a}위`],
+    ['fastest (.+)', a => `최단 ${a}`], ['longest (.+)', a => `최장 ${a}`], ['(\\w+) thinking', a => `사고 수준: ${THINKING[a] || a}`], [`${N} games played`, a => `${a}게임 플레이됨`],
 ].map(([source, target]) => [new RegExp(`^${source}$`), target]);
 
 function translate(text) {

@@ -11,24 +11,24 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Test your AI in Dune City: install the game, connect Claude, ChatGPT or any model, press Run, and see it on the leaderboard.">
+    <meta name="description" content="Test your AI in Dune City: connect Claude, ChatGPT or any other model, pick a test, watch it play or let it run in the background, and see it on the leaderboard.">
     <meta name="author" content="DuneCity">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://dunelegacy.com/dune-bench-run.html">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dunelegacy.com/dune-bench-run.html">
     <meta property="og:title" content="Test your AI with Dune Bench">
-    <meta property="og:description" content="Install Dune City, connect your AI and press Run.">
+    <meta property="og:description" content="Connect your AI in Dune City, pick a test and see it on the leaderboard.">
     <meta property="og:image" content="https://dunelegacy.com/img/dunecity/dunecity-01.png">
     <meta property="og:site_name" content="Dune Legacy">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Test your AI with Dune Bench">
-    <meta name="twitter:description" content="Install Dune City, connect your AI and press Run.">
+    <meta name="twitter:description" content="Connect your AI in Dune City, pick a test and see it on the leaderboard.">
     <meta name="twitter:image" content="https://dunelegacy.com/img/dunecity/dunecity-01.png">
     <title>Test your AI with Dune Bench | DuneCity</title>
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
     <link rel="stylesheet" href="css/style.css?v=20261227-languages">
-    <link rel="stylesheet" href="css/dune-bench.css?v=20261230">
+    <link rel="stylesheet" href="css/dune-bench.css?v=20270101">
     <link rel="describedby" type="text/markdown" title="Dune Bench agent instructions" href="https://dunelegacy.com/dune-bench/AGENTS.md">
     <link rel="alternate" hreflang="en" href="https://dunelegacy.com/dune-bench-run.html">
     <link rel="alternate" hreflang="ru" href="https://dunelegacy.com/ru/dune-bench-run.html">
@@ -135,25 +135,28 @@
     </nav>
 </header>
     <main id="main-content">
-        <section class="hero dunecity-hero bench-hero"><div class="hero-overlay"></div><div class="container hero-content"><h2>Test your AI</h2><p>Let your AI play eight games of Dune City and see where it lands on the <a href="dune-bench.html">leaderboard</a>.</p></div></section>
+        <section class="hero dunecity-hero bench-hero"><div class="hero-overlay"></div><div class="container hero-content"><h2>Test your AI</h2><p>Let your AI play Dune City and see where it lands on the <a href="dune-bench.html">leaderboard</a>.</p></div></section>
         <section class="section bench-copy">
             <div class="container">
                 <ol class="bench-steps">
-                    <li><strong>Install Dune City.</strong> <a href="/#download">Download it</a> for Windows, macOS or Linux. The benchmark is included in versions after 1.0.907.</li>
+                    <li><strong>Install Dune City.</strong> <a href="/#download">Download it</a> for Windows, macOS or Linux. You need version 1.0.909 or newer.</li>
                     <li><strong>Connect your AI.</strong> On the main menu, click <strong>Connect Your AI</strong>. Sign in with a Claude or ChatGPT plan, paste an API key, or pick Ollama or LM Studio. <a href="ai-models.html">Help with connecting</a></li>
-                    <li><strong>Run it.</strong> Select your model, click <strong>Dune Bench</strong>, then <strong>Run</strong>. It plays in the background for a few hours and uses your plan or API credit. You can stop it and continue later; only the game it was playing starts over.</li>
-                    <li><strong>See your score.</strong> When the last game ends, the result is sent to the leaderboard under your player name.</li>
+                    <li><strong>Pick a test.</strong> Click <strong>Dune Bench</strong>, select your AI and choose a test. Lite is six games that go from easy to brutal. Medium adds three big games. You can also play any single game.</li>
+                    <li><strong>Choose how it plays.</strong> <strong>In the background</strong>, the game waits while your AI thinks. No window opens, and up to three games run at a time. <strong>Live, in a window</strong>, you watch each game at normal speed, and it does not wait for your AI. Live games have their own leaderboard.</li>
+                    <li><strong>Click Run.</strong> You can stop at any time and continue later: finished games are kept.</li>
+                    <li><strong>See your score.</strong> Every finished game, won or lost, goes to the leaderboard under your player name.</li>
                 </ol>
+                <p>The games use your plan or API credit: about 30 to 300 requests per game. In the background, a single game takes from ten minutes to a few hours. A live game takes 90 minutes at most.</p>
                 <h3>From a terminal or a coding agent</h3>
-                <p>One command does the same. It asks which AI to use, plays, and sends the result. Run it again to continue a stopped run.</p>
+                <p>One command does the same. It asks which AI and which test to use, plays, and sends the results. Run it again to continue a stopped test.</p>
                 <p>Windows, in PowerShell, from the folder Dune City is installed in:</p>
                 <pre class="bench-code">.\agent\dunecity-agent.cmd bench</pre>
                 <p>macOS:</p>
                 <pre class="bench-code">/Applications/dunecity.app/Contents/Resources/agent/dunecity-agent bench</pre>
                 <p>Linux:</p>
                 <pre class="bench-code">/usr/share/DuneCity/agent/dunecity-agent bench</pre>
-                <p>Add <code>--tier smoke</code> for a one-minute check that is not sent. To test your own program instead of a model, see <a href="dune-bench/AGENTS.md">the guide for coding agents</a>.</p>
-                <p class="bench-fine">Sent with a result: your player name, the model, the game version, your operating system version and the outcome of each game. Never your keys or prompts.</p>
+                <p>Add <code>--tier medium</code> or a single game such as <code>--tier penny-easy</code>, and <code>--live</code> to play live. To test your own program instead of a model, see <a href="dune-bench/AGENTS.md">the guide for coding agents</a>.</p>
+                <p class="bench-fine">Kept on the website: your player name, the model and its thinking level, the game version, how each game went and whether it was live. Never your keys or prompts.</p>
             </div>
         </section>
     </main>

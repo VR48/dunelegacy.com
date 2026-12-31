@@ -3,21 +3,14 @@ name: Dune Bench
 on:
   pull_request:
     paths:
-      - 'bench-results/**'
       - 'website/bench-results/**'
-      - 'scripts/build-dune-bench.py'
-      - 'scripts/dune_bench_results.py'
-      - 'scripts/dune_bench_html.py'
-      - 'scripts/tests/test_dune_bench*.py'
-      - 'requirements-bench.txt'
-      - 'website/dune-bench.html'
-      - 'website/dune-bench-run.html'
-      - 'website/dune-bench-method.html'
-      - 'metaserver/dune-bench*'
+      - 'website/dune-bench*'
       - 'website/dune-bench/**'
       - 'website/js/dune-bench.js'
       - 'website/css/dune-bench.css'
-      - 'website/data/dune-bench.json'
+      - 'metaserver/dune-bench*'
+      - 'scripts/import-dune-bench.py'
+      - 'scripts/tests/test_dune_bench*.py'
       - '.github/workflows/dune-bench.yml'
   workflow_dispatch:
 
@@ -29,13 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - name: Check suite, submissions and snapshot
+      - name: Check the leaderboard and its pages
         run: |
-          python3 -m venv "$RUNNER_TEMP/dune-bench-venv"
-          PY="$RUNNER_TEMP/dune-bench-venv/bin/python"
-          "$PY" -m pip install -r requirements-bench.txt
-          "$PY" -m unittest discover -s scripts/tests -p 'test_dune_bench*.py'
-          "$PY" scripts/build-dune-bench.py --validate-submissions
+          python3 -m unittest discover -s scripts/tests -p 'test_dune_bench*.py'
+          python3 -m py_compile scripts/import-dune-bench.py
           node --check website/js/dune-bench.js
           python3 deploy/check-web-security.py
           python3 deploy/test-web-sync.py

@@ -84,11 +84,9 @@ const EXACT = {
     'Your payment is confirmed. The GitHub issue for your feature will be created within a few minutes and listed below.': '您的付款已确认。您赞助的功能对应的 GitHub 议题将在几分钟内创建并列在下方。',
     'Your sponsored feature is now': '您赞助的功能现已发布于',
     // Dune Bench
-    'Self-reported': '自行提交', 'Run by us': '官方实测', 'Maps': '地图', 'Subscription': '订阅制', 'No fee': '免费', 'Not recorded': '未记录', 'No wins': '暂无胜绩', 'Win / Loss / Draw': '胜 / 负 / 平',
-    'QuantBot W / L / D': 'QuantBot 胜 / 负 / 平', 'Game': '对局', 'Pending': '等待中', 'Reply failed': '回复失败', 'Human-assisted': '人工辅助', 'Learns between games': '局间学习',
-    'Results unavailable': '结果不可用', 'No model has played this tier yet.': '尚无模型在该等级中对局。', 'Seat routes': '席位路径', 'All against Atreides': '全员对抗厄崔迪', 'Method': '评测方法',
-    'development builds': '开发版构建', 'pre-release runs': '预发布测试', 'small samples.': '小样本。', 'observer': '观察者模式', 'human seat': '人类席位', 'Pre-release core': '预发布核心', 'no model runs yet': '暂无模型运行记录', 'reply failed': '回复失败',
-    'ranked by earliest win, then draw, then longest survival.': '按最早获胜排序，其次平局，再按最长存活时间排序。',
+    'Rank': '排名', 'Model': '模型', 'Win': '获胜', 'Loss': '落败', 'Draw': '平局', 'no valid orders': '没有有效命令', 'Own program': '自制程序', 'No results yet.': '暂无结果。',
+    'For comparison: the game’s own AI in the same place': '对照：游戏自带 AI 在同一位置的结果',
+    'The leaderboard could not be loaded. Please try again later.': '无法加载排行榜，请稍后再试。',
 };
 
 const many = (count, unit) => `${count} ${unit}`;
@@ -97,6 +95,8 @@ const platforms = text => text.replace(/browser|desktop|android|iphone & ipad|un
 const PER = { hour: '按小时', day: '按天', month: '按月', hourly: '按小时', daily: '按天', monthly: '按月' };
 const lower = text => translate(text[0].toUpperCase() + text.slice(1));
 
+const LEVEL = { Easiest: '最简单', Easy: '简单', Medium: '中等', Hard: '困难', Brutal: '残酷' };
+const THINKING = { Minimal: '最低', Low: '低', Medium: '中', High: '高', Xhigh: '很高', Max: '最高', Auto: '自动', None: '关闭' };
 const N = '([\\d\\s.,]+)';
 const RULES = [
     // Leaderboards
@@ -178,10 +178,9 @@ const RULES = [
     ['Thank you, (.+)!', a => `谢谢你，${a}！`], ['You are on the supporters wall as (\\w+) until (.+)\\.', (a, b) => `您已以「${translate(a)}」等级登上赞助者墙，有效期至 ${b}。`],
     ['(.+) Checking again in 15 seconds\\.', a => `${translate(a)} 将在 15 秒后再次检查。`], ['Supporter since (.+)', a => `自 ${a} 起成为赞助者`], ['sponsored by (.+)', a => `由 ${a} 赞助`],
     // Dune Bench
-    ['game ([^;]+)', a => `对局 ${a}`], ['suite (.+)', a => `测试集 ${a}`], ['observer route', () => '观察者路径'], ['(\\w[\\w-]*) route', a => `${a} 路径`], ['· (.+)', a => `· ${translate(a)}`], [`${N} reply failed`, a => `${a} 次回复失败`], ['(.+) \\(development builds\\)', a => `${translate(a)}（开发版构建）`],
-    [`${N} games; ${N} reply failures?`, (a, b) => `${many(a, '场对局')}；${b} 次回复失败`], ['Best: Round (\\d+) of (\\d+)', (a, b) => `最佳成绩：第 ${a} / ${b} 回合`],
-    ['1v4 adaptive survival \\((\\d+) rounds, (.+?) draw limit, no fog of war\\)', (a, b) => `1v4 自适应生存赛（${a} 回合，平局上限 ${b}，无战争迷雾）`],
-    ['Win R(\\d+) (.+)', (a, b) => `第 ${a} 回合胜利 ${b}`], ['R(\\d+) Win (.+)', (a, b) => `R${a} 胜利 ${b}`], ['Draw (.+)', a => `平局 ${a}`], ['Lost (.+ / .+)', a => `败北 ${a}`],
+    ['(\\d+) × (Easiest|Easy|Medium|Hard|Brutal)(, allied)?', (a, b, c) => `${a} × ${LEVEL[b]}${c ? '（同盟）' : ''}`],
+    ['(\\d+) played', a => `已玩 ${a} 局`], ['(\\d+) of (\\d+) won', (a, b) => `${b} 局胜 ${a} 局`], ['place (\\d+) of (\\d+)', (a, b) => `${b} 个家族中第 ${a} 名`],
+    ['fastest (.+)', a => `最快 ${a}`], ['longest (.+)', a => `最久 ${a}`], ['(\\w+) thinking', a => `思考强度：${THINKING[a] || a}`], [`${N} games played`, a => `共 ${a} 局`],
 ].map(([source, target]) => [new RegExp(`^${source}$`), target]);
 
 function translate(text) {
