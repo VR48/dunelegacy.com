@@ -84,11 +84,9 @@ const EXACT = {
     'Your payment is confirmed. The GitHub issue for your feature will be created within a few minutes and listed below.': 'Платёж подтверждён. Задача на GitHub для вашей функции появится в течение нескольких минут, ссылка будет ниже.',
     'Your sponsored feature is now': 'Ваша функция теперь здесь:',
     // Dune Bench
-    'Self-reported': 'Со слов автора', 'Run by us': 'Наш прогон', 'Maps': 'Карты', 'Subscription': 'Подписка', 'No fee': 'Бесплатно', 'Not recorded': 'Не записано', 'No wins': 'Нет побед', 'Win / Loss / Draw': 'Победы / поражения / ничьи',
-    'QuantBot W / L / D': 'QuantBot П / П / Н', 'Game': 'Игра', 'Pending': 'Ожидается', 'Reply failed': 'Ошибка ответа', 'Human-assisted': 'С помощью человека', 'Learns between games': 'Учится между играми',
-    'Results unavailable': 'Результаты недоступны', 'No model has played this tier yet.': 'На этом уровне набора ещё никто не играл.', 'Seat routes': 'Режимы участия', 'All against Atreides': 'Все против Атрейдесов', 'Method': 'Методика',
-    'development builds': 'сборки в разработке', 'pre-release runs': 'прогоны до выпуска', 'small samples.': 'малые выборки.', 'observer': 'режим наблюдателя', 'human seat': 'место игрока', 'Pre-release core': 'Предрелизный core', 'no model runs yet': 'прогонов ещё нет', 'reply failed': 'ошибка ответа',
-    'ranked by earliest win, then draw, then longest survival.': 'порядок: самая ранняя победа, затем ничья, затем самое долгое выживание.',
+    'Rank': 'Место', 'Model': 'Модель', 'Win': 'Победа', 'Loss': 'Поражение', 'Draw': 'Ничья', 'no valid orders': 'нет допустимых приказов', 'Own program': 'Своя программа', 'No results yet.': 'Результатов пока нет.',
+    'For comparison: the game’s own AI in the same place': 'Для сравнения: собственный ИИ игры на том же месте',
+    'The leaderboard could not be loaded. Please try again later.': 'Не удалось загрузить таблицу лидеров. Попробуйте ещё раз позже.',
 };
 
 const number = text => Number(text.replace(/\s/g, '').replace(',', '.'));
@@ -104,6 +102,7 @@ const platforms = text => text.replace(/browser|desktop|android|iphone & ipad|un
 const PER = { hour: 'по часам', day: 'по дням', month: 'по месяцам', hourly: 'по часам', daily: 'по дням', monthly: 'по месяцам' };
 const lower = text => { const found = translate(text[0].toUpperCase() + text.slice(1)); return found[0].toLowerCase() + found.slice(1); };
 
+const THINKING = { Minimal: 'минимальные', Low: 'низкие', Medium: 'средние', High: 'высокие', Xhigh: 'очень высокие', Max: 'максимальные', Auto: 'авто', None: 'выкл.' };
 const N = '([\\d\\s.,]+)';
 const RULES = [
     // Leaderboards
@@ -185,10 +184,9 @@ const RULES = [
     ['Thank you, (.+)!', a => `Спасибо, ${a}!`], ['You are on the supporters wall as (\\w+) until (.+)\\.', (a, b) => `Вы на стене спонсоров, уровень «${translate(a)}», до ${b}.`],
     ['(.+) Checking again in 15 seconds\\.', a => `${translate(a)} Проверим снова через 15 секунд.`], ['Supporter since (.+)', a => `Спонсор с ${a}`], ['sponsored by (.+)', a => `заказ: ${a}`],
     // Dune Bench
-    ['game ([^;]+)', a => `игра ${a}`], ['suite (.+)', a => `набор ${a}`], ['observer route', () => 'режим наблюдателя'], ['(\\w[\\w-]*) route', a => `режим ${a}`], ['· (.+)', a => `· ${translate(a)}`], [`${N} reply failed`, a => `ошибок ответа: ${a}`], ['(.+) \\(development builds\\)', a => `${translate(a)} (сборки в разработке)`],
-    [`${N} games; ${N} reply failures?`, (a, b) => `${many(a, GAMES)}; ошибок ответа: ${b}`], ['Best: Round (\\d+) of (\\d+)', (a, b) => `Лучшее: раунд ${a} из ${b}`],
-    ['1v4 adaptive survival \\((\\d+) rounds, (.+?) draw limit, no fog of war\\)', (a, b) => `1 против 4, выживание (${a} раундов, ничья через ${b}, без тумана войны)`],
-    ['Win R(\\d+) (.+)', (a, b) => `Победа, раунд ${a} ${b}`], ['R(\\d+) Win (.+)', (a, b) => `Р${a}: победа ${b}`], ['Draw (.+)', a => `Ничья ${a}`], ['Lost (.+ / .+)', a => `Поражение ${a}`],
+    ['(\\d+) × (Easiest|Easy|Medium|Hard|Brutal)(, allied)?', (a, b, c) => `${a} × ${b}${c ? ', союзники' : ''}`],
+    ['(\\d+) played', a => `сыграно ${a}`], ['(\\d+) of (\\d+) won', (a, b) => `Выиграно ${a} из ${b}`], ['place (\\d+) of (\\d+)', (a, b) => `место ${a} из ${b}`],
+    ['fastest (.+)', a => `самая быстрая ${a}`], ['longest (.+)', a => `самая долгая ${a}`], ['(\\w+) thinking', a => `Рассуждения: ${THINKING[a] || a}`], [`${N} games played`, a => `Сыграно игр: ${a}`],
 ].map(([source, target]) => [new RegExp(`^${source}$`), target]);
 
 function translate(text) {

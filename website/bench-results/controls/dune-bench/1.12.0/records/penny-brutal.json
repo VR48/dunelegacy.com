@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "suite_id": "dune-bench",
+  "suite_version": "1.12.0",
+  "seat_route": "observer",
+  "status": "recorded",
+  "record_kind": "native_control_record",
+  "id": "native-a39f58d8f2e04112b23ebb9437f56ec2",
+  "cell_id": "penny-brutal",
+  "game_id": "a39f58d8f2e04112b23ebb9437f56ec2",
+  "outcome": "lost",
+  "cycle": 159209,
+  "digest": "14324649341279638840",
+  "simulated_seconds": 2547.344,
+  "model_calls": 0,
+  "model_cost_usd": 0,
+  "cell": {
+    "id": "penny-brutal",
+    "map": {
+      "source": "data/maps/multiplayer/2P - 128x128 - 1v1 - Habbanya-Penny Revised.ini",
+      "name": "2P - 128x128 - 1v1 - Habbanya-Penny Revised",
+      "sha256": "09b2ec302cf37b9f552b01dffbc673a2c80324c4c447616df5cd4fccbc06b7c8"
+    },
+    "mode": "vanilla",
+    "starting_kit": {
+      "base": "authored",
+      "army_selector": 0,
+      "army_budget": 0,
+      "city_selector": 0
+    },
+    "credits": 2000,
+    "tech": 8,
+    "fog": false,
+    "time_limit_seconds": 5400,
+    "difficulty": "brutal",
+    "house": "harkonnen",
+    "game_seed": 42,
+    "start_slot": 0,
+    "cadence": "informed-v2",
+    "loss_on_last_building": true,
+    "concrete_first": true,
+    "fighter_difficulty": "brutal",
+    "roster": [
+      {
+        "house": "harkonnen",
+        "team": 1,
+        "controller": "seat"
+      },
+      {
+        "house": "atreides",
+        "team": 2,
+        "controller": "quantbot",
+        "difficulty": "brutal"
+      }
+    ]
+  },
+  "cell_sha256": "be79030e4c5a991296ea2b2eea26b00336f1addbe6f3006db1418df5cac9e5ec",
+  "recording": {
+    "repository": "https://github.com/dunecity-project/dunecity",
+    "version": "1.0.908dev",
+    "source_sha": "0b6e72ffe02a068bd8c30a4106ddaa1826827246",
+    "binary_sha256": "e6b45d0864b53b33c8b0c018eb045016142fd37b4f6f96090409919681926c4b",
+    "data_sha256": "d54fb0cb26fea58a26015f6c8c8e4c08ca0911b86546f1b14e452e5be6a70c9e",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "build_description": "Installed game"
+  },
+  "final": {
+    "economy": {
+      "army_value_built": 159250,
+      "army_value_lost": 186660,
+      "capacity": 0,
+      "city_net_applied": 0,
+      "credits": 0,
+      "harvester_seconds": 94467.152,
+      "harvesters": 36,
+      "mean_income_per_minute": 7516.82091508,
+      "military_spent": 151464.862251,
+      "overflow_headroom": 0,
+      "per_minute": {
+        "city_tax": 0,
+        "military_spend": 0,
+        "other_sales": 0,
+        "spend": 0,
+        "spice": 0
+      },
+      "power": [
+        0,
+        0
+      ],
+      "refineries": 0,
+      "sale_received": 0,
+      "spent_total": 321306.143986,
+      "spice_delivered": 319132.144285,
+      "spice_per_harvester_minute": 202.694039692,
+      "starting": 0,
+      "storage_full": false,
+      "storage_lost": 83.9923190761,
+      "stored": 0,
+      "tax_received": 0
+    },
+    "army": {
+      "27": {
+        "count": 20,
+        "lost": 0,
+        "name": "Carryall",
+        "value": 16000
+      },
+      "32": {
+        "count": 1,
+        "lost": 0,
+        "name": "Soldier",
+        "value": 60
+      }
+    },
+    "enemy_army": {
+      "27": {
+        "count": 40,
+        "name": "Carryall",
+        "value": 32000
+      },
+      "31": {
+        "count": 107,
+        "name": "Harvester",
+        "value": 32100
+      },
+      "33": {
+        "count": 97,
+        "name": "Launcher",
+        "value": 43650
+      },
+      "35": {
+        "count": 28,
+        "name": "'Thopter",
+        "value": 16800
+      },
+      "36": {
+        "count": 62,
+        "name": "Quad",
+        "value": 12400
+      },
+      "38": {
+        "count": 3,
+        "name": "Sandworm",
+        "value": 0
+      },
+      "39": {
+        "count": 34,
+        "name": "Siege Tank",
+        "value": 20400
+      },
+      "40": {
+        "count": 79,
+        "name": "Sonic Tank",
+        "value": 47400
+      },
+      "41": {
+        "count": 33,
+        "name": "Tank",
+        "value": 9900
+      },
+      "42": {
+        "count": 63,
+        "name": "Trike",
+        "value": 9450
+      }
+    }
+  }
+}

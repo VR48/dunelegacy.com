@@ -84,11 +84,9 @@ const EXACT = {
     'Your payment is confirmed. The GitHub issue for your feature will be created within a few minutes and listed below.': 'Votre paiement est confirmé. Le ticket GitHub pour votre fonctionnalité sera créé d’ici quelques minutes et listé ci-dessous.',
     'Your sponsored feature is now': 'Votre fonctionnalité parrainée est maintenant',
     // Dune Bench
-    'Self-reported': 'Auto-déclaré', 'Run by us': 'Exécuté par nos soins', 'Maps': 'Cartes', 'Subscription': 'Abonnement', 'No fee': 'Gratuit', 'Not recorded': 'Non enregistré', 'No wins': 'Aucune victoire', 'Win / Loss / Draw': 'Victoires / Défaites / Nuls',
-    'QuantBot W / L / D': 'QuantBot V / D / N', 'Game': 'Partie', 'Pending': 'En attente', 'Reply failed': 'Échec de réponse', 'Human-assisted': 'Assisté par un humain', 'Learns between games': 'Apprend entre les parties',
-    'Results unavailable': 'Résultats indisponibles', 'No model has played this tier yet.': 'Aucun modèle n’a encore joué ce palier.', 'Seat routes': 'Modes de participation', 'All against Atreides': 'Tous contre les Atréides', 'Method': 'Méthode',
-    'development builds': 'versions de développement', 'pre-release runs': 'séries pré-version', 'small samples.': 'petits échantillons.', 'observer': 'observateur', 'human seat': 'place du joueur', 'Pre-release core': 'Noyau pré-version', 'no model runs yet': 'aucune partie de modèle encore', 'reply failed': 'échec de réponse',
-    'ranked by earliest win, then draw, then longest survival.': 'classés par victoire la plus rapide, puis match nul, puis survie la plus longue.',
+    'Rank': 'Rang', 'Model': 'Modèle', 'Win': 'Victoire', 'Loss': 'Défaite', 'Draw': 'Nul', 'no valid orders': 'aucun ordre valide', 'Own program': 'Programme personnel', 'No results yet.': 'Aucun résultat pour l’instant.',
+    'For comparison: the game’s own AI in the same place': 'Pour comparer : l’IA du jeu à la même place',
+    'The leaderboard could not be loaded. Please try again later.': 'Impossible de charger le classement. Veuillez réessayer plus tard.',
 };
 
 const number = text => Number(text.replace(/\s/g, '').replace(',', '.'));
@@ -103,6 +101,8 @@ const platforms = text => text.replace(/browser|desktop|android|iphone & ipad|un
 const PER = { hour: 'par heure', day: 'par jour', month: 'par mois', hourly: 'par heure', daily: 'par jour', monthly: 'par mois' };
 const lower = text => { const found = translate(text[0].toUpperCase() + text.slice(1)); return found[0].toLowerCase() + found.slice(1); };
 
+const LEVEL = { Easiest: 'Très facile', Easy: 'Facile', Medium: 'Moyen', Hard: 'Difficile', Brutal: 'Brutal' };
+const THINKING = { Minimal: 'minimale', Low: 'faible', Medium: 'moyenne', High: 'élevée', Xhigh: 'très élevée', Max: 'maximale', Auto: 'automatique', None: 'désactivée' };
 const N = '([\\d\\s.,]+)';
 const RULES = [
     // Leaderboards
@@ -184,10 +184,9 @@ const RULES = [
     ['Thank you, (.+)!', a => `Merci, ${a} !`], ['You are on the supporters wall as (\\w+) until (.+)\\.', (a, b) => `Vous figurez sur le mur des mécènes au rang ${translate(a)} jusqu’au ${b}.`],
     ['(.+) Checking again in 15 seconds\\.', a => `${translate(a)} Nouvelle vérification dans 15 secondes.`], ['Supporter since (.+)', a => `Mécène depuis ${a}`], ['sponsored by (.+)', a => `parrainé par ${a}`],
     // Dune Bench
-    ['game ([^;]+)', a => `partie ${a}`], ['suite (.+)', a => `suite ${a}`], ['observer route', () => 'mode observateur'], ['(\\w[\\w-]*) route', a => `mode ${a}`], ['· (.+)', a => `· ${translate(a)}`], [`${N} reply failed`, a => many(a, ['échec de réponse', 'échecs de réponse'])], ['(.+) \\(development builds\\)', a => `${translate(a)} (versions de développement)`],
-    [`${N} games; ${N} reply failures?`, (a, b) => `${many(a, GAMES)} ; ${many(b, ['échec de réponse', 'échecs de réponse'])}`], ['Best: Round (\\d+) of (\\d+)', (a, b) => `Meilleur : manche ${a} sur ${b}`],
-    ['1v4 adaptive survival \\((\\d+) rounds, (.+?) draw limit, no fog of war\\)', (a, b) => `Survie adaptative 1c4 (${a} manches, limite de nul ${b}, sans brouillard de guerre)`],
-    ['Win R(\\d+) (.+)', (a, b) => `Victoire M${a} ${b}`], ['R(\\d+) Win (.+)', (a, b) => `M${a} Victoire ${b}`], ['Draw (.+)', a => `Nul ${a}`], ['Lost (.+ / .+)', a => `Défaite ${a}`],
+    ['(\\d+) × (Easiest|Easy|Medium|Hard|Brutal)(, allied)?', (a, b, c) => `${a} × ${LEVEL[b]}${c ? ', alliés' : ''}`],
+    ['(\\d+) played', a => `${a} jouées`], ['(\\d+) of (\\d+) won', (a, b) => `${a} gagnées sur ${b}`], ['place (\\d+) of (\\d+)', (a, b) => `place ${a} sur ${b}`],
+    ['fastest (.+)', a => `la plus rapide ${a}`], ['longest (.+)', a => `la plus longue ${a}`], ['(\\w+) thinking', a => `Réflexion ${THINKING[a] || a}`], [`${N} games played`, a => many(a, ['partie jouée', 'parties jouées'])],
 ].map(([source, target]) => [new RegExp(`^${source}$`), target]);
 
 function translate(text) {

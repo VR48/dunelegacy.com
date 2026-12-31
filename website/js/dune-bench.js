@@ -1,309 +1,120 @@
 (() => {
     'use strict';
     const byId = id => document.getElementById(id);
-    const number = value => new Intl.NumberFormat('en-GB', {maximumFractionDigits: 1}).format(value);
-    const time = seconds => `${Math.floor(Math.round(seconds) / 60)}:${String(Math.round(seconds) % 60).padStart(2, '0')}`;
-    const modelName = model => {
-        const suffix = ` (${model.effort})`;
-        return model.name.endsWith(suffix) ? model.name.slice(0, -suffix.length) : model.name;
-    };
-    const cost = model => model.billing === 'subscription' ? 'Subscription' : model.billing === 'built_in' ? 'No fee' : model.cost_usd.n ? `$${model.cost_usd.median.toFixed(3)}` : 'Not recorded';
-    function add(row, text, detail, heading = false) {
-        const node = document.createElement(heading ? 'th' : 'td');
-        if (heading) node.scope = 'row';
-        node.textContent = text;
-        if (detail) {
-            const small = document.createElement('small');
-            small.textContent = detail;
-            node.append(small);
-        }
-        row.append(node);
+    const clock = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+    const capital = word => word[0].toUpperCase() + word.slice(1);
+    const average = values => values.reduce((sum, value) => sum + value, 0) / values.length;
+
+    /** "Claude Sonnet 5.6" for claude-sonnet-5-6. A name that is not a plain model ID stays as it is. */
+    function modelName(id) {
+        const plain = id.replace(/^[a-z0-9-]+\//, '');
+        if (!/^(claude|gpt|gemini)-[a-z0-9.-]+$/.test(plain)) return id;
+        const words = plain.replace(/-(\d{1,2})-(\d{1,2})(?=-|$)/, '-$1.$2').split('-');
+        return words.map(word => word === 'gpt' ? 'GPT' : capital(word)).join(' ').replace(/^GPT /, 'GPT-');
+    }
+
+    function add(parent, tag, text, detail, className) {
+        const node = document.createElement(tag);
+        if (tag === 'th') node.scope = parent.parentElement?.tagName === 'THEAD' ? 'col' : 'row';
+        if (className) node.className = className;
+        node.append(text);
+        if (detail) add(node, 'small', detail);
+        parent.append(node);
         return node;
     }
-    function harness(row, model) {
-        const node = add(row, '');
-        const link = document.createElement('a');
-        link.href = model.harness.url.startsWith('#') ? `dune-bench-method.html${model.harness.url}` : model.harness.url;
-        link.textContent = `${model.harness.name} ${model.harness.version}`;
-        node.append(link);
+
+    /** The name of a model or player, which no edition of the site translates. */
+    function name(text) {
+        const node = document.createElement('span');
+        node.translate = false;
+        node.textContent = text;
+        return node;
     }
-    // A game that reaches its time limit without an elimination is a draw.
-    const draws = value => (value.draws || 0) + (value.time_limits || 0);
-    const wld = value => `${value.wins} / ${value.losses} / ${draws(value)}`;
-    function mapsRow(model, columns) {
-        if (!model.maps || !model.maps.length) return null;
-        const row = document.createElement('tr');
-        row.className = 'bench-maps';
-        row.hidden = true;
-        const holder = document.createElement('td');
-        holder.colSpan = columns;
-        const table = document.createElement('table');
-        table.className = 'bench-table bench-maps-table';
-        const head = table.createTHead().insertRow();
-        for (const label of ['Map', 'Games', 'Win / Loss / Draw', 'QuantBot W / L / D', 'Game']) {
-            const th = document.createElement('th');
-            th.scope = 'col';
-            th.textContent = label;
-            head.append(th);
+
+    /** One player's tries at one game: what the table says about them. */
+    function addTries(row, tries) {
+        if (!tries) return add(row, 'td', '–');
+        const won = tries.filter(game => game.outcome === 'won');
+        if (tries.length > 1) {
+            const times = (won.length ? won : tries).map(game => game.seconds);
+            return add(row, 'td', `${won.length} of ${tries.length} won`,
+                won.length ? `fastest ${clock(Math.min(...times))}` : `longest ${clock(Math.max(...times))}`, won.length ? 'bench-won' : 'bench-lost');
         }
-        const body = table.createTBody();
-        for (const item of model.maps) {
-            const line = body.insertRow();
-            add(line, item.map, null, true);
-            add(line, String(item.cells));
-            add(line, wld(item));
-            add(line, item.native ? wld(item.native) : '—');
-            add(line, item.game_versions.join(', ') || '—');
-        }
-        holder.append(table);
-        row.append(holder);
-        return row;
+        const [game] = tries;
+        if (game.outcome === 'won') return add(row, 'td', 'Win', clock(game.seconds), 'bench-won');
+        if (game.outcome === 'time_limit') return add(row, 'td', 'Draw', game.place ? `place ${game.place} of ${game.houses}` : clock(game.seconds), 'bench-draw');
+        return add(row, 'td', 'Loss', game.outcome === 'lost' ? clock(game.seconds) : 'no valid orders', 'bench-lost');
     }
-    function survivalRoundsText(model) {
-        return model.survival.rounds.flatMap(r => {
-            if (r.outcome === 'skipped_after_win') return model.model === 'quantbot' ? [] : [`R${r.round} skip`];
-            if (r.outcome === 'pending') return [`R${r.round} …`];
-            if (r.outcome === 'won') return [`R${r.round} Win ${time(r.simulated_seconds)}`];
-            if (r.outcome === 'time_limit') return [`R${r.round} Draw`];
-            if (r.outcome === 'reply_failure') return [`R${r.round} ${time(r.simulated_seconds)} (reply failed)`];
-            return [`R${r.round} ${time(r.simulated_seconds)}`];
-        }).join(' → ') || '—';
-    }
-    function survivalScore(model) {
-        const s = model.survival;
-        const deadline = time(s.deadline_seconds);
-        let main = 'Pending';
-        if (s.best_outcome === 'won') main = `Win R${s.won_round} (${time(s.best_simulated_seconds)})`;
-        else if (s.best_outcome === 'time_limit') main = `Draw ${deadline} (R${s.best_round})`;
-        else if (s.best_outcome === 'lost') main = `Lost ${time(s.best_simulated_seconds)} / ${deadline}`;
-        else if (s.best_outcome === 'reply_failure') main = `Reply failed ${time(s.best_simulated_seconds)} / ${deadline}`;
-        return [main, model.model === 'quantbot' ? '1-shot benchmark' : survivalRoundsText(model)];
-    }
-    function survivalRow(model) {
-        const s = model.survival;
-        const row = document.createElement('tr');
-        add(row, model.rank === null || model.rank === undefined ? '' : String(model.rank));
-        const name = add(row, modelName(model), null, true);
-        if (model.evidence_url) {
-            const detail = document.createElement('small');
-            const link = document.createElement('a');
-            link.href = model.evidence_url;
-            link.textContent = model.self_reported ? 'Self-reported' : 'Run by us';
-            detail.append(link);
-            name.append(detail);
+
+    /** Fills one leaderboard with these players and QuantBot, ranked by the largest test. */
+    function fill(table, suite, players) {
+        const limits = Object.fromEntries(suite.games.map(game => [game.id, game.limit]));
+        const sets = Object.entries(suite.tests).sort((a, b) => b[1].length - a[1].length);
+        const [head] = table.tHead.rows;
+        const [body] = table.tBodies;
+        /** Games won, several tries at one counted as their share; then how long the AI held out, wins and draws in full. */
+        function standing(player, games) {
+            const played = games.filter(id => player.games[id]);
+            const sum = value => played.reduce((total, id) => total + average(player.games[id].map(game => value(game, id))), 0);
+            return {played: played.length, score: sum(game => game.outcome === 'won' ? 1 : 0),
+                held: sum((game, id) => ['won', 'time_limit'].includes(game.outcome) ? 1 : game.seconds / limits[id])};
         }
-        const [main] = survivalScore(model);
-        const detail = model.model === 'quantbot' ? '1-shot benchmark' : s.best_round ? `Best: Round ${s.best_round} of ${s.total_rounds}` : `${s.rounds_played}/${s.total_rounds} rounds`;
-        add(row, main, detail);
-        add(row, survivalRoundsText(model));
-        add(row, model.effort);
-        harness(row, model);
-        if (model.harness.human_in_the_loop || model.harness.learns_across_games) {
-            const note = document.createElement('small');
-            note.textContent = [model.harness.human_in_the_loop ? 'Human-assisted' : '', model.harness.learns_across_games ? 'Learns between games' : ''].filter(Boolean).join('; ');
-            row.lastElementChild.append(note);
-        }
-        add(row, model.calls.n ? number(model.calls.median) : 'Not recorded', `n = ${model.calls.n}`);
-        add(row, cost(model), `n = ${model.billing === 'subscription' || model.billing === 'built_in' ? model.games : model.cost_usd.n}`);
-        return row;
-    }
-    function survivalSortValue(model) {
-        const s = model.survival;
-        if (!s || !s.best_outcome) return null;
-        if (s.best_outcome === 'won') return 3e9 - (s.won_round || 99) * 1e6 - (s.best_simulated_seconds || 0);
-        if (s.best_outcome === 'time_limit') return 2e9 + (s.best_simulated_seconds || 0);
-        return 1e9 + (s.best_simulated_seconds || 0);
-    }
-    function leaderRow(model) {
-        const row = document.createElement('tr');
-        add(row, model.rank === null || model.rank === undefined ? '' : String(model.rank));
-        const name = add(row, modelName(model), null, true);
-        if (model.evidence_url) {
-            const detail = document.createElement('small');
-            const link = document.createElement('a');
-            link.href = model.evidence_url;
-            link.textContent = model.self_reported ? 'Self-reported' : 'Run by us';
-            detail.append(link);
-            name.append(detail);
-        }
-        if (model.maps && model.maps.length) {
-            const detail = document.createElement('small');
-            const toggle = document.createElement('button');
-            toggle.type = 'button';
-            toggle.className = 'bench-maps-toggle';
-            toggle.textContent = 'Maps';
-            toggle.setAttribute('aria-expanded', 'false');
-            toggle.addEventListener('click', () => {
-                const maps = row.nextElementSibling;
-                if (!maps || !maps.classList.contains('bench-maps')) return;
-                maps.hidden = !maps.hidden;
-                toggle.setAttribute('aria-expanded', String(!maps.hidden));
-            });
-            detail.append(toggle);
-            name.append(detail);
-        }
-        if (model.survival) {
-            const [main, detail] = survivalScore(model);
-            add(row, main, detail);
-        } else {
-            add(row, `${model.ladder_wins}/${model.planned_cells} (${number(model.win_rate * 100)}%)`, `${model.games} games${model.reply_failures ? `; ${model.reply_failures} reply failures` : ''}${model.survived ? `; survived ${time(model.survived.seconds)} of ${time(model.survived.limit_seconds)}` : ''}`);
-        }
-        add(row, wld(model), `${model.games} games`);
-        add(row, model.effort);
-        harness(row, model);
-        if (model.harness.human_in_the_loop || model.harness.learns_across_games) {
-            const detail = document.createElement('small');
-            detail.textContent = [model.harness.human_in_the_loop ? 'Human-assisted' : '', model.harness.learns_across_games ? 'Learns between games' : ''].filter(Boolean).join('; ');
-            row.lastElementChild.append(detail);
-        }
-        for (const difficulty of ['hard', 'brutal']) {
-            const result = model[difficulty];
-            add(row, `${result.wins}/${result.resolved_cells}`, `W/L/D ${wld(result)}${result.reply_failures ? `; ${result.reply_failures} reply failed` : ''}`);
-        }
-        add(row, model.win_seconds.n ? time(model.win_seconds.median) : model.wins ? 'Not recorded' : 'No wins', `n = ${model.win_seconds.n}`);
-        add(row, model.calls.n ? number(model.calls.median) : 'Not recorded', `n = ${model.calls.n}`);
-        add(row, cost(model), `n = ${model.billing === 'subscription' || model.billing === 'built_in' ? model.games : model.cost_usd.n}`);
-        return row;
-    }
-    function sorting(state) {
-        const getters = {
-            rank: model => model.rank, model: model => modelName(model), effort: model => model.effort,
-            harness: model => `${model.harness.name} ${model.harness.version}`,
-            score: model => model.survival ? survivalSortValue(model) : model.win_rate,
-            draws: model => model.games ? draws(model) / model.games : null,
-            hard: model => model.hard.wins / model.hard.resolved_cells,
-            brutal: model => model.brutal.wins / model.brutal.resolved_cells,
-            time: model => model.win_seconds.median, calls: model => model.calls.median,
-            cost: model => model.cost_usd.median
-        };
-        for (const button of document.querySelectorAll('[data-sort]')) {
-            button.addEventListener('click', () => {
-                const key = button.dataset.sort;
-                state.ascending = key === state.active ? !state.ascending : !['score', 'draws', 'hard', 'brutal'].includes(key);
-                state.active = key;
-                state.entries.sort((a, b) => {
-                    const left = getters[key](a.model), right = getters[key](b.model);
-                    if (left === null || right === null) return left === right ? 0 : left === null ? 1 : -1;
-                    const order = typeof left === 'string' ? left.localeCompare(right) : left - right;
-                    return (state.ascending ? order : -order) || a.model.rank - b.model.rank;
-                });
-                byId('bench-models').replaceChildren(...state.entries.flatMap(entry => entry.maps ? [entry.node, entry.maps] : [entry.node]));
-                for (const header of document.querySelectorAll('#bench-table thead th')) header.removeAttribute('aria-sort');
-                button.parentElement.setAttribute('aria-sort', state.ascending ? 'ascending' : 'descending');
-            });
-        }
-    }
-    async function render() {
-        try {
-            const response = await fetch('/data/dune-bench.json', {cache: 'no-store'});
-            if (!response.ok) throw new Error('Results unavailable');
-            const data = await response.json();
-            const legacy = {suite: data.models[0].suite, tier: 'core', game: {version: data.game_version},
-                models: data.models, yardstick: data.yardstick, historical: true, seat_route: 'human'};
-            const groups = [legacy, ...(data.public_suite?.groups || []).filter(group => !group.models.length || group.models.some(model => model.rank !== null))];
-            const state = {entries: [], active: 'rank', ascending: true};
-            const selector = byId('bench-group');
-            selector.replaceChildren();
-            for (const [index, group] of groups.entries()) {
-                const option = document.createElement('option');
-                option.value = String(index);
-                option.textContent = group.historical ? `Pre-release core / human seat / game ${group.game.version}` : `${group.tier} ${group.suite.version} / ${group.seat_route}${group.game.version ? ` / game ${group.game.version}` : ' / no model runs yet'}${group.game.source_sha ? ` / ${group.game.source_sha.slice(0, 8)}` : ''}`;
-                selector.append(option);
-            }
-            function showGroup(index) {
-                const group = groups[index];
-                const columns = document.querySelectorAll('#bench-table thead th').length;
-                state.entries = group.models.filter(model => model.rank !== null).map(model => ({model, node: leaderRow(model), maps: mapsRow(model, columns)}));
-                state.active = 'rank';
-                state.ascending = true;
-                byId('bench-models').replaceChildren(...state.entries.flatMap(entry => entry.maps ? [entry.node, entry.maps] : [entry.node]));
-                if (!state.entries.length) {
-                    const empty = document.createElement('tr');
-                    const message = document.createElement('td');
-                    empty.className = 'bench-empty';
-                    message.colSpan = columns;
-                    message.textContent = 'No model has played this tier yet.';
-                    empty.append(message);
-                    byId('bench-models').append(empty);
-                }
-                const yardstick = mapsRow(group.yardstick, columns);
-                byId('bench-yardstick').replaceChildren(leaderRow(group.yardstick), ...(yardstick ? [yardstick] : []));
-                for (const header of document.querySelectorAll('#bench-table thead th')) header.removeAttribute('aria-sort');
-                document.querySelector('[data-sort="rank"]').parentElement.setAttribute('aria-sort', 'ascending');
-                const timestamp = group.historical ? data.standard_generated_at || data.generated_at : group.models.reduce((latest, model) => model.created_at > latest ? model.created_at : latest, '') || data.generated_at;
-                const asof = new Date(timestamp).toLocaleString('en-GB', {timeZone: 'Australia/Melbourne', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false});
-                const medium = group.models.some(model => model.medium?.planned_cells);
-                byId('bench-status').textContent = `${group.historical ? 'Pre-release core' : `${group.suite.version}/${group.tier}`} · ${group.seat_route} route${group.game.version ? ` · game ${group.game.version}` : ''}${group.game.version.endsWith('dev') ? ' (development builds)' : ''} · ${asof} AEDT${!group.historical && group.models.some(model => model.run_before_release) ? ' · pre-release runs' : ''}${group.historical ? ' · QuantBot: historical reference' : ''}${medium ? ' · Medium also in score' : ''} · small samples.`;
-                const route = document.createElement('a');
-                route.href = 'dune-bench-method.html#seat-routes';
-                route.textContent = 'Seat routes';
-                byId('bench-status').append(' · ', route);
-            }
-            const standard = groups.findIndex(group => group.tier === 'standard' && group.seat_route === 'observer');
-            selector.value = String(standard < 0 ? 0 : standard);
-            selector.addEventListener('change', () => showGroup(Number(selector.value)));
-            showGroup(Number(selector.value));
-            const aaaSection = byId('all-against-atreides');
-            if (aaaSection) {
-                const aaa = (data.public_suite?.groups || []).find(group => group.scoring === 'survival_series');
-                aaaSection.hidden = !aaa;
-                if (aaa) {
-                    const s = aaa.yardstick.survival;
-                    const caption = byId('bench-aaa-caption');
-                    const title = document.createElement('strong');
-                    title.textContent = 'All against Atreides';
-                    const method = document.createElement('a');
-                    method.href = 'dune-bench-method.html#scoring';
-                    method.textContent = 'Method';
-                    caption.replaceChildren(title, ` · suite ${aaa.suite.version} · 1v4 adaptive survival (${s.total_rounds} rounds, ${time(s.deadline_seconds)} draw limit, no fog of war)${aaa.game.version ? ` · game ${aaa.game.version}` : ''}; ranked by earliest win, then draw, then longest survival. `, method);
-                    const ranked = aaa.models.filter(model => model.rank !== null).map(survivalRow);
-                    if (!ranked.length) {
-                        const empty = document.createElement('tr');
-                        const msg = document.createElement('td');
-                        empty.className = 'bench-empty';
-                        msg.colSpan = 8;
-                        msg.textContent = 'No model has played this tier yet.';
-                        empty.append(msg);
-                        ranked.push(empty);
-                    }
-                    byId('bench-aaa-models').replaceChildren(...ranked);
-                    byId('bench-aaa-yardstick').replaceChildren(survivalRow(aaa.yardstick));
-                }
-            }
-            sorting(state);
-            byId('bench-table').hidden = false;
-        } catch (error) {
-            byId('bench-status').append(' Live updates unavailable; the static snapshot is shown. Use the data link for the full records.');
-            console.error(error);
-        }
-    }
-    async function playerRuns() {
-        const response = await fetch('/metaserver/dune-bench.php', {cache: 'no-store'});
-        if (!response.ok) throw new Error('Player runs unavailable');
-        const {runs} = await response.json();
-        if (!runs.length) return;
-        // By test, newest version first, then most wins, then the longest survival, then the newest run.
-        runs.sort((a, b) => a.tier.localeCompare(b.tier) || b.suite.localeCompare(a.suite, undefined, {numeric: true})
-            || b.wins / b.games - a.wins / a.games || b.survived_seconds / b.limit_seconds - a.survived_seconds / a.limit_seconds
-            || b.submitted_at.localeCompare(a.submitted_at));
-        byId('bench-player-runs').replaceChildren(...runs.map(run => {
+        function playerRow(player, rank, details) {
             const row = document.createElement('tr');
-            add(row, run.model, null, true);
-            add(row, run.name);
-            add(row, run.tier, run.suite);
-            add(row, `${run.wins}/${run.games} (${number(run.wins / run.games * 100)}%)`);
-            add(row, wld(run), run.reply_failures ? `${run.reply_failures} reply failed` : null);
-            add(row, time(run.survived_seconds), `of ${time(run.limit_seconds)}`);
-            add(row, `${run.quantbot_wins}/${run.games}`);
-            add(row, run.effort);
-            add(row, run.game);
-            add(row, new Date(run.submitted_at).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}));
+            add(row, 'td', rank);
+            const model = add(row, 'th', name(modelName(player.model)), details);
+            if (player.model) model.title = player.model;
+            if (player.name) add(model, 'small', name(player.name));
+            for (const [, games] of sets) {
+                const {played, score} = standing(player, games);
+                add(row, 'td', `${score.toLocaleString('en-GB', {maximumFractionDigits: 1})}/${games.length}`,
+                    played < games.length && `${played} played`, 'bench-score');
+            }
+            for (const game of suite.games) addTries(row, player.games[game.id]);
             return row;
-        }));
+        }
+        function rankBy(chosen) {
+            const [, games] = sets[chosen];
+            const order = players.map(player => ({player, ...standing(player, games)}))
+                .sort((a, b) => b.score - a.score || b.held - a.held || a.player.model.localeCompare(b.player.model));
+            body.replaceChildren(...order.map(({player}, index) => playerRow(player, String(index + 1),
+                player.program ? 'Own program' : `${capital(player.effort)} thinking`)));
+            if (!players.length) add(body.insertRow(), 'td', 'No results yet.').colSpan = head.children.length;
+            head.querySelectorAll('button').forEach((button, index) => {
+                if (index === chosen) button.parentElement.setAttribute('aria-sort', 'descending');
+                else button.parentElement.removeAttribute('aria-sort');
+            });
+        }
+        head.replaceChildren();
+        add(head, 'th', 'Rank');
+        add(head, 'th', 'Model');
+        sets.forEach(([test, games], index) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = capital(test);
+            button.translate = false;
+            button.addEventListener('click', () => rankBy(index));
+            add(head, 'th', button, `${games.length} games`);
+        });
+        for (const game of suite.games) add(head, 'th', game.map, `${game.enemies} × ${capital(game.level)}${game.allied ? ', allied' : ''}`);
+        rankBy(0);
+        const reference = {model: 'QuantBot', games: Object.fromEntries(suite.games.map(game => [game.id, [game.quantbot]]))};
+        table.tFoot.replaceChildren(playerRow(reference, '', 'For comparison: the game’s own AI in the same place'));
     }
-    render();
-    playerRuns().catch(error => {
-        byId('bench-player-runs').querySelector('td').textContent = 'Player runs could not be loaded.';
-        console.error(error);
-    });
+
+    function show({suite, players}) {
+        for (const table of document.querySelectorAll('.bench-leaderboard')) {
+            fill(table, suite, players.filter(player => player.live === (table.id === 'bench-live')));
+        }
+        const total = players.flatMap(player => Object.values(player.games)).flat().length;
+        byId('bench-status').textContent = `Dune Bench ${suite.version} · ${total} games played`;
+    }
+
+    fetch('/metaserver/dune-bench.php', {cache: 'no-store'})
+        .then(response => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
+        .then(show)
+        .catch(error => {
+            byId('bench-status').textContent = 'The leaderboard could not be loaded. Please try again later.';
+            console.error(error);
+        });
 })();
