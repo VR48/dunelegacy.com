@@ -21,8 +21,8 @@ WEBSITE = Path(__file__).resolve().parents[1] / 'website'
 GUIDE = WEBSITE / 'ai-models.md'
 PAGE = WEBSITE / 'ai-models.html'
 URL = 'https://dunelegacy.com/ai-models.html'
-DESCRIPTION = ('Set up a language model to play a house in Dune City on macOS or Linux, with a Claude or '
-               'ChatGPT plan, an API key or a free local model. An AI assistant can walk you through it.')
+DESCRIPTION = ('Set up a language model to play a house in Dune City, with a Claude, ChatGPT or Google plan, an API key '
+               'or a free local model. An AI assistant can walk you through it.')
 INLINE = re.compile(r'`([^`]+)`|\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)'
                     r"|(https?://[^\s<>()`]*[^\s<>()`.,;:!?'\"])")
 LIST_ITEM = re.compile(r'( *)(- |\d+\. )(.*)')
