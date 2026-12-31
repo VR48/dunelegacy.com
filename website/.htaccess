@@ -1,5 +1,26 @@
 Options -Indexes
 
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Permanently retired page; return 410 Gone on any host so search engines drop it cleanly.
+  RewriteRule ^(?:(?:ru|ko|fr|de|es|zh)/)?openclaw\.html$ - [G,L]
+
+  # Canonical host: consolidate www onto the apex domain.
+  RewriteCond %{HTTP_HOST} ^www\.dunelegacy\.com$ [NC]
+  RewriteRule ^(.*)$ https://dunelegacy.com/$1 [R=301,L]
+
+  # Directory paths under data directories have no index page; send visitors and crawlers
+  # to the relevant page instead of returning 403 Forbidden.
+  RewriteCond %{REQUEST_URI} ^/(?:bench-results|dune-bench)(?:/.*)?$
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ https://dunelegacy.com/dune-bench.html [R=301,L]
+
+  RewriteCond %{REQUEST_URI} ^/data/?$
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ https://dunelegacy.com/ [R=301,L]
+</IfModule>
+
 # Merged into the one page about running Dune Bench.
 <IfModule mod_alias.c>
   RedirectMatch 301 ^/((?:ru|ko|fr|de|es|zh)/)?dune-bench-harness\.html$ /$1dune-bench-run.html
@@ -13,6 +34,21 @@ Options -Indexes
   Header always set X-Permitted-Cross-Domain-Policies "none"
   Header always set Permissions-Policy "accelerometer=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), publickey-credentials-get=(), serial=(), usb=()"
   Header always unset X-Powered-By
+
+  # Browser play URLs accept ?lang= and ?open= query parameters; declare one canonical URL
+  # without modifying the hash-verified play/index.html runtime.
+  <If "%{REQUEST_URI} =~ m#^/play(?:/|/index\.html)?$#">
+    Header always set Link "<https://dunelegacy.com/play/>; rel=\"canonical\""
+  </If>
+
+  # Keep raw JSON feeds and non-production browser channels out of search indexes
+  # while still allowing crawlers to fetch JSON required to render leaderboard pages.
+  <FilesMatch "\.json$">
+    Header always set X-Robots-Tag "noindex, nofollow"
+  </FilesMatch>
+  <If "%{REQUEST_URI} =~ m#^/play-(?:staging|test-[^/]+)(?:/|$)#">
+    Header always set X-Robots-Tag "noindex, nofollow"
+  </If>
 </IfModule>
 
 # Guides for AI assistants (ai-models.md, llms.txt) read as UTF-8 text in a browser too.
