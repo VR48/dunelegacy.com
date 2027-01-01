@@ -1,7 +1,8 @@
 <?php
 /**
- * Dune Bench games that players send from Dune City. GET lists the finished games of the current suite by player, or
- * with ?version= those of an older one; POST {"name", "result"} adds the finished games of one result. The game sends
+ * Dune Bench games that players send from Dune City. GET lists the finished games of the current suite by player,
+ * with ?version= those of an older one, and with ?version=all what was played of the current suite's games in any
+ * version; POST {"name", "result"} adds the finished games of one result. The game sends
  * its result again after every game, so a game that is already listed only takes the newest name. The scores are
  * self-reported: this checks that they belong to the games of a version with a list here (dune-bench-suite.json and
  * dune-bench-older-suites.json) and keeps nothing but the fields in benchGames. Live games, which do not wait for the
@@ -152,19 +153,26 @@ function benchSubmit(string $directory, array $suites, string $body, string $add
 
 /**
  * One suite, and per player, model, thinking effort and way of playing (live or not) every finished game of it. A game
- * that did not change since older versions also lists what was played in those ("also" in the suite).
+ * that did not change since older versions also lists what was played in those ("also" in the suite). For all versions
+ * every game lists what was ever played under its ID, and each try has the newest version whose own list shows it.
  */
-function benchBoard(array $suites, array $suite, array $games): array {
-    $counted = [];
-    foreach ($suite['games'] as $game) $counted[$game['id']] = [$suite['version'], ...($game['also'] ?? [])];
+function benchBoard(array $suites, array $suite, array $games, bool $all): array {
+    $shown = []; // By game and the version it was sent for.
+    foreach ($all ? $suites : [$suite] as $list) {
+        foreach ($list['games'] as $game) {
+            foreach ([$list['version'], ...($game['also'] ?? [])] as $version) $shown[$game['id']][$version] ??= $list['version'];
+        }
+    }
+    $shown = array_intersect_key($shown, array_column($suite['games'], null, 'id'));
     $players = [];
     foreach ($games as $game) {
-        if (!in_array($game['suite'], $counted[$game['game']] ?? [], true)) continue;
+        $version = $shown[$game['game']][$game['suite']] ?? null;
+        if ($version === null) continue;
         $lower = function_exists('mb_strtolower') ? mb_strtolower($game['name'], 'UTF-8') : strtolower($game['name']);
         $key = implode("\0", [$lower, $game['model'], $game['effort'], $game['program'] ? 1 : 0, $game['live'] ? 1 : 0]);
         $players[$key] ??= array_intersect_key($game, ['name' => 1, 'model' => 1, 'effort' => 1, 'program' => 1, 'live' => 1]) + ['games' => []];
         $players[$key]['games'][$game['game']][] =
-            array_intersect_key($game, ['outcome' => 1, 'seconds' => 1, 'place' => 1, 'houses' => 1, 'version' => 1]);
+            array_intersect_key($game, ['outcome' => 1, 'seconds' => 1, 'place' => 1, 'houses' => 1, 'version' => 1]) + ($all ? ['suite' => $version] : []);
     }
     return ['versions' => array_column($suites, 'version'), 'suite' => $suite, 'players' => array_values($players)];
 }
@@ -183,8 +191,9 @@ try {
     $suites = benchSuites();
     if ($method === 'GET' || $method === 'HEAD') {
         $version = $_GET['version'] ?? $suites[0]['version'];
-        $suite = is_string($version) ? benchSuite($suites, $version) : null;
-        if ($suite) benchAnswer(200, benchBoard($suites, $suite, benchRead("$directory/results.json", ['games' => []])['games']));
+        $all = $version === 'all';
+        $suite = $all ? $suites[0] : (is_string($version) ? benchSuite($suites, $version) : null);
+        if ($suite) benchAnswer(200, benchBoard($suites, $suite, benchRead("$directory/results.json", ['games' => []])['games'], $all));
         else benchAnswer(404, ['error' => 'There are no results of this version.']);
     } elseif ($method !== 'POST') {
         header('Allow: GET, POST');

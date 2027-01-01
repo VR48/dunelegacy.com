@@ -188,6 +188,7 @@ const RULES = [
     ['([\\d.]+) \\(latest\\)', a => `${a} (последняя)`],
     ['(\\d+) played', a => `сыграно ${a}`], ['(Win|Loss|Draw) (\\d+:\\d\\d)', (a, b) => `${EXACT[a]} ${b}`], ['(\\d+) points?', a => `очков: ${a}`], ['([\\d.,]+) of (\\d+) won', (a, b) => `Выиграно ${a} из ${b}`], ['place (\\d+) of (\\d+)', (a, b) => `место ${a} из ${b}`],
     ['fastest (.+)', a => `самая быстрая ${a}`], ['longest (.+)', a => `самая долгая ${a}`], ['(\\w+) thinking', a => `Рассуждения: ${THINKING[a] || a}`], [`${N} games played`, a => `Сыграно игр: ${a}`],
+    ['Version ([\\d., ]+)', a => `Версия ${a}`], ['version ([\\d.]+)', a => `версия ${a}`], [`${N} games shown`, a => `Показано игр: ${a}`],
 ].map(([source, target]) => [new RegExp(`^${source}$`), target]);
 
 function translate(text) {
