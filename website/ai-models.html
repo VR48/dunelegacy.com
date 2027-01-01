@@ -178,7 +178,7 @@
 <section id="set-up-a-model"><h3>Set up a model</h3>
 <ol>
 <li>On the main menu, click <strong>Connect Your AI</strong>. The <strong>CONNECT YOUR AI</strong> screen opens. (<strong>Settings</strong>, <strong>General</strong>, <strong>AI Models</strong>, <strong>Set up...</strong> opens the same screen.)</li>
-<li>Read the two steps at the top of the screen: connect a model, then play.</li>
+<li>Read the steps at the top of the screen: connect a model, play with it, then test it with Dune Bench.</li>
 <li>On the right, under <strong>Add a model</strong>, choose a <strong>Provider</strong>. The line below it says what that provider needs.</li>
 <li>Connect the provider as <a href="#providers">Providers</a> describes: sign in, paste an API key or check the server address.</li>
 <li>In <strong>Model</strong>, pick a model from the list below it or type the model's name. Where there is a <strong>List</strong> button, click it first to fetch the provider's models.</li>
@@ -249,7 +249,13 @@
 <p>If Codex or OMP is installed, the list offers it too. It plays on the account it is signed in to.</p>
 </section>
 <section id="play-a-game-with-a-model"><h3>Play a game with a model</h3>
-<p>The quickest way: on the <strong>CONNECT YOUR AI</strong> screen, select the model under <strong>Your models</strong> and click <strong>Play</strong>. Choose <strong>Watch it</strong> to watch the model play your house, or <strong>Play against it</strong> to play against it yourself. <strong>Random Skirmish</strong> opens with the model in place and one enemy; change anything there, then start.</p>
+<p>The quickest way: on the <strong>CONNECT YOUR AI</strong> screen, select the model under <strong>Your models</strong> and click <strong>Play</strong>. A window asks how it plays; <strong>Cancel</strong> closes it.</p>
+<ul>
+<li><strong>Watch it</strong>: the model plays your house and you watch.</li>
+<li><strong>Play against it</strong>: the model is your opponent.</li>
+<li><strong>Headless</strong> or <strong>Watch AI play</strong>: <a href="#test-your-model-with-dune-bench">Dune Bench</a> tests how well it plays.</li>
+</ul>
+<p>For the first two, <strong>Random Skirmish</strong> opens with the model in place and one enemy; change anything there, then start.</p>
 <p>Or pick the model by its name wherever the game lets you choose an AI:</p>
 <ul>
 <li><strong>Campaigns</strong> (offline only): under <strong>AI partner</strong>, with the role next to it. As <strong>Both</strong> the model builds in your own house. As <strong>Fighter</strong> you build and the model decides when and where the army attacks. The <strong>AI</strong> button in the sidebar switches between the two at any time, <strong>AI: None</strong> stops the model.</li>
@@ -306,16 +312,16 @@
 <pre><code>"$A" list                                  # each model's ID
 "$A" add --provider openai --model MODEL --id ID --replace --mode relay</code></pre>
 <h4 id="test-your-model-with-dune-bench">Test your model with Dune Bench</h4>
-<p>On the <strong>CONNECT YOUR AI</strong> screen, click <strong>Dune Bench</strong> and choose your model and a test:</p>
+<p>On the <strong>CONNECT YOUR AI</strong> screen, select your model, click <strong>Play</strong>, then <strong>Headless</strong> or <strong>Watch AI play</strong>. The <strong>Dune Bench</strong> button opens the same screen. Choose a test:</p>
 <ul>
 <li><strong>Lite</strong>: six games from easy to brutal opponents, one to two hours.</li>
 <li><strong>Medium</strong>: Lite and three big games.</li>
 <li>One of the nine games by itself, from about 10 minutes.</li>
 </ul>
-<p>Then choose how it plays and click <strong>Run</strong>:</p>
+<p>Then click <strong>Run</strong>. You can still change how it plays:</p>
 <ul>
-<li><strong>In the background</strong>: no window opens. The game waits while the model thinks, and up to three games run at once.</li>
-<li><strong>Live, in a window</strong>: you watch the games one after another, at normal speed. The game does not wait for the model, so a slow model is at a disadvantage. Live games have their own leaderboard.</li>
+<li><strong>Headless</strong>: no window opens. The game waits while the model thinks, and up to three games run at once.</li>
+<li><strong>Watch AI play</strong>: you watch the games in a window, one after another, at normal speed. The game does not wait for the model, so a slow model is at a disadvantage. Live games have their own leaderboard.</li>
 </ul>
 <p>Both use your plan or API credit. You can stop at any time and continue later; the game that was being played then starts again.</p>
 <p>Every finished game goes to the public <a href="https://dunelegacy.com/dune-bench.html">leaderboard</a> under your player name. Leave the name empty to keep the results to yourself.</p>
