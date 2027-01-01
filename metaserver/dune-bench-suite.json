@@ -1,24 +1,25 @@
 {
- "version": "1.14.0",
- "sha256": "99cf8fa588ae4f1ed4a481f32c302a1c129eaa52f87281e285478f3a6ab1bec7",
- "source": "b05760fd7ca44e5179850ba732c47dd823431532",
+ "version": "1.15.0",
+ "sha256": "ae27eff3718d832314f2ce5b313eae8eaedbf76832cecb236b6baaa9f0543bac",
+ "source": "429745811f21cc6a36a539782165d596e7fdcba5",
  "tests": {
   "lite": [
    "penny-easy",
    "penny-medium",
    "penny-hard",
    "penny-brutal",
-   "tuono-orac-brutal",
-   "ferryman-brutal"
+   "ferryman-brutal",
+   "bottleneck-brutal",
+   "tuono-orac-brutal"
   ],
   "medium": [
    "penny-easy",
    "penny-medium",
    "penny-hard",
    "penny-brutal",
-   "tuono-orac-brutal",
    "ferryman-brutal",
-   "alkozeltser-medium",
+   "bottleneck-brutal",
+   "tuono-orac-brutal",
    "sardaukar-outpost-brutal",
    "all-against-atreides-hard"
   ]
@@ -37,6 +38,7 @@
     "seconds": 1709.3
    },
    "also": [
+    "1.14.0",
     "1.13.0"
    ]
   },
@@ -51,7 +53,10 @@
    "quantbot": {
     "outcome": "won",
     "seconds": 1724.0
-   }
+   },
+   "also": [
+    "1.14.0"
+   ]
   },
   {
    "id": "penny-hard",
@@ -64,7 +69,10 @@
    "quantbot": {
     "outcome": "won",
     "seconds": 1842.0
-   }
+   },
+   "also": [
+    "1.14.0"
+   ]
   },
   {
    "id": "penny-brutal",
@@ -79,21 +87,9 @@
     "seconds": 1931.8
    },
    "also": [
+    "1.14.0",
     "1.13.0"
    ]
-  },
-  {
-   "id": "tuono-orac-brutal",
-   "map": "Tuono-Orac",
-   "level": "brutal",
-   "enemies": 1,
-   "allied": false,
-   "ai_player": false,
-   "limit": 5400,
-   "quantbot": {
-    "outcome": "won",
-    "seconds": 1383.9
-   }
   },
   {
    "id": "ferryman-brutal",
@@ -106,20 +102,39 @@
    "quantbot": {
     "outcome": "won",
     "seconds": 2578.3
-   }
+   },
+   "also": [
+    "1.14.0"
+   ]
   },
   {
-   "id": "alkozeltser-medium",
-   "map": "Alkozeltser 4",
-   "level": "medium",
-   "enemies": 3,
-   "allied": true,
+   "id": "bottleneck-brutal",
+   "map": "Bottle Neck",
+   "level": "brutal",
+   "enemies": 1,
+   "allied": false,
    "ai_player": false,
    "limit": 5400,
    "quantbot": {
-    "outcome": "lost",
-    "seconds": 1896.4
+    "outcome": "won",
+    "seconds": 1448.4
    }
+  },
+  {
+   "id": "tuono-orac-brutal",
+   "map": "Tuono-Orac",
+   "level": "brutal",
+   "enemies": 1,
+   "allied": false,
+   "ai_player": false,
+   "limit": 5400,
+   "quantbot": {
+    "outcome": "won",
+    "seconds": 1383.9
+   },
+   "also": [
+    "1.14.0"
+   ]
   },
   {
    "id": "sardaukar-outpost-brutal",
@@ -134,6 +149,7 @@
     "seconds": 3263.3
    },
    "also": [
+    "1.14.0",
     "1.13.0"
    ]
   },
@@ -150,6 +166,7 @@
     "seconds": 1660.5
    },
    "also": [
+    "1.14.0",
     "1.13.0",
     "1.12.0"
    ]
