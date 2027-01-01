@@ -184,7 +184,8 @@ const RULES = [
     ['Thank you, (.+)!', a => `Vielen Dank, ${a}!`], ['You are on the supporters wall as (\\w+) until (.+)\\.', (a, b) => `Sie stehen bis ${b} als ${translate(a)} auf der Unterstützerwand.`],
     ['(.+) Checking again in 15 seconds\\.', a => `${translate(a)} Nächste Prüfung in 15 Sekunden.`], ['Supporter since (.+)', a => `Unterstützer seit ${a}`], ['sponsored by (.+)', a => `gesponsert von ${a}`],
     // Dune Bench
-    ['(\\d+) × (Easiest|Easy|Medium|Hard|Brutal)(, allied)?', (a, b, c) => `${a} × ${LEVEL[b]}${c ? ', verbündet' : ''}`],
+    ['(\\d+) × (Easiest|Easy|Medium|Hard|Brutal)( AI Player)?(, allied)?', (a, b, c, d) => `${a} × ${c ? 'AI Player ' : ''}${LEVEL[b]}${d ? ', verbündet' : ''}`],
+    ['([\\d.]+) \\(latest\\)', a => `${a} (neueste)`],
     ['(\\d+) played', a => `${a} gespielt`], ['(\\d+) of (\\d+) won', (a, b) => `${a} von ${b} gewonnen`], ['place (\\d+) of (\\d+)', (a, b) => `Platz ${a} von ${b}`],
     ['fastest (.+)', a => `am schnellsten ${a}`], ['longest (.+)', a => `am längsten ${a}`], ['(\\w+) thinking', a => `Denkstufe: ${THINKING[a] || a}`], [`${N} games played`, a => `${many(a, GAMES)} gespielt`],
 ].map(([source, target]) => [new RegExp(`^${source}$`), target]);

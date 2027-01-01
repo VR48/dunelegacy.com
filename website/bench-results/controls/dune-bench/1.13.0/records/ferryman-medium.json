@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "suite_id": "dune-bench",
+  "suite_version": "1.13.0",
+  "seat_route": "observer",
+  "status": "recorded",
+  "record_kind": "native_control_record",
+  "id": "native-98e494c38ce846ad9786aa81e616930a",
+  "cell_id": "ferryman-medium",
+  "game_id": "98e494c38ce846ad9786aa81e616930a",
+  "outcome": "won",
+  "cycle": 117764,
+  "digest": "17278220510537066512",
+  "simulated_seconds": 1884.224,
+  "model_calls": 0,
+  "model_cost_usd": 0,
+  "cell": {
+    "id": "ferryman-medium",
+    "map": {
+      "source": "data/maps/skirmish/Arenas/2P - 128x128 - 1v1 - Sihaya-Ferryman.ini",
+      "name": "2P - 128x128 - 1v1 - Sihaya-Ferryman",
+      "sha256": "a001c8fb5450e9448a46fbe43983bbc202fe5a7b2399e441342e257df15e53b6"
+    },
+    "mode": "vanilla",
+    "starting_kit": {
+      "base": "authored",
+      "army_selector": 0,
+      "army_budget": 0,
+      "city_selector": 0
+    },
+    "credits": 2000,
+    "tech": 8,
+    "fog": false,
+    "time_limit_seconds": 5400,
+    "difficulty": "medium",
+    "house": "atreides",
+    "game_seed": 42,
+    "start_slot": 0,
+    "cadence": "informed-v2",
+    "loss_on_last_building": true,
+    "concrete_first": true,
+    "fighter_difficulty": "brutal",
+    "roster": [
+      {
+        "house": "atreides",
+        "team": 1,
+        "controller": "seat"
+      },
+      {
+        "house": "harkonnen",
+        "team": 2,
+        "controller": "quantbot",
+        "difficulty": "medium"
+      }
+    ]
+  },
+  "cell_sha256": "9dcf302da978d878b42806534d7b995ec0d0d1354bb5ec3280fc15f36d9dd926",
+  "recording": {
+    "repository": "https://github.com/dunecity-project/dunecity",
+    "version": "1.0.909dev",
+    "source_sha": "b39d27ee7cc9a16880872136c0d26c396bb83413",
+    "binary_sha256": "b38d53a3ed32436c382baa41d8b80295348fe9b50739829196eed3e72ff6bd36",
+    "data_sha256": "e2d9311ec446adc0fcda7ee1e5e94a0509f803e6d438b98adcee0de91d37f744",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "build_description": "Installed game"
+  },
+  "final": {
+    "economy": {
+      "army_value_built": 140450,
+      "army_value_lost": 51590,
+      "capacity": 23050,
+      "city_net_applied": 0,
+      "credits": 3287,
+      "harvester_seconds": 69181.808,
+      "harvesters": 75,
+      "mean_income_per_minute": 6087.93946804,
+      "military_spent": 134981.13295,
+      "overflow_headroom": 19843,
+      "per_minute": {
+        "city_tax": 0,
+        "military_spend": 9976.35896684,
+        "other_sales": 0,
+        "spend": 12138.2418922,
+        "spice": 2438.50543671
+      },
+      "power": [
+        100,
+        905
+      ],
+      "refineries": 10,
+      "sale_received": 0,
+      "spent_total": 189896.556794,
+      "spice_delivered": 191184.027604,
+      "spice_per_harvester_minute": 165.810087765,
+      "starting": 80,
+      "storage_full": false,
+      "storage_lost": 0,
+      "stored": 3207,
+      "tax_received": 0
+    },
+    "army": {
+      "27": {
+        "count": 6,
+        "lost": 0,
+        "name": "Carryall",
+        "value": 4800
+      },
+      "32": {
+        "count": 9,
+        "lost": 0,
+        "name": "Soldier",
+        "value": 540
+      },
+      "33": {
+        "count": 85,
+        "lost": 0,
+        "name": "Launcher",
+        "value": 38250
+      },
+      "35": {
+        "count": 5,
+        "lost": 0,
+        "name": "'Thopter",
+        "value": 3000
+      },
+      "36": {
+        "count": 38,
+        "lost": 0,
+        "name": "Quad",
+        "value": 7600
+      },
+      "39": {
+        "count": 48,
+        "lost": 0,
+        "name": "Siege Tank",
+        "value": 28800
+      },
+      "41": {
+        "count": 41,
+        "lost": 0,
+        "name": "Tank",
+        "value": 12300
+      },
+      "42": {
+        "count": 31,
+        "lost": 0,
+        "name": "Trike",
+        "value": 4650
+      },
+      "44": {
+        "count": 19,
+        "lost": 0,
+        "name": "Trooper",
+        "value": 1900
+      }
+    },
+    "enemy_army": {
+      "27": {
+        "count": 2,
+        "name": "Carryall",
+        "value": 1600
+      },
+      "31": {
+        "count": 4,
+        "name": "Harvester",
+        "value": 1200
+      },
+      "38": {
+        "count": 3,
+        "name": "Sandworm",
+        "value": 0
+      }
+    }
+  }
+}

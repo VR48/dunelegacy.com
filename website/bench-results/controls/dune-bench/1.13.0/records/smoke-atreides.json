@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "suite_id": "dune-bench",
+  "suite_version": "1.13.0",
+  "seat_route": "observer",
+  "status": "recorded",
+  "record_kind": "native_control_record",
+  "id": "native-affaa5ae39d24f47ad7173db913b6e90",
+  "cell_id": "smoke-atreides",
+  "game_id": "affaa5ae39d24f47ad7173db913b6e90",
+  "outcome": "time_limit",
+  "cycle": 3750,
+  "digest": "7308531049121867284",
+  "simulated_seconds": 60,
+  "model_calls": 0,
+  "model_cost_usd": 0,
+  "cell": {
+    "id": "smoke-atreides",
+    "map": {
+      "source": "generated",
+      "name": "Random 64x64 seed7301",
+      "size": 64,
+      "seed": 7301,
+      "symmetric": true
+    },
+    "mode": "vanilla",
+    "starting_kit": {
+      "base": "medium",
+      "army_selector": 0,
+      "army_budget": 0,
+      "city_selector": 0
+    },
+    "credits": 3000,
+    "tech": 9,
+    "fog": false,
+    "time_limit_seconds": 60,
+    "difficulty": "medium",
+    "house": "atreides",
+    "game_seed": 43,
+    "start_slot": 0,
+    "cadence": "cadence-v2"
+  },
+  "cell_sha256": "7048c08a3100938f06662e98005147123205061c97b8278a91625595c9a4a37c",
+  "recording": {
+    "repository": "https://github.com/dunecity-project/dunecity",
+    "version": "1.0.909dev",
+    "source_sha": "b39d27ee7cc9a16880872136c0d26c396bb83413",
+    "binary_sha256": "b38d53a3ed32436c382baa41d8b80295348fe9b50739829196eed3e72ff6bd36",
+    "data_sha256": "e2d9311ec446adc0fcda7ee1e5e94a0509f803e6d438b98adcee0de91d37f744",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "build_description": "Installed game"
+  },
+  "final": {
+    "economy": {
+      "army_value_built": 350,
+      "army_value_lost": 0,
+      "capacity": 4015,
+      "city_net_applied": 0,
+      "credits": 672,
+      "harvester_seconds": 150.64,
+      "harvesters": 5,
+      "mean_income_per_minute": 10,
+      "military_spent": 350.277777759,
+      "overflow_headroom": 4015,
+      "per_minute": {
+        "city_tax": 0,
+        "military_spend": 0,
+        "other_sales": 0,
+        "spend": 2198.39015128,
+        "spice": 0
+      },
+      "power": [
+        300,
+        270
+      ],
+      "refineries": 3,
+      "sale_received": 0,
+      "spent_total": 2337.88194414,
+      "spice_delivered": 10,
+      "spice_per_harvester_minute": 3.98300584174,
+      "starting": 672,
+      "storage_full": false,
+      "storage_lost": 0,
+      "stored": 0,
+      "tax_received": 0
+    },
+    "army": {
+      "36": {
+        "count": 1,
+        "lost": 0,
+        "name": "Quad",
+        "value": 200
+      },
+      "42": {
+        "count": 1,
+        "lost": 0,
+        "name": "Trike",
+        "value": 150
+      }
+    },
+    "enemy_army": {
+      "31": {
+        "count": 5,
+        "name": "Harvester",
+        "value": 1500
+      },
+      "36": {
+        "count": 1,
+        "name": "Quad",
+        "value": 200
+      }
+    }
+  }
+}

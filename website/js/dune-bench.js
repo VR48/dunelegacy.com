@@ -102,13 +102,23 @@
             button.addEventListener('click', () => rankBy(index));
             add(head, 'th', button, `${games.length} games`);
         });
-        for (const game of suite.games) add(head, 'th', game.map, `${game.enemies} × ${capital(game.level)}${game.allied ? ', allied' : ''}`);
-        rankBy(0);
+        for (const game of suite.games) add(head, 'th', game.map, `${game.enemies} × ${capital(game.level)}${game.ai_player ? ' AI Player' : ''}${game.allied ? ', allied' : ''}`);
+        // The largest test that somebody has played completely: in a larger one, fewer games played would look like losses.
+        const complete = sets.findIndex(([, games]) => players.some(player => games.every(id => player.games[id])));
+        rankBy(complete < 0 ? sets.length - 1 : complete);
         const reference = {model: 'QuantBot', games: Object.fromEntries(suite.games.map(game => [game.id, [game.quantbot]]))};
         table.tFoot.replaceChildren(playerRow(reference, '', 'For comparison: the game’s own AI in the same place'));
     }
 
-    function show({suite, players}) {
+    const endpoint = version => `/metaserver/dune-bench.php${version ? `?version=${encodeURIComponent(version)}` : ''}`;
+
+    function show({versions, suite, players}) {
+        const choice = byId('bench-version');
+        choice.replaceChildren(...versions.map((version, index) =>
+            new Option(index ? version : `${version} (latest)`, version, false, version === suite.version)));
+        byId('bench-versions').hidden = versions.length < 2;
+        byId('bench-older').hidden = suite.version === versions[0];
+        byId('bench-json').href = endpoint(suite.version === versions[0] ? '' : suite.version);
         for (const table of document.querySelectorAll('.bench-leaderboard')) {
             fill(table, suite, players.filter(player => player.live === (table.id === 'bench-live')));
         }
@@ -116,11 +126,24 @@
         byId('bench-status').textContent = `Dune Bench ${suite.version} · ${total} games played`;
     }
 
-    fetch('/metaserver/dune-bench.php', {cache: 'no-store'})
-        .then(response => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
-        .then(show)
-        .catch(error => {
-            byId('bench-status').textContent = 'The leaderboard could not be loaded. Please try again later.';
-            console.error(error);
-        });
+    /** Shows the results of one version of the games; without a version those of the latest. */
+    function load(version) {
+        const choice = byId('bench-version');
+        choice.disabled = true;
+        fetch(endpoint(version), {cache: 'no-store'})
+            .then(response => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
+            .then(show)
+            .catch(error => {
+                byId('bench-status').textContent = 'The leaderboard could not be loaded. Please try again later.';
+                console.error(error);
+            })
+            .finally(() => { choice.disabled = false; });
+    }
+
+    byId('bench-version').addEventListener('change', ({target}) => {
+        const version = target.selectedIndex ? target.value : '';
+        history.replaceState(null, '', location.pathname + (version && `?version=${version}`) + location.hash);
+        load(version);
+    });
+    load(new URLSearchParams(location.search).get('version'));
 })();

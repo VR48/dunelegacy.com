@@ -15,6 +15,8 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[2]
 SUITE = json.loads((ROOT / 'metaserver/dune-bench-suite.json').read_text())
+OLDER = json.loads((ROOT / 'metaserver/dune-bench-older-suites.json').read_text())
+VERSIONS = [suite['version'] for suite in [SUITE, *OLDER]]
 LITE = SUITE['tests']['lite']
 
 
@@ -30,6 +32,12 @@ class SuiteTests(unittest.TestCase):
         method = (ROOT / 'website/dune-bench-method.html').read_text()
         self.assertEqual(method.count('<th scope="row">'), len(SUITE['games']))
         self.assertIn(f"/dune-bench/{SUITE['version']}/index.json", method)
+
+    def test_every_version_is_listed_once_newest_first(self):
+        self.assertEqual(VERSIONS, sorted(set(VERSIONS), key=lambda text: [int(part) for part in text.split('.')], reverse=True))
+        for game in SUITE['games']:  # A game that keeps its results is in every version it names.
+            for version in game.get('also', []):
+                self.assertIn(game['id'], [old['id'] for old in OLDER[VERSIONS.index(version) - 1]['games']])
 
 
 @unittest.skipUnless(shutil.which('php'), 'needs php')
@@ -67,8 +75,8 @@ class LeaderboardTests(unittest.TestCase):
         self.server.wait(timeout=10)
         self.temp.cleanup()
 
-    def request(self, body=None, **headers):
-        request = urllib.request.Request(f'http://127.0.0.1:{self.port}/dune-bench.php', data=body, headers=headers)
+    def request(self, body=None, query='', **headers):
+        request = urllib.request.Request(f'http://127.0.0.1:{self.port}/dune-bench.php{query}', data=body, headers=headers)
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
                 return response.status, json.load(response)
@@ -79,8 +87,8 @@ class LeaderboardTests(unittest.TestCase):
     def send(self, result=None, name='Paul', **headers):
         return self.request(json.dumps(dict(name=name, result=result or self.result)).encode(), **headers)
 
-    def players(self):
-        return self.request()[1]['players']
+    def players(self, query=''):
+        return self.request(query=query)[1]['players']
 
     def changed(self, change):
         result = copy.deepcopy(self.result)
@@ -88,7 +96,7 @@ class LeaderboardTests(unittest.TestCase):
         return result
 
     def test_every_finished_game_is_listed_once(self):
-        self.assertEqual(self.request(), (200, dict(suite=SUITE, players=[])))
+        self.assertEqual(self.request(), (200, dict(versions=VERSIONS, suite=SUITE, players=[])))
         partial = self.changed(lambda r: (r.update(status='partial'), r['cells'].__delitem__(slice(1, None))))
         self.assertEqual(self.send(partial, name='  Paul \u00a0 Muad\u2019Dib '), (200, dict(ok=True, games=1)))
         self.assertEqual(self.send(name='Paul Muad\u2019Dib'), (200, dict(ok=True, games=6)))
@@ -118,6 +126,22 @@ class LeaderboardTests(unittest.TestCase):
         self.send(self.changed(lambda r: (r.update(live=True), r['cells'].__delitem__(slice(1, None)),
                                           r['cells'][0]['attempts'][1].update(started_at='2027-01-02T00:00:00Z'))))
         self.assertEqual({player['live']: len(player['games']) for player in self.players()}, {False: 6, True: 1})
+
+    def test_older_versions_keep_their_results(self):
+        old = OLDER[0]
+        kept = [game['id'] for game in SUITE['games'] if old['version'] in game.get('also', [])]
+        self.send()
+        result = self.changed(lambda r: (r['suite'].update(version=old['version'], manifest_sha256=old['sha256']), r.update(cells=[
+            dict(r['cells'][0], cell_id=game['id'], attempts=[dict(classification='resolved', started_at=f'2026-12-31T0{index}:00:00Z')])
+            for index, game in enumerate(old['games'])])))
+        self.assertEqual(self.send(result), (200, dict(ok=True, games=len(old['games']))))  # A game that is not updated yet.
+        answer = self.request(query=f"?version={old['version']}")[1]
+        self.assertEqual((answer['versions'], answer['suite']), (VERSIONS, old))
+        self.assertEqual({game: len(tries) for game, tries in answer['players'][0]['games'].items()},
+                         dict.fromkeys((game['id'] for game in old['games']), 1))
+        [player] = self.players()  # The latest version lists its own games, and those that did not change since.
+        self.assertEqual({game: len(tries) for game, tries in player['games'].items()}, dict.fromkeys([*LITE, *kept], 1))
+        self.assertEqual(self.request(query='?version=1.0.0')[0], 404)
 
     def test_unusable_results_are_refused_with_a_reason(self):
         cases = {

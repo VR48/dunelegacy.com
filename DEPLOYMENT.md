@@ -172,24 +172,27 @@ the old request or replace its manifest/assets.
 ## Dune Bench
 
 The leaderboard at `/dune-bench.html` lists what the game sends to `/metaserver/dune-bench.php`: every
-finished game of the current suite, by player, model and thinking level. Nothing needs a refresh. The games
-are kept in `/var/www/data/dune-bench/results.json`; to take one down, delete it there. `/dune-bench-run.html`
-and `/dune-bench-method.html` are written by hand.
+finished game, by player, model and thinking level. It opens with the latest version of the games; earlier
+versions are in the list above the table. Nothing needs a refresh. The games are kept in
+`/var/www/data/dune-bench/results.json`; to take one down, delete it there. `/dune-bench-run.html` and
+`/dune-bench-method.html` are written by hand.
 
-The website knows one suite, `metaserver/dune-bench-suite.json`, and refuses results of any other. When the
-game gets a new suite, bring it over and merge that **before** the game release that ships it:
+The website accepts results of the versions it knows: `metaserver/dune-bench-suite.json`, the latest, and
+`metaserver/dune-bench-older-suites.json`. When the game gets a new suite, bring it over and merge that
+**before** the game release that ships it:
 
 ```sh
 # in the game: QuantBot's reference games, into this checkout
 python3 benchmarks/dune-bench/publish-controls.py --records RECORDS --source-sha SHA --site THIS_CHECKOUT
-# here: the games and the guide for coding agents
-python3 scripts/import-dune-bench.py --game GAME_CHECKOUT --commit FULL_SHA
+# here: the games and the guide for coding agents; the version shown until now moves to the older ones
+python3 scripts/import-dune-bench.py --game GAME_CHECKOUT --commit FULL_SHA [--keep GAME]
 python3 -m unittest discover -s scripts/tests -p 'test_dune_bench*.py'
 ```
 
-Then change the list of games in `website/dune-bench-method.html`, its translations in `deploy/*.json`, and
-delete the reference games of the old suite. Games of an older suite stay in `results.json` but are no longer
-shown.
+`--keep` names a game that plays exactly as before, opponents included: its results from the version before
+then count in the new one too. The script refuses it when the game's settings differ, but it cannot see a
+change in the opponents' code. Then change the list of games in `website/dune-bench-method.html` and its
+translations in `deploy/*.json`. Keep the reference games of the older suites.
 
 Check `/dune-bench.html` at desktop and phone widths, and open a PR against `main`. Merging it triggers
 **Deploy to Droplet**; do not copy a checkout into the live web root. For an authorised recovery of an exact commit:
