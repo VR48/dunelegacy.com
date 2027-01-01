@@ -17,9 +17,11 @@ on the existing Linux x64 host. The bundle is a git archive containing
 `matchmaking-service` and the deployment files, supplied with its independent hash.
 Deploy reviewed, committed files and locked dependencies into a root-owned
 `/opt/dunecity-matchmaking/releases/<commit>` directory, then atomically switch
-`current`. The pinned Node 22.23.2 x64 archive SHA-256 is
-`d60acfe00a2932254bb0ad20e01b0d74397a0875595de719654b214f4b03f307`.
-Install that verified runtime under `/opt/dunecity-matchmaking/node`.
+`current`. The pinned Node 22.24.0 x64 archive SHA-256 is
+`d97f6cf3dcda8aac8401ffc168b0e6b6debb387a10816752e40e4bc88de33fa2`.
+Install that verified runtime under `/opt/dunecity-matchmaking/node`. When the pinned
+version changes, the installer replaces it and keeps the old one as `node-previous`;
+to go back, swap the two directories and restart the service.
 
 Install `dunecity-matchmaking.service` under `/etc/systemd/system` and enable it.
 It runs as a dynamic unprivileged user with a read-only filesystem, a private

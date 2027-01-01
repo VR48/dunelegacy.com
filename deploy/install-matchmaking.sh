@@ -10,15 +10,18 @@ BASE=/opt/dunecity-matchmaking
 install -d -m 0755 "$BASE/releases" /etc/apache2/snippets
 exec 9>/root/.dunecity-matchmaking-install.lock
 flock -n 9
-NODE_VERSION=22.23.2
-NODE_HASH=d60acfe00a2932254bb0ad20e01b0d74397a0875595de719654b214f4b03f307
+NODE_VERSION=22.24.0
+NODE_HASH=d97f6cf3dcda8aac8401ffc168b0e6b6debb387a10816752e40e4bc88de33fa2
 [[ $(uname -m) == x86_64 ]] || { echo 'Installer currently targets Linux x64' >&2; exit 1; }
-if [[ ! -d $BASE/node ]]; then
+# A newer pinned version replaces the runtime; the old one stays as node-previous for rollback.
+if [[ ! -x $BASE/node/bin/node || $("$BASE/node/bin/node" --version) != v$NODE_VERSION ]]; then
   RUNTIME_STAGE=$(mktemp -d "$BASE/.node.XXXXXX")
   curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
     "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-x64.tar.xz" -o "$RUNTIME_STAGE/node.tar.xz"
   printf '%s  %s\n' "$NODE_HASH" "$RUNTIME_STAGE/node.tar.xz" | sha256sum --check --status
   tar -xJf "$RUNTIME_STAGE/node.tar.xz" -C "$RUNTIME_STAGE"
+  [[ $("$RUNTIME_STAGE/node-v$NODE_VERSION-linux-x64/bin/node" --version) == v$NODE_VERSION ]]
+  if [[ -d $BASE/node ]]; then rm -rf "$BASE/node-previous"; mv "$BASE/node" "$BASE/node-previous"; fi
   mv "$RUNTIME_STAGE/node-v$NODE_VERSION-linux-x64" "$BASE/node"
   rm "$RUNTIME_STAGE/node.tar.xz"; rmdir "$RUNTIME_STAGE"
 fi
