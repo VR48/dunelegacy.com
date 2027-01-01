@@ -185,6 +185,7 @@ const RULES = [
     ['(.+) Checking again in 15 seconds\\.', a => `${translate(a)} Volvemos a comprobar en 15 segundos.`], ['Supporter since (.+)', a => `Colaborador desde ${a}`], ['sponsored by (.+)', a => `patrocinado por ${a}`],
     // Dune Bench
     ['(\\d+) × (Easiest|Easy|Medium|Hard|Brutal)( AI Player)?(, allied)?', (a, b, c, d) => `${a} × ${c ? 'AI Player ' : ''}${LEVEL[b]}${d ? ', aliados' : ''}`],
+    ['([\\d.]+) \\(latest\\)', a => `${a} (más reciente)`],
     ['(\\d+) played', a => `${a} jugadas`], ['(\\d+) of (\\d+) won', (a, b) => `${a} de ${b} ganadas`], ['place (\\d+) of (\\d+)', (a, b) => `puesto ${a} de ${b}`],
     ['fastest (.+)', a => `la más rápida ${a}`], ['longest (.+)', a => `la más larga ${a}`], ['(\\w+) thinking', a => `Pensamiento ${THINKING[a] || a}`], [`${N} games played`, a => many(a, ['partida jugada', 'partidas jugadas'])],
 ].map(([source, target]) => [new RegExp(`^${source}$`), target]);

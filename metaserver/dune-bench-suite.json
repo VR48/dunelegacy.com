@@ -139,7 +139,10 @@
    "quantbot": {
     "outcome": "won",
     "seconds": 1660.5
-   }
+   },
+   "also": [
+    "1.12.0"
+   ]
   }
  ]
 }

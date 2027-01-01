@@ -1,10 +1,11 @@
 <?php
 /**
- * Dune Bench games that players send from Dune City. GET lists the finished games of the current suite by player;
- * POST {"name", "result"} adds the finished games of one result. The game sends its result again after every game,
- * so a game that is already listed only takes the newest name. The scores are self-reported: this checks that they
- * belong to the current games (dune-bench-suite.json) and keeps nothing but the fields in benchGames. Live games, which
- * do not wait for the AI, are listed apart from the others.
+ * Dune Bench games that players send from Dune City. GET lists the finished games of the current suite by player, or
+ * with ?version= those of an older one; POST {"name", "result"} adds the finished games of one result. The game sends
+ * its result again after every game, so a game that is already listed only takes the newest name. The scores are
+ * self-reported: this checks that they belong to the games of a version with a list here (dune-bench-suite.json and
+ * dune-bench-older-suites.json) and keeps nothing but the fields in benchGames. Live games, which do not wait for the
+ * AI, are listed apart from the others.
  * To take a game down, delete it from results.json in the data folder.
  */
 declare(strict_types=1);
@@ -17,6 +18,15 @@ const BENCH_HARNESSES = ['agent-seat-informed', 'agent-seat-reference']; // The 
 
 final class BenchRefusal extends RuntimeException {}
 
+/** The suites whose results are shown, the current one first. */
+function benchSuites(): array {
+    return [benchRead(__DIR__ . '/dune-bench-suite.json', []), ...benchRead(__DIR__ . '/dune-bench-older-suites.json', [])];
+}
+
+function benchSuite(array $suites, string $version): ?array {
+    return array_column($suites, null, 'version')[$version] ?? null;
+}
+
 function benchText($value, string $pattern, string $what): string {
     if (!is_string($value) || !preg_match($pattern, $value)) throw new BenchRefusal("The result has no valid $what.", 422);
     return $value;
@@ -28,15 +38,16 @@ function benchNumber($value, float $highest): ?float {
 }
 
 /** The finished games of a submission, or a BenchRefusal that tells the player why not. */
-function benchGames(string $body, array $suite): array {
+function benchGames(string $body, array $suites): array {
     $sent = json_decode($body, true, 64);
     $result = is_array($sent) ? ($sent['result'] ?? null) : null;
     if (!is_array($result) || ($result['schema_version'] ?? null) !== 1) throw new BenchRefusal('This is not a Dune Bench result.', 400);
     $version = benchText($result['suite']['version'] ?? null, '/^\d{1,4}\.\d{1,4}\.\d{1,4}$/D', 'Dune Bench version');
-    if (version_compare($version, $suite['version'], '<')) {
+    $suite = benchSuite($suites, $version);
+    if (!$suite && version_compare($version, $suites[0]['version'], '<')) {
         throw new BenchRefusal('Dune Bench has new games. Update Dune City and run the test again.', 422);
     }
-    if ($version !== $suite['version'] || ($result['suite']['manifest_sha256'] ?? null) !== $suite['sha256']) {
+    if (!$suite || ($result['suite']['manifest_sha256'] ?? null) !== $suite['sha256']) {
         throw new BenchRefusal('The website does not know this Dune Bench version yet. Your result is saved; try again later.', 422);
     }
     $name = $sent['name'] ?? '';
@@ -119,12 +130,12 @@ function benchKey(array $game): string {
 }
 
 /** Adds a submission; returns how many games it had. */
-function benchSubmit(string $directory, array $suite, string $body, string $address): int {
+function benchSubmit(string $directory, array $suites, string $body, string $address): int {
     $lock = fopen("$directory/lock", 'c');
     if ($lock === false || !flock($lock, LOCK_EX)) throw new RuntimeException('Cannot lock the results');
     try {
         benchAllow($directory, $address);
-        $sent = benchGames($body, $suite);
+        $sent = benchGames($body, $suites);
         $games = [];
         foreach (benchRead("$directory/results.json", ['games' => []])['games'] as $game) $games[benchKey($game)] = $game;
         foreach ($sent as $game) $games[benchKey($game)] = $game;
@@ -136,18 +147,23 @@ function benchSubmit(string $directory, array $suite, string $body, string $addr
     }
 }
 
-/** The current suite, and per player, model, thinking effort and way of playing (live or not) every finished game of it. */
-function benchBoard(array $suite, array $games): array {
+/**
+ * One suite, and per player, model, thinking effort and way of playing (live or not) every finished game of it. A game
+ * that did not change since older versions also lists what was played in those ("also" in the suite).
+ */
+function benchBoard(array $suites, array $suite, array $games): array {
+    $counted = [];
+    foreach ($suite['games'] as $game) $counted[$game['id']] = [$suite['version'], ...($game['also'] ?? [])];
     $players = [];
     foreach ($games as $game) {
-        if ($game['suite'] !== $suite['version']) continue;
+        if (!in_array($game['suite'], $counted[$game['game']] ?? [], true)) continue;
         $lower = function_exists('mb_strtolower') ? mb_strtolower($game['name'], 'UTF-8') : strtolower($game['name']);
         $key = implode("\0", [$lower, $game['model'], $game['effort'], $game['program'] ? 1 : 0, $game['live'] ? 1 : 0]);
         $players[$key] ??= array_intersect_key($game, ['name' => 1, 'model' => 1, 'effort' => 1, 'program' => 1, 'live' => 1]) + ['games' => []];
         $players[$key]['games'][$game['game']][] =
             array_intersect_key($game, ['outcome' => 1, 'seconds' => 1, 'place' => 1, 'houses' => 1, 'version' => 1]);
     }
-    return ['suite' => $suite, 'players' => array_values($players)];
+    return ['versions' => array_column($suites, 'version'), 'suite' => $suite, 'players' => array_values($players)];
 }
 
 function benchAnswer(int $status, array $answer): void {
@@ -161,9 +177,12 @@ header('Cache-Control: no-store');
 try {
     $directory = (getenv('DATA_DIR') ?: '/var/www/data') . '/dune-bench';
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
-    $suite = benchRead(__DIR__ . '/dune-bench-suite.json', []);
+    $suites = benchSuites();
     if ($method === 'GET' || $method === 'HEAD') {
-        benchAnswer(200, benchBoard($suite, benchRead("$directory/results.json", ['games' => []])['games']));
+        $version = $_GET['version'] ?? $suites[0]['version'];
+        $suite = is_string($version) ? benchSuite($suites, $version) : null;
+        if ($suite) benchAnswer(200, benchBoard($suites, $suite, benchRead("$directory/results.json", ['games' => []])['games']));
+        else benchAnswer(404, ['error' => 'There are no results of this version.']);
     } elseif ($method !== 'POST') {
         header('Allow: GET, POST');
         benchAnswer(405, ['error' => 'Send the result with POST.']);
@@ -173,7 +192,7 @@ try {
         $body = (string)file_get_contents('php://input', false, null, 0, BENCH_MAX_BYTES + 1);
         if (strlen($body) > BENCH_MAX_BYTES) throw new BenchRefusal('The result is too large.', 413);
         if (!is_dir($directory) && !@mkdir($directory, 0770, true) && !is_dir($directory)) throw new RuntimeException("Cannot create $directory");
-        benchAnswer(200, ['ok' => true, 'games' => benchSubmit($directory, $suite, $body, $_SERVER['REMOTE_ADDR'] ?? '')]);
+        benchAnswer(200, ['ok' => true, 'games' => benchSubmit($directory, $suites, $body, $_SERVER['REMOTE_ADDR'] ?? '')]);
     }
 } catch (BenchRefusal $refusal) {
     benchAnswer($refusal->getCode(), ['error' => $refusal->getMessage()]);

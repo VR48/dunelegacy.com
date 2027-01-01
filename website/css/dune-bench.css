@@ -1,11 +1,16 @@
 .bench-skip { position: absolute; left: 16px; top: -80px; z-index: 2000; padding: 12px 18px; background: var(--primary); color: var(--darker); }
 .bench-skip:focus { top: 12px; }
-.bench-page a:focus-visible, .bench-page button:focus-visible, .bench-page summary:focus-visible, .bench-table-wrap:focus-visible { outline: 2px solid #9be5ff; outline-offset: 3px; }
+.bench-page a:focus-visible, .bench-page button:focus-visible, .bench-page summary:focus-visible, .bench-page select:focus-visible, .bench-table-wrap:focus-visible { outline: 2px solid #9be5ff; outline-offset: 3px; }
 .bench-board { max-width: 1400px; padding-top: 24px; padding-bottom: 36px; }
 .bench-board h2 { color: var(--primary); font-size: 2rem; margin: 0 0 6px; }
 .bench-summary { margin: 0 0 18px; font-size: .95rem; }
 .bench-board a { color: var(--primary); text-underline-offset: 3px; }
 .bench-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 18px; }
+.bench-versions { margin: 0 0 18px; }
+.bench-versions[hidden], .bench-older[hidden] { display: none; }
+.bench-versions label { margin-right: 8px; }
+.bench-versions select { font: inherit; font-size: .9rem; padding: 7px 12px; border: 1px solid #5c4f24; border-radius: 6px; background: #222017; color: #eaeaea; }
+.bench-older { margin: -8px 0 18px; font-size: .9rem; color: #f5d88c; }
 .bench-meta { font-size: .8rem; color: #c6c1b2; margin: 10px 0; }
 
 .bench-category { margin: 0 0 28px; scroll-margin-top: 160px; }

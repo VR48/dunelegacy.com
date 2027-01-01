@@ -179,6 +179,7 @@ const RULES = [
     ['(.+) Checking again in 15 seconds\\.', a => `${translate(a)} 将在 15 秒后再次检查。`], ['Supporter since (.+)', a => `自 ${a} 起成为赞助者`], ['sponsored by (.+)', a => `由 ${a} 赞助`],
     // Dune Bench
     ['(\\d+) × (Easiest|Easy|Medium|Hard|Brutal)( AI Player)?(, allied)?', (a, b, c, d) => `${a} × ${c ? 'AI Player ' : ''}${LEVEL[b]}${d ? '（同盟）' : ''}`],
+    ['([\\d.]+) \\(latest\\)', a => `${a}（最新）`],
     ['(\\d+) played', a => `已玩 ${a} 局`], ['(\\d+) of (\\d+) won', (a, b) => `${b} 局胜 ${a} 局`], ['place (\\d+) of (\\d+)', (a, b) => `${b} 个家族中第 ${a} 名`],
     ['fastest (.+)', a => `最快 ${a}`], ['longest (.+)', a => `最久 ${a}`], ['(\\w+) thinking', a => `思考强度：${THINKING[a] || a}`], [`${N} games played`, a => `共 ${a} 局`],
 ].map(([source, target]) => [new RegExp(`^${source}$`), target]);
