@@ -41,16 +41,24 @@
         return node;
     }
 
-    /** One row per AI: the games of everybody who played with the same model and thinking level. A player's own program keeps its own row. */
-    function byAI(players) {
+    /**
+     * One row per AI: the games of everybody who played with the same model and thinking level. A player's own program keeps
+     * its own row. Tries from several versions of the test name theirs: a game then keeps those of the newest one.
+     */
+    function byAI(players, versions) {
         const rows = new Map();
         for (const player of players) {
             const {plain, level} = thinking(player);
             const key = player.program ? player : `${modelName(plain)} ${level}`;
-            if (!rows.has(key)) rows.set(key, {...player, names: new Set(), games: {}});
-            const row = rows.get(key);
-            row.names.add(player.name);
-            for (const [id, tries] of Object.entries(player.games)) (row.games[id] ??= []).push(...tries);
+            if (!rows.has(key)) rows.set(key, {...player, games: {}});
+            const {games} = rows.get(key);
+            for (const [id, tries] of Object.entries(player.games)) (games[id] ??= []).push(...tries.map(game => ({...game, player: player.name})));
+        }
+        for (const {games} of rows.values()) {
+            for (const [id, tries] of Object.entries(games)) {
+                const newest = versions.find(version => tries.some(({suite}) => suite === version));
+                games[id] = tries.filter(({suite}) => suite === newest);
+            }
         }
         return [...rows.values()];
     }
@@ -69,26 +77,27 @@
         }
     }
 
-    /** All tries of one AI at one game: how it went, after how long, and the average points. */
-    function addTries(row, tries) {
+    /** All tries of one AI at one game: how it went, after how long, the average points, and the version where the row has a newer one. */
+    function addTries(row, tries, newest) {
         if (!tries) return add(row, 'td', '–');
+        const older = tries[0].suite !== newest && `version ${tries[0].suite}`;
         const wins = tries.filter(won);
         const score = Math.round(average(tries.map(game => game.points)));
         const scored = `${score} ${score === 1 ? 'point' : 'points'}`;
         if (tries.length > 1) {
             const times = (wins.length ? wins : tries).map(game => game.seconds);
             return add(row, 'td', `${wins.length} of ${tries.length} won`,
-                [wins.length ? `fastest ${clock(Math.min(...times))}` : `longest ${clock(Math.max(...times))}`, scored], wins.length ? 'bench-won' : 'bench-lost');
+                [wins.length ? `fastest ${clock(Math.min(...times))}` : `longest ${clock(Math.max(...times))}`, scored, older], wins.length ? 'bench-won' : 'bench-lost');
         }
         const [{outcome, seconds, place, houses}] = tries;
         const [word, kind, note] = outcome === 'won' ? ['Win', 'won'] : outcome === 'time_limit' ? ['Draw', 'draw', place && `place ${place} of ${houses}`]
             : ['Loss', 'lost', outcome !== 'lost' && 'no valid orders'];
-        return add(row, 'td', `${word} ${clock(seconds)}`, [scored, note], `bench-${kind}`);
+        return add(row, 'td', `${word} ${clock(seconds)}`, [scored, note, older], `bench-${kind}`);
     }
 
-    /** Fills one leaderboard with the AIs of these players and QuantBot, ranked by the largest test. */
-    function fill(table, suite, players) {
-        const rows = byAI(players);
+    /** Fills one leaderboard with the AIs of these players and QuantBot, ranked by the largest test. Returns how many games it shows. */
+    function fill(table, suite, players, versions) {
+        const rows = byAI(players, versions);
         const reference = {model: 'QuantBot', games: Object.fromEntries(suite.games.map(game => [game.id, [{...game.quantbot}]]))};
         addPoints(suite.games, [...rows, reference]);
         const sets = Object.entries(suite.tests).sort((a, b) => b[1].length - a[1].length);
@@ -111,14 +120,17 @@
             add(row, 'td', rank);
             const model = add(row, 'th', name(modelName(thinking(ai).plain)), details);
             model.title = ai.model;
-            const names = [...ai.names ?? []];
-            if (names.length) add(model, 'small', name(names.slice(0, 3).join(', ') + (names.length > 3 ? ` +${names.length - 3}` : '')));
+            const tries = Object.values(ai.games).flat();
+            const names = [...new Set(tries.map(game => game.player))];
+            if (names[0]) add(model, 'small', name(names.slice(0, 3).join(', ') + (names.length > 3 ? ` +${names.length - 3}` : '')));
+            const played = versions.filter(version => tries.some(({suite}) => suite === version));
+            if (played.length) add(model, 'small', `Version ${played.join(', ')}`);
             for (const [, games] of sets) {
                 const {played, wins, score} = standing(ai, games);
                 add(row, 'td', score.toFixed(1), [`${wins.toLocaleString('en-GB', {maximumFractionDigits: 1})} of ${games.length} won`,
                     played < games.length && `${played} played`], 'bench-score');
             }
-            for (const game of suite.games) addTries(row, ai.games[game.id]);
+            for (const game of suite.games) addTries(row, ai.games[game.id], played[0]);
             return row;
         }
         function rankBy(chosen) {
@@ -150,42 +162,50 @@
         const complete = sets.findIndex(([, games]) => rows.some(ai => games.every(id => ai.games[id])));
         rankBy(complete < 0 ? sets.length - 1 : complete);
         table.tFoot.replaceChildren(addRow(reference, '', 'For comparison: the game’s own AI in the same place'));
+        return rows.flatMap(ai => Object.values(ai.games)).flat().length;
     }
 
-    const endpoint = version => `/metaserver/dune-bench.php${version ? `?version=${encodeURIComponent(version)}` : ''}`;
+    const endpoint = version => `/metaserver/dune-bench.php?version=${encodeURIComponent(version)}`;
 
-    function show({versions, suite, players}) {
+    function show({versions, suite, players}, blended) {
         const choice = byId('bench-version');
         choice.replaceChildren(...versions.map((version, index) =>
             new Option(index ? version : `${version} (latest)`, version, false, version === suite.version)));
-        byId('bench-versions').hidden = versions.length < 2;
-        byId('bench-older').hidden = suite.version === versions[0];
-        byId('bench-json').href = endpoint(suite.version === versions[0] ? '' : suite.version);
+        byId('bench-all').setAttribute('aria-pressed', blended);
+        byId('bench-one').setAttribute('aria-pressed', !blended);
+        byId('bench-tabs').hidden = false;
+        byId('bench-blended').hidden = !blended;
+        byId('bench-versions').hidden = blended;
+        byId('bench-older').hidden = blended || suite.version === versions[0];
+        byId('bench-json').href = endpoint(blended ? 'all' : suite.version);
+        let total = 0;
         for (const table of document.querySelectorAll('.bench-leaderboard')) {
-            fill(table, suite, players.filter(player => player.live === (table.id === 'bench-live')));
+            total += fill(table, suite, players.filter(player => player.live === (table.id === 'bench-live')), versions);
         }
-        const total = players.flatMap(player => Object.values(player.games)).flat().length;
-        byId('bench-status').textContent = `Dune Bench ${suite.version} · ${total} games played`;
+        byId('bench-status').textContent = blended ? `All versions · ${total} games shown` : `Dune Bench ${suite.version} · ${total} games played`;
     }
 
-    /** Shows the results of one version of the games; without a version those of the latest. */
+    /** Shows the results of one version of the test; for "all" the newest ones of each AI in every game. */
     function load(version) {
-        const choice = byId('bench-version');
-        choice.disabled = true;
+        const controls = document.querySelectorAll('#bench-tabs button, #bench-version');
+        for (const control of controls) control.disabled = true;
         fetch(endpoint(version), {cache: 'no-store'})
             .then(response => response.ok ? response.json() : Promise.reject(new Error(`HTTP ${response.status}`)))
-            .then(show)
+            .then(answer => show(answer, version === 'all'))
             .catch(error => {
                 byId('bench-status').textContent = 'The leaderboard could not be loaded. Please try again later.';
                 console.error(error);
             })
-            .finally(() => { choice.disabled = false; });
+            .finally(() => { for (const control of controls) control.disabled = false; });
     }
 
-    byId('bench-version').addEventListener('change', ({target}) => {
-        const version = target.selectedIndex ? target.value : '';
-        history.replaceState(null, '', location.pathname + (version && `?version=${version}`) + location.hash);
+    /** Loads a choice of the visitor and keeps it in the address. */
+    function choose(version) {
+        history.replaceState(null, '', location.pathname + (version === 'all' ? '' : `?version=${version}`) + location.hash);
         load(version);
-    });
-    load(new URLSearchParams(location.search).get('version'));
+    }
+    byId('bench-all').addEventListener('click', () => choose('all'));
+    byId('bench-one').addEventListener('click', () => choose(byId('bench-version').value));
+    byId('bench-version').addEventListener('change', ({target}) => choose(target.value));
+    load(new URLSearchParams(location.search).get('version') || 'all');
 })();

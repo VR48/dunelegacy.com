@@ -39,6 +39,11 @@ class SuiteTests(unittest.TestCase):
         for game in SUITE['games']:  # A game that keeps its results is in every version it names.
             for version in game.get('also', []):
                 self.assertIn(game['id'], [old['id'] for old in OLDER[VERSIONS.index(version) - 1]['games']])
+        same = lambda game: {key: game.get(key) for key in ('map', 'enemies', 'level', 'ai_player', 'allied')}
+        for game in SUITE['games']:  # The list of all versions puts games with the same ID together.
+            for old in OLDER:
+                for other in old['games']:
+                    self.assertTrue(other['id'] != game['id'] or same(other) == same(game), (old['version'], game['id']))
 
 
 @unittest.skipUnless(shutil.which('php'), 'needs php')
@@ -143,6 +148,21 @@ class LeaderboardTests(unittest.TestCase):
         [player] = self.players()  # The latest version lists its own games, and those that did not change since.
         self.assertEqual({game: len(tries) for game, tries in player['games'].items()}, Counter([*LITE, *kept]))
         self.assertEqual(self.request(query='?version=1.0.0')[0], 404)
+
+    def test_all_versions_list_what_was_played_of_the_latest_games(self):
+        old = OLDER[0]
+        self.send()
+        self.send(self.changed(lambda r: (r['suite'].update(version=old['version'], manifest_sha256=old['sha256']), r.update(cells=[
+            dict(r['cells'][0], cell_id=game['id'], attempts=[dict(classification='resolved', started_at=f'2026-12-31T0{index}:00:00Z')])
+            for index, game in enumerate(old['games'])]))))
+        status, answer = self.request(query='?version=all')
+        self.assertEqual((status, answer['versions'], answer['suite']), (200, VERSIONS, SUITE))
+        [player] = answer['players']
+        shown = {game: sorted(one['suite'] for one in tries) for game, tries in player['games'].items()}
+        both = {game['id'] for game in SUITE['games']} & {game['id'] for game in old['games']}
+        self.assertEqual(shown, {game['id']: sorted([SUITE['version']] * (game['id'] in LITE) + [old['version']] * (game['id'] in both))
+                                 for game in SUITE['games'] if game['id'] in LITE or game['id'] in both})
+        self.assertNotIn('suite', self.players()[0]['games'][LITE[0]][0])
 
     def test_unusable_results_are_refused_with_a_reason(self):
         cases = {

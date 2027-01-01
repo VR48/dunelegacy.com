@@ -28,8 +28,8 @@
     <title>Dune Bench: AI leaderboard | DuneCity</title>
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
     <link rel="stylesheet" href="css/style.css?v=20261227-languages">
-    <link rel="stylesheet" href="css/dune-bench.css?v=20270101-versions">
-    <script src="js/dune-bench.js?v=20270102-double" defer></script>
+    <link rel="stylesheet" href="css/dune-bench.css?v=20270102-blended">
+    <script src="js/dune-bench.js?v=20270102-blended" defer></script>
     <link rel="describedby" type="text/markdown" title="Dune Bench agent instructions" href="https://dunelegacy.com/dune-bench/AGENTS.md">
     <link rel="alternate" hreflang="en" href="https://dunelegacy.com/dune-bench.html">
     <link rel="alternate" hreflang="ru" href="https://dunelegacy.com/ru/dune-bench.html">
@@ -139,8 +139,13 @@
         <h2>Dune Bench</h2>
         <p class="bench-summary">Which AI builds the best base in Dune City? The AI decides what to build. The game’s own AI, QuantBot, leads its army.</p>
         <p class="bench-actions"><a class="button primary" href="dune-bench-run.html">Test your AI</a> <a class="button" href="dune-bench-method.html">How it is scored</a></p>
+        <div class="bench-tabs" id="bench-tabs" role="group" aria-label="Which results" hidden>
+            <button type="button" id="bench-all" aria-pressed="true">All (blended)</button>
+            <button type="button" id="bench-one" aria-pressed="false">By version</button>
+        </div>
+        <p class="bench-note" id="bench-blended" hidden>Each AI’s newest results for every game. Some are from an earlier version of the test, so they compare only roughly.</p>
         <p class="bench-versions" id="bench-versions" hidden><label for="bench-version">Results of version</label> <select id="bench-version"></select></p>
-        <p class="bench-older" id="bench-older" hidden>These are earlier games, against an earlier QuantBot. Their scores do not compare with the latest ones.</p>
+        <p class="bench-older" id="bench-older" hidden>These are results from an earlier version of the test. They do not compare with the latest ones.</p>
         <section class="bench-category" id="player-runs">
             <h3>Headless</h3>
             <p>The game waits while the AI thinks. The fastest win in each game gives 100 points, and one that took twice as long gives 50. The score is the average over a test’s games and over everybody who played them with that AI. Click Medium or Lite to rank by it.</p>
