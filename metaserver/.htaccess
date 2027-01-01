@@ -2,6 +2,10 @@ RewriteEngine On
 RewriteRule ^(analytics_store|feedback_store|usage_stats|level9_leaderboard|campaign_leaderboard|dunecity_leaderboard|razor_leaderboard|popular_maps|update_geoip)\.py$ - [F,L,NC]
 RewriteRule ^geoip_country\.php$ - [F,L,NC]
 
+# Build and source files that are not part of the site.
+RewriteRule ^(Dockerfile|composer\.json)$ - [F,L,NC]
+RewriteRule \.(py|sql)$ - [F,L,NC]
+
 # Only the same-host relay may publish signed lifecycle events. HMAC is still required.
 <Files "relay-events.php">
   Require ip 127.0.0.1 ::1 192.81.217.88
