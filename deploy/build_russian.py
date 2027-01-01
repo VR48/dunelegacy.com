@@ -10,7 +10,6 @@ _spec = importlib.util.spec_from_file_location('build_languages', Path(__file__)
 _bl = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_bl)
 
-ASSET_VERSION = _bl.ASSET_VERSION
 DEPLOY_DIR = _bl.DEPLOY_DIR
 EDITIONS = _bl.EDITIONS
 SITE = _bl.SITE
