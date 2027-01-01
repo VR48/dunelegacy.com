@@ -1,4 +1,5 @@
 """metaserver/dune-bench.php against PHP's built-in server and a temporary DATA_DIR; never production data."""
+from collections import Counter
 import copy
 import hashlib
 import json
@@ -140,7 +141,7 @@ class LeaderboardTests(unittest.TestCase):
         self.assertEqual({game: len(tries) for game, tries in answer['players'][0]['games'].items()},
                          dict.fromkeys((game['id'] for game in old['games']), 1))
         [player] = self.players()  # The latest version lists its own games, and those that did not change since.
-        self.assertEqual({game: len(tries) for game, tries in player['games'].items()}, dict.fromkeys([*LITE, *kept], 1))
+        self.assertEqual({game: len(tries) for game, tries in player['games'].items()}, Counter([*LITE, *kept]))
         self.assertEqual(self.request(query='?version=1.0.0')[0], 404)
 
     def test_unusable_results_are_refused_with_a_reason(self):
