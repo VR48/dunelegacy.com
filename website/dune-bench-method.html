@@ -140,7 +140,7 @@
                 <h2>What the AI does</h2>
                 <p>The AI builds. It decides which buildings to place and where, which units to produce, and what to upgrade and research. It sees the whole map and gets a report on its economy, its losses and its enemies before every decision.</p>
                 <p>It does not fight. The game’s own AI, QuantBot, moves its army and harvesters, at the Brutal level in every game. QuantBot also plays the opponents, except in All against Atreides, where the game’s simpler AI Player does.</p>
-                <p>In the background, the game waits while the AI thinks, so a slow answer costs nothing. A live game runs at normal speed and never waits: the AI’s orders take effect when its answer arrives. The two have separate leaderboards.</p>
+                <p>A headless game waits while the AI thinks, so a slow answer costs nothing. A live game runs at normal speed and never waits: the AI’s orders take effect when its answer arrives. The two have separate leaderboards.</p>
             </div>
         </section>
         <section class="section alt bench-copy" id="games">
@@ -171,11 +171,11 @@
             <div class="container">
                 <h2>Scoring</h2>
                 <ul>
-                    <li><strong>Won:</strong> every opponent is eliminated.</li>
-                    <li><strong>Lost:</strong> the AI’s last building has fallen, or the AI did not answer with valid orders.</li>
-                    <li><strong>Draw:</strong> nobody has won after 90 minutes of game time. It does not count as won. Where every house plays for itself, the leaderboard also shows the AI’s place, by the price of the buildings and units it has left.</li>
+                    <li><strong>Won:</strong> every opponent is eliminated. That is 100 points, less half a point for every minute it took. A win after 20 minutes gives 90 points, one after 60 minutes 70.</li>
+                    <li><strong>Lost:</strong> the AI’s last building has fallen, or the AI did not answer with valid orders. That is half a point for every minute it held out. A loss after 20 minutes gives 10 points.</li>
+                    <li><strong>Draw:</strong> nobody has won after 90 minutes of game time. That is 45 points, and it does not count as won. Where every house plays for itself, the leaderboard also shows the AI’s place, by the price of the buildings and units it has left.</li>
                 </ul>
-                <p>The score is the number of games won. A game that was not played counts as not won. If a player runs a game more than once, every try counts and the score takes the share that was won: two wins in three tries are 0.7. Equal scores are ranked by how long the AI held out in its games.</p>
+                <p>The score of a test is the average over all its games. A game that was not played counts as 0. If a player runs a game more than once, every try counts and the game gives the average of its tries. Minutes are game time: in a headless game, the time the AI spends thinking does not count.</p>
                 <p>A game that was cut off, by a lost connection or an empty plan, is not a loss. It is played again from the start.</p>
             </div>
         </section>
