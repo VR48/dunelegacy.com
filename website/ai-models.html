@@ -150,7 +150,7 @@
 <li>Plain text, for AI assistants: <a href="https://dunelegacy.com/ai-models.md">https://dunelegacy.com/ai-models.md</a></li>
 <li>In the game: <strong>Connect Your AI</strong> on the main menu opens the setup screen, which explains the steps; its <strong>Setup guide</strong> button opens the web page.</li>
 </ul>
-<nav class="manual-contents" aria-label="On this page"><a href="#get-help-from-an-ai-assistant">Get help from an AI assistant</a><a href="#what-you-need">What you need</a><a href="#set-up-a-model">Set up a model</a><a href="#providers">Providers</a><a href="#play-a-game-with-a-model">Play a game with a model</a><a href="#how-the-harness-plays-in-real-time">How the harness plays in real time</a><a href="#cost-limits-and-privacy">Cost, limits and privacy</a><a href="#set-up-from-a-terminal-or-with-a-coding-agent">Set up from a terminal or with a coding agent</a><a href="#files">Files</a><a href="#troubleshooting">Troubleshooting</a><a href="#instructions-for-ai-assistants">Instructions for AI assistants</a><a href="#help">Help</a></nav>
+<nav class="manual-contents" aria-label="On this page"><a href="#get-help-from-an-ai-assistant">Get help from an AI assistant</a><a href="#what-you-need">What you need</a><a href="#set-up-a-model">Set up a model</a><a href="#providers">Providers</a><a href="#play-a-game-with-a-model">Play a game with a model</a><a href="#how-the-harness-plays">How the harness plays</a><a href="#cost-limits-and-privacy">Cost, limits and privacy</a><a href="#set-up-from-a-terminal-or-with-a-coding-agent">Set up from a terminal or with a coding agent</a><a href="#files">Files</a><a href="#troubleshooting">Troubleshooting</a><a href="#instructions-for-ai-assistants">Instructions for AI assistants</a><a href="#help">Help</a></nav>
 <section id="get-help-from-an-ai-assistant"><h3>Get help from an AI assistant</h3>
 <p>An assistant that can read web pages, such as ChatGPT, Claude or Gemini in your browser, can walk you through the setup. Start a new chat and paste this:</p>
 <div class="manual-prompt"><pre><code>Help me set up an AI model player in the game Dune City. Read https://dunelegacy.com/ai-models.md and follow its instructions for AI assistants. Ask me one question at a time.</code></pre><button type="button" class="button secondary" data-copy>Copy</button></div>
@@ -267,7 +267,7 @@
 <p>Online games and the <strong>Campaign AI</strong> option do not offer models.</p>
 <p>During the game:</p>
 <ul>
-<li>The game never waits for the model. Each decision applies when it arrives, and the next request starts at once.</li>
+<li>The game never waits for the model. Each decision applies when it arrives.</li>
 <li>A <strong>Fighter</strong> is asked at most every 30 game seconds, and only while some of the army is free to attack. It says nothing in the chat when it decides to wait.</li>
 <li>If the model stops answering, QuantBot plays on for that house.</li>
 <li>Teammates and spectators see the model's decisions in the chat.</li>
@@ -275,32 +275,28 @@
 <li>Each game's log and score are saved in the <code>agent-games</code> folder in your user folder. The last 20 games are kept.</li>
 </ul>
 </section>
-<section id="how-the-harness-plays-in-real-time"><h3>How the harness plays in real time</h3>
-<p>Live games and headless Dune Bench games use the same informed-v2 builder. Both send the model a game brief, map intelligence, production and combat reports, standing plans, a decision journal and the results of earlier orders. Fog limits the report to information the house can see. A reference run is included only when a benchmark provides one. In live games the clock keeps running while the model thinks.</p>
+<section id="how-the-harness-plays"><h3>How the harness plays</h3>
+<p>The harness is the program between the game and the model. Normal games, <strong>Watch AI play</strong> and headless Dune Bench games all use the same one, which asks the same questions at the same times. Only the clock differs: it stops for the model in a headless game and keeps running in the others. Fog limits the reports to what the house can see. A reference run is included only when a benchmark provides one.</p>
+<h4 id="one-chat-for-the-whole-game">One chat for the whole game</h4>
+<p>The model plays a whole game in one chat, so it remembers what it has seen and decided. The first message holds the rules, what every building and unit is for, what each factory upgrade unlocks, the map and a complete report. Each later message holds only what has changed since the one before. Providers charge little for the part the model has already read.</p>
+<p>A chat that has grown long ends, and the game goes on in a new one. That starts with a complete report and the model's own notes, goals, plans and open decisions. The same happens when a chat breaks off. After the game the harness deletes its chats from the program that kept them. A model on your own computer can read less at once, so it gets a complete report with every question instead.</p>
 <h4 id="how-it-decides">How it decides</h4>
 <ol>
-<li>The harness sends the model a fresh view of the game: the house's buildings, credits and power, what it can build and what it can see of the enemy. The model also has a brief read from the game being played: the rules, what every building and unit is for, what each factory upgrade level unlocks and the tech tree.</li>
-<li>The model replies with orders and notes. The orders apply when the reply arrives, a few game seconds after the view the model saw.</li>
-<li>Timebox usually asks again immediately. During the first two game minutes, a single busy yard with enough work can run on its plan. The harness asks again with about 15 seconds of work left, earlier for slow replies, and at least every 30 game seconds if the model is available. A blocked site brings the next request forward.</li>
+<li>The harness asks the model every 30 game seconds in the first ten minutes and every minute after that. It asks sooner when something needs a decision, such as a new factory, a lost building or a factory with nothing to do.</li>
+<li>The model replies with orders and notes. While the game keeps running, the orders apply when the reply arrives, a few game seconds after the report it answers. A question that comes due while the model is thinking waits for its answer.</li>
+<li>A reply that takes longer than the time limit, 120 seconds unless you change it, is dropped and the model is asked again. If 3 replies in a row fail with an error, the model stops and QuantBot plays the house for the rest of the game.</li>
 </ol>
-<p>A reply can also leave standing plans, such as keeping a factory building Harvesters. By default the harness checks these every second and immediately after each reply. It can start the next order while the model thinks. A new factory can inherit a plan for its type. A Construction Yard needs its own building sites. A rejected plan waits for the model to revise it. Every fifth request asks the model to review its plans.</p>
+<p>A reply can also leave standing plans, such as keeping a factory building Harvesters. In a normal game the harness checks these every second. It can start the next order while the model thinks. A new factory can inherit a plan for its type. A Construction Yard needs its own building sites. A rejected plan waits for the model to revise it. Every fifth request asks the model to review its plans.</p>
 <p>The model can include a build order when it deploys an MCV. It sees possible sites for the new yard's buildings, including some that still need another building or upgrade. For example, it can order the yard to upgrade, then build a Windtrap and two Refineries. Only the yard that MCV creates gets the plan.</p>
 <p>The game checks each chosen site and queues unlocked buildings behind work already underway. Locked steps wait in the harness until their prerequisites are met. At higher game speeds the harness checks pending yard plans up to five times per second. If a reply repeats a building already started at the same site while the model was thinking, the harness drops the duplicate and keeps the later steps.</p>
 <p>QuantBot can hold automatic ground attacks until a Repair Yard stands. Each turn, <code>attack_status</code> reports the last hold reason, missing prerequisites, and whether a yard is planned, queued, blocked or built. The model can request a wave with <code>{"op":"army","command":"attack"}</code> before the yard is built. QuantBot checks for available units, a target and a route, handles the fighting and reports the outcome in <code>partner.army_directive.last_result</code>.</p>
-<p>These are the rules for a model playing a house in a normal game. <strong>Watch AI play</strong> inside Dune Bench uses the benchmark schedule instead. It asks every 30 game seconds in the first ten minutes and every minute after that, or sooner on events such as a new producer. A request that comes due while the model is thinking waits for its answer. Standing plans keep running.</p>
-<p>There are two modes:</p>
-<ul>
-<li><strong>Timebox</strong>, the default: one request at a time. A reply that takes longer than the time limit, 60 seconds unless you change it, is dropped and the model is asked again.</li>
-<li><strong>Relay</strong>: a new request starts every 30 seconds, with up to 4 running at once. A slow model still sends orders every 30 seconds, and each request may take up to 2 minutes. Relay makes more requests than timebox.</li>
-</ul>
-<p>If 3 replies in a row fail with an error, the model stops and QuantBot plays the house for the rest of the game.</p>
 <h4 id="follow-its-decisions">Follow its decisions</h4>
 <ul>
-<li><strong>In the chat:</strong> each decision appears as a line such as <code>Agent #10 (saw 1:02, 8s late): build Light Fctry at 24,52</code>. <strong>saw</strong> is the game time of the view the model answered. <strong>late</strong> is how many game seconds passed before its orders applied. A late or failed reply says so.</li>
+<li><strong>In the chat:</strong> each decision appears as a line such as <code>My Sonnet: build Light Fctry at 24,52</code>.</li>
 <li><strong>As a spectator:</strong> in Random Skirmish or Civilization Wars, tick <strong>Spectate</strong> and choose the model for the house you watch.</li>
 <li><strong>After the game:</strong> the game's folder in <code>agent-games</code> holds:<ul>
 <li><code>report.md</code>: what the model was shown before each request;</li>
-<li><code>live-turns.jsonl</code>: every request, its orders and how late they applied;</li>
+<li><code>model-turns.jsonl</code>: every request, its orders and when they applied;</li>
 <li><code>brief.md</code>: the rules the model was given;</li>
 <li><code>score.json</code>: the result.</li>
 </ul></li>
@@ -308,14 +304,12 @@
 <h4 id="change-how-it-plays">Change how it plays</h4>
 <p>Each model has these settings in <code>Dune City Agents.ini</code>:</p>
 <div class="manual-table"><table><thead><tr><th>Setting</th><th>What it sets</th><th>Default</th></tr></thead><tbody>
-<tr><td><code>mode</code></td><td><code>timebox</code> or <code>relay</code></td><td><code>timebox</code></td></tr>
-<tr><td><code>think_seconds</code></td><td>the time limit in timebox mode, 5 to 300 seconds</td><td><code>60</code></td></tr>
-<tr><td><code>poll_seconds</code></td><td>how often standing plans are checked, 0.2 to 10 seconds</td><td><code>1</code></td></tr>
+<tr><td><code>think_seconds</code></td><td>the time limit for a reply, 5 to 300 seconds</td><td><code>120</code></td></tr>
 <tr><td><code>effort</code></td><td>how hard the model thinks: <code>auto</code>, <code>low</code>, <code>medium</code> or <code>high</code></td><td><code>auto</code> for API keys, servers and Antigravity, <code>low</code> for ChatGPT, Claude, Codex and OMP</td></tr>
 </tbody></table></div>
 <p>The <strong>CONNECT YOUR AI</strong> screen adds models with these defaults. To change a model, edit its lines in <code>Dune City Agents.ini</code> and restart Dune City. Or replace it with <code>dunecity-agent</code>, set up as in <a href="#set-up-from-a-terminal-or-with-a-coding-agent">Set up from a terminal or with a coding agent</a>:</p>
 <pre><code>"$A" list                                  # each model's ID
-"$A" add --provider openai --model MODEL --id ID --replace --mode relay</code></pre>
+"$A" add --provider openai --model MODEL --id ID --replace --think-seconds 60</code></pre>
 <h4 id="test-your-model-with-dune-bench">Test your model with Dune Bench</h4>
 <p>On the <strong>CONNECT YOUR AI</strong> screen, select your model, click <strong>Play</strong>, then <strong>Headless</strong> or <strong>Watch AI play</strong>. The <strong>Dune Bench</strong> button opens the same screen. Choose a test:</p>
 <ul>
@@ -333,29 +327,10 @@
 <p>From a terminal, <code>dunecity-agent bench</code> does the same.</p>
 <h4 id="read-the-ais-feedback">Read the AI's feedback</h4>
 <p>While playing Dune Bench the AI can flag missing information, awkward orders and other limitations. <code>dunecity-agent feedback</code> lists the reports from finished games on this computer, grouped by game with a count for each category. Add <code>--json</code> for the data. The game asks no extra questions and keeps the reports on your computer, separate from the public scores. The summaries stay in the <code>feedback</code> folder of each test under <code>bench</code> when you play again. You can delete that folder.</p>
-<h4 id="watch-a-whole-game-in-your-browser">Watch a whole game in your browser</h4>
-<p>The harness can also run a game by itself, from the game's source code, while you watch in a web browser. The page shows the game, the requests that are running and each decision with the model's notes. It needs a source build on macOS or Linux, so it suits developers.</p>
-<p>First install the build tools listed under <strong>Dependencies</strong> in <a href="https://github.com/dunecity-project/dunecity/blob/main/docs/dune-bench/BUILD.md">https://github.com/dunecity-project/dunecity/blob/main/docs/dune-bench/BUILD.md</a>. Then install Pillow, which draws the page: <code>python3 -m pip install --user Pillow</code>, or your Linux distribution's <code>python3-pil</code> package.</p>
-<p>Get the source and build it. The first build takes a while:</p>
-<pre><code>git clone https://github.com/dunecity-project/dunecity.git
-cd dunecity
-git checkout v1.0.885
-python3 tools/dune-bench/prepare.py --build-dir "$PWD/../dunecity-build" --runtime-dir "$PWD/../dunecity-runtime"</code></pre>
-<p>Start a game. This one plays on your Claude plan through Claude Code:</p>
-<pre><code>python3 scenarios/harness/agent-seat-live.py --build-dir "$PWD/../dunecity-build" --results "$PWD/../live-game" --engine claude --model haiku</code></pre>
-<p>Open <a href="http://localhost:8765/">http://localhost:8765/</a> to watch.</p>
-<p>The game runs for 20 minutes at normal speed. Other options:</p>
-<ul>
-<li><code>--engine</code> takes <code>claude</code>, <code>codex</code>, <code>antigravity</code> or <code>omp</code>, which use that program and its sign-in, or <code>anthropic</code> or <code>openai</code>, which use <code>ANTHROPIC_API_KEY</code> or <code>OPENAI_API_KEY</code> and need <code>--model</code>.</li>
-<li><code>--mode relay</code>, <code>--think-seconds 60</code>, <code>--speed 2</code> (0.25 to 8) and <code>--minutes 10</code> change the harness and the game.</li>
-<li><code>--port 8766</code> moves the page. <code>--no-spectate</code> plays without it.</li>
-<li><code>--help</code> lists every option.</li>
-</ul>
-<p>The results folder holds <code>report.md</code>, <code>live-turns.jsonl</code> and <code>score.json</code>, as in <code>agent-games</code>, and each reply the model sent.</p>
 </section>
 <section id="cost-limits-and-privacy"><h3>Cost, limits and privacy</h3>
 <ul>
-<li><strong>Every decision is a request to your provider, all game long.</strong> A 20 minute game makes a few dozen requests with a slow model and a few hundred with a fast one.</li>
+<li><strong>Every decision is a request to your provider, all game long.</strong> A 20 minute game makes about 50 requests.</li>
 <li><strong>On a subscription,</strong> this counts against your plan's usage limits like any other use.</li>
 <li><strong>On a Google plan,</strong> the AI stops when the plan is used up. Dune City never spends paid Google credits.</li>
 <li><strong>On an API key,</strong> the provider bills each request. Check its prices before a long game.</li>
@@ -389,7 +364,7 @@ A=/Applications/dunecity.app/Contents/Resources/agent/dunecity-agent
 <li><code>add</code> asks the model one test question before it saves anything. <code>--no-test</code> skips the question.</li>
 <li><code>--json</code> prints one JSON object. A failure prints <code>{"error": "..."}</code>. The exit status is 0 when the command worked and 1 when it did not.</li>
 <li>A key never goes on the command line. Use <code>--api-key-stdin</code>, which reads it from a pipe or asks for it without showing it, or <code>--api-key-env VARIABLE</code>.</li>
-<li><code>dunecity-agent --help</code> and <code>dunecity-agent COMMAND --help</code> list every option, such as <code>--effort</code>, <code>--mode</code> and <code>--think-seconds</code>.</li>
+<li><code>dunecity-agent --help</code> and <code>dunecity-agent COMMAND --help</code> list every option, such as <code>--effort</code> and <code>--think-seconds</code>.</li>
 <li>For a custom decision command, include <code>{effort}</code> in its arguments to receive the seat's reasoning level and enable the selector.</li>
 <li>Restart Dune City if it is running. The game reads changes made here when it starts.</li>
 </ul>
@@ -414,8 +389,7 @@ label = Llama local
 provider = ollama
 model = llama3.2
 effort = auto
-mode = timebox
-think_seconds = 60</code></pre>
+think_seconds = 120</code></pre>
 <p>An optional <code>[General]</code> section takes two settings:</p>
 <ul>
 <li><code>python =</code> the Python the game runs. Empty means the included Python on Windows, or <code>/usr/bin/python3</code> on macOS and Linux (3.9 or newer).</li>

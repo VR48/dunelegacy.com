@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "suite_id": "dune-bench",
+  "suite_version": "1.16.0",
+  "seat_route": "observer",
+  "status": "recorded",
+  "record_kind": "native_control_record",
+  "id": "native-563c1c6bb0c7404eafccc4ea9a75bf18",
+  "cell_id": "sardaukar-outpost-brutal",
+  "game_id": "563c1c6bb0c7404eafccc4ea9a75bf18",
+  "outcome": "won",
+  "cycle": 203958,
+  "digest": "2836460148951809491",
+  "simulated_seconds": 3263.328,
+  "model_calls": 0,
+  "model_cost_usd": 0,
+  "cell": {
+    "id": "sardaukar-outpost-brutal",
+    "map": {
+      "source": "data/maps/skirmish/Classic/4P - 128x128 - The Sardaukar Outpost.ini",
+      "name": "4P - 128x128 - The Sardaukar Outpost",
+      "sha256": "1d9d7317767672cb0fb826b5ff0833524d0af370f31a83f785487af2d3526cbb"
+    },
+    "mode": "vanilla",
+    "starting_kit": {
+      "base": "authored",
+      "army_selector": 0,
+      "army_budget": 0,
+      "city_selector": 0
+    },
+    "credits": 2000,
+    "tech": 8,
+    "fog": false,
+    "time_limit_seconds": 5400,
+    "difficulty": "brutal",
+    "house": "harkonnen",
+    "game_seed": 42,
+    "start_slot": 0,
+    "cadence": "informed-v3",
+    "loss_on_last_building": true,
+    "concrete_first": true,
+    "fighter_difficulty": "brutal",
+    "roster": [
+      {
+        "house": "harkonnen",
+        "team": 1,
+        "controller": "seat"
+      },
+      {
+        "house": "atreides",
+        "team": 2,
+        "controller": "quantbot",
+        "difficulty": "brutal"
+      }
+    ]
+  },
+  "cell_sha256": "41cb5e527cc33555c1302f9d4f1bc36db93ab526bfe6701c2f90535a07087f19",
+  "recording": {
+    "repository": "https://github.com/dunecity-project/dunecity",
+    "version": "1.0.913dev",
+    "source_sha": "41dab87d7131daf1c7b73aebc1c895c0ccb89463",
+    "binary_sha256": "e353c3d669815f65b3ab750b6c7c1b1c8ad3bc7d00c28da763711e1887c9b83b",
+    "data_sha256": "f58099b1851a94da089df94b5dad9bdaaa7f09637e89bf3ae91690e4d30f7bd8",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "build_description": "Installed game"
+  },
+  "final": {
+    "economy": {
+      "army_value_built": 235500,
+      "army_value_lost": 150150,
+      "capacity": 27105,
+      "city_net_applied": 0,
+      "credits": 27108,
+      "harvester_seconds": 150252,
+      "harvesters": 98,
+      "mean_income_per_minute": 9093.30495823,
+      "military_spent": 228248.355614,
+      "overflow_headroom": 0,
+      "per_minute": {
+        "city_tax": 0,
+        "military_spend": 4607.37179485,
+        "other_sales": 0,
+        "spend": 7126.45915275,
+        "spice": 15859.375
+      },
+      "power": [
+        100,
+        1480
+      ],
+      "refineries": 21,
+      "sale_received": 0,
+      "spent_total": 351847.066279,
+      "spice_delivered": 494573.944712,
+      "spice_per_harvester_minute": 197.497781612,
+      "starting": 4,
+      "storage_full": false,
+      "storage_lost": 117118.598188,
+      "stored": 27105,
+      "tax_received": 0
+    },
+    "army": {
+      "27": {
+        "count": 38,
+        "lost": 0,
+        "name": "Carryall",
+        "value": 30400
+      },
+      "28": {
+        "count": 19,
+        "lost": 0,
+        "name": "Devastator",
+        "value": 15200
+      },
+      "32": {
+        "count": 3,
+        "lost": 0,
+        "name": "Soldier",
+        "value": 180
+      },
+      "33": {
+        "count": 93,
+        "lost": 0,
+        "name": "Launcher",
+        "value": 41850
+      },
+      "34": {
+        "count": 4,
+        "lost": 0,
+        "name": "MCV",
+        "value": 3600
+      },
+      "35": {
+        "count": 3,
+        "lost": 0,
+        "name": "'Thopter",
+        "value": 1800
+      },
+      "36": {
+        "count": 125,
+        "lost": 0,
+        "name": "Quad",
+        "value": 25000
+      },
+      "39": {
+        "count": 15,
+        "lost": 0,
+        "name": "Siege Tank",
+        "value": 9000
+      },
+      "41": {
+        "count": 15,
+        "lost": 0,
+        "name": "Tank",
+        "value": 4500
+      },
+      "42": {
+        "count": 1,
+        "lost": 0,
+        "name": "Trike",
+        "value": 150
+      }
+    },
+    "enemy_army": {
+      "27": {
+        "count": 8,
+        "name": "Carryall",
+        "value": 6400
+      },
+      "31": {
+        "count": 5,
+        "name": "Harvester",
+        "value": 1500
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
- "version": "1.15.0",
- "sha256": "ae27eff3718d832314f2ce5b313eae8eaedbf76832cecb236b6baaa9f0543bac",
- "source": "429745811f21cc6a36a539782165d596e7fdcba5",
+ "version": "1.16.0",
+ "sha256": "12cb369263075aa7fe9f6bb6ab0a84590bf01d2fd053c55081296dee7a1481b2",
+ "source": "83c28fc4ca3bb25117a0354e66984a14050e50a3",
  "tests": {
   "lite": [
    "penny-easy",
@@ -36,11 +36,7 @@
    "quantbot": {
     "outcome": "won",
     "seconds": 1709.3
-   },
-   "also": [
-    "1.14.0",
-    "1.13.0"
-   ]
+   }
   },
   {
    "id": "penny-medium",
@@ -53,10 +49,7 @@
    "quantbot": {
     "outcome": "won",
     "seconds": 1724.0
-   },
-   "also": [
-    "1.14.0"
-   ]
+   }
   },
   {
    "id": "penny-hard",
@@ -69,10 +62,7 @@
    "quantbot": {
     "outcome": "won",
     "seconds": 1842.0
-   },
-   "also": [
-    "1.14.0"
-   ]
+   }
   },
   {
    "id": "penny-brutal",
@@ -85,11 +75,7 @@
    "quantbot": {
     "outcome": "won",
     "seconds": 1931.8
-   },
-   "also": [
-    "1.14.0",
-    "1.13.0"
-   ]
+   }
   },
   {
    "id": "ferryman-brutal",
@@ -102,10 +88,7 @@
    "quantbot": {
     "outcome": "won",
     "seconds": 2578.3
-   },
-   "also": [
-    "1.14.0"
-   ]
+   }
   },
   {
    "id": "bottleneck-brutal",
@@ -131,10 +114,7 @@
    "quantbot": {
     "outcome": "won",
     "seconds": 1383.9
-   },
-   "also": [
-    "1.14.0"
-   ]
+   }
   },
   {
    "id": "sardaukar-outpost-brutal",
@@ -147,11 +127,7 @@
    "quantbot": {
     "outcome": "won",
     "seconds": 3263.3
-   },
-   "also": [
-    "1.14.0",
-    "1.13.0"
-   ]
+   }
   },
   {
    "id": "all-against-atreides-hard",
@@ -164,12 +140,7 @@
    "quantbot": {
     "outcome": "won",
     "seconds": 1660.5
-   },
-   "also": [
-    "1.14.0",
-    "1.13.0",
-    "1.12.0"
-   ]
+   }
   }
  ]
 }
