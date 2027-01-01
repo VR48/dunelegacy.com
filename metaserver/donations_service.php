@@ -6,7 +6,6 @@
 // only the chosen alias is public.
 require_once __DIR__ . '/feedback_service.php';
 
-const DONATION_ENS = 'ggtothemax.eth';
 const DONATION_ADDRESS = '0x03b4cdb1b6904e9de8a2dec8d55214c49f063114';
 // Earlier transfers to the wallet are not donations and can never be claimed.
 const DONATION_OPENED = 1794528000; // 2026-11-13T00:00:00Z
@@ -220,7 +219,7 @@ function donationChainPayment(string $network, string $tx, array $io): array {
         $parts[] = sprintf('%.2f %s', $amount, $token[0]);
     }
     if($usd <= 0)
-        return ['error' => 'This transaction did not send ETH, USDC or USDT to ' . DONATION_ENS . ' on ' . $chain['label'] . '.'];
+        return ['error' => 'This transaction did not send ETH, USDC or USDT to the Dune Legacy Team donation address on ' . $chain['label'] . '.'];
     return ['usd' => $usd, 'received' => implode(' + ', $parts) . ' on ' . $chain['label'], 'time' => $time];
 }
 
@@ -406,6 +405,6 @@ function donationSupporters($db, array $io): array {
     $networks = [];
     foreach(DONATION_NETWORKS as $name => $chain) $networks[$name] = ['label' => $chain['label'],
         'assets' => array_merge(['ETH'], array_column(array_values($chain['tokens']), 0))];
-    return ['members' => $members, 'features' => $features, 'tiers' => DONATION_TIERS, 'ens' => DONATION_ENS,
+    return ['members' => $members, 'features' => $features, 'tiers' => DONATION_TIERS,
         'address' => DONATION_ADDRESS, 'networks' => $networks];
 }
