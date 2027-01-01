@@ -84,7 +84,7 @@ const EXACT = {
     'Your payment is confirmed. The GitHub issue for your feature will be created within a few minutes and listed below.': 'Платёж подтверждён. Задача на GitHub для вашей функции появится в течение нескольких минут, ссылка будет ниже.',
     'Your sponsored feature is now': 'Ваша функция теперь здесь:',
     // Dune Bench
-    'Rank': 'Место', 'Model': 'Модель', 'Win': 'Победа', 'Loss': 'Поражение', 'Draw': 'Ничья', 'no valid orders': 'нет допустимых приказов', 'Own program': 'Своя программа', 'No results yet.': 'Результатов пока нет.',
+    'Rank': 'Место', 'Model': 'Модель', 'Win': 'Победа', 'Loss': 'Поражение', 'Draw': 'Ничья', 'no valid orders': 'нет допустимых приказов', 'Own program': 'Своя программа', 'No results yet.': 'Результатов пока нет.', 'counts double': 'учитывается вдвойне',
     'For comparison: the game’s own AI in the same place': 'Для сравнения: собственный ИИ игры на том же месте',
     'The leaderboard could not be loaded. Please try again later.': 'Не удалось загрузить таблицу лидеров. Попробуйте ещё раз позже.',
 };

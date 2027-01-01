@@ -84,7 +84,7 @@ const EXACT = {
     'Your payment is confirmed. The GitHub issue for your feature will be created within a few minutes and listed below.': '您的付款已确认。您赞助的功能对应的 GitHub 议题将在几分钟内创建并列在下方。',
     'Your sponsored feature is now': '您赞助的功能现已发布于',
     // Dune Bench
-    'Rank': '排名', 'Model': '模型', 'Win': '获胜', 'Loss': '落败', 'Draw': '平局', 'no valid orders': '没有有效命令', 'Own program': '自制程序', 'No results yet.': '暂无结果。',
+    'Rank': '排名', 'Model': '模型', 'Win': '获胜', 'Loss': '落败', 'Draw': '平局', 'no valid orders': '没有有效命令', 'Own program': '自制程序', 'No results yet.': '暂无结果。', 'counts double': '按双倍计算',
     'For comparison: the game’s own AI in the same place': '对照：游戏自带 AI 在同一位置的结果',
     'The leaderboard could not be loaded. Please try again later.': '无法加载排行榜，请稍后再试。',
 };

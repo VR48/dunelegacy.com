@@ -84,7 +84,7 @@ const EXACT = {
     'Your payment is confirmed. The GitHub issue for your feature will be created within a few minutes and listed below.': 'Ihre Zahlung wurde bestätigt. Das GitHub-Issue für Ihre Funktion wird innerhalb weniger Minuten erstellt und unten aufgeführt.',
     'Your sponsored feature is now': 'Ihre gesponserte Funktion ist jetzt',
     // Dune Bench
-    'Rank': 'Rang', 'Model': 'Modell', 'Win': 'Sieg', 'Loss': 'Niederlage', 'Draw': 'Unentschieden', 'no valid orders': 'keine gültigen Befehle', 'Own program': 'Eigenes Programm', 'No results yet.': 'Noch keine Ergebnisse.',
+    'Rank': 'Rang', 'Model': 'Modell', 'Win': 'Sieg', 'Loss': 'Niederlage', 'Draw': 'Unentschieden', 'no valid orders': 'keine gültigen Befehle', 'Own program': 'Eigenes Programm', 'No results yet.': 'Noch keine Ergebnisse.', 'counts double': 'zählt doppelt',
     'For comparison: the game’s own AI in the same place': 'Zum Vergleich: die eigene KI des Spiels an derselben Stelle',
     'The leaderboard could not be loaded. Please try again later.': 'Die Bestenliste konnte nicht geladen werden. Bitte später erneut versuchen.',
 };

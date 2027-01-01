@@ -84,7 +84,7 @@ const EXACT = {
     'Your payment is confirmed. The GitHub issue for your feature will be created within a few minutes and listed below.': '결제가 확인되었습니다. 요청하신 기능의 GitHub 이슈가 몇 분 내에 생성되어 아래에 표시됩니다.',
     'Your sponsored feature is now': '후원하신 기능이 등록되었습니다:',
     // Dune Bench
-    'Rank': '순위', 'Model': '모델', 'Win': '승리', 'Loss': '패배', 'Draw': '무승부', 'no valid orders': '유효한 명령 없음', 'Own program': '직접 만든 프로그램', 'No results yet.': '아직 결과가 없습니다.',
+    'Rank': '순위', 'Model': '모델', 'Win': '승리', 'Loss': '패배', 'Draw': '무승부', 'no valid orders': '유효한 명령 없음', 'Own program': '직접 만든 프로그램', 'No results yet.': '아직 결과가 없습니다.', 'counts double': '두 배로 반영',
     'For comparison: the game’s own AI in the same place': '비교: 같은 자리에서 게임 자체 AI가 낸 결과',
     'The leaderboard could not be loaded. Please try again later.': '순위표를 불러올 수 없습니다. 나중에 다시 시도하세요.',
 };
