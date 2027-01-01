@@ -1,24 +1,24 @@
 {
- "version": "1.13.0",
- "sha256": "04472c8936561abac84869a203ac6964b18b8646a860ddf4f53a0421e2363a6f",
- "source": "2679fe166b4fa96610c1ee24c9098947aea8100a",
+ "version": "1.14.0",
+ "sha256": "99cf8fa588ae4f1ed4a481f32c302a1c129eaa52f87281e285478f3a6ab1bec7",
+ "source": "b05760fd7ca44e5179850ba732c47dd823431532",
  "tests": {
   "lite": [
    "penny-easy",
-   "chvrches-easy",
-   "tuono-orac-medium",
-   "ferryman-medium",
-   "tuono-orac-hard",
-   "penny-brutal"
+   "penny-medium",
+   "penny-hard",
+   "penny-brutal",
+   "tuono-orac-brutal",
+   "ferryman-brutal"
   ],
   "medium": [
    "penny-easy",
-   "chvrches-easy",
-   "tuono-orac-medium",
-   "ferryman-medium",
-   "tuono-orac-hard",
+   "penny-medium",
+   "penny-hard",
    "penny-brutal",
-   "alkozeltser-easy",
+   "tuono-orac-brutal",
+   "ferryman-brutal",
+   "alkozeltser-medium",
    "sardaukar-outpost-brutal",
    "all-against-atreides-hard"
   ]
@@ -35,24 +35,14 @@
    "quantbot": {
     "outcome": "won",
     "seconds": 1709.3
-   }
+   },
+   "also": [
+    "1.13.0"
+   ]
   },
   {
-   "id": "chvrches-easy",
-   "map": "Sihaya-Chvrches",
-   "level": "easy",
-   "enemies": 1,
-   "allied": false,
-   "ai_player": false,
-   "limit": 5400,
-   "quantbot": {
-    "outcome": "won",
-    "seconds": 1388.2
-   }
-  },
-  {
-   "id": "tuono-orac-medium",
-   "map": "Tuono-Orac",
+   "id": "penny-medium",
+   "map": "Habbanya-Penny Revised",
    "level": "medium",
    "enemies": 1,
    "allied": false,
@@ -60,25 +50,12 @@
    "limit": 5400,
    "quantbot": {
     "outcome": "won",
-    "seconds": 1240.1
+    "seconds": 1724.0
    }
   },
   {
-   "id": "ferryman-medium",
-   "map": "Sihaya-Ferryman",
-   "level": "medium",
-   "enemies": 1,
-   "allied": false,
-   "ai_player": false,
-   "limit": 5400,
-   "quantbot": {
-    "outcome": "won",
-    "seconds": 1884.2
-   }
-  },
-  {
-   "id": "tuono-orac-hard",
-   "map": "Tuono-Orac",
+   "id": "penny-hard",
+   "map": "Habbanya-Penny Revised",
    "level": "hard",
    "enemies": 1,
    "allied": false,
@@ -86,7 +63,7 @@
    "limit": 5400,
    "quantbot": {
     "outcome": "won",
-    "seconds": 1383.9
+    "seconds": 1842.0
    }
   },
   {
@@ -100,19 +77,48 @@
    "quantbot": {
     "outcome": "won",
     "seconds": 1931.8
-   }
+   },
+   "also": [
+    "1.13.0"
+   ]
   },
   {
-   "id": "alkozeltser-easy",
-   "map": "Alkozeltser 4",
-   "level": "easy",
-   "enemies": 5,
-   "allied": true,
+   "id": "tuono-orac-brutal",
+   "map": "Tuono-Orac",
+   "level": "brutal",
+   "enemies": 1,
+   "allied": false,
    "ai_player": false,
    "limit": 5400,
    "quantbot": {
     "outcome": "won",
-    "seconds": 4148.0
+    "seconds": 1383.9
+   }
+  },
+  {
+   "id": "ferryman-brutal",
+   "map": "Sihaya-Ferryman",
+   "level": "brutal",
+   "enemies": 1,
+   "allied": false,
+   "ai_player": false,
+   "limit": 5400,
+   "quantbot": {
+    "outcome": "won",
+    "seconds": 2578.3
+   }
+  },
+  {
+   "id": "alkozeltser-medium",
+   "map": "Alkozeltser 4",
+   "level": "medium",
+   "enemies": 3,
+   "allied": true,
+   "ai_player": false,
+   "limit": 5400,
+   "quantbot": {
+    "outcome": "lost",
+    "seconds": 1896.4
    }
   },
   {
@@ -126,7 +132,10 @@
    "quantbot": {
     "outcome": "won",
     "seconds": 3263.3
-   }
+   },
+   "also": [
+    "1.13.0"
+   ]
   },
   {
    "id": "all-against-atreides-hard",
@@ -141,6 +150,7 @@
     "seconds": 1660.5
    },
    "also": [
+    "1.13.0",
     "1.12.0"
    ]
   }

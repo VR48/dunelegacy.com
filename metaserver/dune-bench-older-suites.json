@@ -1,5 +1,153 @@
 [
  {
+  "version": "1.13.0",
+  "sha256": "04472c8936561abac84869a203ac6964b18b8646a860ddf4f53a0421e2363a6f",
+  "source": "2679fe166b4fa96610c1ee24c9098947aea8100a",
+  "tests": {
+   "lite": [
+    "penny-easy",
+    "chvrches-easy",
+    "tuono-orac-medium",
+    "ferryman-medium",
+    "tuono-orac-hard",
+    "penny-brutal"
+   ],
+   "medium": [
+    "penny-easy",
+    "chvrches-easy",
+    "tuono-orac-medium",
+    "ferryman-medium",
+    "tuono-orac-hard",
+    "penny-brutal",
+    "alkozeltser-easy",
+    "sardaukar-outpost-brutal",
+    "all-against-atreides-hard"
+   ]
+  },
+  "games": [
+   {
+    "id": "penny-easy",
+    "map": "Habbanya-Penny Revised",
+    "level": "easy",
+    "enemies": 1,
+    "allied": false,
+    "ai_player": false,
+    "limit": 5400,
+    "quantbot": {
+     "outcome": "won",
+     "seconds": 1709.3
+    }
+   },
+   {
+    "id": "chvrches-easy",
+    "map": "Sihaya-Chvrches",
+    "level": "easy",
+    "enemies": 1,
+    "allied": false,
+    "ai_player": false,
+    "limit": 5400,
+    "quantbot": {
+     "outcome": "won",
+     "seconds": 1388.2
+    }
+   },
+   {
+    "id": "tuono-orac-medium",
+    "map": "Tuono-Orac",
+    "level": "medium",
+    "enemies": 1,
+    "allied": false,
+    "ai_player": false,
+    "limit": 5400,
+    "quantbot": {
+     "outcome": "won",
+     "seconds": 1240.1
+    }
+   },
+   {
+    "id": "ferryman-medium",
+    "map": "Sihaya-Ferryman",
+    "level": "medium",
+    "enemies": 1,
+    "allied": false,
+    "ai_player": false,
+    "limit": 5400,
+    "quantbot": {
+     "outcome": "won",
+     "seconds": 1884.2
+    }
+   },
+   {
+    "id": "tuono-orac-hard",
+    "map": "Tuono-Orac",
+    "level": "hard",
+    "enemies": 1,
+    "allied": false,
+    "ai_player": false,
+    "limit": 5400,
+    "quantbot": {
+     "outcome": "won",
+     "seconds": 1383.9
+    }
+   },
+   {
+    "id": "penny-brutal",
+    "map": "Habbanya-Penny Revised",
+    "level": "brutal",
+    "enemies": 1,
+    "allied": false,
+    "ai_player": false,
+    "limit": 5400,
+    "quantbot": {
+     "outcome": "won",
+     "seconds": 1931.8
+    }
+   },
+   {
+    "id": "alkozeltser-easy",
+    "map": "Alkozeltser 4",
+    "level": "easy",
+    "enemies": 5,
+    "allied": true,
+    "ai_player": false,
+    "limit": 5400,
+    "quantbot": {
+     "outcome": "won",
+     "seconds": 4148.0
+    }
+   },
+   {
+    "id": "sardaukar-outpost-brutal",
+    "map": "The Sardaukar Outpost",
+    "level": "brutal",
+    "enemies": 1,
+    "allied": false,
+    "ai_player": false,
+    "limit": 5400,
+    "quantbot": {
+     "outcome": "won",
+     "seconds": 3263.3
+    }
+   },
+   {
+    "id": "all-against-atreides-hard",
+    "map": "All against Atreides",
+    "level": "hard",
+    "enemies": 4,
+    "allied": true,
+    "ai_player": true,
+    "limit": 5400,
+    "quantbot": {
+     "outcome": "won",
+     "seconds": 1660.5
+    },
+    "also": [
+     "1.12.0"
+    ]
+   }
+  ]
+ },
+ {
   "version": "1.12.0",
   "sha256": "78b770079f5f2b5215266c16c797b4d515f0af70f41f322db28b6693bca288a2",
   "source": "2310e58ee45e56fa54c89e7d87998a8e7be766f8",

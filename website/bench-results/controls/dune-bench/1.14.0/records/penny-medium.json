@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "suite_id": "dune-bench",
+  "suite_version": "1.14.0",
+  "seat_route": "observer",
+  "status": "recorded",
+  "record_kind": "native_control_record",
+  "id": "native-18351db7e75f4a5fb17477e9b62a1e87",
+  "cell_id": "penny-medium",
+  "game_id": "18351db7e75f4a5fb17477e9b62a1e87",
+  "outcome": "won",
+  "cycle": 107752,
+  "digest": "6634317467809146094",
+  "simulated_seconds": 1724.032,
+  "model_calls": 0,
+  "model_cost_usd": 0,
+  "cell": {
+    "id": "penny-medium",
+    "map": {
+      "source": "data/maps/skirmish/Arenas/2P - 128x128 - 1v1 - Habbanya-Penny Revised.ini",
+      "name": "2P - 128x128 - 1v1 - Habbanya-Penny Revised",
+      "sha256": "09b2ec302cf37b9f552b01dffbc673a2c80324c4c447616df5cd4fccbc06b7c8"
+    },
+    "mode": "vanilla",
+    "starting_kit": {
+      "base": "authored",
+      "army_selector": 0,
+      "army_budget": 0,
+      "city_selector": 0
+    },
+    "credits": 2000,
+    "tech": 8,
+    "fog": false,
+    "time_limit_seconds": 5400,
+    "difficulty": "medium",
+    "house": "harkonnen",
+    "game_seed": 42,
+    "start_slot": 0,
+    "cadence": "informed-v2",
+    "loss_on_last_building": true,
+    "concrete_first": true,
+    "fighter_difficulty": "brutal",
+    "roster": [
+      {
+        "house": "harkonnen",
+        "team": 1,
+        "controller": "seat"
+      },
+      {
+        "house": "atreides",
+        "team": 2,
+        "controller": "quantbot",
+        "difficulty": "medium"
+      }
+    ]
+  },
+  "cell_sha256": "281dc719f7bc9a21876165a2f3c57e2b0e262fc5b57b4ea0400ae251e6c6ec6a",
+  "recording": {
+    "repository": "https://github.com/dunecity-project/dunecity",
+    "version": "1.0.911dev",
+    "source_sha": "c42b53e7f679e411ac2d494f8de1162371e43dd8",
+    "binary_sha256": "b65c869aedd13b5c19dde6dc6c5f00d5807fa88935088802db79b3dd4c8b2bed",
+    "data_sha256": "1fee53942fae74442cf4b808da560d193a8414d7848a1832c473c9ca3cf2c1da",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "build_description": "Installed game"
+  },
+  "final": {
+    "economy": {
+      "army_value_built": 138500,
+      "army_value_lost": 30130,
+      "capacity": 38115,
+      "city_net_applied": 0,
+      "credits": 4873,
+      "harvester_seconds": 68862.48,
+      "harvesters": 106,
+      "mean_income_per_minute": 7471.62901167,
+      "military_spent": 134398.635761,
+      "overflow_headroom": 33242,
+      "per_minute": {
+        "city_tax": 0,
+        "military_spend": 17756.2500017,
+        "other_sales": 0,
+        "spend": 17967.187501,
+        "spice": 16289.0625
+      },
+      "power": [
+        100,
+        1645
+      ],
+      "refineries": 23,
+      "sale_received": 0,
+      "spent_total": 212673.819369,
+      "spice_delivered": 214688.791804,
+      "spice_per_harvester_minute": 187.058722083,
+      "starting": 0,
+      "storage_full": false,
+      "storage_lost": 0,
+      "stored": 4873,
+      "tax_received": 0
+    },
+    "army": {
+      "27": {
+        "count": 10,
+        "lost": 0,
+        "name": "Carryall",
+        "value": 8000
+      },
+      "32": {
+        "count": 3,
+        "lost": 0,
+        "name": "Soldier",
+        "value": 180
+      },
+      "33": {
+        "count": 72,
+        "lost": 0,
+        "name": "Launcher",
+        "value": 32400
+      },
+      "35": {
+        "count": 8,
+        "lost": 0,
+        "name": "'Thopter",
+        "value": 4800
+      },
+      "36": {
+        "count": 126,
+        "lost": 0,
+        "name": "Quad",
+        "value": 25200
+      },
+      "39": {
+        "count": 40,
+        "lost": 0,
+        "name": "Siege Tank",
+        "value": 24000
+      },
+      "41": {
+        "count": 85,
+        "lost": 0,
+        "name": "Tank",
+        "value": 25500
+      },
+      "42": {
+        "count": 10,
+        "lost": 0,
+        "name": "Trike",
+        "value": 1500
+      }
+    },
+    "enemy_army": {
+      "27": {
+        "count": 6,
+        "name": "Carryall",
+        "value": 4800
+      }
+    }
+  }
+}

@@ -282,7 +282,8 @@
 <li>The model replies with orders and notes. The orders apply when the reply arrives, a few game seconds after the view the model saw.</li>
 <li>The next request starts at once, with a new view.</li>
 </ol>
-<p>A reply can also leave standing plans, such as keeping a factory building Harvesters. Between replies, the harness checks every second and gives each idle factory its next item. Every fifth request asks the model to review its plans.</p>
+<p>A reply can also leave standing plans, such as keeping a factory building Harvesters. By default the harness checks these every second and immediately after each reply. It can start the next order while the model thinks. A new factory can inherit a plan for its type. A Construction Yard needs its own building sites. A rejected plan waits for the model to revise it. Every fifth request asks the model to review its plans.</p>
+<p>These are the rules for a model playing a house in a normal game. <strong>Watch AI play</strong> inside Dune Bench uses the benchmark schedule instead. It asks every 30 game seconds in the first ten minutes and every minute after that, or sooner on events such as a new producer. A request that comes due while the model is thinking waits for its answer. Standing plans keep running.</p>
 <p>There are two modes:</p>
 <ul>
 <li><strong>Timebox</strong>, the default: one request at a time. A reply that takes longer than the time limit, 60 seconds unless you change it, is dropped and the model is asked again.</li>
@@ -326,6 +327,8 @@
 <p>Both use your plan or API credit. You can stop at any time and continue later; the game that was being played then starts again.</p>
 <p>Every finished game goes to the public <a href="https://dunelegacy.com/dune-bench.html">leaderboard</a> under your player name. Leave the name empty to keep the results to yourself.</p>
 <p>From a terminal, <code>dunecity-agent bench</code> does the same.</p>
+<h4 id="read-the-ais-feedback">Read the AI's feedback</h4>
+<p>While playing Dune Bench the AI can flag missing information, awkward orders and other limitations. <code>dunecity-agent feedback</code> lists the reports from finished games on this computer, grouped by game with a count for each category. Add <code>--json</code> for the data. The game asks no extra questions and keeps the reports on your computer, separate from the public scores. The summaries stay in the <code>feedback</code> folder of each test under <code>bench</code> when you play again. You can delete that folder.</p>
 <h4 id="watch-a-whole-game-in-your-browser">Watch a whole game in your browser</h4>
 <p>The harness can also run a game by itself, from the game's source code, while you watch in a web browser. The page shows the game, the requests that are running and each decision with the model's notes. It needs a source build on macOS or Linux, so it suits developers.</p>
 <p>First install the build tools listed under <strong>Dependencies</strong> in <a href="https://github.com/dunecity-project/dunecity/blob/main/docs/dune-bench/BUILD.md">https://github.com/dunecity-project/dunecity/blob/main/docs/dune-bench/BUILD.md</a>. Then install Pillow, which draws the page: <code>python3 -m pip install --user Pillow</code>, or your Linux distribution's <code>python3-pil</code> package.</p>
