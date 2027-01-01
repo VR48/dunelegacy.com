@@ -184,7 +184,7 @@ const RULES = [
     ['Thank you, (.+)!', a => `Merci, ${a} !`], ['You are on the supporters wall as (\\w+) until (.+)\\.', (a, b) => `Vous figurez sur le mur des mécènes au rang ${translate(a)} jusqu’au ${b}.`],
     ['(.+) Checking again in 15 seconds\\.', a => `${translate(a)} Nouvelle vérification dans 15 secondes.`], ['Supporter since (.+)', a => `Mécène depuis ${a}`], ['sponsored by (.+)', a => `parrainé par ${a}`],
     // Dune Bench
-    ['(\\d+) × (Easiest|Easy|Medium|Hard|Brutal)(, allied)?', (a, b, c) => `${a} × ${LEVEL[b]}${c ? ', alliés' : ''}`],
+    ['(\\d+) × (Easiest|Easy|Medium|Hard|Brutal)( AI Player)?(, allied)?', (a, b, c, d) => `${a} × ${c ? 'AI Player ' : ''}${LEVEL[b]}${d ? ', alliés' : ''}`],
     ['(\\d+) played', a => `${a} jouées`], ['(\\d+) of (\\d+) won', (a, b) => `${a} gagnées sur ${b}`], ['place (\\d+) of (\\d+)', (a, b) => `place ${a} sur ${b}`],
     ['fastest (.+)', a => `la plus rapide ${a}`], ['longest (.+)', a => `la plus longue ${a}`], ['(\\w+) thinking', a => `Réflexion ${THINKING[a] || a}`], [`${N} games played`, a => many(a, ['partie jouée', 'parties jouées'])],
 ].map(([source, target]) => [new RegExp(`^${source}$`), target]);

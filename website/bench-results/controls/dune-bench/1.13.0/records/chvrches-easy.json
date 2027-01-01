@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "suite_id": "dune-bench",
+  "suite_version": "1.13.0",
+  "seat_route": "observer",
+  "status": "recorded",
+  "record_kind": "native_control_record",
+  "id": "native-47781b4ff2d645f9a75dba17a210db08",
+  "cell_id": "chvrches-easy",
+  "game_id": "47781b4ff2d645f9a75dba17a210db08",
+  "outcome": "won",
+  "cycle": 86765,
+  "digest": "17813437843669472289",
+  "simulated_seconds": 1388.24,
+  "model_calls": 0,
+  "model_cost_usd": 0,
+  "cell": {
+    "id": "chvrches-easy",
+    "map": {
+      "source": "data/maps/skirmish/Arenas/2P - 128x128 - 1v1 - Sihaya-Chvrches.ini",
+      "name": "2P - 128x128 - 1v1 - Sihaya-Chvrches",
+      "sha256": "53e8e14edd5549986f8f72f4824456a4327b341a71a492ed11e9b8ad13d2fd2d"
+    },
+    "mode": "vanilla",
+    "starting_kit": {
+      "base": "authored",
+      "army_selector": 0,
+      "army_budget": 0,
+      "city_selector": 0
+    },
+    "credits": 2000,
+    "tech": 8,
+    "fog": false,
+    "time_limit_seconds": 5400,
+    "difficulty": "easy",
+    "house": "harkonnen",
+    "game_seed": 42,
+    "start_slot": 0,
+    "cadence": "informed-v2",
+    "loss_on_last_building": true,
+    "concrete_first": true,
+    "fighter_difficulty": "brutal",
+    "roster": [
+      {
+        "house": "harkonnen",
+        "team": 1,
+        "controller": "seat"
+      },
+      {
+        "house": "atreides",
+        "team": 2,
+        "controller": "quantbot",
+        "difficulty": "easy"
+      }
+    ]
+  },
+  "cell_sha256": "411838ace9dcffc8c2aeedb9ea9e1eaaf325babc1fac27a3abd4849de856a57a",
+  "recording": {
+    "repository": "https://github.com/dunecity-project/dunecity",
+    "version": "1.0.909dev",
+    "source_sha": "b39d27ee7cc9a16880872136c0d26c396bb83413",
+    "binary_sha256": "b38d53a3ed32436c382baa41d8b80295348fe9b50739829196eed3e72ff6bd36",
+    "data_sha256": "e2d9311ec446adc0fcda7ee1e5e94a0509f803e6d438b98adcee0de91d37f744",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "build_description": "Installed game"
+  },
+  "final": {
+    "economy": {
+      "army_value_built": 54250,
+      "army_value_lost": 21840,
+      "capacity": 24070,
+      "city_net_applied": 0,
+      "credits": 2739,
+      "harvester_seconds": 30868.88,
+      "harvesters": 77,
+      "mean_income_per_minute": 4622.89801773,
+      "military_spent": 49604.7293306,
+      "overflow_headroom": 21341,
+      "per_minute": {
+        "city_tax": 0,
+        "military_spend": 1041.30923195,
+        "other_sales": 0,
+        "spend": 10293.1474668,
+        "spice": 5237.23161803
+      },
+      "power": [
+        100,
+        1025
+      ],
+      "refineries": 14,
+      "sale_received": 0,
+      "spent_total": 106720.283304,
+      "spice_delivered": 106961.532402,
+      "spice_per_harvester_minute": 207.901677811,
+      "starting": 10,
+      "storage_full": false,
+      "storage_lost": 600.040802265,
+      "stored": 2729,
+      "tax_received": 0
+    },
+    "army": {
+      "27": {
+        "count": 7,
+        "lost": 0,
+        "name": "Carryall",
+        "value": 5600
+      },
+      "33": {
+        "count": 33,
+        "lost": 0,
+        "name": "Launcher",
+        "value": 14850
+      },
+      "35": {
+        "count": 9,
+        "lost": 0,
+        "name": "'Thopter",
+        "value": 5400
+      },
+      "36": {
+        "count": 17,
+        "lost": 0,
+        "name": "Quad",
+        "value": 3400
+      },
+      "39": {
+        "count": 10,
+        "lost": 0,
+        "name": "Siege Tank",
+        "value": 6000
+      },
+      "41": {
+        "count": 15,
+        "lost": 0,
+        "name": "Tank",
+        "value": 4500
+      },
+      "42": {
+        "count": 2,
+        "lost": 0,
+        "name": "Trike",
+        "value": 300
+      }
+    },
+    "enemy_army": {
+      "27": {
+        "count": 2,
+        "name": "Carryall",
+        "value": 1600
+      },
+      "31": {
+        "count": 8,
+        "name": "Harvester",
+        "value": 2400
+      },
+      "38": {
+        "count": 14,
+        "name": "Sandworm",
+        "value": 0
+      }
+    }
+  }
+}

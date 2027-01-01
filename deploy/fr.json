@@ -1832,8 +1832,10 @@
     "Test": "Test",
     "QuantBot in the AI’s place": "QuantBot à la place de l'IA",
     "Lite and Medium": "Lite et Medium",
+    "Medium only": "Medium seulement",
     "Draw": "Match nul",
     "Everybody starts with 2,000 credits, except in All against Atreides: 100,000 for the AI and 500 for each opponent.": "Tout le monde commence avec 2 000 crédits, sauf dans All against Atreides : 100 000 pour l'IA et 500 pour chaque adversaire.",
+    "On The Sardaukar Outpost, a fortress full of rocket turrets that nobody plays stands between the two sides.": "Sur The Sardaukar Outpost, une forteresse remplie de tourelles lance-roquettes, que personne ne joue, sépare les deux camps.",
     "<strong>Won:</strong> every opponent is eliminated.": "<strong>Gagné :</strong> tous les adversaires sont éliminés.",
     "<strong>Lost:</strong> the AI’s last building has fallen, or the AI did not answer with valid orders.": "<strong>Perdu :</strong> le dernier bâtiment de l'IA est tombé, ou l'IA n'a pas répondu par des ordres valides.",
     "<strong>Draw:</strong> nobody has won after 90 minutes of game time. It does not count as won. Where every house plays for itself, the leaderboard also shows the AI’s place, by the price of the buildings and units it has left.": "<strong>Match nul :</strong> personne n'a gagné après 90 minutes de jeu. Cela ne compte pas comme une victoire. Quand chaque maison joue pour elle-même, le classement montre aussi la place de l'IA, selon le prix des bâtiments et des unités qui lui restent.",
@@ -1846,11 +1848,11 @@
     "Scores only compare within one version of Dune Bench. The games changed with version {v1} in January 2027, so older results were removed.": "Les scores ne se comparent qu'au sein d'une même version de Dune Bench. Les parties ont changé avec la version {v1} en janvier 2027 ; les anciens résultats ont donc été supprimés.",
     "For developers: <1>exact settings of every game</1>, <2>what the AI receives and may order</2>, <3>QuantBot’s own games</3>.": "Pour les développeurs : <1>réglages exacts de chaque partie</1>, <2>ce que l'IA reçoit et peut ordonner</2>, <3>les parties de QuantBot</3>.",
     "Habbanya-Penny Revised": "Habbanya-Penny Revised",
-    "Moshpit with Garbages": "Moshpit with Garbages",
+    "Sihaya-Ferryman": "Sihaya-Ferryman",
+    "Sihaya-Chvrches": "Sihaya-Chvrches",
     "Tuono-Orac": "Tuono-Orac",
     "Alkozeltser 4": "Alkozeltser 4",
-    "Ergsun-Prometh": "Ergsun-Prometh",
-    "Easiest": "Très facile",
+    "The Sardaukar Outpost": "The Sardaukar Outpost",
     "Easy": "Facile",
     "It does not fight. The game’s own AI, QuantBot, moves its army and harvesters, at the Brutal level in every game. QuantBot also plays the opponents, except in All against Atreides, where the game’s simpler AI Player does.": "Elle ne combat pas. QuantBot, l'IA du jeu, déplace son armée et ses moissonneuses, au niveau Brutal dans chaque partie. QuantBot joue aussi les adversaires, sauf dans All against Atreides, où c'est AI Player, une IA plus simple du jeu.",
     "In the background, the game waits while the AI thinks, so a slow answer costs nothing. A live game runs at normal speed and never waits: the AI’s orders take effect when its answer arrives. The two have separate leaderboards.": "En arrière-plan, la partie attend pendant que l'IA réfléchit : une réponse lente ne coûte rien. Une partie en direct se joue à vitesse normale et n'attend jamais : les ordres de l'IA prennent effet à l'arrivée de sa réponse. Chaque mode a son propre classement.",
@@ -1884,7 +1886,7 @@
     "The harness sends the model a fresh view of the game: the house's buildings, credits and power, what it can build and what it can see of the enemy. The model also has a brief read from the game being played: the rules, what every building and unit is for, what each factory upgrade level unlocks and the tech tree.": "Le harnais envoie au modèle une vue actualisée de la partie : les bâtiments de la maison, ses crédits et son énergie, ce qu'elle peut construire et ce qu'elle voit de l'ennemi. Le modèle reçoit aussi un résumé tiré de la partie en cours : les règles, l'utilité de chaque bâtiment et unité, ce que débloque chaque niveau d'amélioration des usines et l'arbre technologique.",
     "Test your model with Dune Bench": "Tester votre modèle avec Dune Bench",
     "On the <strong>CONNECT YOUR AI</strong> screen, click <strong>Dune Bench</strong> and choose your model and a test:": "Sur l'écran <strong>CONNECT YOUR AI</strong>, cliquez sur <strong>Dune Bench</strong> et choisissez votre modèle et un test :",
-    "<strong>Medium</strong>: Lite and three big games against several Hard opponents.": "<strong>Medium</strong> : Lite et trois grandes parties contre plusieurs adversaires difficiles.",
+    "<strong>Medium</strong>: Lite and three big games.": "<strong>Medium</strong> : Lite et trois grandes parties.",
     "One of the nine games by itself, from about 10 minutes.": "Une seule des neuf parties, à partir d'environ 10 minutes.",
     "Then choose how it plays and click <strong>Run</strong>:": "Choisissez ensuite comment il joue et cliquez sur <strong>Run</strong> :",
     "<strong>In the background</strong>: no window opens. The game waits while the model thinks, and up to three games run at once.": "<strong>In the background</strong> (en arrière-plan) : aucune fenêtre ne s'ouvre. La partie attend pendant que le modèle réfléchit, et jusqu'à trois parties se jouent à la fois.",
@@ -2017,6 +2019,10 @@
     [
       "Multiplayer protocol is now <strong>(\\d+)</strong> \\(was (\\d+)\\) and save format is <strong>(\\d+)</strong> \\(was (\\d+)\\)\\.",
       "Le protocole multijoueur est maintenant <strong>$1</strong> (auparavant $2) et le format de sauvegarde est <strong>$3</strong> (auparavant $4)."
+    ],
+    [
+      "(\\d+) × (\\w+) AI Player, allied",
+      "$1 × AI Player $2, alliés"
     ],
     [
       "(\\d+) × (.+), allied",

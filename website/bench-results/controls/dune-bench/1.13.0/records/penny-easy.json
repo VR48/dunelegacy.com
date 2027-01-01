@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
   "suite_id": "dune-bench",
-  "suite_version": "1.12.0",
+  "suite_version": "1.13.0",
   "seat_route": "observer",
   "status": "recorded",
   "record_kind": "native_control_record",
-  "id": "native-d399743cf8e845fd9834c90b283be989",
+  "id": "native-39d64c97aebf4512bd4beb18cf90fa57",
   "cell_id": "penny-easy",
-  "game_id": "d399743cf8e845fd9834c90b283be989",
+  "game_id": "39d64c97aebf4512bd4beb18cf90fa57",
   "outcome": "won",
-  "cycle": 123533,
-  "digest": "9705807909875033226",
-  "simulated_seconds": 1976.528,
+  "cycle": 106833,
+  "digest": "6998407072421727541",
+  "simulated_seconds": 1709.328,
   "model_calls": 0,
   "model_cost_usd": 0,
   "cell": {
     "id": "penny-easy",
     "map": {
-      "source": "data/maps/multiplayer/2P - 128x128 - 1v1 - Habbanya-Penny Revised.ini",
+      "source": "data/maps/skirmish/Arenas/2P - 128x128 - 1v1 - Habbanya-Penny Revised.ini",
       "name": "2P - 128x128 - 1v1 - Habbanya-Penny Revised",
       "sha256": "09b2ec302cf37b9f552b01dffbc673a2c80324c4c447616df5cd4fccbc06b7c8"
     },
@@ -54,108 +54,108 @@
       }
     ]
   },
-  "cell_sha256": "d7a6cf1d77c83fe4d4030171eeeb09c10932ca83818a696340d0a4a15de11851",
+  "cell_sha256": "3bb0de4a65079aa25b2c1c69f1206daeb502209189e83f1523ce7dd8b9aeb3c6",
   "recording": {
     "repository": "https://github.com/dunecity-project/dunecity",
-    "version": "1.0.908dev",
-    "source_sha": "0b6e72ffe02a068bd8c30a4106ddaa1826827246",
-    "binary_sha256": "e6b45d0864b53b33c8b0c018eb045016142fd37b4f6f96090409919681926c4b",
-    "data_sha256": "d54fb0cb26fea58a26015f6c8c8e4c08ca0911b86546f1b14e452e5be6a70c9e",
+    "version": "1.0.909dev",
+    "source_sha": "b39d27ee7cc9a16880872136c0d26c396bb83413",
+    "binary_sha256": "b38d53a3ed32436c382baa41d8b80295348fe9b50739829196eed3e72ff6bd36",
+    "data_sha256": "e2d9311ec446adc0fcda7ee1e5e94a0509f803e6d438b98adcee0de91d37f744",
     "platform": "macOS-26.6.2-arm64-arm-64bit",
     "build_description": "Installed game"
   },
   "final": {
     "economy": {
-      "army_value_built": 247500,
-      "army_value_lost": 49860,
-      "capacity": 72170,
+      "army_value_built": 149450,
+      "army_value_lost": 43120,
+      "capacity": 39120,
       "city_net_applied": 0,
-      "credits": 25164,
-      "harvester_seconds": 90259.936,
-      "harvesters": 100,
-      "mean_income_per_minute": 12330.93045,
-      "military_spent": 246165.207754,
-      "overflow_headroom": 47047,
+      "credits": 4259,
+      "harvester_seconds": 75615.808,
+      "harvesters": 107,
+      "mean_income_per_minute": 8069.07531396,
+      "military_spent": 143306.693487,
+      "overflow_headroom": 34902,
       "per_minute": {
         "city_tax": 0,
-        "military_spend": 31650.6410259,
+        "military_spend": 14573.8467276,
         "other_sales": 0,
-        "spend": 32119.3910242,
-        "spice": 23437.5
+        "spend": 16526.9717272,
+        "spice": 13392.8571429
       },
       "power": [
-        800,
-        2660
+        100,
+        1740
       ],
-      "refineries": 34,
+      "refineries": 24,
       "sale_received": 0,
-      "spent_total": 383456.549489,
-      "spice_delivered": 406207.155008,
-      "spice_per_harvester_minute": 270.024890118,
+      "spent_total": 227941.01354,
+      "spice_delivered": 229878.272804,
+      "spice_per_harvester_minute": 182.404932686,
       "starting": 40,
       "storage_full": false,
-      "storage_lost": 736.833717134,
-      "stored": 25123,
+      "storage_lost": 601.447582494,
+      "stored": 4218,
       "tax_received": 0
     },
     "army": {
       "27": {
-        "count": 37,
+        "count": 6,
         "lost": 0,
         "name": "Carryall",
-        "value": 29600
-      },
-      "28": {
-        "count": 56,
-        "lost": 0,
-        "name": "Devastator",
-        "value": 44800
-      },
-      "33": {
-        "count": 103,
-        "lost": 0,
-        "name": "Launcher",
-        "value": 46350
-      },
-      "35": {
-        "count": 8,
-        "lost": 0,
-        "name": "'Thopter",
         "value": 4800
       },
+      "32": {
+        "count": 1,
+        "lost": 0,
+        "name": "Soldier",
+        "value": 60
+      },
+      "33": {
+        "count": 83,
+        "lost": 0,
+        "name": "Launcher",
+        "value": 37350
+      },
+      "35": {
+        "count": 10,
+        "lost": 0,
+        "name": "'Thopter",
+        "value": 6000
+      },
       "36": {
-        "count": 233,
+        "count": 39,
         "lost": 0,
         "name": "Quad",
-        "value": 46600
+        "value": 7800
       },
       "39": {
-        "count": 58,
+        "count": 53,
         "lost": 0,
         "name": "Siege Tank",
-        "value": 34800
+        "value": 31800
       },
       "41": {
-        "count": 89,
+        "count": 97,
         "lost": 0,
         "name": "Tank",
-        "value": 26700
+        "value": 29100
       },
       "42": {
-        "count": 3,
+        "count": 2,
         "lost": 0,
         "name": "Trike",
-        "value": 450
+        "value": 300
       }
     },
     "enemy_army": {
       "27": {
-        "count": 3,
+        "count": 4,
         "name": "Carryall",
-        "value": 2400
+        "value": 3200
       },
       "38": {
-        "count": 2,
+        "count": 5,
         "name": "Sandworm",
         "value": 0
       }

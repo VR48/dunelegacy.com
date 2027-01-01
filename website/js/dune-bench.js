@@ -102,7 +102,7 @@
             button.addEventListener('click', () => rankBy(index));
             add(head, 'th', button, `${games.length} games`);
         });
-        for (const game of suite.games) add(head, 'th', game.map, `${game.enemies} × ${capital(game.level)}${game.allied ? ', allied' : ''}`);
+        for (const game of suite.games) add(head, 'th', game.map, `${game.enemies} × ${capital(game.level)}${game.ai_player ? ' AI Player' : ''}${game.allied ? ', allied' : ''}`);
         rankBy(0);
         const reference = {model: 'QuantBot', games: Object.fromEntries(suite.games.map(game => [game.id, [game.quantbot]]))};
         table.tFoot.replaceChildren(playerRow(reference, '', 'For comparison: the game’s own AI in the same place'));

@@ -1,25 +1,25 @@
 {
- "version": "1.12.0",
- "sha256": "78b770079f5f2b5215266c16c797b4d515f0af70f41f322db28b6693bca288a2",
- "source": "2310e58ee45e56fa54c89e7d87998a8e7be766f8",
+ "version": "1.13.0",
+ "sha256": "04472c8936561abac84869a203ac6964b18b8646a860ddf4f53a0421e2363a6f",
+ "source": "2679fe166b4fa96610c1ee24c9098947aea8100a",
  "tests": {
   "lite": [
    "penny-easy",
-   "moshpit-easiest",
+   "chvrches-easy",
    "tuono-orac-medium",
+   "ferryman-medium",
    "tuono-orac-hard",
-   "penny-brutal",
-   "tuono-orac-brutal"
+   "penny-brutal"
   ],
   "medium": [
    "penny-easy",
-   "moshpit-easiest",
+   "chvrches-easy",
    "tuono-orac-medium",
+   "ferryman-medium",
    "tuono-orac-hard",
    "penny-brutal",
-   "tuono-orac-brutal",
-   "alkozeltser-hard",
-   "prometh-hard",
+   "alkozeltser-easy",
+   "sardaukar-outpost-brutal",
    "all-against-atreides-hard"
   ]
  },
@@ -30,22 +30,24 @@
    "level": "easy",
    "enemies": 1,
    "allied": false,
+   "ai_player": false,
    "limit": 5400,
    "quantbot": {
     "outcome": "won",
-    "seconds": 1976.5
+    "seconds": 1709.3
    }
   },
   {
-   "id": "moshpit-easiest",
-   "map": "Moshpit with Garbages",
-   "level": "easiest",
-   "enemies": 3,
+   "id": "chvrches-easy",
+   "map": "Sihaya-Chvrches",
+   "level": "easy",
+   "enemies": 1,
    "allied": false,
+   "ai_player": false,
    "limit": 5400,
    "quantbot": {
     "outcome": "won",
-    "seconds": 2257.5
+    "seconds": 1388.2
    }
   },
   {
@@ -54,10 +56,24 @@
    "level": "medium",
    "enemies": 1,
    "allied": false,
+   "ai_player": false,
    "limit": 5400,
    "quantbot": {
     "outcome": "won",
-    "seconds": 1600.9
+    "seconds": 1240.1
+   }
+  },
+  {
+   "id": "ferryman-medium",
+   "map": "Sihaya-Ferryman",
+   "level": "medium",
+   "enemies": 1,
+   "allied": false,
+   "ai_player": false,
+   "limit": 5400,
+   "quantbot": {
+    "outcome": "won",
+    "seconds": 1884.2
    }
   },
   {
@@ -66,10 +82,11 @@
    "level": "hard",
    "enemies": 1,
    "allied": false,
+   "ai_player": false,
    "limit": 5400,
    "quantbot": {
     "outcome": "won",
-    "seconds": 1146.3
+    "seconds": 1383.9
    }
   },
   {
@@ -78,46 +95,37 @@
    "level": "brutal",
    "enemies": 1,
    "allied": false,
+   "ai_player": false,
    "limit": 5400,
    "quantbot": {
-    "outcome": "lost",
-    "seconds": 2547.3
+    "outcome": "won",
+    "seconds": 1931.8
    }
   },
   {
-   "id": "tuono-orac-brutal",
-   "map": "Tuono-Orac",
+   "id": "alkozeltser-easy",
+   "map": "Alkozeltser 4",
+   "level": "easy",
+   "enemies": 5,
+   "allied": true,
+   "ai_player": false,
+   "limit": 5400,
+   "quantbot": {
+    "outcome": "won",
+    "seconds": 4148.0
+   }
+  },
+  {
+   "id": "sardaukar-outpost-brutal",
+   "map": "The Sardaukar Outpost",
    "level": "brutal",
    "enemies": 1,
    "allied": false,
+   "ai_player": false,
    "limit": 5400,
    "quantbot": {
     "outcome": "won",
-    "seconds": 1146.3
-   }
-  },
-  {
-   "id": "alkozeltser-hard",
-   "map": "Alkozeltser 4",
-   "level": "hard",
-   "enemies": 5,
-   "allied": false,
-   "limit": 5400,
-   "quantbot": {
-    "outcome": "time_limit",
-    "seconds": 5400
-   }
-  },
-  {
-   "id": "prometh-hard",
-   "map": "Ergsun-Prometh",
-   "level": "hard",
-   "enemies": 3,
-   "allied": false,
-   "limit": 5400,
-   "quantbot": {
-    "outcome": "won",
-    "seconds": 2506.9
+    "seconds": 3263.3
    }
   },
   {
@@ -126,10 +134,11 @@
    "level": "hard",
    "enemies": 4,
    "allied": true,
+   "ai_player": true,
    "limit": 5400,
    "quantbot": {
     "outcome": "won",
-    "seconds": 1879.1
+    "seconds": 1660.5
    }
   }
  ]

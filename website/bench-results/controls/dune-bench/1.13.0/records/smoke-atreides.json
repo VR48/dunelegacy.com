@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "suite_id": "dune-bench",
-  "suite_version": "1.12.0",
+  "suite_version": "1.13.0",
   "seat_route": "observer",
   "status": "recorded",
   "record_kind": "native_control_record",
-  "id": "native-267531a2cb7d42e2bca3a58e7af940e0",
+  "id": "native-affaa5ae39d24f47ad7173db913b6e90",
   "cell_id": "smoke-atreides",
-  "game_id": "267531a2cb7d42e2bca3a58e7af940e0",
+  "game_id": "affaa5ae39d24f47ad7173db913b6e90",
   "outcome": "time_limit",
   "cycle": 3750,
-  "digest": "16366745689975651777",
+  "digest": "7308531049121867284",
   "simulated_seconds": 60,
   "model_calls": 0,
   "model_cost_usd": 0,
@@ -43,30 +43,30 @@
   "cell_sha256": "7048c08a3100938f06662e98005147123205061c97b8278a91625595c9a4a37c",
   "recording": {
     "repository": "https://github.com/dunecity-project/dunecity",
-    "version": "1.0.908dev",
-    "source_sha": "0b6e72ffe02a068bd8c30a4106ddaa1826827246",
-    "binary_sha256": "e6b45d0864b53b33c8b0c018eb045016142fd37b4f6f96090409919681926c4b",
-    "data_sha256": "d54fb0cb26fea58a26015f6c8c8e4c08ca0911b86546f1b14e452e5be6a70c9e",
+    "version": "1.0.909dev",
+    "source_sha": "b39d27ee7cc9a16880872136c0d26c396bb83413",
+    "binary_sha256": "b38d53a3ed32436c382baa41d8b80295348fe9b50739829196eed3e72ff6bd36",
+    "data_sha256": "e2d9311ec446adc0fcda7ee1e5e94a0509f803e6d438b98adcee0de91d37f744",
     "platform": "macOS-26.6.2-arm64-arm-64bit",
     "build_description": "Installed game"
   },
   "final": {
     "economy": {
-      "army_value_built": 0,
+      "army_value_built": 350,
       "army_value_lost": 0,
       "capacity": 4015,
       "city_net_applied": 0,
-      "credits": 1138,
+      "credits": 672,
       "harvester_seconds": 150.64,
       "harvesters": 5,
       "mean_income_per_minute": 10,
-      "military_spent": 0,
+      "military_spent": 350.277777759,
       "overflow_headroom": 4015,
       "per_minute": {
         "city_tax": 0,
         "military_spend": 0,
         "other_sales": 0,
-        "spend": 1026.51515128,
+        "spend": 2198.39015128,
         "spice": 0
       },
       "power": [
@@ -75,21 +75,34 @@
       ],
       "refineries": 3,
       "sale_received": 0,
-      "spent_total": 1871.66666638,
+      "spent_total": 2337.88194414,
       "spice_delivered": 10,
       "spice_per_harvester_minute": 3.98300584174,
-      "starting": 1138,
+      "starting": 672,
       "storage_full": false,
       "storage_lost": 0,
       "stored": 0,
       "tax_received": 0
     },
-    "army": {},
+    "army": {
+      "36": {
+        "count": 1,
+        "lost": 0,
+        "name": "Quad",
+        "value": 200
+      },
+      "42": {
+        "count": 1,
+        "lost": 0,
+        "name": "Trike",
+        "value": 150
+      }
+    },
     "enemy_army": {
       "31": {
-        "count": 3,
+        "count": 5,
         "name": "Harvester",
-        "value": 900
+        "value": 1500
       },
       "36": {
         "count": 1,

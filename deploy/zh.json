@@ -1832,8 +1832,10 @@
     "Test": "测试",
     "QuantBot in the AI’s place": "由 QuantBot 代替 AI",
     "Lite and Medium": "Lite 和 Medium",
+    "Medium only": "仅 Medium",
     "Draw": "平局",
     "Everybody starts with 2,000 credits, except in All against Atreides: 100,000 for the AI and 500 for each opponent.": "所有家族以 2,000 点资金开局，只有 All against Atreides 例外：AI 有 100,000，每个对手 500。",
+    "On The Sardaukar Outpost, a fortress full of rocket turrets that nobody plays stands between the two sides.": "在 The Sardaukar Outpost 上，双方之间有一座布满火箭炮塔的要塞，无人操控。",
     "<strong>Won:</strong> every opponent is eliminated.": "<strong>获胜：</strong>所有对手都被消灭。",
     "<strong>Lost:</strong> the AI’s last building has fallen, or the AI did not answer with valid orders.": "<strong>落败：</strong>AI 的最后一座建筑被摧毁，或 AI 没有给出有效命令。",
     "<strong>Draw:</strong> nobody has won after 90 minutes of game time. It does not count as won. Where every house plays for itself, the leaderboard also shows the AI’s place, by the price of the buildings and units it has left.": "<strong>平局：</strong>游戏时间 90 分钟后仍无人获胜，不算获胜。在各家族各自为战的对局中，排行榜还会按剩余建筑和单位的价格显示 AI 的名次。",
@@ -1846,11 +1848,11 @@
     "Scores only compare within one version of Dune Bench. The games changed with version {v1} in January 2027, so older results were removed.": "只有同一版本的 Dune Bench 成绩才能比较。2027 年 1 月的 {v1} 版更换了对局，因此旧成绩已删除。",
     "For developers: <1>exact settings of every game</1>, <2>what the AI receives and may order</2>, <3>QuantBot’s own games</3>.": "面向开发者：<1>每局的具体设置</1>、<2>AI 收到的信息和可下达的命令</2>、<3>QuantBot 自己的对局</3>。",
     "Habbanya-Penny Revised": "Habbanya-Penny Revised",
-    "Moshpit with Garbages": "Moshpit with Garbages",
+    "Sihaya-Ferryman": "Sihaya-Ferryman",
+    "Sihaya-Chvrches": "Sihaya-Chvrches",
     "Tuono-Orac": "Tuono-Orac",
     "Alkozeltser 4": "Alkozeltser 4",
-    "Ergsun-Prometh": "Ergsun-Prometh",
-    "Easiest": "最简单",
+    "The Sardaukar Outpost": "The Sardaukar Outpost",
     "Easy": "简单",
     "It does not fight. The game’s own AI, QuantBot, moves its army and harvesters, at the Brutal level in every game. QuantBot also plays the opponents, except in All against Atreides, where the game’s simpler AI Player does.": "它不负责战斗。游戏自带的 AI QuantBot 在每一局都以“残酷”级别指挥它的军队和采集车。对手也由 QuantBot 操控，只有 All against Atreides 例外，由游戏中较简单的 AI Player 操控。",
     "In the background, the game waits while the AI thinks, so a slow answer costs nothing. A live game runs at normal speed and never waits: the AI’s orders take effect when its answer arrives. The two have separate leaderboards.": "在后台，AI 思考时游戏会等待，所以回答慢没有任何损失。实时对局以正常速度进行，从不等待：AI 的命令在回答到达时生效。两种方式各有自己的排行榜。",
@@ -1884,7 +1886,7 @@
     "The harness sends the model a fresh view of the game: the house's buildings, credits and power, what it can build and what it can see of the enemy. The model also has a brief read from the game being played: the rules, what every building and unit is for, what each factory upgrade level unlocks and the tech tree.": "调度框架会向模型发送最新的游戏局面：该家族的建筑、资金和电力、可建造项目以及所能侦察到的敌方信息。模型还会收到一份从当前对局中读取的简报：规则、每种建筑和单位的用途、每一级工厂升级解锁的内容以及科技树。",
     "Test your model with Dune Bench": "用 Dune Bench 测试您的模型",
     "On the <strong>CONNECT YOUR AI</strong> screen, click <strong>Dune Bench</strong> and choose your model and a test:": "在 <strong>CONNECT YOUR AI</strong> 界面点击 <strong>Dune Bench</strong>，然后选择您的模型和一项测试：",
-    "<strong>Medium</strong>: Lite and three big games against several Hard opponents.": "<strong>Medium</strong>：在 Lite 之外再加三局对抗多个困难对手的大型对局。",
+    "<strong>Medium</strong>: Lite and three big games.": "<strong>Medium</strong>：Lite 加三局大型对战。",
     "One of the nine games by itself, from about 10 minutes.": "九局中的任意一局，约 10 分钟起。",
     "Then choose how it plays and click <strong>Run</strong>:": "然后选择对局方式并点击 <strong>Run</strong>：",
     "<strong>In the background</strong>: no window opens. The game waits while the model thinks, and up to three games run at once.": "<strong>In the background</strong>（后台）：不打开窗口。模型思考时游戏会等待，最多同时进行三局。",
@@ -2017,6 +2019,10 @@
     [
       "Multiplayer protocol is now <strong>(\\d+)</strong> \\(was (\\d+)\\) and save format is <strong>(\\d+)</strong> \\(was (\\d+)\\)\\.",
       "多人联机协议现为 <strong>$1</strong>（原为 $2），存档格式为 <strong>$3</strong>（原为 $4）。"
+    ],
+    [
+      "(\\d+) × (\\w+) AI Player, allied",
+      "$1 × AI Player $2（同盟）"
     ],
     [
       "(\\d+) × (.+), allied",

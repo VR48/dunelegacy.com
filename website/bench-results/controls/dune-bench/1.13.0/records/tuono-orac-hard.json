@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
   "suite_id": "dune-bench",
-  "suite_version": "1.12.0",
+  "suite_version": "1.13.0",
   "seat_route": "observer",
   "status": "recorded",
   "record_kind": "native_control_record",
-  "id": "native-8deefb99538b45709ceaf3f06713e0f7",
-  "cell_id": "tuono-orac-brutal",
-  "game_id": "8deefb99538b45709ceaf3f06713e0f7",
+  "id": "native-ffe74d246ae748299055f0d1725d7433",
+  "cell_id": "tuono-orac-hard",
+  "game_id": "ffe74d246ae748299055f0d1725d7433",
   "outcome": "won",
-  "cycle": 71642,
-  "digest": "11278254955279117791",
-  "simulated_seconds": 1146.272,
+  "cycle": 86495,
+  "digest": "13161235406217815891",
+  "simulated_seconds": 1383.92,
   "model_calls": 0,
   "model_cost_usd": 0,
   "cell": {
-    "id": "tuono-orac-brutal",
+    "id": "tuono-orac-hard",
     "map": {
-      "source": "data/maps/multiplayer/2P - 128x128 - 1v1 - Tuono-Orac.ini",
+      "source": "data/maps/skirmish/Arenas/2P - 128x128 - 1v1 - Tuono-Orac.ini",
       "name": "2P - 128x128 - 1v1 - Tuono-Orac",
       "sha256": "1515efd140b3dbb7c5b38329e30998a53bd7991f7bbe6cdfa86873620c1982a1"
     },
@@ -32,7 +32,7 @@
     "tech": 8,
     "fog": false,
     "time_limit_seconds": 5400,
-    "difficulty": "brutal",
+    "difficulty": "hard",
     "house": "atreides",
     "game_seed": 43,
     "start_slot": 0,
@@ -50,108 +50,120 @@
         "house": "harkonnen",
         "team": 2,
         "controller": "quantbot",
-        "difficulty": "brutal"
+        "difficulty": "hard"
       }
     ]
   },
-  "cell_sha256": "ca5b67b4d06d5460ceca0d71be0740fc0a1cb1b480f9315aef2b1a86616c6866",
+  "cell_sha256": "eff9efc57bdc0c5eb957c3edd605092aa7a632fd33e0fd417e7a6ba668b5d50c",
   "recording": {
     "repository": "https://github.com/dunecity-project/dunecity",
-    "version": "1.0.908dev",
-    "source_sha": "0b6e72ffe02a068bd8c30a4106ddaa1826827246",
-    "binary_sha256": "e6b45d0864b53b33c8b0c018eb045016142fd37b4f6f96090409919681926c4b",
-    "data_sha256": "d54fb0cb26fea58a26015f6c8c8e4c08ca0911b86546f1b14e452e5be6a70c9e",
+    "version": "1.0.909dev",
+    "source_sha": "b39d27ee7cc9a16880872136c0d26c396bb83413",
+    "binary_sha256": "b38d53a3ed32436c382baa41d8b80295348fe9b50739829196eed3e72ff6bd36",
+    "data_sha256": "e2d9311ec446adc0fcda7ee1e5e94a0509f803e6d438b98adcee0de91d37f744",
     "platform": "macOS-26.6.2-arm64-arm-64bit",
     "build_description": "Installed game"
   },
   "final": {
     "economy": {
-      "army_value_built": 26300,
-      "army_value_lost": 6160,
-      "capacity": 27065,
+      "army_value_built": 52150,
+      "army_value_lost": 17490,
+      "capacity": 34080,
       "city_net_applied": 0,
-      "credits": 21477,
-      "harvester_seconds": 21808.304,
-      "harvesters": 60,
-      "mean_income_per_minute": 4283.67421357,
-      "military_spent": 21207.3949604,
-      "overflow_headroom": 5597,
+      "credits": 12951,
+      "harvester_seconds": 35725.792,
+      "harvesters": 86,
+      "mean_income_per_minute": 5444.30540794,
+      "military_spent": 48220.0684555,
+      "overflow_headroom": 21138,
       "per_minute": {
         "city_tax": 0,
-        "military_spend": 937.5,
+        "military_spend": 5234.37500058,
         "other_sales": 0,
-        "spend": 7926.08816852,
-        "spice": 11325.3750002
+        "spend": 14739.5833331,
+        "spice": 13750
       },
       "power": [
         100,
-        750
+        1230
       ],
-      "refineries": 13,
+      "refineries": 16,
       "sale_received": 0,
-      "spent_total": 62360.3225489,
-      "spice_delivered": 81837.5968022,
-      "spice_per_harvester_minute": 225.155326528,
+      "spent_total": 114623.837243,
+      "spice_delivered": 125574.719003,
+      "spice_per_harvester_minute": 210.897581785,
       "starting": 9,
       "storage_full": false,
       "storage_lost": 0,
-      "stored": 21468,
+      "stored": 12942,
       "tax_received": 0
     },
     "army": {
       "27": {
-        "count": 9,
+        "count": 10,
         "lost": 0,
         "name": "Carryall",
-        "value": 7200
+        "value": 8000
+      },
+      "32": {
+        "count": 3,
+        "lost": 0,
+        "name": "Soldier",
+        "value": 180
       },
       "33": {
-        "count": 9,
+        "count": 19,
         "lost": 0,
         "name": "Launcher",
-        "value": 4050
+        "value": 8550
       },
       "35": {
-        "count": 9,
+        "count": 7,
         "lost": 0,
         "name": "'Thopter",
-        "value": 5400
+        "value": 4200
       },
       "36": {
-        "count": 14,
+        "count": 20,
         "lost": 0,
         "name": "Quad",
-        "value": 2800
+        "value": 4000
       },
       "39": {
-        "count": 8,
+        "count": 19,
         "lost": 0,
         "name": "Siege Tank",
-        "value": 4800
+        "value": 11400
       },
       "41": {
-        "count": 5,
+        "count": 18,
         "lost": 0,
         "name": "Tank",
-        "value": 1500
+        "value": 5400
       },
       "42": {
-        "count": 13,
+        "count": 11,
         "lost": 0,
         "name": "Trike",
-        "value": 1950
+        "value": 1650
+      },
+      "44": {
+        "count": 10,
+        "lost": 0,
+        "name": "Trooper",
+        "value": 1000
       }
     },
     "enemy_army": {
       "27": {
-        "count": 3,
+        "count": 2,
         "name": "Carryall",
-        "value": 2400
+        "value": 1600
       },
       "31": {
-        "count": 3,
+        "count": 15,
         "name": "Harvester",
-        "value": 900
+        "value": 4500
       }
     }
   }

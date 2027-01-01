@@ -48,6 +48,7 @@ def main():
         enemies = [side for side in cell['roster'] if side['controller'] != 'seat']
         games.append(dict(id=tier, map=cell['map']['name'].split(' - ')[-1], level=cell['difficulty'], enemies=len(enemies),
                           allied=len(enemies) > 1 and len({side['team'] for side in enemies}) == 1,
+                          ai_player=enemies[0]['controller'] == 'ai-player',
                           limit=cell['time_limit_seconds'],
                           quantbot=dict(outcome=cell['expected_control']['outcome'],
                                         seconds=round(cell['expected_control']['simulated_seconds'], 1))))
