@@ -5,6 +5,8 @@
     const capital = word => word[0].toUpperCase() + word.slice(1);
     const average = values => values.reduce((sum, value) => sum + value, 0) / values.length;
     const won = ({outcome}) => outcome === 'won';
+    /** How often a game counts in the score of a test. */
+    const weight = ({map}) => map === 'All against Atreides' ? 2 : 1;
 
     /** "Claude Sonnet 5.6" for claude-sonnet-5-6. A name that is not a plain model ID stays as it is. */
     function modelName(id) {
@@ -92,11 +94,17 @@
         const sets = Object.entries(suite.tests).sort((a, b) => b[1].length - a[1].length);
         const [head] = table.tHead.rows;
         const [body] = table.tBodies;
-        /** The average points over a test's games, one that was not played counting as 0. Several tries at a game count as their average. */
+        const weights = Object.fromEntries(suite.games.map(game => [game.id, weight(game)]));
+        /** The weighted average points over a test's games, one that was not played counting as 0. Several tries at a game count as their average. */
         function standing(ai, games) {
             const played = games.filter(id => ai.games[id]);
-            const sum = value => played.reduce((total, id) => total + average(ai.games[id].map(value)), 0);
-            return {played: played.length, wins: sum(game => won(game) ? 1 : 0), score: sum(game => game.points) / games.length};
+            const mean = (id, value) => average(ai.games[id].map(value));
+            const sum = (ids, value) => ids.reduce((total, id) => total + value(id), 0);
+            return {
+                played: played.length,
+                wins: sum(played, id => mean(id, game => won(game) ? 1 : 0)),
+                score: sum(played, id => weights[id] * mean(id, game => game.points)) / sum(games, id => weights[id]),
+            };
         }
         function addRow(ai, rank, details) {
             const row = document.createElement('tr');
@@ -136,7 +144,8 @@
             button.addEventListener('click', () => rankBy(index));
             add(head, 'th', button, `${games.length} games`);
         });
-        for (const game of suite.games) add(head, 'th', game.map, `${game.enemies} × ${capital(game.level)}${game.ai_player ? ' AI Player' : ''}${game.allied ? ', allied' : ''}`);
+        for (const game of suite.games) add(head, 'th', game.map, [`${game.enemies} × ${capital(game.level)}${game.ai_player ? ' AI Player' : ''}${game.allied ? ', allied' : ''}`,
+            weight(game) > 1 && 'counts double']);
         // The largest test that somebody has played completely: in a larger one, fewer games played would look like losses.
         const complete = sets.findIndex(([, games]) => rows.some(ai => games.every(id => ai.games[id])));
         rankBy(complete < 0 ? sets.length - 1 : complete);
