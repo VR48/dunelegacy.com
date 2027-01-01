@@ -181,7 +181,7 @@ const RULES = [
     // Dune Bench
     ['(\\d+) × (Easiest|Easy|Medium|Hard|Brutal)( AI Player)?(, allied)?', (a, b, c, d) => `${a} × ${b}${c ? ' AI Player' : ''}${d ? ', 동맹' : ''}`],
     ['([\\d.]+) \\(latest\\)', a => `${a} (최신)`],
-    ['(\\d+) played', a => `${a}판 플레이`], ['(Win|Loss|Draw) (\\d+:\\d\\d)', (a, b) => `${EXACT[a]} ${b}`], ['(\\d+) points?', a => `${a}점`], ['([\\d.]+) of (\\d+) won', (a, b) => `${b}판 중 ${a}판 승리`], ['place (\\d+) of (\\d+)', (a, b) => `${b}개 가문 중 ${a}위`],
+    ['(\\d+) played', a => `${a}판 플레이`], ['(Win|Loss|Draw) (\\d+:\\d\\d)', (a, b) => `${EXACT[a]} ${b}`], ['(\\d+) points?', a => `${a}점`], ['([\\d.,]+) of (\\d+) won', (a, b) => `${b}판 중 ${a}판 승리`], ['place (\\d+) of (\\d+)', (a, b) => `${b}개 가문 중 ${a}위`],
     ['fastest (.+)', a => `최단 ${a}`], ['longest (.+)', a => `최장 ${a}`], ['(\\w+) thinking', a => `사고 수준: ${THINKING[a] || a}`], [`${N} games played`, a => `${a}게임 플레이됨`],
 ].map(([source, target]) => [new RegExp(`^${source}$`), target]);
 

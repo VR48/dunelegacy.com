@@ -180,7 +180,7 @@ const RULES = [
     // Dune Bench
     ['(\\d+) × (Easiest|Easy|Medium|Hard|Brutal)( AI Player)?(, allied)?', (a, b, c, d) => `${a} × ${c ? 'AI Player ' : ''}${LEVEL[b]}${d ? '（同盟）' : ''}`],
     ['([\\d.]+) \\(latest\\)', a => `${a}（最新）`],
-    ['(\\d+) played', a => `已玩 ${a} 局`], ['(Win|Loss|Draw) (\\d+:\\d\\d)', (a, b) => `${EXACT[a]} ${b}`], ['(\\d+) points?', a => `${a} 分`], ['([\\d.]+) of (\\d+) won', (a, b) => `${b} 局胜 ${a} 局`], ['place (\\d+) of (\\d+)', (a, b) => `${b} 个家族中第 ${a} 名`],
+    ['(\\d+) played', a => `已玩 ${a} 局`], ['(Win|Loss|Draw) (\\d+:\\d\\d)', (a, b) => `${EXACT[a]} ${b}`], ['(\\d+) points?', a => `${a} 分`], ['([\\d.,]+) of (\\d+) won', (a, b) => `${b} 局胜 ${a} 局`], ['place (\\d+) of (\\d+)', (a, b) => `${b} 个家族中第 ${a} 名`],
     ['fastest (.+)', a => `最快 ${a}`], ['longest (.+)', a => `最久 ${a}`], ['(\\w+) thinking', a => `思考强度：${THINKING[a] || a}`], [`${N} games played`, a => `共 ${a} 局`],
 ].map(([source, target]) => [new RegExp(`^${source}$`), target]);
 
