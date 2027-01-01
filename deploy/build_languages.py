@@ -14,6 +14,7 @@ becomes {v1}, so a new link target or release needs no new translation. Untransl
 """
 from __future__ import annotations
 import argparse
+import hashlib
 from html import escape
 import json
 from pathlib import Path
@@ -22,7 +23,6 @@ import shutil
 
 SITE = 'https://dunelegacy.com/'
 DEPLOY_DIR = Path(__file__).resolve().parent
-ASSET_VERSION = '20270101-dune-bench'
 
 LANGUAGES = (
     ('en', 'English', '', 'en'),
@@ -299,17 +299,21 @@ def language_address(value, pages, code):
     return (f'/{code}/' if path.split('#')[0].split('?')[0] in pages else '/') + path
 
 
-def edition_head(code):
+def edition_head(website, code):
+    """The edition's own style sheet and script. A label made from their content keeps old copies in caches out."""
+    def labelled(path):
+        file = website / path
+        return f'/{path}?v={hashlib.sha256(file.read_bytes()).hexdigest()[:12]}' if file.is_file() else f'/{path}'
     spec = EDITIONS[code]
     parts = []
     if spec.get('css'):
-        parts.append(f'    <link rel="stylesheet" href="/css/{spec["css"]}?v={ASSET_VERSION}">\n')
+        parts.append(f'    <link rel="stylesheet" href="{labelled("css/" + spec["css"])}">\n')
     if spec.get('js'):
-        parts.append(f'    <script src="/js/{spec["js"]}?v={ASSET_VERSION}"></script>\n')
+        parts.append(f'    <script src="{labelled("js/" + spec["js"])}"></script>\n')
     return ''.join(parts)
 
 
-def language_page(source, name, translator, pages, code):
+def language_page(source, name, translator, pages, code, head_inject=''):
     spec = EDITIONS[code]
     placeholder = '<!--SITE_LANGUAGE_MENU-->'
     had_menu = bool(LANGUAGE_MENU_BLOCK.search(source))
@@ -335,7 +339,6 @@ def language_page(source, name, translator, pages, code):
         result = LEGACY_LANGUAGE_LINK.sub(
             f'<a class="site-language" href="{current}" hreflang="en" lang="en">English</a>', result, count=1)
     result = re.sub(r'<html lang="[^"]*"', f'<html lang="{spec["html_lang"]}"', result, count=1)
-    head_inject = edition_head(code)
     if head_inject:
         result = re.sub(r'(?=[ \t]*</head>)', lambda _: head_inject, result, count=1)
     return result
@@ -350,10 +353,10 @@ def build_edition(website, code, catalogue):
     if target.exists():
         shutil.rmtree(target)
     target.mkdir()
-    missing = {}
+    missing, head = {}, edition_head(website, code)
     for name, source in sources.items():
         translator = Translator(catalogue, thousands=spec['thousands'])
-        (target / name).write_text(language_page(source, name, translator, pages, code), encoding='utf-8')
+        (target / name).write_text(language_page(source, name, translator, pages, code, head), encoding='utf-8')
         missing[name] = list(dict.fromkeys(translator.missing))
     sitemap = website / 'sitemap.xml'
     if sitemap.is_file():

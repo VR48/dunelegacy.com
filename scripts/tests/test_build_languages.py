@@ -2,6 +2,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 
@@ -76,6 +77,20 @@ class MultiLanguageEditionTests(unittest.TestCase):
             sitemap = (website / 'sitemap.xml').read_text(encoding='utf-8')
             for code in samples:
                 self.assertEqual(sitemap.count(f'https://dunelegacy.com/{code}/guide.html'), 1)
+
+    def test_a_changed_script_gets_a_new_address(self):
+        """A cache in front of the site must never answer a new page with an old translation script."""
+        with tempfile.TemporaryDirectory() as folder:
+            website, addresses = Path(folder), []
+            (website / 'js').mkdir()
+            (website / 'guide.html').write_text(PAGE, encoding='utf-8')
+            for script in ('one', 'two', 'one'):
+                (website / 'js/de.js').write_text(script, encoding='utf-8')
+                build_languages.build_edition(website, 'de', {'texts': {}})
+                page = (website / 'de/guide.html').read_text(encoding='utf-8')
+                addresses.append(re.search(r'/js/de\.js\?v=\w+', page)[0])
+            self.assertEqual(addresses[0], addresses[2])
+            self.assertNotEqual(addresses[0], addresses[1])
 
     def test_every_language_catalogue_is_valid(self):
         for code in build_languages.EDITIONS:
