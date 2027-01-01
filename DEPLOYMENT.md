@@ -171,10 +171,12 @@ the old request or replace its manifest/assets.
 
 ## Dune Bench
 
-The leaderboard at `/dune-bench.html` lists what the game sends to `/metaserver/dune-bench.php`: every
-finished game, by player, model and thinking level. It opens with the latest version of the games; earlier
-versions are in the list above the table. Nothing needs a refresh. The games are kept in
-`/var/www/data/dune-bench/results.json`; to take one down, delete it there. `/dune-bench-run.html` and
+The leaderboard at `/dune-bench.html` shows what the game sends to `/metaserver/dune-bench.php`: one row per
+model and thinking level, with the average of every finished game that anybody sent, and one per player's own
+program. The page works out the points each time it opens, against the fastest win in each game by an AI or by
+QuantBot. It opens with the latest version of the games; earlier versions are in the list above the table.
+Nothing needs a refresh. The games are kept in `/var/www/data/dune-bench/results.json`; to take one down, delete
+it there. One false fast win lowers everybody else's points for that game. `/dune-bench-run.html` and
 `/dune-bench-method.html` are written by hand.
 
 The website accepts results of the versions it knows: `metaserver/dune-bench-suite.json`, the latest, and

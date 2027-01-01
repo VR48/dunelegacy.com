@@ -14,6 +14,7 @@ const BENCH_MAX_BYTES = 1048576;
 const BENCH_POSTS_PER_HOUR = 60;     // per address; one full test sends a result after each of its games
 const BENCH_POSTS_PER_DAY = 1000;    // everybody together
 const BENCH_MAX_GAMES = 20000;
+const BENCH_FASTEST_WIN = 120;       // seconds; no real win comes near it, and the fastest win sets everybody's points
 const BENCH_HARNESSES = ['agent-seat-informed', 'agent-seat-reference']; // The game's own. Any other name is a player's program.
 
 final class BenchRefusal extends RuntimeException {}
@@ -72,7 +73,9 @@ function benchGames(string $body, array $suites): array {
             throw new BenchRefusal('A game in the result has no valid outcome.', 422);
         }
         $seconds = benchNumber($cell['simulated_seconds'] ?? null, 1e6);
-        if ($seconds === null) throw new BenchRefusal('A game in the result has no valid time.', 422);
+        if ($seconds === null || ($outcome === 'won' && $seconds < BENCH_FASTEST_WIN)) {
+            throw new BenchRefusal('A game in the result has no valid time.', 422);
+        }
         $counted = array_filter(is_array($cell['attempts'] ?? null) ? $cell['attempts'] : [],
             fn($attempt) => is_array($attempt) && ($attempt['classification'] ?? null) === 'resolved');
         $place = $outcome === 'time_limit' ? benchNumber($cell['draw']['place'] ?? null, 8) : null;

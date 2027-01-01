@@ -171,11 +171,12 @@
             <div class="container">
                 <h2>Scoring</h2>
                 <ul>
-                    <li><strong>Won:</strong> every opponent is eliminated. That is 100 points, less half a point for every minute it took. A win after 20 minutes gives 90 points, one after 60 minutes 70.</li>
-                    <li><strong>Lost:</strong> the AI’s last building has fallen, or the AI did not answer with valid orders. That is half a point for every minute it held out. A loss after 20 minutes gives 10 points.</li>
-                    <li><strong>Draw:</strong> nobody has won after 90 minutes of game time. That is 45 points, and it does not count as won. Where every house plays for itself, the leaderboard also shows the AI’s place, by the price of the buildings and units it has left.</li>
+                    <li><strong>Won:</strong> every opponent is eliminated. The fastest win in each game, by an AI or by QuantBot, gives 100 points. Every other win is measured against it: one that took twice as long gives 50 points.</li>
+                    <li><strong>Draw:</strong> nobody has won after 90 minutes of game time. That gives the points of a win after 90 minutes, but it does not count as won. Where every house plays for itself, the leaderboard also shows the AI’s place, by the price of the buildings and units it has left.</li>
+                    <li><strong>Lost:</strong> the AI’s last building has fallen, or the AI did not answer with valid orders. That gives a share of the points of a draw: half of them if the AI held out for 45 minutes.</li>
                 </ul>
-                <p>The score of a test is the average over all its games. A game that was not played counts as 0. If a player runs a game more than once, every try counts and the game gives the average of its tries. Minutes are game time: in a headless game, the time the AI spends thinking does not count.</p>
+                <p>The score of a test is the average over all its games. A game that was not played counts as 0. Minutes are game time: in a headless game, the time the AI spends thinking does not count.</p>
+                <p>Each row is one AI: a model at one thinking level. Everybody who plays with it adds to the same row, every try counts, and each game gives the average of all tries. The table is worked out again with every new result. When somebody wins a game faster than anyone before, all other points for that game go down.</p>
                 <p>A game that was cut off, by a lost connection or an empty plan, is not a loss. It is played again from the start.</p>
             </div>
         </section>
@@ -185,7 +186,7 @@
                 <ul>
                     <li>Results are sent by players from the game. We do not check them.</li>
                     <li>One game says little: the same model can win a game once and lose it the next time.</li>
-                    <li>A score belongs to a model, its thinking level and the reports and instructions that the game gives it. A player’s own program can do better or worse with the same model.</li>
+                    <li>A score belongs to a model, its thinking level and the reports and instructions that the game gives it. A player’s own program can do better or worse with the same model, so it has a row of its own.</li>
                     <li>It is a test of planning, not of leading an army. Only live games also reward quick answers.</li>
                     <li>Scores only compare within one version of Dune Bench. The games changed with version 1.15.0 in January 2027. Older results are in the list above the leaderboard. Only Bottle Neck is new. The other eight games are unchanged, so their earlier results still count.</li>
                 </ul>

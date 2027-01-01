@@ -149,6 +149,7 @@ class LeaderboardTests(unittest.TestCase):
             'finished yet': lambda r: r.update(cells=[]),
             'outcome': lambda r: r['cells'][0].update(outcome='victory'),
             'valid time': lambda r: r['cells'][1].update(simulated_seconds='long'),
+            'no valid time': lambda r: r['cells'][0].update(simulated_seconds=60),  # A win: it would set everybody's points.
             'start time': lambda r: r['cells'][0].update(attempts=[]),
             'Update Dune City': lambda r: r['suite'].update(version='1.11.0'),
             'does not know': lambda r: r['suite'].update(manifest_sha256='0' * 64),
