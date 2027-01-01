@@ -168,5 +168,23 @@ class WebSyncTests(unittest.TestCase):
             self.assertEqual((web_root / 'index.html').read_bytes(), b'published stable website')
 
 
+class DeploymentLockTests(unittest.TestCase):
+    def test_git_never_inherits_the_deployment_lock(self):
+        """A "git gc" left in the background would keep the lock and refuse the next deployments."""
+        function = next(line for line in script.read_text().splitlines() if line.startswith("git() {"))
+        with tempfile.TemporaryDirectory() as directory:
+            fake = Path(directory) / "git"
+            fake.write_text("#!/bin/sh\nif { true >&9; } 2>/dev/null; then echo held; else echo free; fi\n")
+            fake.chmod(0o755)
+            printed = subprocess.run(
+                ["bash", "-c", f'exec 9> "{directory}/lock"\n{function}\ngit archive\ncommand git archive'],
+                check=True,
+                capture_output=True,
+                text=True,
+                env={**os.environ, "PATH": f"{directory}:{os.environ['PATH']}"},
+            )
+        self.assertEqual(printed.stdout.split(), ["free", "held"])
+
+
 if __name__ == "__main__":
     unittest.main()
