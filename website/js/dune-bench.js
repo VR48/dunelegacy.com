@@ -19,12 +19,13 @@
         return {plain, level};
     }
 
-    function add(parent, tag, text, detail, className) {
+    /** Adds an element with this text and a small line under it for each detail. */
+    function add(parent, tag, text, details, className) {
         const node = document.createElement(tag);
         if (tag === 'th') node.scope = parent.parentElement?.tagName === 'THEAD' ? 'col' : 'row';
         if (className) node.className = className;
         node.append(text);
-        if (detail) add(node, 'small', detail);
+        for (const detail of [details].flat()) if (detail) add(node, 'small', detail);
         parent.append(node);
         return node;
     }
@@ -37,33 +38,36 @@
         return node;
     }
 
-    /** One player's tries at one game: what the table says about them. */
+    /** Points of one game, out of 100: half a point for every minute held out, or a win worth 100 less half a point per minute. */
+    const points = ({outcome, seconds}) => outcome === 'won' ? 100 - seconds / 120 : seconds / 120;
+
+    /** One player's tries at one game: how it went, after how long, and the points for it. */
     function addTries(row, tries) {
         if (!tries) return add(row, 'td', '–');
         const won = tries.filter(game => game.outcome === 'won');
+        const score = Math.round(average(tries.map(points)));
+        const scored = `${score} ${score === 1 ? 'point' : 'points'}`;
         if (tries.length > 1) {
             const times = (won.length ? won : tries).map(game => game.seconds);
             return add(row, 'td', `${won.length} of ${tries.length} won`,
-                won.length ? `fastest ${clock(Math.min(...times))}` : `longest ${clock(Math.max(...times))}`, won.length ? 'bench-won' : 'bench-lost');
+                [won.length ? `fastest ${clock(Math.min(...times))}` : `longest ${clock(Math.max(...times))}`, scored], won.length ? 'bench-won' : 'bench-lost');
         }
-        const [game] = tries;
-        if (game.outcome === 'won') return add(row, 'td', 'Win', clock(game.seconds), 'bench-won');
-        if (game.outcome === 'time_limit') return add(row, 'td', 'Draw', game.place ? `place ${game.place} of ${game.houses}` : clock(game.seconds), 'bench-draw');
-        return add(row, 'td', 'Loss', game.outcome === 'lost' ? clock(game.seconds) : 'no valid orders', 'bench-lost');
+        const [{outcome, seconds, place, houses}] = tries;
+        const [word, kind, note] = outcome === 'won' ? ['Win', 'won'] : outcome === 'time_limit' ? ['Draw', 'draw', place && `place ${place} of ${houses}`]
+            : ['Loss', 'lost', outcome !== 'lost' && 'no valid orders'];
+        return add(row, 'td', `${word} ${clock(seconds)}`, [scored, note], `bench-${kind}`);
     }
 
     /** Fills one leaderboard with these players and QuantBot, ranked by the largest test. */
     function fill(table, suite, players) {
-        const limits = Object.fromEntries(suite.games.map(game => [game.id, game.limit]));
         const sets = Object.entries(suite.tests).sort((a, b) => b[1].length - a[1].length);
         const [head] = table.tHead.rows;
         const [body] = table.tBodies;
-        /** Games won, several tries at one counted as their share; then how long the AI held out, wins and draws in full. */
+        /** The average points over a test's games, one that was not played counting as 0. Several tries at a game count as their average. */
         function standing(player, games) {
             const played = games.filter(id => player.games[id]);
-            const sum = value => played.reduce((total, id) => total + average(player.games[id].map(game => value(game, id))), 0);
-            return {played: played.length, score: sum(game => game.outcome === 'won' ? 1 : 0),
-                held: sum((game, id) => ['won', 'time_limit'].includes(game.outcome) ? 1 : game.seconds / limits[id])};
+            const sum = value => played.reduce((total, id) => total + average(player.games[id].map(value)), 0);
+            return {played: played.length, won: sum(game => game.outcome === 'won' ? 1 : 0), score: sum(points) / games.length};
         }
         function playerRow(player, rank, details) {
             const row = document.createElement('tr');
@@ -72,9 +76,9 @@
             if (player.model) model.title = player.model;
             if (player.name) add(model, 'small', name(player.name));
             for (const [, games] of sets) {
-                const {played, score} = standing(player, games);
-                add(row, 'td', `${score.toLocaleString('en-GB', {maximumFractionDigits: 1})}/${games.length}`,
-                    played < games.length && `${played} played`, 'bench-score');
+                const {played, won, score} = standing(player, games);
+                add(row, 'td', score.toFixed(1), [`${won.toLocaleString('en-GB', {maximumFractionDigits: 1})} of ${games.length} won`,
+                    played < games.length && `${played} played`], 'bench-score');
             }
             for (const game of suite.games) addTries(row, player.games[game.id]);
             return row;
@@ -82,7 +86,7 @@
         function rankBy(chosen) {
             const [, games] = sets[chosen];
             const order = players.map(player => ({player, ...standing(player, games)}))
-                .sort((a, b) => b.score - a.score || b.held - a.held || a.player.model.localeCompare(b.player.model));
+                .sort((a, b) => b.score - a.score || a.player.model.localeCompare(b.player.model));
             body.replaceChildren(...order.map(({player}, index) => playerRow(player, String(index + 1),
                 player.program ? 'Own program' : `${capital(thinking(player).level)} thinking`)));
             if (!players.length) add(body.insertRow(), 'td', 'No results yet.').colSpan = head.children.length;
