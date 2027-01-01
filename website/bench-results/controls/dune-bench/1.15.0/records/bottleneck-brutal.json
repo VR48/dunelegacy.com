@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "suite_id": "dune-bench",
+  "suite_version": "1.15.0",
+  "seat_route": "observer",
+  "status": "recorded",
+  "record_kind": "native_control_record",
+  "id": "native-96c947a4a9924386905a6e92057e1ced",
+  "cell_id": "bottleneck-brutal",
+  "game_id": "96c947a4a9924386905a6e92057e1ced",
+  "outcome": "won",
+  "cycle": 90527,
+  "digest": "6688352530151255582",
+  "simulated_seconds": 1448.432,
+  "model_calls": 0,
+  "model_cost_usd": 0,
+  "cell": {
+    "id": "bottleneck-brutal",
+    "map": {
+      "source": "data/maps/skirmish/Classic/2P - 64x64 - Bottle Neck.ini",
+      "name": "2P - 64x64 - Bottle Neck",
+      "sha256": "0e9a31124f8d26d753b0868b95f8d76b49b8ee8c2be2e3a775616a1676eb20af"
+    },
+    "mode": "vanilla",
+    "starting_kit": {
+      "base": "authored",
+      "army_selector": 0,
+      "army_budget": 0,
+      "city_selector": 0
+    },
+    "credits": 2000,
+    "tech": 8,
+    "fog": false,
+    "time_limit_seconds": 5400,
+    "difficulty": "brutal",
+    "house": "harkonnen",
+    "game_seed": 43,
+    "start_slot": 0,
+    "cadence": "informed-v2",
+    "loss_on_last_building": true,
+    "concrete_first": true,
+    "fighter_difficulty": "brutal",
+    "roster": [
+      {
+        "house": "harkonnen",
+        "team": 1,
+        "controller": "seat"
+      },
+      {
+        "house": "atreides",
+        "team": 2,
+        "controller": "quantbot",
+        "difficulty": "brutal"
+      }
+    ]
+  },
+  "cell_sha256": "fe679be88ada2e70846c825fb727f98e942ccc378753e71300d8504fa907a701",
+  "recording": {
+    "repository": "https://github.com/dunecity-project/dunecity",
+    "version": "1.0.912dev",
+    "source_sha": "1440aa3c9c420afb22180fc7957fb9317c8ff534",
+    "binary_sha256": "ae3f891f735f2573f4f60a5ecdc68589a0b422c8783fa4d85016fed98dff4709",
+    "data_sha256": "e38c4979fbc9352ec4b5e863c277f7401ef0e928ae68c450d3afc94b4bc7d95c",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "build_description": "Installed game"
+  },
+  "final": {
+    "economy": {
+      "army_value_built": 39450,
+      "army_value_lost": 13760,
+      "capacity": 12055,
+      "city_net_applied": 0,
+      "credits": 245,
+      "harvester_seconds": 22054.56,
+      "harvesters": 32,
+      "mean_income_per_minute": 2706.25978449,
+      "military_spent": 33840.5926338,
+      "overflow_headroom": 11811,
+      "per_minute": {
+        "city_tax": 0,
+        "military_spend": 0,
+        "other_sales": 0,
+        "spend": 79.590818377,
+        "spice": 0
+      },
+      "power": [
+        100,
+        720
+      ],
+      "refineries": 11,
+      "sale_received": 0,
+      "spent_total": 66585.4561023,
+      "spice_delivered": 65330.5545362,
+      "spice_per_harvester_minute": 177.733460662,
+      "starting": 1,
+      "storage_full": false,
+      "storage_lost": 0,
+      "stored": 244,
+      "tax_received": 0
+    },
+    "army": {
+      "27": {
+        "count": 12,
+        "lost": 0,
+        "name": "Carryall",
+        "value": 9600
+      },
+      "32": {
+        "count": 2,
+        "lost": 0,
+        "name": "Soldier",
+        "value": 120
+      },
+      "33": {
+        "count": 10,
+        "lost": 0,
+        "name": "Launcher",
+        "value": 4500
+      },
+      "35": {
+        "count": 3,
+        "lost": 0,
+        "name": "'Thopter",
+        "value": 1800
+      },
+      "36": {
+        "count": 55,
+        "lost": 0,
+        "name": "Quad",
+        "value": 11000
+      },
+      "39": {
+        "count": 9,
+        "lost": 0,
+        "name": "Siege Tank",
+        "value": 5400
+      },
+      "41": {
+        "count": 16,
+        "lost": 0,
+        "name": "Tank",
+        "value": 4800
+      },
+      "42": {
+        "count": 4,
+        "lost": 0,
+        "name": "Trike",
+        "value": 600
+      }
+    },
+    "enemy_army": {
+      "27": {
+        "count": 9,
+        "name": "Carryall",
+        "value": 7200
+      },
+      "31": {
+        "count": 1,
+        "name": "Harvester",
+        "value": 300
+      }
+    }
+  }
+}

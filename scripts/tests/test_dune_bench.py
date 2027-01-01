@@ -64,7 +64,7 @@ class LeaderboardTests(unittest.TestCase):
             suite=dict(id='dune-bench', version=SUITE['version'], manifest_sha256=SUITE['sha256']),
             game=dict(version='1.0.909', platform='Windows-11-10.0.26100-SP0'),
             harness=dict(name='agent-seat-informed', model_id='openai/gpt-5', thinking_effort='low'),
-            cells=[dict(cell_id=game, outcome=outcomes[index], simulated_seconds=900.04 + index, model_calls=60, cost_usd=0.5,
+            cells=[dict(cell_id=game, outcome=outcomes[index % len(outcomes)], simulated_seconds=900.04 + index, model_calls=60, cost_usd=0.5,
                         attempts=[dict(classification='infrastructure_failure', started_at='2027-01-01T00:00:00.000001Z',
                                        reason='OSError: /Users/paul/secret'),
                                   dict(classification='resolved', started_at=f'2027-01-01T01:0{index}:00.123456Z')])
@@ -100,7 +100,7 @@ class LeaderboardTests(unittest.TestCase):
         self.assertEqual(self.request(), (200, dict(versions=VERSIONS, suite=SUITE, players=[])))
         partial = self.changed(lambda r: (r.update(status='partial'), r['cells'].__delitem__(slice(1, None))))
         self.assertEqual(self.send(partial, name='  Paul \u00a0 Muad\u2019Dib '), (200, dict(ok=True, games=1)))
-        self.assertEqual(self.send(name='Paul Muad\u2019Dib'), (200, dict(ok=True, games=6)))
+        self.assertEqual(self.send(name='Paul Muad\u2019Dib'), (200, dict(ok=True, games=len(LITE))))
         self.assertEqual(self.send(name='Paul Muad\u2019Dib')[0], 200)
         [player] = self.players()
         self.assertEqual({key: player[key] for key in ('name', 'model', 'effort', 'program', 'live')},
@@ -126,7 +126,7 @@ class LeaderboardTests(unittest.TestCase):
         self.send()
         self.send(self.changed(lambda r: (r.update(live=True), r['cells'].__delitem__(slice(1, None)),
                                           r['cells'][0]['attempts'][1].update(started_at='2027-01-02T00:00:00Z'))))
-        self.assertEqual({player['live']: len(player['games']) for player in self.players()}, {False: 6, True: 1})
+        self.assertEqual({player['live']: len(player['games']) for player in self.players()}, {False: len(LITE), True: 1})
 
     def test_older_versions_keep_their_results(self):
         old = OLDER[0]

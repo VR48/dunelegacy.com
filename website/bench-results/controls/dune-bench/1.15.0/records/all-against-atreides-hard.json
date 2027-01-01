@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "suite_id": "dune-bench",
+  "suite_version": "1.15.0",
+  "seat_route": "observer",
+  "status": "recorded",
+  "record_kind": "native_control_record",
+  "id": "native-bfa3fc003f0140c5bf67b446953ba144",
+  "cell_id": "all-against-atreides-hard",
+  "game_id": "bfa3fc003f0140c5bf67b446953ba144",
+  "outcome": "won",
+  "cycle": 103784,
+  "digest": "723657139358114689",
+  "simulated_seconds": 1660.544,
+  "model_calls": 0,
+  "model_cost_usd": 0,
+  "cell": {
+    "id": "all-against-atreides-hard",
+    "map": {
+      "source": "data/maps/skirmish/Classic/5P - 128x128 - All against Atreides.ini",
+      "name": "5P - 128x128 - All against Atreides",
+      "sha256": "40179c370eb94cf794d028719e28139a7151737a1af3e18acc93690fa1cf747d"
+    },
+    "mode": "vanilla",
+    "starting_kit": {
+      "base": "authored",
+      "army_selector": 0,
+      "army_budget": 0,
+      "city_selector": 0
+    },
+    "credits": {
+      "harkonnen": 500,
+      "atreides": 100000
+    },
+    "tech": 8,
+    "fog": false,
+    "time_limit_seconds": 5400,
+    "difficulty": "hard",
+    "fighter_difficulty": "brutal",
+    "house": "atreides",
+    "game_seed": 1756374161,
+    "start_slot": 0,
+    "cadence": "informed-v2",
+    "roster": [
+      {
+        "house": "harkonnen",
+        "team": 1,
+        "controller": "ai-player",
+        "difficulty": "hard"
+      },
+      {
+        "house": "atreides",
+        "team": 2,
+        "controller": "seat"
+      },
+      {
+        "house": "ordos",
+        "team": 1,
+        "controller": "ai-player",
+        "difficulty": "hard"
+      },
+      {
+        "house": "fremen",
+        "team": 1,
+        "controller": "ai-player",
+        "difficulty": "hard"
+      },
+      {
+        "house": "sardaukar",
+        "team": 1,
+        "controller": "ai-player",
+        "difficulty": "hard"
+      }
+    ],
+    "game_options": {
+      "path": "benchmarks/dune-bench/options/all-against-atreides.ini",
+      "sha256": "6c51750ebcbd4dccf6ef2352cc20bf9761df0de8f07c6145fe7930bbd4a23887"
+    },
+    "loss_on_last_building": true,
+    "concrete_first": true
+  },
+  "cell_sha256": "8a952fb3f1db45d59b6feaeb3664838d54347bad17df828ce50da0a89c64decd",
+  "recording": {
+    "repository": "https://github.com/dunecity-project/dunecity",
+    "version": "1.0.912dev",
+    "source_sha": "1440aa3c9c420afb22180fc7957fb9317c8ff534",
+    "binary_sha256": "ae3f891f735f2573f4f60a5ecdc68589a0b422c8783fa4d85016fed98dff4709",
+    "data_sha256": "e38c4979fbc9352ec4b5e863c277f7401ef0e928ae68c450d3afc94b4bc7d95c",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "build_description": "Installed game"
+  },
+  "final": {
+    "economy": {
+      "army_value_built": 426850,
+      "army_value_lost": 235550,
+      "capacity": 34170,
+      "city_net_applied": 0,
+      "credits": 5328,
+      "harvester_seconds": 120374.432,
+      "harvesters": 101,
+      "mean_income_per_minute": 17920.1755312,
+      "military_spent": 430472.017286,
+      "overflow_headroom": 32469,
+      "per_minute": {
+        "city_tax": 0,
+        "military_spend": 21139.8237196,
+        "other_sales": 0,
+        "spend": 26323.4174688,
+        "spice": 21093.75
+      },
+      "power": [
+        100,
+        2595
+      ],
+      "refineries": 34,
+      "sale_received": 0,
+      "spent_total": 590681.207208,
+      "spice_delivered": 495953.999287,
+      "spice_per_harvester_minute": 247.205652087,
+      "starting": 3627,
+      "storage_full": false,
+      "storage_lost": 0,
+      "stored": 1701,
+      "tax_received": 0
+    },
+    "army": {
+      "27": {
+        "count": 45,
+        "lost": 0,
+        "name": "Carryall",
+        "value": 36000
+      },
+      "32": {
+        "count": 11,
+        "lost": 0,
+        "name": "Soldier",
+        "value": 660
+      },
+      "33": {
+        "count": 221,
+        "lost": 0,
+        "name": "Launcher",
+        "value": 99450
+      },
+      "35": {
+        "count": 25,
+        "lost": 0,
+        "name": "'Thopter",
+        "value": 15000
+      },
+      "36": {
+        "count": 66,
+        "lost": 0,
+        "name": "Quad",
+        "value": 13200
+      },
+      "39": {
+        "count": 43,
+        "lost": 0,
+        "name": "Siege Tank",
+        "value": 25800
+      },
+      "40": {
+        "count": 54,
+        "lost": 0,
+        "name": "Sonic Tank",
+        "value": 32400
+      },
+      "41": {
+        "count": 38,
+        "lost": 0,
+        "name": "Tank",
+        "value": 11400
+      },
+      "42": {
+        "count": 65,
+        "lost": 0,
+        "name": "Trike",
+        "value": 9750
+      },
+      "44": {
+        "count": 15,
+        "lost": 0,
+        "name": "Trooper",
+        "value": 1500
+      }
+    },
+    "enemy_army": {
+      "38": {
+        "count": 3,
+        "name": "Sandworm",
+        "value": 0
+      }
+    }
+  }
+}

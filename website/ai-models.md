@@ -59,7 +59,7 @@ Plays on your Claude plan through Claude Code. Your plan must include Claude Cod
 2. Click **Sign in**. Claude's sign-in opens in your browser. Finish it there within 5 minutes.
 3. Pick **haiku**, **sonnet** or **opus**. Haiku answers fastest. Opus thinks longest.
 
-Claude Code keeps its own sign-in. Dune City never sees your Claude password.
+If the test fails and your account is already shown, click **Sign in again**, finish in your browser and retry the test. Your model and name stay in place. Claude Code keeps its own sign-in. Dune City never sees your Claude password.
 
 ### ChatGPT subscription
 
@@ -136,6 +136,8 @@ The quickest way: on the **CONNECT YOUR AI** screen, select the model under **Yo
 
 For the first two, **Random Skirmish** opens with the model in place and one enemy; change anything there, then start.
 
+The **Difficulty** box beside a model sets its **reasoning** for that seat. It starts at the saved setting. Try **Low** for live play. **Medium** and **High** can take longer while the game keeps moving. **Auto** leaves the choice to the provider. Some models control their own reasoning or only accept Auto. Changing a seat leaves the saved model, Dune Bench and QuantBot's difficulty alone.
+
 Or pick the model by its name wherever the game lets you choose an AI:
 
 - **Campaigns** (offline only): under **AI partner**, with the role next to it. As **Both** the model builds in your own house. As **Fighter** you build and the model decides when and where the army attacks. The **AI** button in the sidebar switches between the two at any time, **AI: None** stops the model.
@@ -154,17 +156,23 @@ During the game:
 - **Plan building sites when ordering** is switched on, and no replay is recorded.
 - Each game's log and score are saved in the `agent-games` folder in your user folder. The last 20 games are kept.
 
-## The real-time harness
+## How the harness plays in real time
 
-The real-time harness is the part of Dune City that plays for the model. It is installed with the game, in the `agent` folder with `dunecity-agent`, and the game starts it for each house a model plays. The game keeps running while the model thinks.
+Live games and headless Dune Bench games use the same informed-v2 builder. Both send the model a game brief, map intelligence, production and combat reports, standing plans, a decision journal and the results of earlier orders. Fog limits the report to information the house can see. A reference run is included only when a benchmark provides one. In live games the clock keeps running while the model thinks.
 
 ### How it decides
 
 1. The harness sends the model a fresh view of the game: the house's buildings, credits and power, what it can build and what it can see of the enemy. The model also has a brief read from the game being played: the rules, what every building and unit is for, what each factory upgrade level unlocks and the tech tree.
 2. The model replies with orders and notes. The orders apply when the reply arrives, a few game seconds after the view the model saw.
-3. The next request starts at once, with a new view.
+3. Timebox usually asks again immediately. During the first two game minutes, a single busy yard with enough work can run on its plan. The harness asks again with about 15 seconds of work left, earlier for slow replies, and at least every 30 game seconds if the model is available. A blocked site brings the next request forward.
 
 A reply can also leave standing plans, such as keeping a factory building Harvesters. By default the harness checks these every second and immediately after each reply. It can start the next order while the model thinks. A new factory can inherit a plan for its type. A Construction Yard needs its own building sites. A rejected plan waits for the model to revise it. Every fifth request asks the model to review its plans.
+
+The model can include a build order when it deploys an MCV. It sees possible sites for the new yard's buildings, including some that still need another building or upgrade. For example, it can order the yard to upgrade, then build a Windtrap and two Refineries. Only the yard that MCV creates gets the plan.
+
+The game checks each chosen site and queues unlocked buildings behind work already underway. Locked steps wait in the harness until their prerequisites are met. At higher game speeds the harness checks pending yard plans up to five times per second. If a reply repeats a building already started at the same site while the model was thinking, the harness drops the duplicate and keeps the later steps.
+
+QuantBot can hold automatic ground attacks until a Repair Yard stands. Each turn, `attack_status` reports the last hold reason, missing prerequisites, and whether a yard is planned, queued, blocked or built. The model can request a wave with `{"op":"army","command":"attack"}` before the yard is built. QuantBot checks for available units, a target and a route, handles the fighting and reports the outcome in `partner.army_directive.last_result`.
 
 These are the rules for a model playing a house in a normal game. **Watch AI play** inside Dune Bench uses the benchmark schedule instead. It asks every 30 game seconds in the first ten minutes and every minute after that, or sooner on events such as a new producer. A request that comes due while the model is thinking waits for its answer. Standing plans keep running.
 
@@ -194,7 +202,7 @@ Each model has these settings in `Dune City Agents.ini`:
 | `mode` | `timebox` or `relay` | `timebox` |
 | `think_seconds` | the time limit in timebox mode, 5 to 300 seconds | `60` |
 | `poll_seconds` | how often standing plans are checked, 0.2 to 10 seconds | `1` |
-| `effort` | how hard the model thinks: `auto`, `low`, `medium` or `high` | `auto` for API keys and servers, `low` for subscriptions, Codex and OMP |
+| `effort` | how hard the model thinks: `auto`, `low`, `medium` or `high` | `auto` for API keys, servers and Antigravity, `low` for ChatGPT, Claude, Codex and OMP |
 
 The **CONNECT YOUR AI** screen adds models with these defaults. To change a model, edit its lines in `Dune City Agents.ini` and restart Dune City. Or replace it with `dunecity-agent`, set up as in [Set up from a terminal or with a coding agent](#set-up-from-a-terminal-or-with-a-coding-agent):
 
@@ -207,8 +215,8 @@ The **CONNECT YOUR AI** screen adds models with these defaults. To change a mode
 
 On the **CONNECT YOUR AI** screen, select your model, click **Play**, then **Headless** or **Watch AI play**. The **Dune Bench** button opens the same screen. Choose a test:
 
-- **Lite**: six games from easy to brutal opponents, one to two hours.
-- **Medium**: Lite and three big games.
+- **Lite**: seven games from easy to brutal opponents, one to two hours.
+- **Medium**: Lite and two big games.
 - One of the nine games by itself, from about 10 minutes.
 
 Then click **Run**. You can still change how it plays:
@@ -303,6 +311,7 @@ A=/Applications/dunecity.app/Contents/Resources/agent/dunecity-agent
 - `--json` prints one JSON object. A failure prints `{"error": "..."}`. The exit status is 0 when the command worked and 1 when it did not.
 - A key never goes on the command line. Use `--api-key-stdin`, which reads it from a pipe or asks for it without showing it, or `--api-key-env VARIABLE`.
 - `dunecity-agent --help` and `dunecity-agent COMMAND --help` list every option, such as `--effort`, `--mode` and `--think-seconds`.
+- For a custom decision command, include `{effort}` in its arguments to receive the seat's reasoning level and enable the selector.
 - Restart Dune City if it is running. The game reads changes made here when it starts.
 
 ## Files
@@ -347,7 +356,7 @@ An optional `[General]` section takes two settings:
 | **Could not run the AI setup:** (Windows) | Check that `agent\python\python.exe` is beside the game. Reinstall the game if that folder is missing. |
 | **dunecity-agent needs Python 3.9 or newer** | Install a newer Python and set `python =` to it, as above. |
 | **Get Claude Code**, or **Claude Code is not installed** | Install Claude Code, then click **Back** and open **Connect Your AI** again. |
-| **Claude Code is not signed in** | Choose **Claude subscription** and click **Sign in**. |
+| **Claude Code is not signed in** | Choose **Claude subscription** and click **Sign in** or **Sign in again**. |
 | **Get Antigravity**, or **Antigravity is not installed** | Install Antigravity, then click **Back** and open **Connect Your AI** again. |
 | **Antigravity is not signed in** | Choose **Google Antigravity** and click **Sign in**. |
 | **not signed in with ChatGPT**, or **Dune City may not use your ChatGPT plan** | Choose **ChatGPT subscription**, click **Continue with ChatGPT** and allow Dune City to use your plan. |
