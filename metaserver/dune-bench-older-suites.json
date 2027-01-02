@@ -3,28 +3,6 @@
   "version": "1.15.0",
   "sha256": "ae27eff3718d832314f2ce5b313eae8eaedbf76832cecb236b6baaa9f0543bac",
   "source": "429745811f21cc6a36a539782165d596e7fdcba5",
-  "tests": {
-   "lite": [
-    "penny-easy",
-    "penny-medium",
-    "penny-hard",
-    "penny-brutal",
-    "ferryman-brutal",
-    "bottleneck-brutal",
-    "tuono-orac-brutal"
-   ],
-   "medium": [
-    "penny-easy",
-    "penny-medium",
-    "penny-hard",
-    "penny-brutal",
-    "ferryman-brutal",
-    "bottleneck-brutal",
-    "tuono-orac-brutal",
-    "sardaukar-outpost-brutal",
-    "all-against-atreides-hard"
-   ]
-  },
   "games": [
    {
     "id": "penny-easy",
@@ -178,27 +156,6 @@
   "version": "1.14.0",
   "sha256": "99cf8fa588ae4f1ed4a481f32c302a1c129eaa52f87281e285478f3a6ab1bec7",
   "source": "b05760fd7ca44e5179850ba732c47dd823431532",
-  "tests": {
-   "lite": [
-    "penny-easy",
-    "penny-medium",
-    "penny-hard",
-    "penny-brutal",
-    "tuono-orac-brutal",
-    "ferryman-brutal"
-   ],
-   "medium": [
-    "penny-easy",
-    "penny-medium",
-    "penny-hard",
-    "penny-brutal",
-    "tuono-orac-brutal",
-    "ferryman-brutal",
-    "alkozeltser-medium",
-    "sardaukar-outpost-brutal",
-    "all-against-atreides-hard"
-   ]
-  },
   "games": [
    {
     "id": "penny-easy",
@@ -336,27 +293,6 @@
   "version": "1.13.0",
   "sha256": "04472c8936561abac84869a203ac6964b18b8646a860ddf4f53a0421e2363a6f",
   "source": "2679fe166b4fa96610c1ee24c9098947aea8100a",
-  "tests": {
-   "lite": [
-    "penny-easy",
-    "chvrches-easy",
-    "tuono-orac-medium",
-    "ferryman-medium",
-    "tuono-orac-hard",
-    "penny-brutal"
-   ],
-   "medium": [
-    "penny-easy",
-    "chvrches-easy",
-    "tuono-orac-medium",
-    "ferryman-medium",
-    "tuono-orac-hard",
-    "penny-brutal",
-    "alkozeltser-easy",
-    "sardaukar-outpost-brutal",
-    "all-against-atreides-hard"
-   ]
-  },
   "games": [
    {
     "id": "penny-easy",
@@ -484,27 +420,6 @@
   "version": "1.12.0",
   "sha256": "78b770079f5f2b5215266c16c797b4d515f0af70f41f322db28b6693bca288a2",
   "source": "2310e58ee45e56fa54c89e7d87998a8e7be766f8",
-  "tests": {
-   "lite": [
-    "penny-easy",
-    "moshpit-easiest",
-    "tuono-orac-medium",
-    "tuono-orac-hard",
-    "penny-brutal",
-    "tuono-orac-brutal"
-   ],
-   "medium": [
-    "penny-easy",
-    "moshpit-easiest",
-    "tuono-orac-medium",
-    "tuono-orac-hard",
-    "penny-brutal",
-    "tuono-orac-brutal",
-    "alkozeltser-hard",
-    "prometh-hard",
-    "all-against-atreides-hard"
-   ]
-  },
   "games": [
    {
     "id": "penny-easy",

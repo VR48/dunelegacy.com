@@ -2,28 +2,6 @@
  "version": "1.16.0",
  "sha256": "12cb369263075aa7fe9f6bb6ab0a84590bf01d2fd053c55081296dee7a1481b2",
  "source": "83c28fc4ca3bb25117a0354e66984a14050e50a3",
- "tests": {
-  "lite": [
-   "penny-easy",
-   "penny-medium",
-   "penny-hard",
-   "penny-brutal",
-   "ferryman-brutal",
-   "bottleneck-brutal",
-   "tuono-orac-brutal"
-  ],
-  "medium": [
-   "penny-easy",
-   "penny-medium",
-   "penny-hard",
-   "penny-brutal",
-   "ferryman-brutal",
-   "bottleneck-brutal",
-   "tuono-orac-brutal",
-   "sardaukar-outpost-brutal",
-   "all-against-atreides-hard"
-  ]
- },
  "games": [
   {
    "id": "penny-easy",

@@ -27,8 +27,6 @@
 .bench-table tbody th { font-weight: 600; overflow-wrap: anywhere; }
 .bench-table small { display: block; color: #bbb6a9; font-size: .72rem; font-weight: 400; margin-top: 3px; }
 .bench-table thead small { white-space: nowrap; }
-.bench-table button { padding: 0; white-space: nowrap; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.bench-table th[aria-sort] button::after { content: ' ↓'; }
 .bench-table tfoot td, .bench-table tfoot th { background: #25231d; border-top: 2px solid #806b30; }
 .bench-leaderboard tbody td, .bench-leaderboard tfoot td { white-space: nowrap; }
 .bench-leaderboard tr > :nth-child(2) { min-width: 150px; }

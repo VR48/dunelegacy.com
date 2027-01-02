@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SUITE = json.loads((ROOT / 'metaserver/dune-bench-suite.json').read_text())
 OLDER = json.loads((ROOT / 'metaserver/dune-bench-older-suites.json').read_text())
 VERSIONS = [suite['version'] for suite in [SUITE, *OLDER]]
-LITE = SUITE['tests']['lite']
+GAMES = [game['id'] for game in SUITE['games']]
 
 
 class SuiteTests(unittest.TestCase):
@@ -29,7 +29,6 @@ class SuiteTests(unittest.TestCase):
             record = (folder / 'records' / f"{control['cell_id']}.json").read_bytes()
             self.assertEqual(hashlib.sha256(record).hexdigest(), control['sha256'])
         self.assertTrue({game['id'] for game in SUITE['games']} <= {control['cell_id'] for control in index['controls']})
-        self.assertTrue(all(set(ids) <= {game['id'] for game in SUITE['games']} for ids in SUITE['tests'].values()))
         method = (ROOT / 'website/dune-bench-method.html').read_text()
         self.assertEqual(method.count('<th scope="row">'), len(SUITE['games']))
         self.assertIn(f"/dune-bench/{SUITE['version']}/index.json", method)
@@ -65,7 +64,7 @@ class LeaderboardTests(unittest.TestCase):
                 time.sleep(0.05)
         outcomes = ['won', 'lost', 'time_limit', 'reply_failure', 'lost', 'won']
         self.result = dict(
-            schema_version=1, run_id='a' * 32, status='completed', tier='lite', live=False,
+            schema_version=1, run_id='a' * 32, status='completed', tier='medium', live=False,
             suite=dict(id='dune-bench', version=SUITE['version'], manifest_sha256=SUITE['sha256']),
             game=dict(version='1.0.909', platform='Windows-11-10.0.26100-SP0'),
             harness=dict(name='agent-seat-informed', model_id='openai/gpt-5', thinking_effort='low'),
@@ -73,7 +72,7 @@ class LeaderboardTests(unittest.TestCase):
                         attempts=[dict(classification='infrastructure_failure', started_at='2027-01-01T00:00:00.000001Z',
                                        reason='OSError: /Users/paul/secret'),
                                   dict(classification='resolved', started_at=f'2027-01-01T01:0{index}:00.123456Z')])
-                   for index, game in enumerate(LITE)])
+                   for index, game in enumerate(GAMES)])
         self.result['cells'][2]['draw'] = dict(place=2, houses=4)
 
     def tearDown(self):
@@ -105,14 +104,14 @@ class LeaderboardTests(unittest.TestCase):
         self.assertEqual(self.request(), (200, dict(versions=VERSIONS, suite=SUITE, players=[])))
         partial = self.changed(lambda r: (r.update(status='partial'), r['cells'].__delitem__(slice(1, None))))
         self.assertEqual(self.send(partial, name='  Paul \u00a0 Muad\u2019Dib '), (200, dict(ok=True, games=1)))
-        self.assertEqual(self.send(name='Paul Muad\u2019Dib'), (200, dict(ok=True, games=len(LITE))))
+        self.assertEqual(self.send(name='Paul Muad\u2019Dib'), (200, dict(ok=True, games=len(GAMES))))
         self.assertEqual(self.send(name='Paul Muad\u2019Dib')[0], 200)
         [player] = self.players()
         self.assertEqual({key: player[key] for key in ('name', 'model', 'effort', 'program', 'live')},
                          dict(name='Paul Muad\u2019Dib', model='openai/gpt-5', effort='low', program=False, live=False))
-        self.assertEqual({game: len(tries) for game, tries in player['games'].items()}, dict.fromkeys(LITE, 1))
-        self.assertEqual(player['games'][LITE[0]], [dict(version='1.0.909', outcome='won', seconds=900, place=None, houses=None)])
-        self.assertEqual(player['games'][LITE[2]][0]['place'], 2)
+        self.assertEqual({game: len(tries) for game, tries in player['games'].items()}, dict.fromkeys(GAMES, 1))
+        self.assertEqual(player['games'][GAMES[0]], [dict(version='1.0.909', outcome='won', seconds=900, place=None, houses=None)])
+        self.assertEqual(player['games'][GAMES[2]][0]['place'], 2)
         self.assertNotIn('secret', self.store.read_text())  # Only the listed fields are kept.
 
     def test_another_try_counts_too_and_another_name_takes_the_games_along(self):
@@ -123,7 +122,7 @@ class LeaderboardTests(unittest.TestCase):
         [player] = self.players()
         self.assertEqual({len(tries) for tries in player['games'].values()}, {2})
         self.send(name='Chani')
-        self.assertEqual(sorted((player['name'], len(player['games'][LITE[0]])) for player in self.players()), [('Chani', 1), ('PAUL', 1)])
+        self.assertEqual(sorted((player['name'], len(player['games'][GAMES[0]])) for player in self.players()), [('Chani', 1), ('PAUL', 1)])
         self.send(self.changed(lambda r: r['harness'].update(name='own-program')))
         self.assertIn(True, [player['program'] for player in self.players()])
 
@@ -131,7 +130,7 @@ class LeaderboardTests(unittest.TestCase):
         self.send()
         self.send(self.changed(lambda r: (r.update(live=True), r['cells'].__delitem__(slice(1, None)),
                                           r['cells'][0]['attempts'][1].update(started_at='2027-01-02T00:00:00Z'))))
-        self.assertEqual({player['live']: len(player['games']) for player in self.players()}, {False: len(LITE), True: 1})
+        self.assertEqual({player['live']: len(player['games']) for player in self.players()}, {False: len(GAMES), True: 1})
 
     def test_older_versions_keep_their_results(self):
         old = OLDER[0]
@@ -146,7 +145,7 @@ class LeaderboardTests(unittest.TestCase):
         self.assertEqual({game: len(tries) for game, tries in answer['players'][0]['games'].items()},
                          dict.fromkeys((game['id'] for game in old['games']), 1))
         [player] = self.players()  # The latest version lists its own games, and those that did not change since.
-        self.assertEqual({game: len(tries) for game, tries in player['games'].items()}, Counter([*LITE, *kept]))
+        self.assertEqual({game: len(tries) for game, tries in player['games'].items()}, Counter([*GAMES, *kept]))
         self.assertEqual(self.request(query='?version=1.0.0')[0], 404)
 
     def test_all_versions_list_what_was_played_of_the_latest_games(self):
@@ -160,25 +159,25 @@ class LeaderboardTests(unittest.TestCase):
         [player] = answer['players']
         shown = {game: sorted(one['suite'] for one in tries) for game, tries in player['games'].items()}
         both = {game['id'] for game in SUITE['games']} & {game['id'] for game in old['games']}
-        self.assertEqual(shown, {game['id']: sorted([SUITE['version']] * (game['id'] in LITE) + [old['version']] * (game['id'] in both))
-                                 for game in SUITE['games'] if game['id'] in LITE or game['id'] in both})
-        self.assertNotIn('suite', self.players()[0]['games'][LITE[0]][0])
+        self.assertEqual(shown, {game['id']: sorted([SUITE['version']] * (game['id'] in GAMES) + [old['version']] * (game['id'] in both))
+                                 for game in SUITE['games'] if game['id'] in GAMES or game['id'] in both})
+        self.assertNotIn('suite', self.players()[0]['games'][GAMES[0]][0])
 
     def test_what_the_ais_say_is_kept_but_never_published(self):
         def said(index, obstacle='The  reports\n hide it', **changes):
-            return dict(dict(cell=LITE[index], started_at=f'2027-01-01T01:0{index}:00.123456Z', feedback=[dict(
+            return dict(dict(cell=GAMES[index], started_at=f'2027-01-01T01:0{index}:00.123456Z', feedback=[dict(
                 category='state', severity='minor', intent='See it', obstacle=obstacle, suggestion='Show it', seconds=60.5, after_game=True)]), **changes)
         feedback = [said(0), said(1, started_at='2027-01-01T05:00:00Z'), said(2, obstacle=7), dict(cell=[]), 'nonsense']
         body = dict(name='Paul', result=self.result, feedback=feedback)
         for _ in range(2):  # The game sends everything again after its next game.
-            self.assertEqual(self.request(json.dumps(body).encode()), (200, dict(ok=True, games=len(LITE), feedback=1)))
-        self.assertEqual(self.request(json.dumps(dict(body, feedback={'0': 1})).encode()), (200, dict(ok=True, games=len(LITE))))
+            self.assertEqual(self.request(json.dumps(body).encode()), (200, dict(ok=True, games=len(GAMES), feedback=1)))
+        self.assertEqual(self.request(json.dumps(dict(body, feedback={'0': 1})).encode()), (200, dict(ok=True, games=len(GAMES))))
         self.assertNotIn('hide it', json.dumps([self.request(), self.request(query='?version=all')]))
         for key in ({}, {'X-Bench-Key': 'guess'}):
             self.assertEqual(self.request(query='?feedback=1', **key)[0], 403)
         (game,) = self.request(query='?feedback=1', **{'X-Bench-Key': 'key'})[1]['games']
         self.assertEqual((game['game'], game['model'], game['outcome'], [row['obstacle'] for row in game['feedback']]),
-                         (LITE[0], 'openai/gpt-5', 'won', ['The reports hide it']))
+                         (GAMES[0], 'openai/gpt-5', 'won', ['The reports hide it']))
         self.assertNotIn('name', game)
 
     def test_unusable_results_are_refused_with_a_reason(self):
