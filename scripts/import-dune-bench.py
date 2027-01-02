@@ -19,6 +19,17 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = 'https://github.com/dunecity-project/dunecity/blob/main/docs/dune-bench/'
 CURRENT, OLDER = ROOT / 'metaserver/dune-bench-suite.json', ROOT / 'metaserver/dune-bench-older-suites.json'
+# How often a game counts in the score, by how many of the AIs on the leaderboard had won it on 2 January 2027: once for most of
+# them, double for about half or fewer, triple for about one in five or fewer. A game keeps its weight, or every score with it
+# would move; a new game gets one here.
+WEIGHTS = {
+    'penny-easy': 1, 'penny-medium': 1, 'bottleneck-brutal': 1,
+    'penny-hard': 2, 'penny-brutal': 2, 'ferryman-brutal': 2,
+    'tuono-orac-brutal': 3, 'sardaukar-outpost-brutal': 3, 'all-against-atreides-hard': 3,
+    # Only in older versions.
+    'moshpit-easiest': 1, 'chvrches-easy': 1, 'alkozeltser-easy': 1, 'tuono-orac-medium': 1, 'ferryman-medium': 1,
+    'tuono-orac-hard': 2, 'alkozeltser-medium': 3, 'alkozeltser-hard': 3, 'prometh-hard': 3,
+}
 
 
 def describe(manifest_bytes, source):
@@ -29,12 +40,14 @@ def describe(manifest_bytes, source):
     for tier in manifest['player_tests']:
         if tier not in cells:
             continue
+        if tier not in WEIGHTS:
+            raise SystemExit(f'{tier} has no weight in the score yet: add it to WEIGHTS')
         cell = cells[tier]
         enemies = [side for side in cell['roster'] if side['controller'] != 'seat']
         games.append(dict(id=tier, map=cell['map']['name'].split(' - ')[-1], level=cell['difficulty'], enemies=len(enemies),
                           allied=len(enemies) > 1 and len({side['team'] for side in enemies}) == 1,
                           ai_player=enemies[0]['controller'] == 'ai-player',
-                          limit=cell['time_limit_seconds'],
+                          limit=cell['time_limit_seconds'], weight=WEIGHTS[tier],
                           quantbot=dict(outcome=cell['expected_control']['outcome'],
                                         seconds=round(cell['expected_control']['simulated_seconds'], 1))))
     return dict(version=manifest['suite_version'], sha256=hashlib.sha256(manifest_bytes).hexdigest(), source=source, games=games)

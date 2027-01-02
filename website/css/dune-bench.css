@@ -27,9 +27,11 @@
 .bench-table tbody th { font-weight: 600; overflow-wrap: anywhere; }
 .bench-table small { display: block; color: #bbb6a9; font-size: .72rem; font-weight: 400; margin-top: 3px; }
 .bench-table thead small { white-space: nowrap; }
-.bench-table tfoot td, .bench-table tfoot th { background: #25231d; border-top: 2px solid #806b30; }
-.bench-leaderboard tbody td, .bench-leaderboard tfoot td { white-space: nowrap; }
-.bench-leaderboard tr > :nth-child(2) { min-width: 150px; }
+.bench-leaderboard tbody td { white-space: nowrap; }
+.bench-leaderboard tbody th, .bench-leaderboard thead tr:first-child > :nth-child(2) { min-width: 150px; }
+.bench-table thead .bench-group { color: var(--primary); border-left: 1px solid #806b30; border-bottom-color: #806b30; }
+.bench-table .bench-quantbot > * { background: #2b2719; }
+.bench-table .bench-unranked { padding-top: 26px; color: #c6c1b2; }
 .bench-score { font-weight: 600; font-size: 1rem; }
 .bench-won { color: #8fd694; }
 .bench-lost { color: #dedbd2; }
@@ -49,9 +51,9 @@
 @media (max-width: 780px) {
     .bench-board { padding-top: 18px; }
     .bench-table { font-size: .8rem; }
-    .bench-leaderboard tr > :nth-child(2) { position: sticky; left: 0; z-index: 1; min-width: 130px; background: var(--dark); }
-    .bench-leaderboard thead tr > :nth-child(2) { background: #242017; z-index: 2; }
-    .bench-leaderboard tfoot tr > :nth-child(2) { background: #25231d; }
+    .bench-leaderboard tbody th, .bench-leaderboard thead tr:first-child > :nth-child(2) { position: sticky; left: 0; z-index: 1; min-width: 130px; }
+    .bench-leaderboard tbody tr:not(.bench-quantbot) th { background: var(--dark); }
+    .bench-leaderboard thead tr:first-child > :nth-child(2) { z-index: 2; }
     .bench-category, .bench-copy, .bench-table-wrap { scroll-margin-top: 20px; }
 }
 @media print {

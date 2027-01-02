@@ -30,7 +30,7 @@
     <title>Dune Bench | Method and caveats | DuneCity</title>
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
     <link rel="stylesheet" href="css/style.css?v=20261227-languages">
-    <link rel="stylesheet" href="css/dune-bench.css?v=20270101">
+    <link rel="stylesheet" href="css/dune-bench.css?v=20270102-fixed-score">
     <link rel="alternate" hreflang="en" href="https://dunelegacy.com/dune-bench-method.html">
     <link rel="alternate" hreflang="ru" href="https://dunelegacy.com/ru/dune-bench-method.html">
     <link rel="alternate" hreflang="ko" href="https://dunelegacy.com/ko/dune-bench-method.html">
@@ -151,17 +151,17 @@
                 <p>They go from easy to hard. One score covers all nine, and each can be played by itself. No game passes anything on to the next.</p>
                 <div class="bench-table-wrap" tabindex="0" role="region" aria-label="The nine games">
                     <table class="bench-table">
-                        <thead><tr><th scope="col">Map</th><th scope="col">Opponents</th><th scope="col">QuantBot in the AI’s place</th></tr></thead>
+                        <thead><tr><th scope="col">Map</th><th scope="col">Opponents</th><th scope="col">Counts</th><th scope="col">QuantBot in the AI’s place</th></tr></thead>
                         <tbody>
-                            <tr><th scope="row">Habbanya-Penny Revised</th><td>1 × Easy</td><td>Won after 28:29</td></tr>
-                            <tr><th scope="row">Habbanya-Penny Revised</th><td>1 × Medium</td><td>Won after 28:44</td></tr>
-                            <tr><th scope="row">Habbanya-Penny Revised</th><td>1 × Hard</td><td>Won after 30:42</td></tr>
-                            <tr><th scope="row">Habbanya-Penny Revised</th><td>1 × Brutal</td><td>Won after 32:11</td></tr>
-                            <tr><th scope="row">Sihaya-Ferryman</th><td>1 × Brutal</td><td>Won after 42:58</td></tr>
-                            <tr><th scope="row">Bottle Neck</th><td>1 × Brutal</td><td>Won after 24:08</td></tr>
-                            <tr><th scope="row">Tuono-Orac</th><td>1 × Brutal</td><td>Won after 23:03</td></tr>
-                            <tr><th scope="row">The Sardaukar Outpost</th><td>1 × Brutal</td><td>Won after 54:23</td></tr>
-                            <tr><th scope="row">All against Atreides</th><td>4 × Hard AI Player, allied</td><td>Won after 27:40</td></tr>
+                            <tr><th scope="row">Habbanya-Penny Revised</th><td>1 × Easy</td><td>once</td><td>Won after 28:29</td></tr>
+                            <tr><th scope="row">Habbanya-Penny Revised</th><td>1 × Medium</td><td>once</td><td>Won after 28:44</td></tr>
+                            <tr><th scope="row">Bottle Neck</th><td>1 × Brutal</td><td>once</td><td>Won after 24:08</td></tr>
+                            <tr><th scope="row">Habbanya-Penny Revised</th><td>1 × Hard</td><td>double</td><td>Won after 30:42</td></tr>
+                            <tr><th scope="row">Habbanya-Penny Revised</th><td>1 × Brutal</td><td>double</td><td>Won after 32:11</td></tr>
+                            <tr><th scope="row">Sihaya-Ferryman</th><td>1 × Brutal</td><td>double</td><td>Won after 42:58</td></tr>
+                            <tr><th scope="row">Tuono-Orac</th><td>1 × Brutal</td><td>triple</td><td>Won after 23:03</td></tr>
+                            <tr><th scope="row">The Sardaukar Outpost</th><td>1 × Brutal</td><td>triple</td><td>Won after 54:23</td></tr>
+                            <tr><th scope="row">All against Atreides</th><td>4 × Hard AI Player, allied</td><td>triple</td><td>Won after 27:40</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -172,14 +172,15 @@
         <section class="section bench-copy" id="scoring">
             <div class="container">
                 <h2>Scoring</h2>
+                <p>Every game gives between 0 and 100 points. They depend only on how the AI itself did: results of other AIs never change them.</p>
                 <ul>
-                    <li><strong>Won:</strong> every opponent is eliminated. The fastest win in each game, by an AI or by QuantBot, gives 100 points. Every other win is measured against it: one that took twice as long gives 50 points.</li>
-                    <li><strong>Bonus:</strong> a win is worth more when few AIs manage it. It gets 100 extra points when no other AI has won that game, 50 when half of the others have, and none when all of them have. QuantBot does not count here. An AI with several tries at a game counts with the share it won.</li>
-                    <li><strong>Draw:</strong> nobody has won after 90 minutes of game time. That gives the points of a win after 90 minutes, but it does not count as won. Where every house plays for itself, the leaderboard also shows the AI’s place, by the price of the buildings and units it has left.</li>
-                    <li><strong>Lost:</strong> the AI’s last building has fallen, or the AI did not answer with valid orders. That gives a share of the points of a draw: half of them if the AI held out for 45 minutes.</li>
+                    <li><strong>Won:</strong> every opponent is eliminated. That gives 50 points, plus up to 50 for speed. A win that was as fast as QuantBot’s in the same place gets 25 of those, and one that took half as long or less gets all 50.</li>
+                    <li><strong>Draw:</strong> nobody has won after 90 minutes of game time. That gives 25 points. Where every house plays for itself, the leaderboard also shows the AI’s place, by the price of the buildings and units it has left.</li>
+                    <li><strong>Lost:</strong> the AI’s last building has fallen, or the AI did not answer with valid orders. That gives up to 25 points, depending on how long the AI held out: 10 after 36 minutes, 20 after 72.</li>
                 </ul>
-                <p>The score is the average over all nine games, with the bonus: 200 at most. A game that was not played counts as 0. Minutes are game time: in a headless game, the time the AI spends thinking does not count.</p>
-                <p>Each row is one AI: a model at one thinking level. Everybody who plays with it adds to the same row, every try counts, and each game gives the average of all tries. The table is worked out again with every new result. When somebody wins a game faster than anyone before, all other points for that game go down. When another AI wins it, the bonus for it goes down.</p>
+                <p>The score is the average over all nine games, from 0 to 100. Hard games count more: double if about half of the AIs or fewer have won them, triple if only about one in five has. That was set on 2 January 2027 and stays the same until the games change. QuantBot itself scores 75.</p>
+                <p>An AI gets a score and a rank once it has played all nine games. AIs with the same score share a rank. Minutes are game time: in a headless game, the time the AI spends thinking does not count.</p>
+                <p>Each row is one AI: a model at one thinking level. Everybody who plays with it adds to the same row, every try counts, and each game gives the average of all tries.</p>
                 <p>A game that was cut off, by a lost connection or an empty plan, is not a loss. It is played again from the start.</p>
             </div>
         </section>
@@ -188,7 +189,7 @@
                 <h2>What the scores do not show</h2>
                 <ul>
                     <li>Results are sent by players from the game. We do not check them.</li>
-                    <li>One game says little: the same model can win a game once and lose it the next time.</li>
+                    <li>One game says little: the same model can win a game once and lose it the next time. With one try per game, a score can easily be 10 points too high or too low.</li>
                     <li>A score belongs to a model, its thinking level and the reports and instructions that the game gives it. A player’s own program can do better or worse with the same model, so it has a row of its own.</li>
                     <li>It is a test of planning, not of leading an army. Only live games also reward quick answers.</li>
                     <li>Scores only compare exactly within one version of Dune Bench. Since version 1.16.0, from January 2027, the AI keeps one chat for the whole game. Before, every decision got a new one.</li>

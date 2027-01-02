@@ -11,6 +11,7 @@
    "allied": false,
    "ai_player": false,
    "limit": 5400,
+   "weight": 1,
    "quantbot": {
     "outcome": "won",
     "seconds": 1709.3
@@ -24,6 +25,7 @@
    "allied": false,
    "ai_player": false,
    "limit": 5400,
+   "weight": 1,
    "quantbot": {
     "outcome": "won",
     "seconds": 1724.0
@@ -37,6 +39,7 @@
    "allied": false,
    "ai_player": false,
    "limit": 5400,
+   "weight": 2,
    "quantbot": {
     "outcome": "won",
     "seconds": 1842.0
@@ -50,6 +53,7 @@
    "allied": false,
    "ai_player": false,
    "limit": 5400,
+   "weight": 2,
    "quantbot": {
     "outcome": "won",
     "seconds": 1931.8
@@ -63,6 +67,7 @@
    "allied": false,
    "ai_player": false,
    "limit": 5400,
+   "weight": 2,
    "quantbot": {
     "outcome": "won",
     "seconds": 2578.3
@@ -76,6 +81,7 @@
    "allied": false,
    "ai_player": false,
    "limit": 5400,
+   "weight": 1,
    "quantbot": {
     "outcome": "won",
     "seconds": 1448.4
@@ -89,6 +95,7 @@
    "allied": false,
    "ai_player": false,
    "limit": 5400,
+   "weight": 3,
    "quantbot": {
     "outcome": "won",
     "seconds": 1383.9
@@ -102,6 +109,7 @@
    "allied": false,
    "ai_player": false,
    "limit": 5400,
+   "weight": 3,
    "quantbot": {
     "outcome": "won",
     "seconds": 3263.3
@@ -115,6 +123,7 @@
    "allied": true,
    "ai_player": true,
    "limit": 5400,
+   "weight": 3,
    "quantbot": {
     "outcome": "won",
     "seconds": 1660.5

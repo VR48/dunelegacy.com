@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import socket
 import subprocess
@@ -32,6 +33,16 @@ class SuiteTests(unittest.TestCase):
         method = (ROOT / 'website/dune-bench-method.html').read_text()
         self.assertEqual(method.count('<th scope="row">'), len(SUITE['games']))
         self.assertIn(f"/dune-bench/{SUITE['version']}/index.json", method)
+
+    def test_every_game_counts_in_the_score_as_the_page_says(self):
+        weights = {}
+        for game in [game for suite in [SUITE, *OLDER] for game in suite['games']]:
+            self.assertIn(game['weight'], (1, 2, 3), game['id'])
+            self.assertEqual(weights.setdefault(game['id'], game['weight']), game['weight'], game['id'])
+        method = (ROOT / 'website/dune-bench-method.html').read_text()
+        rows = re.findall(r'<th scope="row">(.+?)</th><td>\d × (\w+).*?</td><td>(\w+)</td>', method)
+        self.assertEqual(sorted(rows), sorted((game['map'], game['level'].capitalize(), {1: 'once', 2: 'double', 3: 'triple'}[game['weight']])
+                                              for game in SUITE['games']))
 
     def test_every_version_is_listed_once_newest_first(self):
         self.assertEqual(VERSIONS, sorted(set(VERSIONS), key=lambda text: [int(part) for part in text.split('.')], reverse=True))
@@ -185,7 +196,7 @@ class LeaderboardTests(unittest.TestCase):
             'finished yet': lambda r: r.update(cells=[]),
             'outcome': lambda r: r['cells'][0].update(outcome='victory'),
             'valid time': lambda r: r['cells'][1].update(simulated_seconds='long'),
-            'no valid time': lambda r: r['cells'][0].update(simulated_seconds=60),  # A win: it would set everybody's points.
+            'no valid time': lambda r: r['cells'][0].update(simulated_seconds=60),  # A win: no real one is that fast.
             'start time': lambda r: r['cells'][0].update(attempts=[]),
             'Update Dune City': lambda r: r['suite'].update(version='1.11.0'),
             'does not know': lambda r: r['suite'].update(manifest_sha256='0' * 64),

@@ -85,6 +85,7 @@ const EXACT = {
     'Your sponsored feature is now': '您赞助的功能现已发布于',
     // Dune Bench
     'Rank': '排名', 'Model': '模型', 'Win': '获胜', 'Loss': '落败', 'Draw': '平局', 'no valid orders': '没有有效命令', 'Own program': '自制程序', 'No results yet.': '暂无结果。',
+    'Score': '总分', 'out of 100': '满分 100', 'Counts once': '按一倍计算', 'Counts double': '按两倍计算', 'Counts triple': '按三倍计算',
     'For comparison: the game’s own AI in the same place': '对照：游戏自带 AI 在同一位置的结果',
     'The leaderboard could not be loaded. Please try again later.': '无法加载排行榜，请稍后再试。',
 };
@@ -180,7 +181,8 @@ const RULES = [
     // Dune Bench
     ['(\\d+) × (Easiest|Easy|Medium|Hard|Brutal)( AI Player)?(, allied)?', (a, b, c, d) => `${a} × ${c ? 'AI Player ' : ''}${LEVEL[b]}${d ? '（同盟）' : ''}`],
     ['([\\d.]+) \\(latest\\)', a => `${a}（最新）`],
-    ['(\\d+) played', a => `已玩 ${a} 局`], ['(Win|Loss|Draw) (\\d+:\\d\\d)', (a, b) => `${EXACT[a]} ${b}`], ['(\\d+) points?', a => `${a} 分`], ['\\+(\\d+) bonus', a => `奖励 +${a}`], ['([\\d.,]+) of (\\d+) AIs won', (a, b) => `获胜：${b} 个 AI 中 ${a} 个`], ['([\\d.,]+) of (\\d+) won', (a, b) => `${b} 局胜 ${a} 局`], ['place (\\d+) of (\\d+)', (a, b) => `${b} 个家族中第 ${a} 名`],
+    ['(Win|Loss|Draw) (\\d+:\\d\\d)', (a, b) => `${EXACT[a]} ${b}`], ['([\\d.,]+) of (\\d+) AIs won', (a, b) => `获胜：${b} 个 AI 中 ${a} 个`], ['([\\d.,]+) of (\\d+) won', (a, b) => `${b} 局胜 ${a} 局`], ['place (\\d+) of (\\d+)', (a, b) => `${b} 个家族中第 ${a} 名`],
+    ['(\\d+) to play', a => `还剩 ${a} 局`], ['No rank until all (\\d+) games are played', a => `玩完全部 ${a} 局后才有排名`],
     ['fastest (.+)', a => `最快 ${a}`], ['longest (.+)', a => `最久 ${a}`], ['(\\w+) thinking', a => `思考强度：${THINKING[a] || a}`], [`${N} games played`, a => `共 ${a} 局`],
     ['Version ([\\d., ]+)', a => `版本 ${a}`], ['version ([\\d.]+)', a => `版本 ${a}`], [`${N} games shown`, a => `显示 ${a} 局`],
 ].map(([source, target]) => [new RegExp(`^${source}$`), target]);
