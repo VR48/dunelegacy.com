@@ -113,7 +113,7 @@
         return add(row, 'td', `${word} ${clock(seconds)}`, [...scored, note, older], shown(kind));
     }
 
-    /** Fills one leaderboard with the AIs of these players and QuantBot, ranked by the largest test. Returns how many games it shows. */
+    /** Fills one leaderboard with the AIs of these players and QuantBot, ranked by their score. Returns how many games it shows. */
     function fill(table, suite, players, versions) {
         const rows = byAI(players, versions);
         const reference = {model: 'QuantBot', games: Object.fromEntries(suite.games.map(game => [game.id, [{...game.quantbot}]]))};
@@ -123,17 +123,16 @@
             const played = rows.filter(ai => ai.games[id]).map(ai => points(ai.games[id]));
             return [id, played.length ? Math.max(...played) : Infinity];
         }));
-        const sets = Object.entries(suite.tests).sort((a, b) => b[1].length - a[1].length);
         const [head] = table.tHead.rows;
         const [body] = table.tBodies;
-        /** The average points and bonus over a test's games, one that was not played counting as 0. Several tries at a game count as their average. */
-        function standing(ai, games) {
-            const played = games.filter(id => ai.games[id]);
-            const sum = value => played.reduce((total, id) => total + value(ai.games[id]), 0);
+        /** The average points and bonus over all games, one that was not played counting as 0. Several tries at a game count as their average. */
+        function standing(ai) {
+            const played = suite.games.filter(({id}) => ai.games[id]);
+            const sum = value => played.reduce((total, {id}) => total + value(ai.games[id]), 0);
             return {
                 played: played.length,
                 wins: sum(winRate),
-                score: sum(tries => average(tries.map(game => game.points + game.bonus))) / games.length,
+                score: sum(tries => average(tries.map(game => game.points + game.bonus))) / suite.games.length,
             };
         }
         function addRow(ai, rank, details) {
@@ -144,50 +143,31 @@
             const tries = Object.values(ai.games).flat();
             const names = [...new Set(tries.map(game => game.player))];
             if (names[0]) add(model, 'small', name(names.slice(0, 3).join(', ') + (names.length > 3 ? ` +${names.length - 3}` : '')));
-            const played = versions.filter(version => tries.some(({suite}) => suite === version));
-            if (played.length) add(model, 'small', `Version ${played.join(', ')}`);
-            for (const [, games] of sets) {
-                const {played, wins, score} = standing(ai, games);
-                add(row, 'td', score.toFixed(1), [`${counted(wins)} of ${games.length} won`,
-                    played < games.length && `${played} played`], 'bench-score');
-            }
+            const from = versions.filter(version => tries.some(({suite}) => suite === version));
+            if (from.length) add(model, 'small', `Version ${from.join(', ')}`);
+            const {played, wins, score} = standing(ai);
+            add(row, 'td', score.toFixed(1), [`${counted(wins)} of ${suite.games.length} won`,
+                played < suite.games.length && `${played} played`], 'bench-score');
             for (const {id} of suite.games) {
                 const tries = ai.games[id];
-                addTries(row, tries, played[0], tries && (ai === reference ? points(tries) > best[id] : points(tries) === best[id]));
+                addTries(row, tries, from[0], tries && (ai === reference ? points(tries) > best[id] : points(tries) === best[id]));
             }
             return row;
-        }
-        function rankBy(chosen) {
-            const [, games] = sets[chosen];
-            const order = rows.map(ai => ({ai, ...standing(ai, games)}))
-                .sort((a, b) => b.score - a.score || a.ai.model.localeCompare(b.ai.model));
-            body.replaceChildren(...order.map(({ai}, index) => addRow(ai, String(index + 1),
-                ai.program ? 'Own program' : `${capital(thinking(ai).level)} thinking`)));
-            if (!rows.length) add(body.insertRow(), 'td', 'No results yet.').colSpan = head.children.length;
-            head.querySelectorAll('button').forEach((button, index) => {
-                if (index === chosen) button.parentElement.setAttribute('aria-sort', 'descending');
-                else button.parentElement.removeAttribute('aria-sort');
-            });
         }
         head.replaceChildren();
         add(head, 'th', 'Rank');
         add(head, 'th', 'Model');
-        sets.forEach(([test, games], index) => {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.textContent = capital(test);
-            button.translate = false;
-            button.addEventListener('click', () => rankBy(index));
-            add(head, 'th', button, `${games.length} games`);
-        });
+        add(head, 'th', 'Score', `${suite.games.length} games`);
         for (const game of suite.games) {
             const played = rows.filter(ai => ai.games[game.id]);
             add(head, 'th', game.map, [`${game.enemies} × ${capital(game.level)}${game.ai_player ? ' AI Player' : ''}${game.allied ? ', allied' : ''}`,
                 played.length && `${counted(played.reduce((sum, ai) => sum + winRate(ai.games[game.id]), 0))} of ${played.length} AIs won`]);
         }
-        // The largest test that somebody has played completely: in a larger one, fewer games played would look like losses.
-        const complete = sets.findIndex(([, games]) => rows.some(ai => games.every(id => ai.games[id])));
-        rankBy(complete < 0 ? sets.length - 1 : complete);
+        const order = rows.map(ai => ({ai, score: standing(ai).score}))
+            .sort((a, b) => b.score - a.score || a.ai.model.localeCompare(b.ai.model));
+        body.replaceChildren(...order.map(({ai}, index) => addRow(ai, String(index + 1),
+            ai.program ? 'Own program' : `${capital(thinking(ai).level)} thinking`)));
+        if (!rows.length) add(body.insertRow(), 'td', 'No results yet.').colSpan = head.children.length;
         table.tFoot.replaceChildren(addRow(reference, '', 'For comparison: the game’s own AI in the same place'));
         return rows.flatMap(ai => Object.values(ai.games)).flat().length;
     }

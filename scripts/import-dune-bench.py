@@ -22,10 +22,9 @@ CURRENT, OLDER = ROOT / 'metaserver/dune-bench-suite.json', ROOT / 'metaserver/d
 
 
 def describe(manifest_bytes, source):
-    """What the leaderboard has to know of one version: its tests, and every game with QuantBot's own result."""
+    """What the leaderboard has to know of one version: every game with QuantBot's own result."""
     manifest = json.loads(manifest_bytes)
     cells = {cell['id']: cell for cell in manifest['cells']}
-    tests = {tier: [cell for cell in cells if tier in cells[cell]['tiers']] for tier in manifest['player_tests']}
     games = []
     for tier in manifest['player_tests']:
         if tier not in cells:
@@ -38,8 +37,7 @@ def describe(manifest_bytes, source):
                           limit=cell['time_limit_seconds'],
                           quantbot=dict(outcome=cell['expected_control']['outcome'],
                                         seconds=round(cell['expected_control']['simulated_seconds'], 1))))
-    return dict(version=manifest['suite_version'], sha256=hashlib.sha256(manifest_bytes).hexdigest(), source=source,
-                tests={tier: ids for tier, ids in tests.items() if tier not in cells}, games=games)
+    return dict(version=manifest['suite_version'], sha256=hashlib.sha256(manifest_bytes).hexdigest(), source=source, games=games)
 
 
 def settings(manifest_bytes, game):
@@ -93,9 +91,7 @@ def main():
     guide = git('show', f'{options.commit}:docs/dune-bench/AGENTS.md').decode()
     guide = re.sub(r'\]\((?!https?:|#)', '](' + DOCS, guide)   # its neighbours are only in the game repository
     (ROOT / 'website/dune-bench/AGENTS.md').write_text(guide)
-    print(f"Dune Bench {version} from {options.commit[:9]}: {len(suite['games'])} games, "
-          + ', '.join(f'{tier} {len(ids)}' for tier, ids in suite['tests'].items())
-          + f"; older versions: {', '.join(known['version'] for known in before)}")
+    print(f"Dune Bench {version} from {options.commit[:9]}: {len(suite['games'])} games; older versions: {', '.join(known['version'] for known in before)}")
 
 
 if __name__ == '__main__':
