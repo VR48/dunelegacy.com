@@ -159,7 +159,7 @@
                             <tr><th scope="row">Bottle Neck</th><td>1 × Brutal</td><td>Lite and Medium</td><td>Won after 24:08</td></tr>
                             <tr><th scope="row">Tuono-Orac</th><td>1 × Brutal</td><td>Lite and Medium</td><td>Won after 23:03</td></tr>
                             <tr><th scope="row">The Sardaukar Outpost</th><td>1 × Brutal</td><td>Medium only</td><td>Won after 54:23</td></tr>
-                            <tr><th scope="row">All against Atreides</th><td>4 × Hard AI Player, allied</td><td>Medium only, counts double</td><td>Won after 27:40</td></tr>
+                            <tr><th scope="row">All against Atreides</th><td>4 × Hard AI Player, allied</td><td>Medium only</td><td>Won after 27:40</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -172,11 +172,12 @@
                 <h2>Scoring</h2>
                 <ul>
                     <li><strong>Won:</strong> every opponent is eliminated. The fastest win in each game, by an AI or by QuantBot, gives 100 points. Every other win is measured against it: one that took twice as long gives 50 points.</li>
+                    <li><strong>Bonus:</strong> a win is worth more when few AIs manage it. It gets 100 extra points when no other AI has won that game, 50 when half of the others have, and none when all of them have. QuantBot does not count here. An AI with several tries at a game counts with the share it won.</li>
                     <li><strong>Draw:</strong> nobody has won after 90 minutes of game time. That gives the points of a win after 90 minutes, but it does not count as won. Where every house plays for itself, the leaderboard also shows the AI’s place, by the price of the buildings and units it has left.</li>
                     <li><strong>Lost:</strong> the AI’s last building has fallen, or the AI did not answer with valid orders. That gives a share of the points of a draw: half of them if the AI held out for 45 minutes.</li>
                 </ul>
-                <p>The score of a test is the average over all its games. All against Atreides counts double. A game that was not played counts as 0. Minutes are game time: in a headless game, the time the AI spends thinking does not count.</p>
-                <p>Each row is one AI: a model at one thinking level. Everybody who plays with it adds to the same row, every try counts, and each game gives the average of all tries. The table is worked out again with every new result. When somebody wins a game faster than anyone before, all other points for that game go down.</p>
+                <p>The score of a test is the average over all its games, with the bonus: 200 at most. A game that was not played counts as 0. Minutes are game time: in a headless game, the time the AI spends thinking does not count.</p>
+                <p>Each row is one AI: a model at one thinking level. Everybody who plays with it adds to the same row, every try counts, and each game gives the average of all tries. The table is worked out again with every new result. When somebody wins a game faster than anyone before, all other points for that game go down. When another AI wins it, the bonus for it goes down.</p>
                 <p>A game that was cut off, by a lost connection or an empty plan, is not a loss. It is played again from the start.</p>
             </div>
         </section>

@@ -84,7 +84,7 @@ const EXACT = {
     'Your payment is confirmed. The GitHub issue for your feature will be created within a few minutes and listed below.': '결제가 확인되었습니다. 요청하신 기능의 GitHub 이슈가 몇 분 내에 생성되어 아래에 표시됩니다.',
     'Your sponsored feature is now': '후원하신 기능이 등록되었습니다:',
     // Dune Bench
-    'Rank': '순위', 'Model': '모델', 'Win': '승리', 'Loss': '패배', 'Draw': '무승부', 'no valid orders': '유효한 명령 없음', 'Own program': '직접 만든 프로그램', 'No results yet.': '아직 결과가 없습니다.', 'counts double': '두 배로 반영',
+    'Rank': '순위', 'Model': '모델', 'Win': '승리', 'Loss': '패배', 'Draw': '무승부', 'no valid orders': '유효한 명령 없음', 'Own program': '직접 만든 프로그램', 'No results yet.': '아직 결과가 없습니다.',
     'For comparison: the game’s own AI in the same place': '비교: 같은 자리에서 게임 자체 AI가 낸 결과',
     'The leaderboard could not be loaded. Please try again later.': '순위표를 불러올 수 없습니다. 나중에 다시 시도하세요.',
 };
@@ -181,7 +181,7 @@ const RULES = [
     // Dune Bench
     ['(\\d+) × (Easiest|Easy|Medium|Hard|Brutal)( AI Player)?(, allied)?', (a, b, c, d) => `${a} × ${b}${c ? ' AI Player' : ''}${d ? ', 동맹' : ''}`],
     ['([\\d.]+) \\(latest\\)', a => `${a} (최신)`],
-    ['(\\d+) played', a => `${a}판 플레이`], ['(Win|Loss|Draw) (\\d+:\\d\\d)', (a, b) => `${EXACT[a]} ${b}`], ['(\\d+) points?', a => `${a}점`], ['([\\d.,]+) of (\\d+) won', (a, b) => `${b}판 중 ${a}판 승리`], ['place (\\d+) of (\\d+)', (a, b) => `${b}개 가문 중 ${a}위`],
+    ['(\\d+) played', a => `${a}판 플레이`], ['(Win|Loss|Draw) (\\d+:\\d\\d)', (a, b) => `${EXACT[a]} ${b}`], ['(\\d+) points?', a => `${a}점`], ['\\+(\\d+) bonus', a => `보너스 +${a}`], ['([\\d.,]+) of (\\d+) AIs won', (a, b) => `승리: AI ${b}개 중 ${a}개`], ['([\\d.,]+) of (\\d+) won', (a, b) => `${b}판 중 ${a}판 승리`], ['place (\\d+) of (\\d+)', (a, b) => `${b}개 가문 중 ${a}위`],
     ['fastest (.+)', a => `최단 ${a}`], ['longest (.+)', a => `최장 ${a}`], ['(\\w+) thinking', a => `사고 수준: ${THINKING[a] || a}`], [`${N} games played`, a => `${a}게임 플레이됨`],
     ['Version ([\\d., ]+)', a => `버전 ${a}`], ['version ([\\d.]+)', a => `버전 ${a}`], [`${N} games shown`, a => `${a}게임 표시`],
 ].map(([source, target]) => [new RegExp(`^${source}$`), target]);
