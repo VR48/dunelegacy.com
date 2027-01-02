@@ -85,7 +85,7 @@ const EXACT = {
     'Your sponsored feature is now': 'Votre fonctionnalité parrainée est maintenant',
     // Dune Bench
     'Rank': 'Rang', 'Model': 'Modèle', 'Win': 'Victoire', 'Loss': 'Défaite', 'Draw': 'Nul', 'no valid orders': 'aucun ordre valide', 'Own program': 'Programme personnel', 'No results yet.': 'Aucun résultat pour l’instant.',
-    'Score': 'Score', 'out of 100': 'sur 100', 'Counts once': 'Comptent une fois', 'Counts double': 'Comptent double', 'Counts triple': 'Comptent triple',
+    'Score': 'Score',
     'For comparison: the game’s own AI in the same place': 'Pour comparer : l’IA du jeu à la même place',
     'The leaderboard could not be loaded. Please try again later.': 'Impossible de charger le classement. Veuillez réessayer plus tard.',
 };
@@ -188,7 +188,7 @@ const RULES = [
     ['(\\d+) × (Easiest|Easy|Medium|Hard|Brutal)( AI Player)?(, allied)?', (a, b, c, d) => `${a} × ${c ? 'AI Player ' : ''}${LEVEL[b]}${d ? ', alliés' : ''}`],
     ['([\\d.]+) \\(latest\\)', a => `${a} (la plus récente)`],
     ['(Win|Loss|Draw) (\\d+:\\d\\d)', (a, b) => `${EXACT[a]} ${b}`], ['([\\d.,]+) of (\\d+) AIs won', (a, b) => `Victoires : ${a} IA sur ${b}`], ['([\\d.,]+) of (\\d+) won', (a, b) => `${a} gagnées sur ${b}`], ['place (\\d+) of (\\d+)', (a, b) => `place ${a} sur ${b}`],
-    ['(\\d+) to play', a => `${a} à jouer`], ['No rank until all (\\d+) games are played', a => `Pas de rang tant que les ${a} parties ne sont pas jouées`],
+    ['Win: (\\d+) points', a => `Victoire : ${a} points`], ['(\\d+) to play', a => `${a} à jouer`], ['No rank until all (\\d+) games are played', a => `Pas de rang tant que les ${a} parties ne sont pas jouées`],
     ['fastest (.+)', a => `la plus rapide ${a}`], ['longest (.+)', a => `la plus longue ${a}`], ['(\\w+) thinking', a => `Réflexion ${THINKING[a] || a}`], [`${N} games played`, a => many(a, ['partie jouée', 'parties jouées'])],
     ['Version ([\\d., ]+)', a => `Version ${a}`], ['version ([\\d.]+)', a => `version ${a}`], [`${N} games shown`, a => many(a, ['partie affichée', 'parties affichées'])],
 ].map(([source, target]) => [new RegExp(`^${source}$`), target]);
