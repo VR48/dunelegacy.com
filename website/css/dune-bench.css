@@ -36,6 +36,7 @@
 .bench-won { color: #8fd694; }
 .bench-lost { color: #dedbd2; }
 .bench-draw { color: #f5d88c; }
+.bench-table td.bench-best { background: #3a3012; box-shadow: inset 0 0 0 2px var(--primary); }
 
 .bench-hero { padding: 36px 0; }
 .bench-copy { scroll-margin-top: 180px; }
