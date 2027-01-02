@@ -8,6 +8,9 @@
  * dune-bench-older-suites.json) and keeps nothing but the fields in benchGames. Live games, which do not wait for the
  * AI, are listed apart from the others.
  * To take a game down, delete it from results.json in the data folder.
+ *
+ * A result may bring "feedback": what the AI said about the game's interface in these games. It is kept apart in
+ * feedback.json and never published. Only GET ?feedback=1 with the key of scripts/dune-bench-feedback.ts reads it.
  */
 declare(strict_types=1);
 
@@ -16,6 +19,8 @@ const BENCH_POSTS_PER_HOUR = 60;     // per address; one full test sends a resul
 const BENCH_POSTS_PER_DAY = 1000;    // everybody together
 const BENCH_MAX_GAMES = 20000;
 const BENCH_FASTEST_WIN = 120;       // seconds; no real win comes near it, and the fastest win sets everybody's points
+const BENCH_MAX_FEEDBACK = 5000;     // games; the oldest go first
+const BENCH_FEEDBACK_KEY = 'b73bc5240960cc8f2b00e29ff40576bb82993618b098addb2e9e593cde4e0afa'; // SHA-256 of the key
 const BENCH_HARNESSES = ['agent-seat-informed', 'agent-seat-reference']; // The game's own. Any other name is a player's program.
 
 final class BenchRefusal extends RuntimeException {}
@@ -40,8 +45,7 @@ function benchNumber($value, float $highest): ?float {
 }
 
 /** The finished games of a submission, or a BenchRefusal that tells the player why not. */
-function benchGames(string $body, array $suites): array {
-    $sent = json_decode($body, true, 64);
+function benchGames($sent, array $suites): array {
     $result = is_array($sent) ? ($sent['result'] ?? null) : null;
     if (!is_array($result) || ($result['schema_version'] ?? null) !== 1) throw new BenchRefusal('This is not a Dune Bench result.', 400);
     $version = benchText($result['suite']['version'] ?? null, '/^\d{1,4}\.\d{1,4}\.\d{1,4}$/D', 'Dune Bench version');
@@ -133,19 +137,47 @@ function benchKey(array $game): string {
     return implode("\0", [$game['suite'], $game['game'], $game['model'], $game['effort'], $game['started_at']]);
 }
 
-/** Adds a submission; returns how many games it had. */
-function benchSubmit(string $directory, array $suites, string $body, string $address): int {
+/** What the AI said about the interface in these games, by game. Anything that is not as the game sends it is left out. */
+function benchFeedback($sent, array $games): array {
+    $known = [];
+    foreach ($games as $game) $known[$game['game'] . ' ' . $game['started_at']] = $game;
+    $text = fn($value, int $length) => is_string($value) && preg_match("/^.{1,$length}/us", trim((string)preg_replace('/[\p{C}\s]+/u', ' ', $value)), $short) ? $short[0] : null;
+    $found = [];
+    foreach (is_array($sent) && is_array($sent['feedback'] ?? null) ? $sent['feedback'] : [] as $report) {
+        $game = is_array($report) && is_string($report['cell'] ?? null) && is_string($report['started_at'] ?? null)
+            ? $known[$report['cell'] . ' ' . $report['started_at']] ?? null : null;
+        if (!$game) continue;
+        $rows = [];
+        foreach (array_slice(is_array($report['feedback'] ?? null) ? array_values($report['feedback']) : [], 0, 8) as $row) {
+            if (!is_array($row) || !($obstacle = $text($row['obstacle'] ?? null, 600))) continue;
+            $rows[] = ['category' => $text($row['category'] ?? null, 20), 'severity' => $text($row['severity'] ?? null, 20),
+                'intent' => $text($row['intent'] ?? null, 600), 'obstacle' => $obstacle, 'suggestion' => $text($row['suggestion'] ?? null, 600),
+                'seconds' => benchNumber($row['seconds'] ?? null, 1e6), 'after_game' => ($row['after_game'] ?? false) === true];
+        }
+        if ($rows) $found[benchKey($game)] = array_diff_key($game, ['name' => 1]) + ['feedback' => $rows];
+    }
+    return $found;
+}
+
+/** Adds a submission; returns how many games it had, and how many of them with feedback. */
+function benchSubmit(string $directory, array $suites, string $body, string $address): array {
     $lock = fopen("$directory/lock", 'c');
     if ($lock === false || !flock($lock, LOCK_EX)) throw new RuntimeException('Cannot lock the results');
     try {
         benchAllow($directory, $address);
-        $sent = benchGames($body, $suites);
+        $submission = json_decode($body, true, 64);
+        $sent = benchGames($submission, $suites);
         $games = [];
         foreach (benchRead("$directory/results.json", ['games' => []])['games'] as $game) $games[benchKey($game)] = $game;
         foreach ($sent as $game) $games[benchKey($game)] = $game;
         if (count($games) > BENCH_MAX_GAMES) throw new RuntimeException('The list of results is full');
         benchWrite("$directory/results.json", ['games' => array_values($games)]);
-        return count($sent);
+        if ($feedback = benchFeedback($submission, $sent)) {
+            $all = $feedback + benchRead("$directory/feedback.json", []);
+            uasort($all, fn($a, $b) => strcmp($b['started_at'], $a['started_at']));
+            benchWrite("$directory/feedback.json", array_slice($all, 0, BENCH_MAX_FEEDBACK, true));
+        }
+        return ['games' => count($sent)] + ($feedback ? ['feedback' => count($feedback)] : []);
     } finally {
         fclose($lock);
     }
@@ -189,7 +221,11 @@ try {
     $directory = (getenv('DATA_DIR') ?: '/var/www/data') . '/dune-bench';
     $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
     $suites = benchSuites();
-    if ($method === 'GET' || $method === 'HEAD') {
+    if ($method === 'GET' && isset($_GET['feedback'])) {
+        $key = hash('sha256', (string)($_SERVER['HTTP_X_BENCH_KEY'] ?? ''));
+        if (hash_equals(getenv('BENCH_FEEDBACK_KEY') ?: BENCH_FEEDBACK_KEY, $key)) benchAnswer(200, ['games' => array_values(benchRead("$directory/feedback.json", []))]);
+        else benchAnswer(403, ['error' => 'This list is private.']);
+    } elseif ($method === 'GET' || $method === 'HEAD') {
         $version = $_GET['version'] ?? $suites[0]['version'];
         $all = $version === 'all';
         $suite = $all ? $suites[0] : (is_string($version) ? benchSuite($suites, $version) : null);
@@ -204,7 +240,7 @@ try {
         $body = (string)file_get_contents('php://input', false, null, 0, BENCH_MAX_BYTES + 1);
         if (strlen($body) > BENCH_MAX_BYTES) throw new BenchRefusal('The result is too large.', 413);
         if (!is_dir($directory) && !@mkdir($directory, 0770, true) && !is_dir($directory)) throw new RuntimeException("Cannot create $directory");
-        benchAnswer(200, ['ok' => true, 'games' => benchSubmit($directory, $suites, $body, $_SERVER['REMOTE_ADDR'] ?? '')]);
+        benchAnswer(200, ['ok' => true] + benchSubmit($directory, $suites, $body, $_SERVER['REMOTE_ADDR'] ?? ''));
     }
 } catch (BenchRefusal $refusal) {
     benchAnswer($refusal->getCode(), ['error' => $refusal->getMessage()]);
