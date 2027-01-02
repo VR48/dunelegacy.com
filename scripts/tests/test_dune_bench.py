@@ -55,7 +55,7 @@ class LeaderboardTests(unittest.TestCase):
             probe.bind(('127.0.0.1', 0))
             self.port = probe.getsockname()[1]
         self.server = subprocess.Popen(['php', '-S', f'127.0.0.1:{self.port}', '-t', str(ROOT / 'metaserver')],
-                                       env={**os.environ, 'DATA_DIR': self.temp.name},
+                                       env={**os.environ, 'DATA_DIR': self.temp.name, 'BENCH_FEEDBACK_KEY': hashlib.sha256(b'key').hexdigest()},
                                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(100):
             try:
@@ -163,6 +163,23 @@ class LeaderboardTests(unittest.TestCase):
         self.assertEqual(shown, {game['id']: sorted([SUITE['version']] * (game['id'] in LITE) + [old['version']] * (game['id'] in both))
                                  for game in SUITE['games'] if game['id'] in LITE or game['id'] in both})
         self.assertNotIn('suite', self.players()[0]['games'][LITE[0]][0])
+
+    def test_what_the_ais_say_is_kept_but_never_published(self):
+        def said(index, obstacle='The  reports\n hide it', **changes):
+            return dict(dict(cell=LITE[index], started_at=f'2027-01-01T01:0{index}:00.123456Z', feedback=[dict(
+                category='state', severity='minor', intent='See it', obstacle=obstacle, suggestion='Show it', seconds=60.5, after_game=True)]), **changes)
+        feedback = [said(0), said(1, started_at='2027-01-01T05:00:00Z'), said(2, obstacle=7), dict(cell=[]), 'nonsense']
+        body = dict(name='Paul', result=self.result, feedback=feedback)
+        for _ in range(2):  # The game sends everything again after its next game.
+            self.assertEqual(self.request(json.dumps(body).encode()), (200, dict(ok=True, games=len(LITE), feedback=1)))
+        self.assertEqual(self.request(json.dumps(dict(body, feedback={'0': 1})).encode()), (200, dict(ok=True, games=len(LITE))))
+        self.assertNotIn('hide it', json.dumps([self.request(), self.request(query='?version=all')]))
+        for key in ({}, {'X-Bench-Key': 'guess'}):
+            self.assertEqual(self.request(query='?feedback=1', **key)[0], 403)
+        (game,) = self.request(query='?feedback=1', **{'X-Bench-Key': 'key'})[1]['games']
+        self.assertEqual((game['game'], game['model'], game['outcome'], [row['obstacle'] for row in game['feedback']]),
+                         (LITE[0], 'openai/gpt-5', 'won', ['The reports hide it']))
+        self.assertNotIn('name', game)
 
     def test_unusable_results_are_refused_with_a_reason(self):
         cases = {
