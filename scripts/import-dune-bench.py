@@ -19,9 +19,9 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = 'https://github.com/dunecity-project/dunecity/blob/main/docs/dune-bench/'
 CURRENT, OLDER = ROOT / 'metaserver/dune-bench-suite.json', ROOT / 'metaserver/dune-bench-older-suites.json'
-# How often a game counts in the score, by how many of the AIs on the leaderboard had won it on 2 January 2027: once for most of
-# them, double for about half or fewer, triple for about one in five or fewer. A game keeps its weight, or every score with it
-# would move; a new game gets one here.
+# How few AIs win a game, which decides the points for a win (WIN in website/js/dune-bench.js). On 2 January 2027 about three in
+# four of the AIs on the leaderboard had won those with a 1, two in five those with a 2 and one in seven those with a 3. A game
+# keeps its weight, or every score with it would move; a new game gets one here.
 WEIGHTS = {
     'penny-easy': 1, 'penny-medium': 1, 'bottleneck-brutal': 1,
     'penny-hard': 2, 'penny-brutal': 2, 'ferryman-brutal': 2,
@@ -41,7 +41,7 @@ def describe(manifest_bytes, source):
         if tier not in cells:
             continue
         if tier not in WEIGHTS:
-            raise SystemExit(f'{tier} has no weight in the score yet: add it to WEIGHTS')
+            raise SystemExit(f'{tier} has no weight yet: add it to WEIGHTS')
         cell = cells[tier]
         enemies = [side for side in cell['roster'] if side['controller'] != 'seat']
         games.append(dict(id=tier, map=cell['map']['name'].split(' - ')[-1], level=cell['difficulty'], enemies=len(enemies),

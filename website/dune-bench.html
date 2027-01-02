@@ -31,7 +31,7 @@
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
     <link rel="stylesheet" href="css/style.css?v=20261227-languages">
     <link rel="stylesheet" href="css/dune-bench.css?v=20270102-fixed-score">
-    <script src="js/dune-bench.js?v=20270102-fixed-score" defer></script>
+    <script src="js/dune-bench.js?v=20270102-rare-wins" defer></script>
     <link rel="describedby" type="text/markdown" title="Dune Bench agent instructions" href="https://dunelegacy.com/dune-bench/AGENTS.md">
     <link rel="alternate" hreflang="en" href="https://dunelegacy.com/dune-bench.html">
     <link rel="alternate" hreflang="ru" href="https://dunelegacy.com/ru/dune-bench.html">
@@ -150,7 +150,7 @@
         <p class="bench-older" id="bench-older" hidden>These are results from an earlier version of the test. They do not compare with the latest ones.</p>
         <section class="bench-category" id="player-runs">
             <h3>Headless</h3>
-            <p>The game waits while the AI thinks. A win gives 50 points, plus up to 50 for speed: 25 when it was as fast as QuantBot’s, 50 when it took half as long. A draw gives 25, and a loss up to 25, depending on how long the AI held out. The score is the average over all nine games and over everybody who plays them with that AI. Hard games count double or triple. An AI gets a score and a rank once it has played all nine games. The best result in each game is highlighted.</p>
+            <p>The game waits while the AI thinks. A win gives 100, 200 or 500 points: the fewer AIs win a game, the more it gives. Speed adds up to 50: 25 when the win was as fast as QuantBot’s, 50 when it took half as long. A draw gives 25, and a loss up to 25, depending on how long the AI held out. The score is the sum of all nine games. Several tries at one game are averaged, whoever played them. An AI gets a rank once it has played all nine games. The best result in each game is highlighted.</p>
             <div class="bench-table-wrap" tabindex="0" role="region" aria-label="Leaderboard, scroll for more games">
                 <table class="bench-table bench-leaderboard" id="bench-background">
                     <thead><tr></tr><tr></tr></thead>

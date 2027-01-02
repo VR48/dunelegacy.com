@@ -9,8 +9,8 @@
     /** The share of these tries that was won, and a sum of such shares as text. */
     const winRate = tries => average(tries.map(game => won(game) ? 1 : 0));
     const counted = wins => wins.toLocaleString('en-GB', {maximumFractionDigits: 1});
-    /** How often a game counts in the score. */
-    const COUNTS = {1: 'Counts once', 2: 'Counts double', 3: 'Counts triple'};
+    /** The points for a win, by the weight of the game: the fewer AIs win it, the more. */
+    const WIN = {1: 100, 2: 200, 3: 500};
 
     /** "Claude Sonnet 5.6" for claude-sonnet-5-6. A name that is not a plain model ID stays as it is. */
     function modelName(id) {
@@ -68,27 +68,23 @@
     }
 
     /**
-     * The points of one try, from 0 to 100. A win gives 50, and up to 50 more for speed: 25 when it was as fast as QuantBot's in
+     * The points of one try. A win gives those of the game, and up to 50 more for speed: 25 when it was as fast as QuantBot's in
      * the same place, 50 when it took half as long. A draw gives 25, and a loss a share of that, by how long the AI held out.
      * No other AI's games change them. QuantBot did not win three games of older versions: there, half the time limit stands in
      * for its time.
      */
-    function points({limit, quantbot}, {outcome, seconds}) {
-        if (outcome === 'won') return 50 + Math.min(50, 25 * (won(quantbot) ? quantbot.seconds : limit / 2) / seconds);
+    function points({weight, limit, quantbot}, {outcome, seconds}) {
+        if (outcome === 'won') return WIN[weight] + Math.min(50, 25 * (won(quantbot) ? quantbot.seconds : limit / 2) / seconds);
         return outcome === 'time_limit' ? 25 : 25 * Math.min(1, seconds / limit);
     }
 
-    /**
-     * Gives an AI its points in every game it has played, the average of its tries, and a score once it has played them all: the
-     * average of those points, in which hard games count double or triple.
-     */
+    /** Gives an AI its points in every game it has played, the average of its tries, and its score: their sum, as the row shows them. */
     function rate(ai, games) {
         const played = games.filter(({id}) => ai.games[id]);
         ai.points = Object.fromEntries(played.map(game => [game.id, average(ai.games[game.id].map(one => points(game, one)))]));
         ai.played = played.length;
         ai.wins = sum(played.map(({id}) => winRate(ai.games[id])));
-        ai.score = played.length < games.length ? null
-            : sum(games.map(({id, weight}) => weight * ai.points[id])) / sum(games.map(({weight}) => weight));
+        ai.score = sum(Object.values(ai.points).map(Math.round));
     }
 
     /**
@@ -133,9 +129,9 @@
         const width = 3 + games.length;
         groups.replaceChildren();
         maps.replaceChildren();
-        for (const [text, detail] of [['Rank'], ['Model'], ['Score', 'out of 100']]) add(groups, 'th', text, detail).rowSpan = 2;
+        for (const text of ['Rank', 'Model', 'Score']) add(groups, 'th', text).rowSpan = 2;
         for (const weight of new Set(games.map(game => game.weight))) {
-            const group = add(groups, 'th', COUNTS[weight], [], 'bench-group');
+            const group = add(groups, 'th', `Win: ${WIN[weight]} points`, [], 'bench-group');
             group.colSpan = games.filter(game => game.weight === weight).length;
             group.scope = 'colgroup';
         }
@@ -157,17 +153,17 @@
             if (names[0]) add(model, 'small', name(names.slice(0, 3).join(', ') + (names.length > 3 ? ` +${names.length - 3}` : '')));
             const from = versions.filter(version => tries.some(({suite}) => suite === version));
             if (from.length) add(model, 'small', `Version ${from.join(', ')}`);
-            add(row, 'td', ai.score === null ? '–' : String(Math.round(ai.score)),
-                [`${counted(ai.wins)} of ${ai.played} won`, ai.score === null && `${games.length - ai.played} to play`], 'bench-score');
+            add(row, 'td', ai.score.toLocaleString('en-GB'),
+                [`${counted(ai.wins)} of ${ai.played} won`, ai.played < games.length && `${games.length - ai.played} to play`], 'bench-score');
             for (const {id} of games) addTries(row, ai.games[id], ai.points[id], from[0], ai.games[id] && best(ai, id));
             return row;
         }
-        const byModel = (a, b) => a.model.localeCompare(b.model);
-        const ranked = rows.filter(ai => ai.score !== null);
-        const unranked = rows.filter(ai => ai.score === null).sort((a, b) => b.played - a.played || b.wins - a.wins || byModel(a, b));
-        /** AIs that show the same score share a rank. */
-        const rank = ai => 1 + ranked.filter(other => Math.round(other.score) > Math.round(ai.score)).length;
-        body.replaceChildren(...[...ranked, quantbot].sort((a, b) => b.score - a.score || byModel(a, b))
+        const byScore = (a, b) => b.score - a.score || a.model.localeCompare(b.model);
+        const ranked = rows.filter(ai => ai.played === games.length);
+        const unranked = rows.filter(ai => ai.played < games.length).sort(byScore);
+        /** AIs with the same score share a rank. */
+        const rank = ai => 1 + ranked.filter(other => other.score > ai.score).length;
+        body.replaceChildren(...[...ranked, quantbot].sort(byScore)
             .map(ai => addRow(ai, ai === quantbot ? '' : String(rank(ai)))));
         if (unranked.length) add(body.insertRow(), 'td', `No rank until all ${games.length} games are played`, [], 'bench-unranked').colSpan = width;
         body.append(...unranked.map(ai => addRow(ai, '')));
