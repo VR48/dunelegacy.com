@@ -173,10 +173,11 @@ the old request or replace its manifest/assets.
 
 The leaderboard at `/dune-bench.html` shows what the game sends to `/metaserver/dune-bench.php`: one row per
 model and thinking level, with the average of every finished game that anybody sent, and one per player's own
-program. The page works out the points each time it opens, against the fastest win in each game by an AI or by
-QuantBot. It opens with the latest version of the games; earlier versions are in the list above the table.
-Nothing needs a refresh. The games are kept in `/var/www/data/dune-bench/results.json`; to take one down, delete
-it there. One false fast win lowers everybody else's points for that game. `/dune-bench-run.html` and
+program. The page works out the score each time it opens, from how each game went and how long it took, next to
+QuantBot's time in the same place. How often a game counts is its `weight`, from `WEIGHTS` in
+`scripts/import-dune-bench.py`. The page opens with each AI's newest results for every game, from all versions;
+"By version" shows one alone. Nothing needs a refresh. The games are kept in
+`/var/www/data/dune-bench/results.json`; to take one down, delete it there. `/dune-bench-run.html` and
 `/dune-bench-method.html` are written by hand.
 
 The website accepts results of the versions it knows: `metaserver/dune-bench-suite.json`, the latest, and
@@ -193,8 +194,9 @@ python3 -m unittest discover -s scripts/tests -p 'test_dune_bench*.py'
 
 `--keep` names a game that plays exactly as before, opponents included: its results from the version before
 then count in the new one too. The script refuses it when the game's settings differ, but it cannot see a
-change in the opponents' code. Then change the list of games in `website/dune-bench-method.html` and its
-translations in `deploy/*.json`. Keep the reference games of the older suites.
+change in the opponents' code. A new game needs a weight in the score first (1, 2 or 3): the script refuses one
+without. Then change the list of games in `website/dune-bench-method.html` and its translations in
+`deploy/*.json`. Keep the reference games of the older suites.
 
 Check `/dune-bench.html` at desktop and phone widths, and open a PR against `main`. Merging it triggers
 **Deploy to Droplet**; do not copy a checkout into the live web root. For an authorised recovery of an exact commit:

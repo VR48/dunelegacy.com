@@ -85,6 +85,7 @@ const EXACT = {
     'Your sponsored feature is now': 'Ihre gesponserte Funktion ist jetzt',
     // Dune Bench
     'Rank': 'Rang', 'Model': 'Modell', 'Win': 'Sieg', 'Loss': 'Niederlage', 'Draw': 'Unentschieden', 'no valid orders': 'keine gültigen Befehle', 'Own program': 'Eigenes Programm', 'No results yet.': 'Noch keine Ergebnisse.',
+    'Score': 'Punktzahl', 'out of 100': 'von 100', 'Counts once': 'Zählen einfach', 'Counts double': 'Zählen doppelt', 'Counts triple': 'Zählen dreifach',
     'For comparison: the game’s own AI in the same place': 'Zum Vergleich: die eigene KI des Spiels an derselben Stelle',
     'The leaderboard could not be loaded. Please try again later.': 'Die Bestenliste konnte nicht geladen werden. Bitte später erneut versuchen.',
 };
@@ -186,7 +187,8 @@ const RULES = [
     // Dune Bench
     ['(\\d+) × (Easiest|Easy|Medium|Hard|Brutal)( AI Player)?(, allied)?', (a, b, c, d) => `${a} × ${c ? 'AI Player ' : ''}${LEVEL[b]}${d ? ', verbündet' : ''}`],
     ['([\\d.]+) \\(latest\\)', a => `${a} (neueste)`],
-    ['(\\d+) played', a => `${a} gespielt`], ['(Win|Loss|Draw) (\\d+:\\d\\d)', (a, b) => `${EXACT[a]} ${b}`], ['(\\d+) points?', a => many(a, ['Punkt', 'Punkte'])], ['\\+(\\d+) bonus', a => `+${a} Bonus`], ['([\\d.,]+) of (\\d+) AIs won', (a, b) => `Siege: ${a} von ${b} KIs`], ['([\\d.,]+) of (\\d+) won', (a, b) => `${a} von ${b} gewonnen`], ['place (\\d+) of (\\d+)', (a, b) => `Platz ${a} von ${b}`],
+    ['(Win|Loss|Draw) (\\d+:\\d\\d)', (a, b) => `${EXACT[a]} ${b}`], ['([\\d.,]+) of (\\d+) AIs won', (a, b) => `Siege: ${a} von ${b} KIs`], ['([\\d.,]+) of (\\d+) won', (a, b) => `${a} von ${b} gewonnen`], ['place (\\d+) of (\\d+)', (a, b) => `Platz ${a} von ${b}`],
+    ['(\\d+) to play', a => `noch ${a} zu spielen`], ['No rank until all (\\d+) games are played', a => `Kein Rang, solange nicht alle ${a} Spiele gespielt sind`],
     ['fastest (.+)', a => `am schnellsten ${a}`], ['longest (.+)', a => `am längsten ${a}`], ['(\\w+) thinking', a => `Denkstufe: ${THINKING[a] || a}`], [`${N} games played`, a => `${many(a, GAMES)} gespielt`],
     ['Version ([\\d., ]+)', a => `Version ${a}`], ['version ([\\d.]+)', a => `Version ${a}`], [`${N} games shown`, a => `${many(a, GAMES)} angezeigt`],
 ].map(([source, target]) => [new RegExp(`^${source}$`), target]);

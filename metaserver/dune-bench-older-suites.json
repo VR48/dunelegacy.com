@@ -12,6 +12,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 1,
     "quantbot": {
      "outcome": "won",
      "seconds": 1709.3
@@ -29,6 +30,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 1,
     "quantbot": {
      "outcome": "won",
      "seconds": 1724.0
@@ -45,6 +47,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 2,
     "quantbot": {
      "outcome": "won",
      "seconds": 1842.0
@@ -61,6 +64,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 2,
     "quantbot": {
      "outcome": "won",
      "seconds": 1931.8
@@ -78,6 +82,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 2,
     "quantbot": {
      "outcome": "won",
      "seconds": 2578.3
@@ -94,6 +99,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 1,
     "quantbot": {
      "outcome": "won",
      "seconds": 1448.4
@@ -107,6 +113,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 3,
     "quantbot": {
      "outcome": "won",
      "seconds": 1383.9
@@ -123,6 +130,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 3,
     "quantbot": {
      "outcome": "won",
      "seconds": 3263.3
@@ -140,6 +148,7 @@
     "allied": true,
     "ai_player": true,
     "limit": 5400,
+    "weight": 3,
     "quantbot": {
      "outcome": "won",
      "seconds": 1660.5
@@ -165,6 +174,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 1,
     "quantbot": {
      "outcome": "won",
      "seconds": 1709.3
@@ -181,6 +191,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 1,
     "quantbot": {
      "outcome": "won",
      "seconds": 1724.0
@@ -194,6 +205,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 2,
     "quantbot": {
      "outcome": "won",
      "seconds": 1842.0
@@ -207,6 +219,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 2,
     "quantbot": {
      "outcome": "won",
      "seconds": 1931.8
@@ -223,6 +236,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 3,
     "quantbot": {
      "outcome": "won",
      "seconds": 1383.9
@@ -236,6 +250,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 2,
     "quantbot": {
      "outcome": "won",
      "seconds": 2578.3
@@ -249,6 +264,7 @@
     "allied": true,
     "ai_player": false,
     "limit": 5400,
+    "weight": 3,
     "quantbot": {
      "outcome": "lost",
      "seconds": 1896.4
@@ -262,6 +278,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 3,
     "quantbot": {
      "outcome": "won",
      "seconds": 3263.3
@@ -278,6 +295,7 @@
     "allied": true,
     "ai_player": true,
     "limit": 5400,
+    "weight": 3,
     "quantbot": {
      "outcome": "won",
      "seconds": 1660.5
@@ -302,6 +320,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 1,
     "quantbot": {
      "outcome": "won",
      "seconds": 1709.3
@@ -315,6 +334,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 1,
     "quantbot": {
      "outcome": "won",
      "seconds": 1388.2
@@ -328,6 +348,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 1,
     "quantbot": {
      "outcome": "won",
      "seconds": 1240.1
@@ -341,6 +362,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 1,
     "quantbot": {
      "outcome": "won",
      "seconds": 1884.2
@@ -354,6 +376,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 2,
     "quantbot": {
      "outcome": "won",
      "seconds": 1383.9
@@ -367,6 +390,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 2,
     "quantbot": {
      "outcome": "won",
      "seconds": 1931.8
@@ -380,6 +404,7 @@
     "allied": true,
     "ai_player": false,
     "limit": 5400,
+    "weight": 1,
     "quantbot": {
      "outcome": "won",
      "seconds": 4148.0
@@ -393,6 +418,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 3,
     "quantbot": {
      "outcome": "won",
      "seconds": 3263.3
@@ -406,6 +432,7 @@
     "allied": true,
     "ai_player": true,
     "limit": 5400,
+    "weight": 3,
     "quantbot": {
      "outcome": "won",
      "seconds": 1660.5
@@ -429,6 +456,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 1,
     "quantbot": {
      "outcome": "won",
      "seconds": 1976.5
@@ -442,6 +470,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 1,
     "quantbot": {
      "outcome": "won",
      "seconds": 2257.5
@@ -455,6 +484,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 1,
     "quantbot": {
      "outcome": "won",
      "seconds": 1600.9
@@ -468,6 +498,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 2,
     "quantbot": {
      "outcome": "won",
      "seconds": 1146.3
@@ -481,6 +512,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 2,
     "quantbot": {
      "outcome": "lost",
      "seconds": 2547.3
@@ -494,6 +526,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 3,
     "quantbot": {
      "outcome": "won",
      "seconds": 1146.3
@@ -507,6 +540,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 3,
     "quantbot": {
      "outcome": "time_limit",
      "seconds": 5400
@@ -520,6 +554,7 @@
     "allied": false,
     "ai_player": false,
     "limit": 5400,
+    "weight": 3,
     "quantbot": {
      "outcome": "won",
      "seconds": 2506.9
@@ -533,6 +568,7 @@
     "allied": true,
     "ai_player": true,
     "limit": 5400,
+    "weight": 3,
     "quantbot": {
      "outcome": "won",
      "seconds": 1879.1
